@@ -1,0 +1,16 @@
+{
+  "name": "aegisflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AegisFlow — 高可靠通用多智能体运行时（FastAPI + LangGraph + pgvector + Redis + MCP + React Monorepo）",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "build": "pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/web build",
+    "dev": "pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/web dev",
+    "lint": "pnpm --filter @aegisflow/agent-sdk lint && pnpm --filter @aegisflow/web lint"
+  }
+}

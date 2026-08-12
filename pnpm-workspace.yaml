@@ -1,0 +1,5 @@
+# AegisFlow Monorepo 工作区定义（SPEC 第 2/3 节：pnpm workspace，Node >= 20，pnpm >= 9）
+# 仅声明工作区边界，不在本文件引入任何依赖；具体依赖一律由各包自身的 package.json 锁定。
+packages:
+  - "packages/*"
+  - "apps/*"
