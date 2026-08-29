@@ -1,7 +1,7 @@
 """AegisFlow · IT 运维 MCP Server（端口 8101）。
 
 本 Server 是 AegisFlow 的行业插件之一（SPEC 9.1），用**内存字典**模拟一套生产级 IT 运维系统，
-通过 Streamable HTTP（路径 ``/mcp``）暴露 **恰好 6 个** MCP 工具。
+通过 Streamable HTTP（路径 ``/mcp``）暴露 **恰好 7 个** MCP 工具。
 
 边界说明：内存字典只模拟"被运维的外部业务系统"（服务副本数、工单、配置项、日志），
 AegisFlow 自身的业务状态（``saga_steps`` / ``artifact_blobs`` / ``memories``）一律落
@@ -616,13 +616,21 @@ def apply_config_patch(
     }
 
 
+# ------------------------------------------------------------------------ 工具 7：READ（补偿专用）
+
+
+@mcp.tool()
 def rollback_config_patch(patch_id: str) -> dict[str, Any]:
     """``apply_config_patch`` 的补偿实现：按 ``patch_id`` 恢复补丁前的配置快照。
 
-    **注意**：SPEC 9.1 把补偿工具登记为 ``rollback_config_patch``，但该工具不在 6 个 MCP
-    工具清单内，因此本函数只是模块级可调用实现（内存字典回滚 + 幂等），未注册为 MCP 工具。
-    Stage 2 的 ``SagaCoordinator`` 需要把该补偿工具名映射到本地实现（详见交付报告的
-    「待明确事项」）。
+    风险等级 READ（补偿专用，前置条件与补偿工具均为空）。幂等：已回滚的补丁重复调用返回
+    ``ALREADY_ROLLED_BACK``，未知 ``patch_id`` 返回 ``NOT_FOUND``。
+
+    Args:
+        patch_id: ``apply_config_patch`` 返回的补丁标识（如 ``CFG-0001``）。
+
+    Returns:
+        含 ``rolled_back``、``status`` 与 ``restored_config``（成功回滚时）的结果。
     """
     record = _CONFIG_PATCHES.get(patch_id)
     if record is None:
@@ -724,6 +732,16 @@ TOOL_POLICIES: list[dict[str, Any]] = [
         "preconditions": ["fetch_service_logs"],
         "compensate_tool": "rollback_config_patch",
         "compensate_arg_map": {"patch_id": "result.patch_id"},
+        "timeout_sec": 10,
+        "max_retries": 2,
+    },
+    {
+        "tool_name": "rollback_config_patch",
+        "domain_id": "it_ops",
+        "risk_level": "READ",
+        "preconditions": [],
+        "compensate_tool": None,
+        "compensate_arg_map": {},
         "timeout_sec": 10,
         "max_retries": 2,
     },

@@ -56,6 +56,7 @@ IT_OPS_TOOLS: tuple[str, ...] = (
     "cancel_incident_ticket",
     "scale_deployment",
     "apply_config_patch",
+    "rollback_config_patch",
 )
 
 INDUSTRIAL_TOOLS: tuple[str, ...] = (
@@ -753,6 +754,7 @@ IT_OPS_TOOL_ARGS: dict[str, set[str]] = {
     "cancel_incident_ticket": {"ticket_id"},
     "scale_deployment": {"service", "replicas"},
     "apply_config_patch": {"service", "patch", "simulate_failure"},
+    "rollback_config_patch": {"patch_id"},
 }
 
 INDUSTRIAL_TOOL_ARGS: dict[str, set[str]] = {
@@ -765,19 +767,19 @@ INDUSTRIAL_TOOL_ARGS: dict[str, set[str]] = {
 
 
 class TestMcpToolCatalog:
-    """两套 Server 必须走真实 MCP 协议暴露恰好 6 / 5 个工具，且 inputSchema 为 object。
+    """两套 Server 必须走真实 MCP 协议暴露恰好 7 / 5 个工具，且 inputSchema 为 object。
 
     会话在用例体内用 ``async with`` 开关：MCP 客户端内部是 anyio TaskGroup，进入与退出
     必须在同一个 asyncio Task 内完成，放在 pytest fixture 里跨 yield 会报
     "Attempted to exit cancel scope in a different task"。
     """
 
-    async def test_it_ops_exposes_exactly_six_tools(self) -> None:
+    async def test_it_ops_exposes_exactly_seven_tools(self) -> None:
         async with _mcp_session("it_ops") as session:
             listed = await session.list_tools()
             names = sorted(tool.name for tool in listed.tools)
             assert names == sorted(IT_OPS_TOOLS), (
-                f"期望 it_ops 恰好 6 个工具 {sorted(IT_OPS_TOOLS)}，实际 {names}"
+                f"期望 it_ops 恰好 7 个工具 {sorted(IT_OPS_TOOLS)}，实际 {names}"
                 f"（缺失 {sorted(set(IT_OPS_TOOLS) - set(names))}，"
                 f"多出 {sorted(set(names) - set(IT_OPS_TOOLS))}）"
             )
@@ -856,6 +858,11 @@ IT_OPS_POLICY_SPEC: dict[str, dict[str, Any]] = {
         "risk_level": "WRITE_REVERSIBLE",
         "preconditions": ["fetch_service_logs"],
         "compensate_tool": "rollback_config_patch",
+    },
+    "rollback_config_patch": {
+        "risk_level": "READ",
+        "preconditions": [],
+        "compensate_tool": None,
     },
 }
 
@@ -980,7 +987,7 @@ class TestToolPolicyContract:
             )
         }
         assert it_ops == set(IT_OPS_TOOLS), (
-            f"期望 it_ops 策略覆盖 SPEC 9.1 的 6 个工具，实际 {sorted(it_ops)}"
+            f"期望 it_ops 策略覆盖 SPEC 9.1 的 7 个工具，实际 {sorted(it_ops)}"
         )
         assert industrial == set(INDUSTRIAL_TOOLS), (
             f"期望 industrial 策略覆盖 SPEC 9.2 的 5 个工具，实际 {sorted(industrial)}"
