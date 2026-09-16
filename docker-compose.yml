@@ -91,7 +91,8 @@ services:
       start_period: 10s
 
   # ---------------------------------------------------------------- 后端（Stage 3 启用）
-  # profiles 门控：backend/app/main.py 由 Stage 3 落地，Stage 1 裸 up 不启动本服务。
+  # profiles 门控：backend 由 `--profile backend` 显式启用，裸 `docker compose up -d`
+  # 仍只启动 4 个基础设施容器（保持 Stage 1 行为）。
   # 启用：docker compose --profile backend up -d
   backend:
     profiles: ["backend"]
@@ -130,6 +131,13 @@ services:
         condition: service_healthy
       mcp-industrial:
         condition: service_healthy
+    healthcheck:
+      # 镜像不再安装 curl：用基础镜像自带 python 请求 /api/v1/health（检查 DB / Redis / MCP 连通性）
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
 
   # ---------------------------------------------------------------- Web 控制台（Stage 4 启用）
   # profiles 门控：apps/web 由 Stage 4 落地，Stage 1 裸 up 不启动本服务。
