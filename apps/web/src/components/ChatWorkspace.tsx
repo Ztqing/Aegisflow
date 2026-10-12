@@ -1,0 +1,468 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
+import {
+  AlertTriangle,
+  Database,
+  Loader2,
+  Send,
+  Square,
+  XCircle,
+} from 'lucide-react';
+import { useStore } from 'zustand';
+import type {
+  ChatMessage,
+  CompactedBlob,
+  RollbackEventRecord,
+  ToolCallRecord,
+  UiBlockRecord,
+} from '@aegisflow/agent-sdk';
+import { agentStore } from '../agentStore';
+import { ArtifactBlobModal } from './ArtifactBlobModal';
+import { HitlApprovalCard } from './HitlApprovalCard';
+import { MarkdownMessage } from './MarkdownMessage';
+import { StatusBadge } from './StatusBadge';
+import { ToolCallCard } from './ToolCallCard';
+import { UiBlockCard } from './UiBlockCard';
+import {
+  formatPercent,
+  formatTime,
+  formatTimeShort,
+  shortId,
+  toIsoFromDateInput,
+} from '../lib/format';
+import {
+  domainLabel,
+  runStatusLabel,
+  runStatusTone,
+  sagaStepLabel,
+  toolLabel,
+} from '../lib/labels';
+
+type FeedItem =
+  | { kind: 'message'; seq: number; message: ChatMessage }
+  | { kind: 'tool'; seq: number; record: ToolCallRecord }
+  | { kind: 'ui'; seq: number; block: UiBlockRecord }
+  | { kind: 'rollback'; seq: number; rollback: RollbackEventRecord }
+  | { kind: 'blob'; seq: number; blob: CompactedBlob };
+
+function feedKey(item: FeedItem): string {
+  switch (item.kind) {
+    case 'message':
+      return `m-${item.message.id}`;
+    case 'tool':
+      return `t-${item.record.id}`;
+    case 'ui':
+      return `u-${item.block.id}`;
+    case 'rollback':
+      return `r-${item.seq}`;
+    case 'blob':
+      return `b-${item.blob.blobId}`;
+    default:
+      return 'unknown-feed-item';
+  }
+}
+
+function RollbackFeedCard({ rollback }: { rollback: RollbackEventRecord }) {
+  return (
+    <div
+      data-testid="rollback-feed-card"
+      className="rounded-xl border border-rose-500/60 bg-rose-950/30 p-3 text-sm"
+    >
+      <div className="mb-1.5 flex items-center gap-2">
+        <AlertTriangle className="h-4 w-4 text-rose-300" aria-hidden="true" />
+        <span className="font-semibold text-rose-100">Saga 逆序回滚</span>
+        <StatusBadge tone="rose">LIFO</StatusBadge>
+        <span className="ml-auto text-[11px] text-rose-300/70" title={rollback.receivedAt}>
+          {formatTime(rollback.receivedAt)}
+        </span>
+      </div>
+      <p className="mb-2 whitespace-pre-wrap break-words text-xs text-rose-100/90">
+        回滚原因：{rollback.reason}
+      </p>
+      {rollback.steps.length === 0 ? (
+        <p className="text-xs text-rose-200/70">无补偿步骤。</p>
+      ) : (
+        <ol className="space-y-1">
+          {rollback.steps.map((step, index) => (
+            <li
+              key={`${step.tool}-${step.compensate_tool}-${index}`}
+              className="flex flex-wrap items-center gap-2 rounded-lg bg-slate-950/40 px-2 py-1 text-xs"
+            >
+              <span className="text-slate-500">#{index + 1}</span>
+              <span className="font-medium text-slate-100">{toolLabel(step.tool)}</span>
+              <code className="font-mono text-[10px] text-slate-500">{step.tool}</code>
+              <span className="text-rose-300">→</span>
+              <span className="text-slate-200">{toolLabel(step.compensate_tool)}</span>
+              <code className="font-mono text-[10px] text-slate-500">{step.compensate_tool}</code>
+              <StatusBadge
+                tone={step.status === 'COMPENSATED' ? 'emerald' : 'rose'}
+                className="ml-auto"
+              >
+                {sagaStepLabel(step.status)}
+              </StatusBadge>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}
+
+function BlobPointerBadge({
+  blob,
+  loading,
+  onOpen,
+}: {
+  blob: CompactedBlob;
+  loading: boolean;
+  onOpen: () => void;
+}) {
+  const ratio = blob.rawTokens > 0 ? blob.compressedTokens / blob.rawTokens : null;
+  return (
+    <button
+      type="button"
+      data-testid="blob-badge"
+      onClick={onOpen}
+      title="点击查看压缩原文"
+      className="flex w-full flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-left text-xs transition hover:border-amber-400/60 hover:bg-amber-500/10"
+    >
+      {loading ? (
+        <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-300" aria-hidden="true" />
+      ) : (
+        <Database className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+      )}
+      <span className="font-medium text-amber-200">
+        上下文已压缩 · {toolLabel(blob.tool)}
+      </span>
+      <code className="font-mono text-[10px] text-slate-500">{blob.blobId}</code>
+      <span className="ml-auto font-mono text-[11px] text-amber-200/90">
+        {blob.rawTokens} → {blob.compressedTokens} tokens（压缩比 {formatPercent(ratio)}）
+      </span>
+    </button>
+  );
+}
+
+/**
+ * 左侧对话工作区：
+ * 流式消息 Markdown、折叠工具卡、动态 UI 卡片、压缩徽章、回滚卡、HITL 审批卡与底部输入区（含 as_of）。
+ */
+export function ChatWorkspace() {
+  const messages = useStore(agentStore, (s) => s.messages);
+  const toolCalls = useStore(agentStore, (s) => s.toolCalls);
+  const uiBlocks = useStore(agentStore, (s) => s.uiBlocks);
+  const rollbackEvent = useStore(agentStore, (s) => s.rollbackEvent);
+  const compactedBlobs = useStore(agentStore, (s) => s.compactedBlobs);
+  const pendingHitl = useStore(agentStore, (s) => s.pendingHitl);
+  const isStreaming = useStore(agentStore, (s) => s.isStreaming);
+  const isSubmittingHitl = useStore(agentStore, (s) => s.isSubmittingHitl);
+  const activeDomain = useStore(agentStore, (s) => s.activeDomain);
+  const threadId = useStore(agentStore, (s) => s.threadId);
+  const lastAsOf = useStore(agentStore, (s) => s.lastAsOf);
+  const runStatus = useStore(agentStore, (s) => s.runStatus);
+  const blobs = useStore(agentStore, (s) => s.blobs);
+  const sendMessage = useStore(agentStore, (s) => s.sendMessage);
+  const abortStream = useStore(agentStore, (s) => s.abortStream);
+  const fetchArtifactBlob = useStore(agentStore, (s) => s.fetchArtifactBlob);
+
+  const [text, setText] = useState<string>('');
+  const [asOfDate, setAsOfDate] = useState<string>('');
+  const [activeBlobId, setActiveBlobId] = useState<string | null>(null);
+  const [blobLoadingId, setBlobLoadingId] = useState<string | null>(null);
+  // 本轮每条用户消息实际携带的 as_of（用于气泡展示；消息记录本身不含 as_of 字段）
+  const asOfByMessageId = useRef<Record<string, string>>({});
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  const feed = useMemo<FeedItem[]>(() => {
+    const items: FeedItem[] = [];
+    for (const message of messages) items.push({ kind: 'message', seq: message.seq, message });
+    for (const record of toolCalls) items.push({ kind: 'tool', seq: record.seq, record });
+    for (const block of uiBlocks) items.push({ kind: 'ui', seq: block.seq, block });
+    for (const blob of compactedBlobs) items.push({ kind: 'blob', seq: blob.seq, blob });
+    if (rollbackEvent !== null) {
+      items.push({ kind: 'rollback', seq: rollbackEvent.seq, rollback: rollbackEvent });
+    }
+    items.sort((a, b) => a.seq - b.seq);
+    return items;
+  }, [messages, toolCalls, uiBlocks, compactedBlobs, rollbackEvent]);
+
+  const lastAssistant = [...messages].reverse().find((m) => m.role === 'assistant');
+  const feedSignature = `${feed.length}|${messages.length}|${lastAssistant?.content.length ?? 0}|${pendingHitl?.receivedAt ?? ''}|${isStreaming ? '1' : '0'}`;
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el !== null) el.scrollTop = el.scrollHeight;
+  }, [feedSignature]);
+
+  const asOfInvalid = asOfDate.trim() !== '' && toIsoFromDateInput(asOfDate.trim()) === null;
+  const asOfPreview = asOfDate.trim() !== '' && !asOfInvalid ? toIsoFromDateInput(asOfDate.trim()) : null;
+  const sendDisabled =
+    text.trim() === '' || isStreaming || isSubmittingHitl || pendingHitl !== null || activeDomain === '' || asOfInvalid;
+
+  const handleSend = async (): Promise<void> => {
+    const trimmed = text.trim();
+    if (trimmed === '') return;
+    const state = agentStore.getState();
+    if (state.isStreaming || state.isSubmittingHitl) return;
+    if (state.pendingHitl !== null) {
+      // 由 store.sendMessage 记 HITL_PENDING 错误并拒绝发送
+      await sendMessage(trimmed);
+      return;
+    }
+    let asOfIso: string | undefined;
+    if (asOfDate.trim() !== '') {
+      const iso = toIsoFromDateInput(asOfDate.trim());
+      if (iso === null) return;
+      asOfIso = iso;
+    }
+    setText('');
+    const pending = sendMessage(trimmed, asOfIso);
+    // sendMessage 同步段已乐观追加用户消息：记录该消息携带的 as_of
+    const after = agentStore.getState().messages;
+    const lastUser = [...after].reverse().find((m) => m.role === 'user');
+    if (lastUser !== undefined && asOfIso !== undefined) {
+      asOfByMessageId.current[lastUser.id] = asOfIso;
+    }
+    await pending;
+    // 失败后若用户输入已被清空且流未开始，保留错误由 ErrorBanner 展示；输入允许重新输入
+  };
+
+  const handleKeyDown = (ev: KeyboardEvent<HTMLTextAreaElement>): void => {
+    if (ev.key === 'Enter' && !ev.shiftKey && !ev.nativeEvent.isComposing) {
+      ev.preventDefault();
+      void handleSend();
+    }
+  };
+
+  const handleOpenBlob = async (blobId: string): Promise<void> => {
+    setActiveBlobId(blobId);
+    const already = agentStore.getState().blobs.some((b) => b.blob_id === blobId);
+    if (already) return;
+    setBlobLoadingId(blobId);
+    try {
+      await fetchArtifactBlob(blobId);
+    } finally {
+      setBlobLoadingId((cur) => (cur === blobId ? null : cur));
+    }
+  };
+
+  return (
+    <section className="flex h-full min-h-0 flex-col">
+      {/* 顶部条：场景、运行状态、线程 id、本轮 as_of */}
+      <div className="flex h-11 shrink-0 items-center gap-2 overflow-hidden border-b border-slate-800 px-4 text-xs">
+        <span className="shrink-0 font-medium text-slate-200">{domainLabel(activeDomain)}</span>
+        <StatusBadge tone={runStatusTone(runStatus)}>{runStatusLabel(runStatus)}</StatusBadge>
+        <span className="shrink-0 text-slate-500">线程</span>
+        <code
+          className="shrink-0 rounded bg-slate-800/70 px-1.5 py-0.5 font-mono text-[11px] text-slate-300"
+          title={threadId ?? undefined}
+        >
+          {threadId !== null ? shortId(threadId, 12) : '未创建'}
+        </code>
+        {lastAsOf !== null && (
+          <span
+            className="ml-auto truncate rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-200"
+            title={lastAsOf}
+          >
+            本轮 as_of: {formatTime(lastAsOf)}（UTC ISO: {lastAsOf}）
+          </span>
+        )}
+      </div>
+
+      {/* 消息滚动区：按 seq 合并渲染对话消息 / 工具卡 / UI 卡 / 压缩徽章 / 回滚卡 / 审批卡 */}
+      <div
+        ref={scrollRef}
+        className="scrollbar-thin flex-1 space-y-3 overflow-y-auto px-4 py-3"
+      >
+        {feed.length === 0 && pendingHitl === null && (
+          <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-sm text-slate-500">
+            <div className="text-base font-medium text-slate-300">
+              开始与「{domainLabel(activeDomain)}」场景对话
+            </div>
+            <p>
+              发送一条消息后，左侧会流式展示回复、工具调用与动态图表，右侧实时显示 LangGraph
+              节点轨迹与 Saga 事务栈。
+            </p>
+          </div>
+        )}
+
+        {feed.map((item) => {
+          const key = feedKey(item);
+          switch (item.kind) {
+            case 'message': {
+              const m = item.message;
+              if (m.role === 'user') {
+                const asOfText = asOfByMessageId.current[m.id];
+                return (
+                  <div key={key} className="flex justify-end">
+                    <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-slate-800 px-4 py-2 text-sm text-slate-100">
+                      <div className="whitespace-pre-wrap break-words">{m.content}</div>
+                      <div className="mt-1 flex items-center justify-end gap-2 text-[10px] text-slate-500">
+                        {asOfText !== undefined && (
+                          <span className="text-amber-300/80">as_of: {asOfText}</span>
+                        )}
+                        <span title={m.createdAt}>{formatTimeShort(m.createdAt)}</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+              if (m.role === 'system') {
+                return (
+                  <div
+                    key={key}
+                    className="mx-auto max-w-[92%] whitespace-pre-wrap break-words rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-center text-xs text-amber-200"
+                  >
+                    {m.content}
+                  </div>
+                );
+              }
+              return (
+                <div key={key} className="flex justify-start">
+                  <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm text-slate-100">
+                    {m.content === '' && m.streaming ? (
+                      <div className="flex items-center gap-2 text-xs text-slate-400">
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                        思考中…
+                      </div>
+                    ) : (
+                      <>
+                        <MarkdownMessage content={m.content} />
+                        {m.streaming && (
+                          <span className="streaming-caret align-baseline" aria-hidden="true" />
+                        )}
+                      </>
+                    )}
+                  </div>
+                </div>
+              );
+            }
+            case 'tool':
+              return <ToolCallCard key={key} record={item.record} />;
+            case 'ui':
+              return <UiBlockCard key={key} block={item.block} />;
+            case 'blob':
+              return (
+                <BlobPointerBadge
+                  key={key}
+                  blob={item.blob}
+                  loading={blobLoadingId === item.blob.blobId}
+                  onOpen={() => {
+                    void handleOpenBlob(item.blob.blobId);
+                  }}
+                />
+              );
+            case 'rollback':
+              return <RollbackFeedCard key={key} rollback={item.rollback} />;
+            default:
+              return null;
+          }
+        })}
+
+        {pendingHitl !== null && <HitlApprovalCard />}
+      </div>
+
+      {/* 底部输入区 */}
+      <div className="shrink-0 space-y-2 border-t border-slate-800 p-3">
+        {isStreaming && (
+          <div className="flex items-center gap-2 text-xs text-sky-300">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            正在生成…
+          </div>
+        )}
+        {pendingHitl !== null && (
+          <div className="flex items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            请先在下方完成人工审批，审批期间不能发送新消息。
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+          <label htmlFor="as-of-input" className="shrink-0">
+            历史时间点查询 as_of（可选，按 UTC 00:00 解释）
+          </label>
+          <input
+            id="as-of-input"
+            type="date"
+            aria-label="历史时间点查询 as_of"
+            data-testid="as-of-input"
+            value={asOfDate}
+            onChange={(ev) => setAsOfDate(ev.target.value)}
+            disabled={isStreaming}
+            className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 focus:border-sky-500 focus:outline-none disabled:opacity-50 [color-scheme:dark]"
+          />
+          {asOfDate !== '' && (
+            <button
+              type="button"
+              onClick={() => setAsOfDate('')}
+              className="rounded-md border border-slate-700 px-2 py-1 text-slate-300 transition hover:bg-slate-800"
+            >
+              清除
+            </button>
+          )}
+          {asOfInvalid && (
+            <span className="text-rose-300">日期无效，请使用日期选择器（YYYY-MM-DD）</span>
+          )}
+          {asOfPreview !== null && (
+            <span className="truncate text-slate-500">将发送 {asOfPreview}</span>
+          )}
+        </div>
+
+        <div className="flex items-end gap-2">
+          <textarea
+            aria-label="对话输入"
+            data-testid="chat-input"
+            rows={2}
+            value={text}
+            onChange={(ev) => setText(ev.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="输入消息，Enter 发送，Shift+Enter 换行（中文输入法组合期间 Enter 不发送）"
+            className="scrollbar-thin min-h-[52px] flex-1 resize-none rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-sky-500 focus:outline-none"
+          />
+          {isStreaming ? (
+            <button
+              type="button"
+              data-testid="stop-button"
+              onClick={() => abortStream()}
+              className="flex h-[52px] shrink-0 items-center gap-1.5 rounded-xl border border-rose-500/50 bg-rose-500/10 px-4 text-sm font-medium text-rose-200 transition hover:bg-rose-500/20"
+            >
+              <Square className="h-4 w-4" aria-hidden="true" />
+              停止
+            </button>
+          ) : (
+            <button
+              type="button"
+              data-testid="send-button"
+              onClick={() => void handleSend()}
+              disabled={sendDisabled}
+              className="flex h-[52px] shrink-0 items-center gap-1.5 rounded-xl bg-sky-500 px-4 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {isSubmittingHitl ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <Send className="h-4 w-4" aria-hidden="true" />
+              )}
+              {isSubmittingHitl ? '提交中…' : '发送'}
+            </button>
+          )}
+        </div>
+
+        {runStatus === 'awaiting_hitl' && pendingHitl === null && (
+          <div className="flex items-center gap-2 text-xs text-amber-300">
+            <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            会话正在等待人工审批，审批卡尚未同步，可稍候或刷新轨迹。
+          </div>
+        )}
+      </div>
+
+      {activeBlobId !== null && (
+        <ArtifactBlobModal
+          blobId={activeBlobId}
+          blobs={blobs}
+          loading={blobLoadingId === activeBlobId}
+          onClose={() => setActiveBlobId(null)}
+        />
+      )}
+    </section>
+  );
+}
+
