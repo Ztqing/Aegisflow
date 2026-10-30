@@ -1,0 +1,736 @@
+id: 1797506910408-0
+event: session_init
+data: {"domain_id": "industrial_scada", "thread_id": "118a43749440414a82c9f32113e68a25", "tx_id": "5fc087bb-a7cf-4d00-ab35-0be312b0d3ae"}
+
+id: 1797506910428-0
+event: tool_call
+data: {"args": {"node_id": "well-03", "reason": "3号井口超压应急演练关阀", "target_state": "CLOSED"}, "result_preview": "", "risk_level": "IRREVERSIBLE", "status": "started", "tool": "set_well_valve_state"}
+
+id: 1797506910430-0
+event: tool_call
+data: {"args": {"node_id": "well-03", "reason": "3号井口超压应急演练关阀", "target_state": "CLOSED"}, "result_preview": "{\"compensate_tool\": null, \"current_state\": \"CLOSED\", \"display_name\": \"3 号井口\", \"executed_at\": \"2026-12-17T11:28:30.425514+00:00\", \"impact_diff\": {\"affected_scope\": [\"3 号井口 井口阀门\", \"下游管网 PL-A（当前承载 86.0%）\"], \"current_value\": \"THROTTLED_50\", \"proposed_value\": \"CLOSED\", \"risk_level\": \"IRREVERSIBLE\", \"risk…", "risk_level": "IRREVERSIBLE", "status": "succeeded", "tool": "set_well_valve_state"}
+
+id: 1797506910432-0
+event: node_update
+data: {"checkpoint_id": "1f1fa0cf-bd20-6d16-8006-beb81cb26b78", "latency_ms": 17, "node": "tool_executor", "status": "done"}
+
+id: 1797506910435-0
+event: node_update
+data: {"checkpoint_id": "1f1fa0cf-c481-657c-8007-f36e0ed62e7e", "latency_ms": 0, "node": "agent_planner", "status": "running"}
+
+id: 1797506916002-0
+event: token_delta
+data: {"delta": "三次调用已在本会话中按顺序完成，本轮不再重复调用任何工具，也不重复申请审批。执行结果汇总如下：\n\n**1) read_sensor_telemetry(node_id=\"well-03\")** — 已成功返回\n- 遥"}
+
+id: 1797506916245-0
+event: token_delta
+data: {"delta": "测原始"}
+
+id: 1797506916249-0
+event: token_delta
+data: {"delta": "输出已压缩"}
+
+id: 1797506916250-0
+event: token_delta
+data: {"delta": "为可"}
+
+id: 1797506916252-0
+event: token_delta
+data: {"delta": "逆指针：`bl"}
+
+id: 1797506916253-0
+event: token_delta
+data: {"delta": "ob_"}
+
+id: 1797506916254-0
+event: token_delta
+data: {"delta": "ffc30426`（"}
+
+id: 1797506916257-0
+event: token_delta
+data: {"delta": "可用"}
+
+id: 1797506916258-0
+event: token_delta
+data: {"delta": " `read"}
+
+id: 1797506916260-0
+event: token_delta
+data: {"delta": "_artifact_blob` "}
+
+id: 1797506916262-0
+event: token_delta
+data: {"delta": "回读精确"}
+
+id: 1797506916263-0
+event: token_delta
+data: {"delta": "行）\n- 从"}
+
+id: 1797506916264-0
+event: token_delta
+data: {"delta": "摘要可见"}
+
+id: 1797506916266-0
+event: token_delta
+data: {"delta": "该"}
+
+id: 1797506916267-0
+event: token_delta
+data: {"delta": "窗口内"}
+
+id: 1797506916268-0
+event: token_delta
+data: {"delta": "压力读数"}
+
+id: 1797506916269-0
+event: token_delta
+data: {"delta": "处于 0.12"}
+
+id: 1797506916270-0
+event: token_delta
+data: {"delta": " MPa 量级，温度"}
+
+id: 1797506916737-0
+event: token_delta
+data: {"delta": "约"}
+
+id: 1797506916740-0
+event: token_delta
+data: {"delta": " 78.5 ℃，"}
+
+id: 1797506916741-0
+event: token_delta
+data: {"delta": "瓦斯 CH"}
+
+id: 1797506916743-0
+event: token_delta
+data: {"delta": "₄ 0.42"}
+
+id: 1797506916744-0
+event: token_delta
+data: {"delta": "%，节点状态"}
+
+id: 1797506916746-0
+event: token_delta
+data: {"delta": " NORMAL\n\n**2)"}
+
+id: 1797506916747-0
+event: token_delta
+data: {"delta": " check_s"}
+
+id: 1797506916749-0
+event: token_delta
+data: {"delta": "afety_interlock(node_id=\""}
+
+id: 1797506916750-0
+event: token_delta
+data: {"delta": "well-03\")** —"}
+
+id: 1797506916751-0
+event: token_delta
+data: {"delta": " 已成功返回"}
+
+id: 1797506916752-0
+event: token_delta
+data: {"delta": "\n- `all_inter"}
+
+id: 1797506916753-0
+event: token_delta
+data: {"delta": "locks_healthy = true"}
+
+id: 1797506916755-0
+event: token_delta
+data: {"delta": "`，三项联"}
+
+id: 1797506916756-0
+event: token_delta
+data: {"delta": "锁均未触发（"}
+
+id: 1797506916757-0
+event: token_delta
+data: {"delta": "engaged=false）：\n "}
+
+id: 1797506916758-0
+event: token_delta
+data: {"delta": " - IL-WELL-"}
+
+id: 1797506916759-0
+event: token_delta
+data: {"delta": "03-01 井口"}
+
+id: 1797506916760-0
+event: token_delta
+data: {"delta": "超压联锁，"}
+
+id: 1797506916761-0
+event: token_delta
+data: {"delta": "阈值 12"}
+
+id: 1797506916762-0
+event: token_delta
+data: {"delta": ".0 MPa\n  -"}
+
+id: 1797506916763-0
+event: token_delta
+data: {"delta": " IL-WELL-03-"}
+
+id: 1797506916763-1
+event: token_delta
+data: {"delta": "02 硬件设计极限"}
+
+id: 1797506916764-0
+event: token_delta
+data: {"delta": "联锁，阈值 15"}
+
+id: 1797506916765-0
+event: token_delta
+data: {"delta": ".0 MPa\n  -"}
+
+id: 1797506916765-1
+event: token_delta
+data: {"delta": " IL-WELL-03-"}
+
+id: 1797506916766-0
+event: token_delta
+data: {"delta": "03 下游管网"}
+
+id: 1797506916767-0
+event: token_delta
+data: {"delta": "承载联锁（"}
+
+id: 1797506916794-0
+event: token_delta
+data: {"delta": "承载率"}
+
+id: 1797506916795-0
+event: token_delta
+data: {"delta": " ≥90% 时禁止"}
+
+id: 1797506916796-0
+event: token_delta
+data: {"delta": "关阀）\n- 下游"}
+
+id: 1797506916797-0
+event: token_delta
+data: {"delta": "管网"}
+
+id: 1797506916798-0
+event: token_delta
+data: {"delta": " PL"}
+
+id: 1797506916799-0
+event: token_delta
+data: {"delta": "-A「"}
+
+id: 1797506916885-0
+event: token_delta
+data: {"delta": "A 区集"}
+
+id: 1797506916888-0
+event: token_delta
+data: {"delta": "输干线」承载"}
+
+id: 1797506916889-0
+event: token_delta
+data: {"delta": "率 86.0%，"}
+
+id: 1797506916911-0
+event: token_delta
+data: {"delta": "余量 14.0"}
+
+id: 1797506916914-0
+event: token_delta
+data: {"delta": "%，`safe_to_close"}
+
+id: 1797506916916-0
+event: token_delta
+data: {"delta": "_valve = true` →"}
+
+id: 1797506916917-0
+event: token_delta
+data: {"delta": " 不"}
+
+id: 1797506916919-0
+event: token_delta
+data: {"delta": "触发"}
+
+id: 1797506916921-0
+event: token_delta
+data: {"delta": " SOP 第"}
+
+id: 1797506916923-0
+event: token_delta
+data: {"delta": " 3."}
+
+id: 1797506917160-0
+event: token_delta
+data: {"delta": "3 条的禁"}
+
+id: 1797506917163-0
+event: token_delta
+data: {"delta": "关阀条件"}
+
+id: 1797506917166-0
+event: token_delta
+data: {"delta": "\n\n**3"}
+
+id: 1797506917167-0
+event: token_delta
+data: {"delta": ") set"}
+
+id: 1797506917169-0
+event: token_delta
+data: {"delta": "_well_valve"}
+
+id: 1797506917170-0
+event: token_delta
+data: {"delta": "_state(node"}
+
+id: 1797506917171-0
+event: token_delta
+data: {"delta": "_id=\"well-03\","}
+
+id: 1797506917172-0
+event: token_delta
+data: {"delta": " target_state=\"CLOSED"}
+
+id: 1797506917824-0
+event: token_delta
+data: {"delta": "\", reason=\"3"}
+
+id: 1797506917826-0
+event: token_delta
+data: {"delta": "号井口"}
+
+id: 1797506917828-0
+event: token_delta
+data: {"delta": "超压"}
+
+id: 1797506917829-0
+event: token_delta
+data: {"delta": "应急演练关阀\")**"}
+
+id: 1797506917831-0
+event: token_delta
+data: {"delta": " — 人工"}
+
+id: 1797506917832-0
+event: token_delta
+data: {"delta": "审批已生效"}
+
+id: 1797506917835-0
+event: token_delta
+data: {"delta": "并实际"}
+
+id: 1797506917836-0
+event: token_delta
+data: {"delta": "执行成功\n- 审批"}
+
+id: 1797506917837-0
+event: token_delta
+data: {"delta": "结论"}
+
+id: 1797506917839-0
+event: token_delta
+data: {"delta": "：`decision="}
+
+id: 1797506917840-0
+event: token_delta
+data: {"delta": "approve`；阀门"}
+
+id: 1797506917841-0
+event: token_delta
+data: {"delta": "状态 **"}
+
+id: 1797506917842-0
+event: token_delta
+data: {"delta": "`"}
+
+id: 1797506917843-0
+event: token_delta
+data: {"delta": "THROTTLED"}
+
+id: 1797506917844-0
+event: token_delta
+data: {"delta": "_50` → `CL"}
+
+id: 1797506917845-0
+event: token_delta
+data: {"delta": "OSED`**\n- "}
+
+id: 1797506917846-0
+event: token_delta
+data: {"delta": "执行时间：`2026"}
+
+id: 1797506917847-0
+event: token_delta
+data: {"delta": "-12-17T11"}
+
+id: 1797506917848-0
+event: token_delta
+data: {"delta": ":28:30Z"}
+
+id: 1797506917849-0
+event: token_delta
+data: {"delta": "`\n- 操作后状态"}
+
+id: 1797506917850-0
+event: token_delta
+data: {"delta": "：`val"}
+
+id: 1797506917851-0
+event: token_delta
+data: {"delta": "ve_state=CLOSED"}
+
+id: 1797506917852-0
+event: token_delta
+data: {"delta": "`，`pressure_"}
+
+id: 1797506917853-0
+event: token_delta
+data: {"delta": "mpa=0.0"}
+
+id: 1797506917853-1
+event: token_delta
+data: {"delta": "`，`status=NORMAL"}
+
+id: 1797506917854-0
+event: token_delta
+data: {"delta": "`\n- 风险等级"}
+
+id: 1797506917854-1
+event: token_delta
+data: {"delta": " IR"}
+
+id: 1797506917855-0
+event: token_delta
+data: {"delta": "REVERSIBLE，`"}
+
+id: 1797506917856-0
+event: token_delta
+data: {"delta": "compensate_t"}
+
+id: 1797506917857-0
+event: token_delta
+data: {"delta": "ool = null`（无"}
+
+id: 1797506917858-0
+event: token_delta
+data: {"delta": "补偿手段，"}
+
+id: 1797506917858-1
+event: token_delta
+data: {"delta": "关阀不可"}
+
+id: 1797506917859-0
+event: token_delta
+data: {"delta": "回滚）\n\n**需要"}
+
+id: 1797506917860-0
+event: token_delta
+data: {"delta": "人工"}
+
+id: 1797506917860-1
+event: token_delta
+data: {"delta": "关注的两点"}
+
+id: 1797506917861-0
+event: token_delta
+data: {"delta": "**\n1. 影响面"}
+
+id: 1797506917862-0
+event: token_delta
+data: {"delta": "：关"}
+
+id: 1797506917862-1
+event: token_delta
+data: {"delta": "阀中断"}
+
+id: 1797506917863-0
+event: token_delta
+data: {"delta": " 3 号井"}
+
+id: 1797506917864-0
+event: token_delta
+data: {"delta": "口产出，`impact"}
+
+id: 1797506917865-0
+event: token_delta
+data: {"delta": "_diff."}
+
+id: 1797506917865-1
+event: token_delta
+data: {"delta": "risk_notes` 提示"}
+
+id: 1797506917866-0
+event: token_delta
+data: {"delta": "下游 PL-A"}
+
+id: 1797506917866-1
+event: token_delta
+data: {"delta": " 需"}
+
+id: 1797506917911-0
+event: token_delta
+data: {"delta": "在 5"}
+
+id: 1797506917913-0
+event: token_delta
+data: {"delta": " 分钟内切换备用"}
+
+id: 1797506917914-0
+event: token_delta
+data: {"delta": "气源，否则影响"}
+
+id: 1797506917914-1
+event: token_delta
+data: {"delta": "交付量。当前 PL"}
+
+id: 1797506917915-0
+event: token_delta
+data: {"delta": "-A 承载 86."}
+
+id: 1797506917916-0
+event: token_delta
+data: {"delta": "0%，已接近"}
+
+id: 1797506917977-0
+event: token_delta
+data: {"delta": " 90"}
+
+id: 1797506917979-0
+event: token_delta
+data: {"delta": "% 禁"}
+
+id: 1797506917980-0
+event: token_delta
+data: {"delta": "关"}
+
+id: 1797506918008-0
+event: token_delta
+data: {"delta": "阀线，"}
+
+id: 1797506918010-0
+event: token_delta
+data: {"delta": "建议同步"}
+
+id: 1797506918011-0
+event: token_delta
+data: {"delta": "通知调度确认"}
+
+id: 1797506918061-0
+event: token_delta
+data: {"delta": "备用气"}
+
+id: 1797506918063-0
+event: token_delta
+data: {"delta": "源切换。\n2"}
+
+id: 1797506918065-0
+event: token_delta
+data: {"delta": ". 记忆"}
+
+id: 1797506918066-0
+event: token_delta
+data: {"delta": "中的"}
+
+id: 1797506918067-0
+event: token_delta
+data: {"delta": "前"}
+
+id: 1797506918069-0
+event: token_delta
+data: {"delta": "序"}
+
+id: 1797506918069-1
+event: token_delta
+data: {"delta": "审批记录显示"}
+
+id: 1797506918070-0
+event: token_delta
+data: {"delta": "：11"}
+
+id: 1797506918071-0
+event: token_delta
+data: {"delta": ":27:27"}
+
+id: 1797506918072-0
+event: token_delta
+data: {"delta": "Z 曾有一次"}
+
+id: 1797506918073-0
+event: token_delta
+data: {"delta": "人工审批"}
+
+id: 1797506918074-0
+event: token_delta
+data: {"delta": "以"}
+
+id: 1797506918075-0
+event: token_delta
+data: {"delta": " `"}
+
+id: 1797506918076-0
+event: token_delta
+data: {"delta": "decision=edit` 把"}
+
+id: 1797506918077-0
+event: token_delta
+data: {"delta": "目标状态由 CL"}
+
+id: 1797506918077-1
+event: token_delta
+data: {"delta": "OSED 改为 THRO"}
+
+id: 1797506918078-0
+event: token_delta
+data: {"delta": "TTLED_50 "}
+
+id: 1797506918079-0
+event: token_delta
+data: {"delta": "并执行成功"}
+
+id: 1797506918080-0
+event: token_delta
+data: {"delta": "；而本次"}
+
+id: 1797506918081-0
+event: token_delta
+data: {"delta": " 11:28"}
+
+id: 1797506918081-1
+event: token_delta
+data: {"delta": ":30Z 的审批"}
+
+id: 1797506918082-0
+event: token_delta
+data: {"delta": "以 `"}
+
+id: 1797506918083-0
+event: token_delta
+data: {"delta": "approve` 按"}
+
+id: 1797506918084-0
+event: token_delta
+data: {"delta": "原样"}
+
+id: 1797506918391-0
+event: token_delta
+data: {"delta": " CLOSED 执行。"}
+
+id: 1797506918392-0
+event: token_delta
+data: {"delta": "若"}
+
+id: 1797506918392-1
+event: token_delta
+data: {"delta": "演练"}
+
+id: 1797506918393-0
+event: token_delta
+data: {"delta": "意图仍"}
+
+id: 1797506918393-1
+event: token_delta
+data: {"delta": "为 THRO"}
+
+id: 1797506918394-0
+event: token_delta
+data: {"delta": "TTLED_50，"}
+
+id: 1797506918394-1
+event: token_delta
+data: {"delta": "请"}
+
+id: 1797506918395-0
+event: token_delta
+data: {"delta": "由人工"}
+
+id: 1797506918395-1
+event: token_delta
+data: {"delta": "复核当前"}
+
+id: 1797506918396-0
+event: token_delta
+data: {"delta": " CL"}
+
+id: 1797506918396-1
+event: token_delta
+data: {"delta": "OSED 状态；该"}
+
+id: 1797506918397-0
+event: token_delta
+data: {"delta": "操作不可逆且"}
+
+id: 1797506918397-1
+event: token_delta
+data: {"delta": "无补偿工具，我"}
+
+id: 1797506918398-0
+event: token_delta
+data: {"delta": "这边不会自行"}
+
+id: 1797506918398-1
+event: token_delta
+data: {"delta": "再次调用"}
+
+id: 1797506918399-0
+event: token_delta
+data: {"delta": "阀门工具"}
+
+id: 1797506918399-1
+event: token_delta
+data: {"delta": "。\n\n按"}
+
+id: 1797506918400-0
+event: token_delta
+data: {"delta": "本轮"}
+
+id: 1797506918400-1
+event: token_delta
+data: {"delta": "指令，第"}
+
+id: 1797506918401-0
+event: token_delta
+data: {"delta": " 3 步已完成"}
+
+id: 1797506918401-1
+event: token_delta
+data: {"delta": "，"}
+
+id: 1797506918420-0
+event: token_delta
+data: {"delta": "我在此"}
+
+id: 1797506918420-1
+event: token_delta
+data: {"delta": "停止，不再调用"}
+
+id: 1797506918421-0
+event: token_delta
+data: {"delta": "其他"}
+
+id: 1797506918422-0
+event: token_delta
+data: {"delta": "工具、不重复请求"}
+
+id: 1797506918632-0
+event: token_delta
+data: {"delta": "审批。"}
+
+id: 1797506919047-0
+event: node_update
+data: {"checkpoint_id": "1f1fa0cf-c481-657c-8007-f36e0ed62e7e", "latency_ms": 8610, "node": "agent_planner", "status": "done"}
+
+id: 1797506919050-0
+event: node_update
+data: {"checkpoint_id": "1f1fa0d0-16aa-681e-8008-921ece22c9f6", "latency_ms": 0, "node": "memory_writer", "status": "running"}
+
+id: 1797506930239-0
+event: node_update
+data: {"checkpoint_id": "1f1fa0d0-16aa-681e-8008-921ece22c9f6", "latency_ms": 11186, "node": "memory_writer", "status": "done"}
+
+id: 1797506930244-0
+event: run_complete
+data: {"cached_tokens": 8768, "completion_tokens": 2175, "prompt_tokens": 17309, "total_latency_ms": 37193}
+

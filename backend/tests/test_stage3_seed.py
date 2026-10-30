@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import Any
 
 import asyncpg
+import pytest
+import pytest_asyncio
 from conftest import FakeEmbedder, asyncpg_dsn
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
@@ -22,6 +24,7 @@ from app.seed.bootstrap import (
     WELL_03_CURRENT_CONTENT,
     WELL_03_LIMIT_CONTENT,
     WELL_03_OLD_CONTENT,
+    backfill_seed_memory_links,
     bootstrap_seed,
 )
 
@@ -42,6 +45,56 @@ def _fixed_clock(fixed_now: datetime) -> Any:
         return fixed_now
 
     return clock
+
+
+@pytest_asyncio.fixture
+async def seed_temp_db() -> Any:
+    """独立临时真实 PostgreSQL 库（执行完整 init.sql），用例结束强制删除。"""
+    suffix = uuid.uuid4().hex[:10]
+    db_name = f"aegisflow_qa_seedfix_{suffix}"
+    admin_dsn = _db_url(asyncpg_dsn(), "postgres")
+    temp_dsn = _db_url(asyncpg_dsn(), db_name)
+    admin = await asyncpg.connect(admin_dsn, timeout=10)
+    engine = None
+    temp_conn = None
+    try:
+        await admin.execute(f'CREATE DATABASE "{db_name}"')
+        init_sql = (BACKEND_DIR / "app" / "db" / "init.sql").read_text(encoding="utf-8")
+        temp_conn = await asyncpg.connect(temp_dsn, timeout=10)
+        await temp_conn.execute(init_sql)
+        engine = create_async_engine(temp_dsn, pool_pre_ping=True)
+        factory = async_sessionmaker(bind=engine, expire_on_commit=False, autoflush=False)
+        embedder = FakeEmbedder()
+        fixed_now = datetime(2026, 12, 17, 12, 0, 0, tzinfo=UTC)
+        pipeline = IngestionPipeline(
+            session_factory=factory,
+            embedder=embedder,
+            clock=_fixed_clock(fixed_now),
+            bump_version=_noop_bump,
+        )
+        yield {
+            "conn": temp_conn,
+            "factory": factory,
+            "embedder": embedder,
+            "now": fixed_now,
+            "pipeline": pipeline,
+        }
+    finally:
+        if temp_conn is not None:
+            await temp_conn.close()
+        if engine is not None:
+            await engine.dispose()
+        await admin.execute(f'DROP DATABASE IF EXISTS "{db_name}" WITH (FORCE)')
+        await admin.close()
+
+
+async def _snapshot_memories(conn: Any) -> list[dict[str, Any]]:
+    rows = await conn.fetch(
+        "SELECT id, domain_id, entity_key, volatility, content, embedding::text AS embedding, "
+        "valid_from, valid_to, ingested_at, superseded_by, source_thread "
+        "FROM memories ORDER BY id"
+    )
+    return [dict(row) for row in rows]
 
 
 class TestBootstrapFreshDatabase:
@@ -102,7 +155,7 @@ class TestBootstrapFreshDatabase:
                 )
 
             memory_rows = await temp_conn.fetch(
-                "SELECT domain_id, entity_key, volatility, content, valid_from, valid_to, "
+                "SELECT id, domain_id, entity_key, volatility, content, valid_from, valid_to, "
                 "ingested_at, superseded_by FROM memories ORDER BY entity_key, valid_from"
             )
             assert len(memory_rows) == 3
@@ -133,6 +186,14 @@ class TestBootstrapFreshDatabase:
             assert "15.0 MPa" in limit["content"] and "13.0 MPa" in limit["content"]
             assert old["valid_to"] == current["valid_from"], "旧/现行阈值应在时间轴上首尾衔接"
             assert old["valid_from"] < old["valid_to"] <= current["valid_from"]
+            assert old["superseded_by"] == current["id"]
+            assert current["superseded_by"] is None
+            assert limit["superseded_by"] is None
+            assert first.memory_links_backfilled == ["well_03_pressure_threshold:old->current"]
+            assert first.to_dict()["memory_links_backfilled"] == [
+                "well_03_pressure_threshold:old->current"
+            ]
+            snapshot_after_first = await _snapshot_memories(temp_conn)
 
             docs = await temp_conn.fetch(
                 "SELECT doc_id, domain_id, filename, raw_markdown FROM knowledge_documents "
@@ -171,6 +232,8 @@ class TestBootstrapFreshDatabase:
             )
             assert second.domains_inserted == []
             assert second.memories_inserted == []
+            assert second.memory_links_backfilled == []
+            assert second.to_dict()["memory_links_backfilled"] == []
             assert second.documents_ingested == []
             assert set(second.skipped) == {
                 "domain:industrial_scada",
@@ -194,6 +257,7 @@ class TestBootstrapFreshDatabase:
                 "SELECT valid_to FROM memories WHERE content = $1", WELL_03_OLD_CONTENT
             )
             assert old_after["valid_to"] == fixed_now - timedelta(days=1)
+            assert await _snapshot_memories(temp_conn) == snapshot_after_first
         finally:
             if temp_conn is not None:
                 await temp_conn.close()
@@ -247,3 +311,251 @@ class TestSharedDatabaseSeedReadOnly:
         assert by_name[INDUSTRIAL_OVERPRESSURE_SOP_FILENAME]["domain_id"] == "industrial_scada"
         for row in doc_rows:
             assert int(row["chunks"]) > 0
+
+
+# ============================================================================ Stage 5 缺陷 F
+
+
+class TestSeedMemoryLinkBackfill:
+    async def test_existing_database_upgrade_changes_only_old_pointer_and_is_idempotent(
+        self, seed_temp_db: Any
+    ) -> None:
+        conn = seed_temp_db["conn"]
+        factory = seed_temp_db["factory"]
+        embedder = seed_temp_db["embedder"]
+        pipeline = seed_temp_db["pipeline"]
+        fixed_now = seed_temp_db["now"]
+        await bootstrap_seed(
+            session_factory=factory,
+            embedder=embedder,
+            ingestion_pipeline=pipeline,
+            clock=_fixed_clock(fixed_now),
+        )
+        # 模拟 Stage 5 现状：三条种子已存在，但旧版 superseded_by 为 NULL
+        await conn.execute(
+            "UPDATE memories SET superseded_by = NULL WHERE content = $1", WELL_03_OLD_CONTENT
+        )
+        before = await _snapshot_memories(conn)
+        old_before = next(row for row in before if row["content"] == WELL_03_OLD_CONTENT)
+        assert old_before["superseded_by"] is None
+
+        later_now = fixed_now + timedelta(days=5)
+        upgraded = await bootstrap_seed(
+            session_factory=factory,
+            embedder=embedder,
+            ingestion_pipeline=pipeline,
+            clock=_fixed_clock(later_now),
+        )
+        assert upgraded.memories_inserted == []
+        assert upgraded.memory_links_backfilled == ["well_03_pressure_threshold:old->current"]
+        assert upgraded.to_dict()["memory_links_backfilled"] == [
+            "well_03_pressure_threshold:old->current"
+        ]
+        after = await _snapshot_memories(conn)
+        assert len(after) == len(before) == 3
+        by_content = {row["content"]: row for row in after}
+        old = by_content[WELL_03_OLD_CONTENT]
+        current = by_content[WELL_03_CURRENT_CONTENT]
+        limit = by_content[WELL_03_LIMIT_CONTENT]
+        assert old["superseded_by"] == current["id"]
+        assert old["valid_to"] <= current["valid_from"]
+        assert current["superseded_by"] is None and current["valid_to"] is None
+        assert limit["superseded_by"] is None and limit["valid_to"] is None
+        # 逐字段：仅旧版 superseded_by 一处变化，其余字段（含时间戳/向量/内容）完全相等
+        for old_row, new_row in zip(before, after, strict=True):
+            for key in old_row:
+                if key == "superseded_by" and old_row["content"] == WELL_03_OLD_CONTENT:
+                    continue
+                assert new_row[key] == old_row[key], f"字段 {key} 不应变化"
+
+        again = await bootstrap_seed(
+            session_factory=factory,
+            embedder=embedder,
+            ingestion_pipeline=pipeline,
+            clock=_fixed_clock(later_now),
+        )
+        assert again.memories_inserted == []
+        assert again.memory_links_backfilled == []
+        assert await _snapshot_memories(conn) == after
+
+    async def test_user_rows_other_entities_and_existing_pointer_are_not_touched(
+        self, seed_temp_db: Any
+    ) -> None:
+        conn = seed_temp_db["conn"]
+        factory = seed_temp_db["factory"]
+        embedder = seed_temp_db["embedder"]
+        pipeline = seed_temp_db["pipeline"]
+        fixed_now = seed_temp_db["now"]
+        clock = _fixed_clock(fixed_now)
+        await bootstrap_seed(
+            session_factory=factory, embedder=embedder, ingestion_pipeline=pipeline, clock=clock
+        )
+        await conn.execute(
+            "UPDATE memories SET superseded_by = NULL WHERE content = $1", WELL_03_OLD_CONTENT
+        )
+        # 1) 同内容但 source_thread 非空的用户行（带 valid_to、指针 NULL）
+        await conn.execute(
+            "INSERT INTO memories (domain_id, entity_key, volatility, content, embedding, "
+            "valid_from, valid_to, ingested_at, source_thread) "
+            "SELECT domain_id, entity_key, volatility, content, embedding, valid_from, valid_to, "
+            "ingested_at, 'user-thread-1' FROM memories WHERE content = $1",
+            WELL_03_OLD_CONTENT,
+        )
+        # 2) 同内容、source_thread IS NULL 但其他 entity_key 的断链行
+        await conn.execute(
+            "INSERT INTO memories (domain_id, entity_key, volatility, content, embedding, "
+            "valid_from, valid_to, ingested_at, source_thread) "
+            "SELECT domain_id, 'other_entity', volatility, content, embedding, valid_from, "
+            "valid_to, ingested_at, NULL FROM memories WHERE content = $1",
+            WELL_03_OLD_CONTENT,
+        )
+        user_row_id = await conn.fetchval(
+            "SELECT id FROM memories WHERE source_thread = 'user-thread-1'"
+        )
+        other_row_id = await conn.fetchval(
+            "SELECT id FROM memories WHERE entity_key = 'other_entity'"
+        )
+        result = await bootstrap_seed(
+            session_factory=factory, embedder=embedder, ingestion_pipeline=pipeline, clock=clock
+        )
+        assert result.memory_links_backfilled == ["well_03_pressure_threshold:old->current"]
+        rows = await conn.fetch(
+            "SELECT id, content, superseded_by, source_thread, entity_key FROM memories"
+        )
+        by_id = {row["id"]: row for row in rows}
+        seed_old = next(
+            row
+            for row in rows
+            if row["content"] == WELL_03_OLD_CONTENT
+            and row["source_thread"] is None
+            and row["entity_key"] == "well_03_pressure_threshold"
+        )
+        current_id = next(row["id"] for row in rows if row["content"] == WELL_03_CURRENT_CONTENT)
+        assert seed_old["superseded_by"] == current_id
+        assert by_id[user_row_id]["superseded_by"] is None
+        assert by_id[user_row_id]["source_thread"] == "user-thread-1"
+        assert by_id[other_row_id]["superseded_by"] is None
+        assert by_id[other_row_id]["entity_key"] == "other_entity"
+
+        # 已有非空指针不被覆盖：把种子旧版指针指向 PERSISTENT 行后再次 bootstrap
+        limit_id = next(row["id"] for row in rows if row["content"] == WELL_03_LIMIT_CONTENT)
+        await conn.execute(
+            "UPDATE memories SET superseded_by = $1 WHERE id = $2", limit_id, seed_old["id"]
+        )
+        again = await bootstrap_seed(
+            session_factory=factory, embedder=embedder, ingestion_pipeline=pipeline, clock=clock
+        )
+        assert again.memory_links_backfilled == []
+        assert (
+            await conn.fetchval("SELECT superseded_by FROM memories WHERE id = $1", seed_old["id"])
+            == limit_id
+        )
+        assert (
+            await conn.fetchval("SELECT superseded_by FROM memories WHERE id = $1", user_row_id)
+            is None
+        )
+        assert (
+            await conn.fetchval("SELECT superseded_by FROM memories WHERE id = $1", other_row_id)
+            is None
+        )
+
+    async def test_ambiguous_successor_and_window_mismatch_skip_without_error(
+        self, seed_temp_db: Any, caplog: pytest.LogCaptureFixture
+    ) -> None:
+        conn = seed_temp_db["conn"]
+        factory = seed_temp_db["factory"]
+        embedder = seed_temp_db["embedder"]
+        pipeline = seed_temp_db["pipeline"]
+        fixed_now = seed_temp_db["now"]
+        clock = _fixed_clock(fixed_now)
+        await bootstrap_seed(
+            session_factory=factory, embedder=embedder, ingestion_pipeline=pipeline, clock=clock
+        )
+        await conn.execute(
+            "UPDATE memories SET superseded_by = NULL WHERE content = $1", WELL_03_OLD_CONTENT
+        )
+        # 复制一条 source_thread IS NULL 的现行种子行 → 后继不唯一
+        await conn.execute(
+            "INSERT INTO memories (domain_id, entity_key, volatility, content, embedding, "
+            "valid_from, valid_to, ingested_at, source_thread) "
+            "SELECT domain_id, entity_key, volatility, content, embedding, "
+            "valid_from + interval '1 second', valid_to, ingested_at, NULL "
+            "FROM memories WHERE content = $1",
+            WELL_03_CURRENT_CONTENT,
+        )
+        with caplog.at_level("WARNING", logger="app.seed.bootstrap"):
+            ambiguous = await bootstrap_seed(
+                session_factory=factory,
+                embedder=embedder,
+                ingestion_pipeline=pipeline,
+                clock=clock,
+            )
+        assert ambiguous.memory_links_backfilled == []
+        assert (
+            await conn.fetchval(
+                "SELECT superseded_by FROM memories WHERE content = $1 AND source_thread IS NULL",
+                WELL_03_OLD_CONTENT,
+            )
+            is None
+        )
+        skipped = [r for r in caplog.records if r.getMessage() == "seed_link_backfill_skipped"]
+        assert any(getattr(r, "reason", "") == "successor_count>1" for r in skipped)
+        await conn.execute(
+            "DELETE FROM memories WHERE content = $1 AND valid_from > "
+            "(SELECT min(valid_from) FROM memories WHERE content = $1)",
+            WELL_03_CURRENT_CONTENT,
+        )
+        # 有效期不衔接：旧版 valid_to 晚于后继 valid_from
+        await conn.execute(
+            "UPDATE memories SET valid_to = valid_to + interval '1 day' WHERE content = $1",
+            WELL_03_OLD_CONTENT,
+        )
+        caplog.clear()
+        with caplog.at_level("WARNING", logger="app.seed.bootstrap"):
+            mismatch = await bootstrap_seed(
+                session_factory=factory,
+                embedder=embedder,
+                ingestion_pipeline=pipeline,
+                clock=clock,
+            )
+        assert mismatch.memory_links_backfilled == []
+        assert (
+            await conn.fetchval(
+                "SELECT superseded_by FROM memories WHERE content = $1 AND source_thread IS NULL",
+                WELL_03_OLD_CONTENT,
+            )
+            is None
+        )
+        skipped = [r for r in caplog.records if r.getMessage() == "seed_link_backfill_skipped"]
+        assert any(getattr(r, "reason", "") == "window_mismatch" for r in skipped)
+
+    async def test_transaction_rolls_back_backfill_on_injected_exception(
+        self, seed_temp_db: Any
+    ) -> None:
+        conn = seed_temp_db["conn"]
+        factory = seed_temp_db["factory"]
+        embedder = seed_temp_db["embedder"]
+        pipeline = seed_temp_db["pipeline"]
+        fixed_now = seed_temp_db["now"]
+        clock = _fixed_clock(fixed_now)
+        await bootstrap_seed(
+            session_factory=factory, embedder=embedder, ingestion_pipeline=pipeline, clock=clock
+        )
+        await conn.execute(
+            "UPDATE memories SET superseded_by = NULL WHERE content = $1", WELL_03_OLD_CONTENT
+        )
+        before = await _snapshot_memories(conn)
+        with pytest.raises(RuntimeError, match="injected"):
+            async with factory() as session:
+                async with session.begin():
+                    updated = await backfill_seed_memory_links(session)
+                    assert updated == ["well_03_pressure_threshold:old->current"]
+                    raise RuntimeError("injected failure after backfill")
+        after = await _snapshot_memories(conn)
+        assert after == before
+        assert (
+            await conn.fetchval(
+                "SELECT superseded_by FROM memories WHERE content = $1", WELL_03_OLD_CONTENT
+            )
+            is None
+        )

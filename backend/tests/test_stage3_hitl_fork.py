@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest_asyncio
 from conftest import read_events
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from stage3_support import (  # noqa: F401
     Stage3Harness,
     assert_events_contract,
@@ -24,6 +24,9 @@ from stage3_support import (  # noqa: F401
     tc,
     wait_tasks,
 )
+
+from app.core.graph.builder import HITL_EXECUTED_MARKER
+from app.core.ports import canonical_json
 
 
 def _industrial_tool_names() -> list[str]:
@@ -526,6 +529,22 @@ class TestHitlResumeAcrossRestart:
         assert h.caller.results[-1]["current_state"] == "THROTTLED_50"
 
         tx_id = first_events[0][1]["tx_id"]
+        effective_args = {
+            "node_id": "well-03",
+            "target_state": "THROTTLED_50",
+            "reason": "超压处置",
+        }
+        valve_events = [
+            data
+            for event, data in events
+            if event == "tool_call" and data["tool"] == "set_well_valve_state"
+        ]
+        assert [(data["status"], data["args"]) for data in valve_events] == [
+            ("started", effective_args),
+            ("succeeded", effective_args),
+        ]
+        assert valve_events[0]["args"] == valve_events[1]["args"]
+
         row = await pg.fetchrow(
             "SELECT status, args_json, result_json FROM saga_steps WHERE tx_id = $1 "
             "AND tool_name = 'set_well_valve_state'",
@@ -533,11 +552,53 @@ class TestHitlResumeAcrossRestart:
         )
         assert row is not None
         assert json.loads(row["args_json"])["target_state"] == "THROTTLED_50"
+        assert json.loads(row["args_json"]) == effective_args
         assert json.loads(row["result_json"])["current_state"] == "THROTTLED_50"
         tx_status = await pg.fetchval(
             "SELECT status FROM saga_transactions WHERE tx_id = $1", uuid.UUID(tx_id)
         )
         assert tx_status == "COMMITTED"
+
+        # B：run_traces 与 SSE 终态使用同一份人工生效参数
+        trace_rows = await pg.fetch(
+            "SELECT payload_json FROM run_traces WHERE thread_id = $1 "
+            "AND event_type = 'tool_call' ORDER BY trace_id ASC",
+            thread_id,
+        )
+        trace_valve = [
+            json.loads(trace_row["payload_json"])
+            for trace_row in trace_rows
+            if json.loads(trace_row["payload_json"]).get("tool") == "set_well_valve_state"
+        ]
+        assert [item["status"] for item in trace_valve] == ["started", "succeeded"]
+        assert all(item["args"] == effective_args for item in trace_valve)
+        assert trace_valve[1]["args"] == json.loads(row["args_json"])
+
+        # B：checkpoint 中的 AIMessage 保留模型原提议，ToolMessage 说明携带生效参数（A）
+        final_state = await graph_state(h, thread_id)
+        ai_valve_calls = [
+            dict(call.get("args") or {})
+            for message in final_state.values["messages"]
+            if isinstance(message, AIMessage)
+            for call in message.tool_calls
+            if call.get("name") == "set_well_valve_state"
+        ]
+        assert len(ai_valve_calls) == 1
+        assert ai_valve_calls[0]["target_state"] == "CLOSED"
+        tool_messages = [
+            message.content
+            for message in final_state.values["messages"]
+            if isinstance(message, ToolMessage) and message.name == "set_well_valve_state"
+        ]
+        assert len(tool_messages) == 1
+        content = str(tool_messages[0])
+        assert content.startswith(HITL_EXECUTED_MARKER)
+        assert "decision=edit" in content
+        assert "current_state=THROTTLED_50" in content
+        assert f"effective_args={canonical_json(effective_args)}" in content
+        base_observation = json.loads(content.split("\n\n", 1)[1])
+        assert base_observation["current_state"] == "THROTTLED_50"
+        assert base_observation["requires_hitl"] is True
 
 
 class TestFork:

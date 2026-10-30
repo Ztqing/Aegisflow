@@ -79,6 +79,8 @@ export function KnowledgeUploadPanel() {
 
   const uploadError = error !== null && error.action === 'uploadKnowledge' ? error : null;
   const uploadErrorHint = uploadError !== null ? errorHint(uploadError.code) : null;
+  const staleSuccessHidden =
+    isUploadingKnowledge || uploadError !== null || localError !== null;
 
   return (
     <div className="space-y-3">
@@ -216,7 +218,7 @@ export function KnowledgeUploadPanel() {
           </div>
         )}
 
-        {lastUpload !== null && (
+        {lastUpload !== null && !staleSuccessHidden && (
           <div
             data-testid="knowledge-upload-result"
             className="space-y-1 rounded-xl border border-emerald-500/40 bg-emerald-950/20 px-3 py-2.5 text-xs"

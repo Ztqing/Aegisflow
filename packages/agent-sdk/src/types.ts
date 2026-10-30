@@ -344,6 +344,36 @@ export interface PendingHitl extends HitlInterruptData {
   threadId: string; // 收到事件时已绑定的线程
   receivedAt: string;
 }
+/** 某一时刻某线程的轨迹快照；Fork 时保存父线程侧，供子线程继续执行后并排对比。 */
+export interface ThreadTraceSnapshot {
+  threadId: string;
+  capturedAt: string;
+  runStatus: RunStatus;
+  traceNodes: TraceNode[];
+  traceRecords: TraceRecord[];
+  toolCalls: ToolCallRecord[];
+  uiBlocks: UiBlockRecord[];
+  compactedBlobs: CompactedBlob[];
+  sagaTx: SagaTransaction | null;
+  sagaSteps: SagaStep[];
+  blobs: ArtifactBlob[];
+  tokenStats: TokenStats;
+  activeTxId: string | null;
+}
+/**
+ * 最近一次 Fork 的父子关系与父轨迹快照（方案 A：后端只克隆 checkpoint，
+ * 子线程由用户继续发消息推进；全部为客户端状态，不新增后端字段）。
+ */
+export interface ForkOrigin {
+  parentThreadId: string;
+  childThreadId: string;
+  checkpointId: string; // 分叉所基于的父线程 checkpoint 锚点
+  forkedAt: string;
+  parentSnapshot: ThreadTraceSnapshot;
+  parentSyncedAt: string | null; // 最近一次从 GET /trace(parentThreadId) 同步父轨迹的时间
+  isRefreshingParent: boolean;
+  parentTraceError: string | null;
+}
 export interface TokenStats {
   prompt_tokens: number;
   cached_tokens: number;

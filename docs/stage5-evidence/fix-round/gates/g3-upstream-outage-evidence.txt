@@ -1,0 +1,23 @@
+### upstream outage evidence (round1 attempt1)
+recorded_at=2026-12-17T09:10:06Z
+symptom: chat probe/embedding probe APIConnectionError; host curl TLS connect error; DNS api.hiok.ai -> 198.18.1.134
+--- failure summary from attempt1 log ---
+tests/test_e2e_workflows.py::test_case1_saga_auto_rollback FAILED        [ 25%]
+tests/test_e2e_workflows.py::test_case3_precondition_guard_and_hitl_approve_edit FAILED [ 75%]
+tests/test_e2e_workflows.py::test_case4_reversible_pointer_compaction_and_readback FAILED [100%]
+E       AssertionError: 末事件应为 run_complete，实际 ['node_update', 'node_update', 'node_update']
+E           AssertionError: edit 线程应挂起在 hitl_interrupt，实际末事件 ['node_update', 'node_update', 'saga_rollback']
+events = [{'id': '1797497690312-0', 'event': 'session_init', 'data': {'domain_id': 'it_ops', 'thread_id': 'e2e-compaction-readb...'RUN_FAILED: OpenAIConnectionError: Connection error.', 'steps': [], 'tx_id': '2273fb92-53e6-480f-bbde-1b1dd00842b0'}}]
+E       AssertionError: 末事件应为 run_complete，实际 ['node_update', 'node_update', 'saga_rollback']
+FAILED tests/test_e2e_workflows.py::test_case1_saga_auto_rollback - Assertion...
+FAILED tests/test_e2e_workflows.py::test_case3_precondition_guard_and_hitl_approve_edit
+FAILED tests/test_e2e_workflows.py::test_case4_reversible_pointer_compaction_and_readback
+--- backend supplier errors around attempt1 ---
+{"timestamp": "2026-12-17T08:50:14.149Z", "level": "ERROR", "logger": "app.runtime", "event": "graph_run_failed", "thread_id": "e2e-saga-auto-rollback", "tx_id": "79d823ae-1590-4015-8962-ec62eaf96504", "node": null, "error": "OpenAIStreamServerError: The request could not be completed."}
+{"timestamp": "2026-12-17T08:54:16.904Z", "level": "WARNING", "logger": "app.core.graph.builder", "event": "memory_writer_failed", "thread_id": "e2e-hitl-approve", "tx_id": "cb8c7868-2a38-4372-99c0-6e0caa3ae07e", "node": "memory_writer", "error": "EmbeddingError", "error_detail": "EMBEDDING_ERROR: embedding request failed: APIConnectionError"}
+{"timestamp": "2026-12-17T08:54:33.330Z", "level": "WARNING", "logger": "app.core.graph.builder", "event": "memory_retrieval_failed", "thread_id": "e2e-hitl-edit", "tx_id": "f2279aad-1142-48dc-805f-f523e88fcd8d", "node": "context_loader", "error": "EmbeddingError"}
+{"timestamp": "2026-12-17T08:54:33.330Z", "level": "WARNING", "logger": "app.core.graph.builder", "event": "knowledge_retrieval_failed", "thread_id": "e2e-hitl-edit", "tx_id": "f2279aad-1142-48dc-805f-f523e88fcd8d", "node": "context_loader", "error": "EmbeddingError"}
+{"timestamp": "2026-12-17T08:54:43.826Z", "level": "ERROR", "logger": "app.runtime", "event": "graph_run_failed", "thread_id": "e2e-hitl-edit", "tx_id": "f2279aad-1142-48dc-805f-f523e88fcd8d", "node": null, "error": "OpenAIConnectionError: Connection error."}
+{"timestamp": "2026-12-17T08:55:06.810Z", "level": "WARNING", "logger": "app.core.graph.builder", "event": "memory_retrieval_failed", "thread_id": "e2e-compaction-readback", "tx_id": "2273fb92-53e6-480f-bbde-1b1dd00842b0", "node": "context_loader", "error": "EmbeddingError"}
+{"timestamp": "2026-12-17T08:55:06.810Z", "level": "WARNING", "logger": "app.core.graph.builder", "event": "knowledge_retrieval_failed", "thread_id": "e2e-compaction-readback", "tx_id": "2273fb92-53e6-480f-bbde-1b1dd00842b0", "node": "context_loader", "error": "EmbeddingError"}
+{"timestamp": "2026-12-17T08:55:17.313Z", "level": "ERROR", "logger": "app.runtime", "event": "graph_run_failed", "thread_id": "e2e-compaction-readback", "tx_id": "2273fb92-53e6-480f-bbde-1b1dd00842b0", "node": null, "error": "OpenAIConnectionError: Connection error."}

@@ -1,0 +1,48 @@
+### node version v26.15.0
+=== web markdownBlocks tests ===
+✔ splitTableRow: 标准行、无首尾管道、空单元格与裁剪 (0.621292ms)
+✔ splitTableRow: 转义竖线与反引号代码跨度 (0.068875ms)
+✔ parseDelimiterRow: 四种对齐、可选首尾管道与非法输入 (0.156666ms)
+✔ parseMarkdownBlocks: 标准 3 列表格与对齐 (0.273125ms)
+✔ parseMarkdownBlocks: 2–4 列、无首尾管道、空单元格、列数规范化 (0.154083ms)
+✔ parseMarkdownBlocks: 单元格内转义管道/代码跨度/行内标记与原始 HTML 原样保留 (0.046042ms)
+✔ parseMarkdownBlocks: 残缺表格降级为段落，不吞后续块 (0.083458ms)
+✔ parseMarkdownBlocks: 表格前后无空行、表格后段落、多表与围栏隔离 (0.075958ms)
+✔ parseMarkdownBlocks: 流式半表→成表→数据行增长（无重复表） (0.0705ms)
+✔ parseMarkdownBlocks: CRLF 与旧块级行为结构一致 (0.110166ms)
+✔ parseMarkdownBlocks: 非表格管道文本仍为段落，不误识别 (0.04075ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.878416
+web_node_exit=0
+=== sdk build (needed for sdk tests) ===
+
+> @aegisflow/agent-sdk@0.1.0 build /Users/zhutongqing/Workspace/Agents/Aegisflow/packages/agent-sdk
+> node scripts/check-isolation.mjs && tsc -p tsconfig.json
+
+[check-isolation] PASS：扫描 6 个 SDK 源文件，未发现 React/DOM 依赖。
+sdk_build_exit=0
+=== sdk node tests ===
+✔ B: started/succeeded 携带同一份人工生效参数，SDK 按 (tool, txId) FIFO 配对不回归 (13.441292ms)
+✔ uploadBeginPatch: 进入 uploading 并清旧成功卡与旧错误 (0.502375ms)
+✔ uploadLocalRejectPatch: 清旧成功卡、写错误、停止 loading (0.067333ms)
+✔ uploadSettlePatch: 当前尝试且域一致才结算（成功/失败矩阵） (0.089334ms)
+✔ uploadDomainChangePatch: 清 lastUpload/loading，仅清除上传作用域错误 (0.046959ms)
+✔ D 完整链路：A 成功 → B 进行中清旧卡 → B 400 失败 → C 成功；并发调用被忽略；resetThread 保留上传状态 (12.232875ms)
+✔ D 本地拒绝与首次失败：清旧成功卡并写上传错误，不发网络请求 (0.548125ms)
+✔ D 首次即失败：无旧成功卡、无空成功卡、错误正常 (0.343625ms)
+✔ D 切域：作废在途尝试、清上传错误、保留非上传错误；迟到响应不污染新域 (0.741958ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.618
+sdk_node_exit=0

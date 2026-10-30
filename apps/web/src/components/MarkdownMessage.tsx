@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { parseMarkdownBlocks } from '../lib/markdownBlocks';
+import type { TableAlign } from '../lib/markdownBlocks';
 
 /** 行内渲染：`code` 与 **bold**（可嵌套），全部输出 React 文本节点，不使用 innerHTML。 */
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
@@ -33,135 +35,111 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
-/** 最小安全 Markdown 块级解析：围栏代码块 / 标题 / 无序与有序列表 / 段落。 */
-function renderMarkdown(content: string): ReactNode[] {
-  const lines = content.replace(/\r\n?/g, '\n').split('\n');
-  const blocks: ReactNode[] = [];
-  let i = 0;
-  let key = 0;
-
-  while (i < lines.length) {
-    const line = lines[i] ?? '';
-    if (line.trim() === '') {
-      i += 1;
-      continue;
-    }
-
-    // 围栏代码块
-    if (line.trimStart().startsWith('```')) {
-      const lang = line.trimStart().slice(3).trim();
-      const codeLines: string[] = [];
-      i += 1;
-      while (i < lines.length) {
-        const cur = lines[i] ?? '';
-        if (cur.trimStart().startsWith('```')) {
-          i += 1;
-          break;
-        }
-        codeLines.push(cur);
-        i += 1;
-      }
-      blocks.push(
-        <div
-          key={`code-${key}`}
-          className="overflow-hidden rounded-lg border border-slate-800 bg-slate-950/80"
-        >
-          {lang !== '' && (
-            <div className="border-b border-slate-800 px-3 py-1 font-mono text-[11px] text-slate-400">
-              {lang}
-            </div>
-          )}
-          <pre className="scrollbar-thin overflow-x-auto p-3 font-mono text-xs leading-relaxed text-slate-200">
-            <code>{codeLines.join('\n')}</code>
-          </pre>
-        </div>,
-      );
-      key += 1;
-      continue;
-    }
-
-    // 标题
-    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
-    if (heading !== null) {
-      const level = (heading[1] ?? '#').length;
-      const text = heading[2] ?? '';
-      const cls =
-        level === 1
-          ? 'text-lg font-semibold'
-          : level === 2
-            ? 'text-base font-semibold'
-            : 'text-sm font-semibold';
-      blocks.push(
-        <div key={`h-${key}`} className={`${cls} text-slate-50`}>
-          {renderInline(text, `h-${key}`)}
-        </div>,
-      );
-      key += 1;
-      i += 1;
-      continue;
-    }
-
-    // 无序列表
-    if (/^\s*[-*+]\s+/.test(line)) {
-      const items: string[] = [];
-      while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i] ?? '')) {
-        items.push((lines[i] ?? '').replace(/^\s*[-*+]\s+/, ''));
-        i += 1;
-      }
-      blocks.push(
-        <ul key={`ul-${key}`} className="list-disc space-y-1 pl-5 marker:text-slate-500">
-          {items.map((it, n) => (
-            <li key={n}>{renderInline(it, `ul-${key}-${n}`)}</li>
-          ))}
-        </ul>,
-      );
-      key += 1;
-      continue;
-    }
-
-    // 有序列表
-    if (/^\s*\d+[.)]\s+/.test(line)) {
-      const items: string[] = [];
-      while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i] ?? '')) {
-        items.push((lines[i] ?? '').replace(/^\s*\d+[.)]\s+/, ''));
-        i += 1;
-      }
-      blocks.push(
-        <ol key={`ol-${key}`} className="list-decimal space-y-1 pl-5 marker:text-slate-500">
-          {items.map((it, n) => (
-            <li key={n}>{renderInline(it, `ol-${key}-${n}`)}</li>
-          ))}
-        </ol>,
-      );
-      key += 1;
-      continue;
-    }
-
-    // 段落：合并连续普通行
-    const paraLines: string[] = [];
-    while (i < lines.length) {
-      const cur = lines[i] ?? '';
-      if (
-        cur.trim() === '' ||
-        cur.trimStart().startsWith('```') ||
-        /^(#{1,6})\s+/.test(cur) ||
-        /^\s*[-*+]\s+/.test(cur) ||
-        /^\s*\d+[.)]\s+/.test(cur)
-      ) {
-        break;
-      }
-      paraLines.push(cur);
-      i += 1;
-    }
-    blocks.push(
-      <p key={`p-${key}`} className="whitespace-pre-wrap break-words leading-relaxed">
-        {renderInline(paraLines.join('\n'), `p-${key}`)}
-      </p>,
-    );
-    key += 1;
+function alignClass(align: TableAlign | undefined): string {
+  switch (align) {
+    case 'center':
+      return 'text-center';
+    case 'right':
+      return 'text-right';
+    case 'left':
+      return 'text-left';
+    default:
+      return '';
   }
+}
 
-  return blocks;
+/** 最小安全 Markdown 渲染：块级 AST 由 markdownBlocks 解析，本组件只做 AST → React 节点映射。 */
+function renderMarkdown(content: string): ReactNode[] {
+  const blocks = parseMarkdownBlocks(content);
+  return blocks.map((block, key) => {
+    switch (block.type) {
+      case 'code':
+        return (
+          <div
+            key={`code-${key}`}
+            className="overflow-hidden rounded-lg border border-slate-800 bg-slate-950/80"
+          >
+            {block.lang !== '' && (
+              <div className="border-b border-slate-800 px-3 py-1 font-mono text-[11px] text-slate-400">
+                {block.lang}
+              </div>
+            )}
+            <pre className="scrollbar-thin overflow-x-auto p-3 font-mono text-xs leading-relaxed text-slate-200">
+              <code>{block.lines.join('\n')}</code>
+            </pre>
+          </div>
+        );
+      case 'heading': {
+        const cls =
+          block.level === 1
+            ? 'text-lg font-semibold'
+            : block.level === 2
+              ? 'text-base font-semibold'
+              : 'text-sm font-semibold';
+        return (
+          <div key={`h-${key}`} className={`${cls} text-slate-50`}>
+            {renderInline(block.text, `h-${key}`)}
+          </div>
+        );
+      }
+      case 'ul':
+        return (
+          <ul key={`ul-${key}`} className="list-disc space-y-1 pl-5 marker:text-slate-500">
+            {block.items.map((it, n) => (
+              <li key={n}>{renderInline(it, `ul-${key}-${n}`)}</li>
+            ))}
+          </ul>
+        );
+      case 'ol':
+        return (
+          <ol key={`ol-${key}`} className="list-decimal space-y-1 pl-5 marker:text-slate-500">
+            {block.items.map((it, n) => (
+              <li key={n}>{renderInline(it, `ol-${key}-${n}`)}</li>
+            ))}
+          </ol>
+        );
+      case 'table':
+        return (
+          <div key={`table-${key}`} className="scrollbar-thin -mx-1 overflow-x-auto px-1">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr>
+                  {block.header.map((cell, i) => (
+                    <th
+                      key={i}
+                      className={`border-b border-slate-700 px-2 py-1.5 font-semibold text-slate-100 ${alignClass(block.align[i])}`}
+                    >
+                      {renderInline(cell, `th-${key}-${i}`)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, r) => (
+                  <tr key={r}>
+                    {row.map((cell, c) => (
+                      <td
+                        key={c}
+                        className={`border-b border-slate-800 px-2 py-1.5 align-top text-slate-200 ${alignClass(block.align[c])}`}
+                      >
+                        {renderInline(cell, `td-${key}-${r}-${c}`)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      case 'paragraph':
+      default:
+        return (
+          <p key={`p-${key}`} className="whitespace-pre-wrap break-words leading-relaxed">
+            {renderInline(block.text, `p-${key}`)}
+          </p>
+        );
+    }
+  });
 }
 
 export interface MarkdownMessageProps {

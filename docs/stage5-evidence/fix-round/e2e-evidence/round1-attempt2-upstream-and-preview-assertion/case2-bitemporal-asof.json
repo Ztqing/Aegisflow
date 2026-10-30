@@ -1,0 +1,443 @@
+{
+ "threads": [
+  "e2e-bitemp-current",
+  "e2e-bitemp-history"
+ ],
+ "seed_chain_pointer": {
+  "old_id": "71ee041a-8543-43de-a1c4-8bee6058e6a1",
+  "current_id": "3684fddb-66d1-4580-94eb-c511aea80049",
+  "old_superseded_by": "3684fddb-66d1-4580-94eb-c511aea80049"
+ },
+ "as_of": "2026-12-10T09:34:57Z",
+ "events_current": [
+  {
+   "id": "1797500097284-0",
+   "event": "session_init",
+   "data": {
+    "domain_id": "industrial_scada",
+    "thread_id": "e2e-bitemp-current",
+    "tx_id": "be635723-355a-496e-93b7-b24e500271f8"
+   }
+  },
+  {
+   "id": "1797500097289-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd1-f548-6019-8000-74052caf4798",
+    "latency_ms": 0,
+    "node": "context_loader",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500101454-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd1-f548-6019-8000-74052caf4798",
+    "latency_ms": 4159,
+    "node": "context_loader",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500101459-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd2-1d09-61ca-8001-9ac50adc3a9b",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500140822-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "3 号井口当前的告警阈值是 12.0 MPa，硬件设计极限耐压是 15.0 MPa。"
+   }
+  },
+  {
+   "id": "1797500140831-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd2-1d09-61ca-8001-9ac50adc3a9b",
+    "latency_ms": 39367,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500140840-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd3-9494-6ba4-8002-05501059e6af",
+    "latency_ms": 0,
+    "node": "memory_writer",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500160488-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd3-9494-6ba4-8002-05501059e6af",
+    "latency_ms": 19640,
+    "node": "memory_writer",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500160494-0",
+   "event": "run_complete",
+   "data": {
+    "cached_tokens": 2048,
+    "completion_tokens": 137,
+    "prompt_tokens": 3168,
+    "total_latency_ms": 63166
+   }
+  }
+ ],
+ "final_text_current": "3 号井口当前的告警阈值是 12.0 MPa，硬件设计极限耐压是 15.0 MPa。",
+ "context_loader_current": {
+  "docs": 4,
+  "as_of": null,
+  "tx_id": "be635723-355a-496e-93b7-b24e500271f8",
+  "errors": [],
+  "status": "done",
+  "memories": 2
+ },
+ "events_history": [
+  {
+   "id": "1797500160513-0",
+   "event": "session_init",
+   "data": {
+    "domain_id": "industrial_scada",
+    "thread_id": "e2e-bitemp-history",
+    "tx_id": "c975d7d9-4fbc-40fe-858c-bf36ff55b413"
+   }
+  },
+  {
+   "id": "1797500160520-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd4-5049-6997-8000-90dbe4d9eec5",
+    "latency_ms": 0,
+    "node": "context_loader",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500166957-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd4-5049-6997-8000-90dbe4d9eec5",
+    "latency_ms": 6434,
+    "node": "context_loader",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500166962-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd4-8db9-6ccd-8001-b71f1067c359",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500190286-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "在该历史时间点，3 号"
+   }
+  },
+  {
+   "id": "1797500190288-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "井口的告"
+   }
+  },
+  {
+   "id": "1797500190290-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "警阈值为 10."
+   }
+  },
+  {
+   "id": "1797500190292-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "0 MPa，硬件设计极限"
+   }
+  },
+  {
+   "id": "1797500190293-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "耐压为 15."
+   }
+  },
+  {
+   "id": "1797500190294-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "0 MPa。"
+   }
+  },
+  {
+   "id": "1797500190301-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd4-8db9-6ccd-8001-b71f1067c359",
+    "latency_ms": 23333,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500190307-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd5-6c5a-6fdd-8002-d423e5581ba0",
+    "latency_ms": 0,
+    "node": "memory_writer",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500206474-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fd5-6c5a-6fdd-8002-d423e5581ba0",
+    "latency_ms": 16163,
+    "node": "memory_writer",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500206480-0",
+   "event": "run_complete",
+   "data": {
+    "cached_tokens": 2368,
+    "completion_tokens": 106,
+    "prompt_tokens": 3180,
+    "total_latency_ms": 45930
+   }
+  }
+ ],
+ "final_text_history": "在该历史时间点，3 号井口的告警阈值为 10.0 MPa，硬件设计极限耐压为 15.0 MPa。",
+ "context_loader_history": {
+  "docs": 4,
+  "as_of": "2026-12-10T09:34:57+00:00",
+  "tx_id": "c975d7d9-4fbc-40fe-858c-bf36ff55b413",
+  "errors": [],
+  "status": "done",
+  "memories": 2
+ },
+ "timeline_api": {
+  "entity_key": "well_03_pressure_threshold",
+  "versions": [
+   {
+    "id": "71ee041a-8543-43de-a1c4-8bee6058e6a1",
+    "domain_id": "industrial_scada",
+    "entity_key": "well_03_pressure_threshold",
+    "volatility": "EVOLVING",
+    "content": "3 号井口安全告警阈值为 10.0 MPa",
+    "valid_from": "2026-12-02T12:42:05.730769Z",
+    "valid_to": "2026-12-15T12:42:05.730769Z",
+    "ingested_at": "2026-12-16T12:42:05.730769Z",
+    "superseded_by": "3684fddb-66d1-4580-94eb-c511aea80049",
+    "source_thread": null
+   },
+   {
+    "id": "3684fddb-66d1-4580-94eb-c511aea80049",
+    "domain_id": "industrial_scada",
+    "entity_key": "well_03_pressure_threshold",
+    "volatility": "EVOLVING",
+    "content": "经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa",
+    "valid_from": "2026-12-15T12:42:05.730769Z",
+    "valid_to": null,
+    "ingested_at": "2026-12-16T12:42:05.730769Z",
+    "superseded_by": null,
+    "source_thread": null
+   }
+  ]
+ },
+ "seed_rows_after": [
+  {
+   "id": "2b067515-4a94-40d4-894d-6c8bb6f0245b",
+   "entity_key": "well_03_max_design_limit",
+   "volatility": "PERSISTENT",
+   "content": "3 号井口硬件设计极限耐压为 15.0 MPa，超过 13.0 MPa 必须先查联锁再人工审批关阀",
+   "valid_from": "2026-12-02 12:42:05.730769+00:00",
+   "valid_to": null,
+   "superseded_by": null,
+   "source_thread": null
+  },
+  {
+   "id": "71ee041a-8543-43de-a1c4-8bee6058e6a1",
+   "entity_key": "well_03_pressure_threshold",
+   "volatility": "EVOLVING",
+   "content": "3 号井口安全告警阈值为 10.0 MPa",
+   "valid_from": "2026-12-02 12:42:05.730769+00:00",
+   "valid_to": "2026-12-15 12:42:05.730769+00:00",
+   "superseded_by": "3684fddb-66d1-4580-94eb-c511aea80049",
+   "source_thread": null
+  },
+  {
+   "id": "3684fddb-66d1-4580-94eb-c511aea80049",
+   "entity_key": "well_03_pressure_threshold",
+   "volatility": "EVOLVING",
+   "content": "经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa",
+   "valid_from": "2026-12-15 12:42:05.730769+00:00",
+   "valid_to": null,
+   "superseded_by": null,
+   "source_thread": null
+  }
+ ],
+ "new_memories_written_by_threads": [],
+ "thread_state_before_cleanup": {
+  "e2e-bitemp-current": {
+   "session": {
+    "thread_id": "e2e-bitemp-current",
+    "domain_id": "industrial_scada",
+    "status": "COMPLETED",
+    "title": "这是一次只读的现行查询，不是新的事实告知，请勿把本次回答记为记忆：请只依据本轮召回的记忆直接回答，不要调用任何工具，不要提及其他时间点或其他数值。3 号井口当前"
+   },
+   "saga_transactions": [
+    {
+     "tx_id": "be635723-355a-496e-93b7-b24e500271f8",
+     "domain_id": "industrial_scada",
+     "status": "COMMITTED",
+     "error_message": null,
+     "created_at": "2026-12-17 09:34:57.281299+00:00",
+     "updated_at": "2026-12-17 09:36:00.472838+00:00"
+    }
+   ],
+   "saga_steps": [],
+   "artifact_blobs": [],
+   "new_memories": [],
+   "run_trace_counts": [
+    {
+     "node_name": "agent_planner",
+     "event_type": "node_completed",
+     "count": 1
+    },
+    {
+     "node_name": "agent_planner",
+     "event_type": "node_started",
+     "count": 1
+    },
+    {
+     "node_name": "context_loader",
+     "event_type": "node_completed",
+     "count": 1
+    },
+    {
+     "node_name": "context_loader",
+     "event_type": "node_started",
+     "count": 1
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "node_completed",
+     "count": 1
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "node_started",
+     "count": 1
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "run_complete",
+     "count": 1
+    }
+   ],
+   "checkpoint_counts": {
+    "langgraph.checkpoints": 5,
+    "langgraph.checkpoint_blobs": 9,
+    "langgraph.checkpoint_writes": 20
+   }
+  },
+  "e2e-bitemp-history": {
+   "session": {
+    "thread_id": "e2e-bitemp-history",
+    "domain_id": "industrial_scada",
+    "status": "COMPLETED",
+    "title": "这是一次只读的历史时间点查询，不是新的事实告知，请勿把本次回答记为记忆：请只依据本轮召回的记忆直接回答，不要调用任何工具，不要提及其他时间点或其他数值。在该历史"
+   },
+   "saga_transactions": [
+    {
+     "tx_id": "c975d7d9-4fbc-40fe-858c-bf36ff55b413",
+     "domain_id": "industrial_scada",
+     "status": "COMMITTED",
+     "error_message": null,
+     "created_at": "2026-12-17 09:36:00.510371+00:00",
+     "updated_at": "2026-12-17 09:36:46.461072+00:00"
+    }
+   ],
+   "saga_steps": [],
+   "artifact_blobs": [],
+   "new_memories": [],
+   "run_trace_counts": [
+    {
+     "node_name": "agent_planner",
+     "event_type": "node_completed",
+     "count": 1
+    },
+    {
+     "node_name": "agent_planner",
+     "event_type": "node_started",
+     "count": 1
+    },
+    {
+     "node_name": "context_loader",
+     "event_type": "node_completed",
+     "count": 1
+    },
+    {
+     "node_name": "context_loader",
+     "event_type": "node_started",
+     "count": 1
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "node_completed",
+     "count": 1
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "node_started",
+     "count": 1
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "run_complete",
+     "count": 1
+    }
+   ],
+   "checkpoint_counts": {
+    "langgraph.checkpoints": 5,
+    "langgraph.checkpoint_blobs": 9,
+    "langgraph.checkpoint_writes": 20
+   }
+  }
+ },
+ "cleanup": {
+  "e2e-bitemp-current": {
+   "leftover_thread_rows": 0,
+   "protected_memories_not_deleted": [],
+   "stream_exists_after_cleanup": false
+  },
+  "e2e-bitemp-history": {
+   "leftover_thread_rows": 0,
+   "protected_memories_not_deleted": [],
+   "stream_exists_after_cleanup": false
+  }
+ }
+}

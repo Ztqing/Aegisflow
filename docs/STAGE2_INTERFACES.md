@@ -1154,3 +1154,12 @@ result = await compactor.compact_tool_output(thread_id=thread_id, tool_name="fet
 10. **压缩摘要 Token 口径**：`compressed_tokens` 指结构化摘要 `summary_text` 的 tiktoken 计数（不是完整 `ARTIFACT_REF` 行文本的计数）；`ARTIFACT_REF` 文本中的 `summary` 引号内文本不含双引号与换行。
 11. **策略真源**：`policy.TOOL_POLICIES` 在后端内硬编码 SPEC 9.1/9.2 全量（含 `rollback_config_patch`）；`mcp_servers/` 的 `TOOL_POLICIES` 由另一任务同步补齐第 7 个工具，不在 Stage 2 本契约的写入范围。
 12. **测试文件归属**：任务只规定三份测试文件名；父子入库流水线测试建议并入 `test_context_compaction.py`（或 QA 另建 `test_ingestion_pipeline.py`，不修改本契约）。
+
+### 10.1 已拍板事项（2026-12-16，用户授权按主理人建议执行）
+
+1. **真实 Embedder 与 LLM 抽取**：真实 OpenAI 兼容 Embedder 与 `memory_writer` 的 LLM 结构化抽取延后到 Stage 3 实现；Stage 2 保持端口 + 注入点边界。实现时只从 `app/config.py` 读取 `OPENAI_API_KEY / OPENAI_BASE_URL / LLM_MODEL / EMBEDDING_MODEL / EMBEDDING_DIM`，不得硬编码供应商参数，返回向量必须为 1536 维。
+2. **knowledge_chunks 检索接口**：`knowledge_chunks` 的混合检索/父文档召回接口在 Stage 3 图节点消费前先冻结签名（建议与 `MemoryEngine.retrieve_memories` 同为参数化 SQL，返回父文档片段）；Stage 2 的 `ingestion/pipeline.py` 保持仅负责父子切片入库，不擅自扩展未冻结接口。
+3. **COMPENSATE_FAILED 错误文本**：不改锁定的 `saga_steps` DDL（无 `error` 列）；接受实例级错误缓存 + 确定性兜底文案（`compensation failed for <tool>`），重启后不保证还原原始错误文本。
+4. **幂等重入回滚的 `reason`**：确认取库中已落盘的 `saga_transactions.error_message`，缺失时才回退本次调用参数。
+5. **`commit_transaction` 非 RUNNING 状态**：确认对非 RUNNING 且存在的事务返回 `SAGA_TRANSACTION_NOT_ACTIVE`（与 `execute_tool`/`rollback_transaction` 一致）。
+6. **Stage 3 排期**：用户要求暂时不动 Stage 3；上述第 1、2 项在 Stage 3 开工时落实，第 3–5 项作为已被接受的行为基线。

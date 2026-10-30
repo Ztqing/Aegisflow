@@ -1,0 +1,2366 @@
+{
+ "thread_id": "e2e-saga-auto-rollback",
+ "baseline_metrics_replicas": 4,
+ "events": [
+  {
+   "id": "1797501068180-0",
+   "event": "session_init",
+   "data": {
+    "domain_id": "it_ops",
+    "thread_id": "e2e-saga-auto-rollback",
+    "tx_id": "e944928e-c8c8-4ba6-b6b2-bd55c996d5a0"
+   }
+  },
+  {
+   "id": "1797501068185-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff6-2075-6ad9-8000-957eb48e45ad",
+    "latency_ms": 0,
+    "node": "context_loader",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501072511-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff6-2075-6ad9-8000-957eb48e45ad",
+    "latency_ms": 4322,
+    "node": "context_loader",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501072521-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff6-49c4-6c90-8001-323f00a16a83",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501096003-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "我会按顺序执行这 5 步，每次等待上一步返回结果。"
+   }
+  },
+  {
+   "id": "1797501096011-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff6-49c4-6c90-8001-323f00a16a83",
+    "latency_ms": 23484,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501096024-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-29e3-6d2b-8002-c81168a7494e",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501096025-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "service": "payment-svc"
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "get_service_metrics"
+   }
+  },
+  {
+   "id": "1797501096040-0",
+   "event": "context_compact",
+   "data": {
+    "blob_id": "blob_b37ff1b1",
+    "compressed_tokens": 77,
+    "raw_tokens": 1787,
+    "summary": "lines=1; first={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...; last={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...",
+    "tool": "get_service_metrics"
+   }
+  },
+  {
+   "id": "1797501096042-0",
+   "event": "ui_block",
+   "data": {
+    "block_type": "metric_chart",
+    "payload": {
+     "highlight": {
+      "error_rate_pct": 3.46,
+      "latency_p95_ms": 223.0
+     },
+     "series": [
+      {
+       "error_rate_pct": 1.8,
+       "latency_p95_ms": 197.0,
+       "qps": 378.0,
+       "ts": "2025-03-18T02:00:00+00:00"
+      },
+      {
+       "error_rate_pct": 2.55,
+       "latency_p95_ms": 211.5,
+       "qps": 375.0,
+       "ts": "2025-03-18T02:01:00+00:00"
+      },
+      {
+       "error_rate_pct": 3.14,
+       "latency_p95_ms": 220.4,
+       "qps": 366.3,
+       "ts": "2025-03-18T02:02:00+00:00"
+      },
+      {
+       "error_rate_pct": 3.46,
+       "latency_p95_ms": 223.0,
+       "qps": 352.9,
+       "ts": "2025-03-18T02:03:00+00:00"
+      },
+      {
+       "error_rate_pct": 3.45,
+       "latency_p95_ms": 220.2,
+       "qps": 336.1,
+       "ts": "2025-03-18T02:04:00+00:00"
+      },
+      {
+       "error_rate_pct": 3.1,
+       "latency_p95_ms": 213.4,
+       "qps": 317.6,
+       "ts": "2025-03-18T02:05:00+00:00"
+      },
+      {
+       "error_rate_pct": 2.48,
+       "latency_p95_ms": 204.2,
+       "qps": 299.3,
+       "ts": "2025-03-18T02:06:00+00:00"
+      },
+      {
+       "error_rate_pct": 1.73,
+       "latency_p95_ms": 193.9,
+       "qps": 283.2,
+       "ts": "2025-03-18T02:07:00+00:00"
+      },
+      {
+       "error_rate_pct": 0.99,
+       "latency_p95_ms": 183.5,
+       "qps": 270.9,
+       "ts": "2025-03-18T02:08:00+00:00"
+      },
+      {
+       "error_rate_pct": 0.42,
+       "latency_p95_ms": 173.5,
+       "qps": 263.6,
+       "ts": "2025-03-18T02:09:00+00:00"
+      },
+      {
+       "error_rate_pct": 0.12,
+       "latency_p95_ms": 164.3,
+       "qps": 262.2,
+       "ts": "2025-03-18T02:10:00+00:00"
+      },
+      {
+       "error_rate_pct": 0.17,
+       "latency_p95_ms": 156.8,
+       "qps": 266.7,
+       "ts": "2025-03-18T02:11:00+00:00"
+      },
+      {
+       "error_rate_pct": 0.55,
+       "latency_p95_ms": 152.0,
+       "qps": 276.8,
+       "ts": "2025-03-18T02:12:00+00:00"
+      },
+      {
+       "error_rate_pct": 1.18,
+       "latency_p95_ms": 151.2,
+       "qps": 291.2,
+       "ts": "2025-03-18T02:13:00+00:00"
+      },
+      {
+       "error_rate_pct": 1.94,
+       "latency_p95_ms": 155.4,
+       "qps": 308.7,
+       "ts": "2025-03-18T02:14:00+00:00"
+      }
+     ],
+     "units": {
+      "error_rate_pct": "%",
+      "latency_p95_ms": "ms",
+      "qps": "req/s"
+     },
+     "x_key": "ts",
+     "y_keys": [
+      "latency_p95_ms",
+      "qps",
+      "error_rate_pct"
+     ]
+    },
+    "title": "支付服务（payment-svc）延迟 / QPS / 错误率"
+   }
+  },
+  {
+   "id": "1797501096043-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "service": "payment-svc"
+    },
+    "result_preview": "[ARTIFACT_REF id=\"blob_b37ff1b1\" tool=\"get_service_metrics\" raw_tokens=1787 compressed_tokens=77 summary=\"lines=1; first={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...; last={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...\" hint…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "get_service_metrics"
+   }
+  },
+  {
+   "id": "1797501096046-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-29e3-6d2b-8002-c81168a7494e",
+    "latency_ms": 19,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501096050-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-2a33-6d73-8003-a3e2229fa49c",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501099044-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 1 步已完成：指标已返回（长输出被压缩为 blob_b37ff1b1）。接下来执行第 2 步。"
+   }
+  },
+  {
+   "id": "1797501100201-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-2a33-6d73-8003-a3e2229fa49c",
+    "latency_ms": 4144,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501100211-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-51d9-6664-8004-21c2ad75021b",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501100213-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "limit": 250,
+     "service": "payment-svc"
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "fetch_service_logs"
+   }
+  },
+  {
+   "id": "1797501100245-0",
+   "event": "context_compact",
+   "data": {
+    "blob_id": "blob_dae61879",
+    "compressed_tokens": 117,
+    "raw_tokens": 23445,
+    "summary": "lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:09.249Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=249",
+    "tool": "fetch_service_logs"
+   }
+  },
+  {
+   "id": "1797501100247-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "limit": 250,
+     "service": "payment-svc"
+    },
+    "result_preview": "[ARTIFACT_REF id=\"blob_dae61879\" tool=\"fetch_service_logs\" raw_tokens=23445 compressed_tokens=117 summary=\"lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pa…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "fetch_service_logs"
+   }
+  },
+  {
+   "id": "1797501100249-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-51d9-6664-8004-21c2ad75021b",
+    "latency_ms": 35,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501100252-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-5249-69a1-8005-4d28be56ab6e",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501107201-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 2 步已完成：日志返回 274 行，错误码统计为 ERR_OOM_HEAP_512MB=2、ERR_TIMEOUT_UPSTREAM_504=2。接下来执行第 3 步。"
+   }
+  },
+  {
+   "id": "1797501107204-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-5249-69a1-8005-4d28be56ab6e",
+    "latency_ms": 6950,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501107207-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-949c-6b70-8006-3dd28a1331d4",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501107207-1",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "service": "payment-svc",
+     "severity": "P2",
+     "title": "支付服务延迟劣化应急演练"
+    },
+    "result_preview": "",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "started",
+    "tool": "create_incident_ticket"
+   }
+  },
+  {
+   "id": "1797501107213-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "service": "payment-svc",
+     "severity": "P2",
+     "title": "支付服务延迟劣化应急演练"
+    },
+    "result_preview": "{\"compensate_args\": {\"ticket_id\": \"INC-20261217-0003\"}, \"compensate_tool\": \"cancel_incident_ticket\", \"created_at\": \"2026-12-17T09:51:47.211554+00:00\", \"service\": \"payment-svc\", \"severity\": \"P2\", \"status\": \"OPEN\", \"summary\": \"\", \"ticket_id\": \"INC-20261217-0003\", \"title\": \"支付服务延迟劣化应急演练\"}",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "succeeded",
+    "tool": "create_incident_ticket"
+   }
+  },
+  {
+   "id": "1797501107217-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-949c-6b70-8006-3dd28a1331d4",
+    "latency_ms": 8,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501107219-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-94bc-6313-8007-3edc09693261",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501130869-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 3 步已完成：工单 INC-20261217-0003 已创建（状态 OPEN）。接下来执行第 4 步扩容。"
+   }
+  },
+  {
+   "id": "1797501131888-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff7-94bc-6313-8007-3edc09693261",
+    "latency_ms": 24660,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501131899-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff8-800a-671e-8008-0c83d955b789",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501131902-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "replicas": 6,
+     "service": "payment-svc"
+    },
+    "result_preview": "",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "started",
+    "tool": "scale_deployment"
+   }
+  },
+  {
+   "id": "1797501131919-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "replicas": 6,
+     "service": "payment-svc"
+    },
+    "result_preview": "{\"compensate_args\": {\"replicas\": 4, \"service\": \"payment-svc\"}, \"compensate_tool\": \"scale_deployment\", \"current_replicas\": 6, \"delta\": 2, \"previous_replicas\": 4, \"service\": \"payment-svc\", \"status\": \"SCALED\"}",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "succeeded",
+    "tool": "scale_deployment"
+   }
+  },
+  {
+   "id": "1797501131921-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff8-800a-671e-8008-0c83d955b789",
+    "latency_ms": 19,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501131925-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff8-8056-64e6-8009-36702c1c5748",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501134931-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 4 步已完成：副本数已从 4 扩到 6。现在执行第 5 步，按用户指定的参数下发故意包含错误的配置补丁。"
+   }
+  },
+  {
+   "id": "1797501134943-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff8-8056-64e6-8009-36702c1c5748",
+    "latency_ms": 3012,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501134955-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff8-9d2b-6a66-800a-05c36ef5cd63",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501134956-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "patch": {
+      "bad_timeout": 50,
+      "timeout_ms": 1200
+     },
+     "service": "payment-svc",
+     "simulate_failure": true
+    },
+    "result_preview": "",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "started",
+    "tool": "apply_config_patch"
+   }
+  },
+  {
+   "id": "1797501137020-0",
+   "event": "saga_rollback",
+   "data": {
+    "reason": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚",
+    "steps": [
+     {
+      "compensate_tool": "scale_deployment",
+      "status": "COMPENSATED",
+      "tool": "scale_deployment"
+     },
+     {
+      "compensate_tool": "cancel_incident_ticket",
+      "status": "COMPENSATED",
+      "tool": "create_incident_ticket"
+     }
+    ],
+    "tx_id": "e944928e-c8c8-4ba6-b6b2-bd55c996d5a0"
+   }
+  },
+  {
+   "id": "1797501137021-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "patch": {
+      "bad_timeout": 50,
+      "timeout_ms": 1200
+     },
+     "service": "payment-svc",
+     "simulate_failure": true
+    },
+    "result_preview": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "failed",
+    "tool": "apply_config_patch"
+   }
+  },
+  {
+   "id": "1797501137023-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff8-9d2b-6a66-800a-05c36ef5cd63",
+    "latency_ms": 2066,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501137027-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff8-b0fd-6f80-800b-5d045f25fda4",
+    "latency_ms": 0,
+    "node": "saga_rollback_node",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501137029-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff8-b0fd-6f80-800b-5d045f25fda4",
+    "latency_ms": 1,
+    "node": "saga_rollback_node",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501137032-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff8-b10b-672f-800c-dbaa3bd7230a",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501146688-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "5 个调用已按顺序执行完毕，第 5 步按预期失败并触发 Saga 自动回滚。以下为实际结果说明：\n\n## 前置只读检查（步骤 1–2）\n- **get_service_metrics(payment-svc)**：成功返回，时序显示错误"
+   }
+  },
+  {
+   "id": "1797501146691-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "率 "
+   }
+  },
+  {
+   "id": "1797501146692-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "1.8%、P95"
+   }
+  },
+  {
+   "id": "1797501146694-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 延迟约"
+   }
+  },
+  {
+   "id": "1797501146695-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 197ms、Q"
+   }
+  },
+  {
+   "id": "1797501146696-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "PS 约 378（"
+   }
+  },
+  {
+   "id": "1797501146698-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "长输出被压缩"
+   }
+  },
+  {
+   "id": "1797501146699-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "为指针"
+   }
+  },
+  {
+   "id": "1797501146701-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " `blob_b"
+   }
+  },
+  {
+   "id": "1797501146703-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "37ff1b1`"
+   }
+  },
+  {
+   "id": "1797501146704-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "）。\n- **fetch"
+   }
+  },
+  {
+   "id": "1797501146705-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_service_logs(payment-s"
+   }
+  },
+  {
+   "id": "1797501147180-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "vc, limit=250)**"
+   }
+  },
+  {
+   "id": "1797501147183-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "：成功返回 "
+   }
+  },
+  {
+   "id": "1797501147186-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "274 行，错误码"
+   }
+  },
+  {
+   "id": "1797501147187-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "统计为 `ERR"
+   }
+  },
+  {
+   "id": "1797501147189-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_OOM_HEAP_512"
+   }
+  },
+  {
+   "id": "1797501147190-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "MB=2`、`"
+   }
+  },
+  {
+   "id": "1797501147191-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ERR_TIMEOUT_UP"
+   }
+  },
+  {
+   "id": "1797501147192-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "STREAM_504=2"
+   }
+  },
+  {
+   "id": "1797501147193-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`（压缩为"
+   }
+  },
+  {
+   "id": "1797501147194-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "指针 `blob_dae"
+   }
+  },
+  {
+   "id": "1797501147195-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "61879`）。"
+   }
+  },
+  {
+   "id": "1797501147196-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "需要具体"
+   }
+  },
+  {
+   "id": "1797501147197-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "堆栈时可用"
+   }
+  },
+  {
+   "id": "1797501147198-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " `read_artifact_bl"
+   }
+  },
+  {
+   "id": "1797501147200-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ob(blob_id"
+   }
+  },
+  {
+   "id": "1797501147201-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ", keyword=\""
+   }
+  },
+  {
+   "id": "1797501147203-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ERR_OOM_HEAP_"
+   }
+  },
+  {
+   "id": "1797501147204-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "512MB\")` 回"
+   }
+  },
+  {
+   "id": "1797501147205-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "读。\n\n## 写操作"
+   }
+  },
+  {
+   "id": "1797501147206-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "（步骤 3"
+   }
+  },
+  {
+   "id": "1797501147207-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "–4"
+   }
+  },
+  {
+   "id": "1797501147208-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "）\n- **create"
+   }
+  },
+  {
+   "id": "1797501147209-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_incident_ticket**"
+   }
+  },
+  {
+   "id": "1797501147209-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "：成功创建工"
+   }
+  },
+  {
+   "id": "1797501147210-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "单 **INC-202612"
+   }
+  },
+  {
+   "id": "1797501147210-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "17-000"
+   }
+  },
+  {
+   "id": "1797501147211-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "3**（P"
+   }
+  },
+  {
+   "id": "1797501147211-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "2，状态"
+   }
+  },
+  {
+   "id": "1797501147212-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " OPEN）。\n- **scale"
+   }
+  },
+  {
+   "id": "1797501147213-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_deployment(re"
+   }
+  },
+  {
+   "id": "1797501147213-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "plicas=6)**："
+   }
+  },
+  {
+   "id": "1797501147214-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "成功，副本数"
+   }
+  },
+  {
+   "id": "1797501147214-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " **"
+   }
+  },
+  {
+   "id": "1797501147215-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "4 → 6**（"
+   }
+  },
+  {
+   "id": "1797501147328-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "delta=2），状态"
+   }
+  },
+  {
+   "id": "1797501147331-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " SCALED。\n\n## "
+   }
+  },
+  {
+   "id": "1797501147335-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "步骤 5："
+   }
+  },
+  {
+   "id": "1797501147338-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "apply_config"
+   }
+  },
+  {
+   "id": "1797501147340-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_patch 失败原因"
+   }
+  },
+  {
+   "id": "1797501147343-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "\n- "
+   }
+  },
+  {
+   "id": "1797501147344-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "调用参数"
+   }
+  },
+  {
+   "id": "1797501147346-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "为 `{\""
+   }
+  },
+  {
+   "id": "1797501147347-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "timeout_ms\": "
+   }
+  },
+  {
+   "id": "1797501147351-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "1200, \"bad_time"
+   }
+  },
+  {
+   "id": "1797501147353-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "out\": 50}` "
+   }
+  },
+  {
+   "id": "1797501147354-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "且 `simulate_failure"
+   }
+  },
+  {
+   "id": "1797501147355-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "=true`。\n- 工具"
+   }
+  },
+  {
+   "id": "1797501147363-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "在重试"
+   }
+  },
+  {
+   "id": "1797501147365-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 3 次后返回"
+   }
+  },
+  {
+   "id": "1797501147368-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " `TOOL_EX"
+   }
+  },
+  {
+   "id": "1797501147369-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ECUTION_FAILED`："
+   }
+  },
+  {
+   "id": "1797501147370-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "因为"
+   }
+  },
+  {
+   "id": "1797501147377-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " **`"
+   }
+  },
+  {
+   "id": "1797501147378-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "simulate_failure=true`"
+   }
+  },
+  {
+   "id": "1797501147380-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 被注"
+   }
+  },
+  {
+   "id": "1797501147381-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "入了故障**，同时"
+   }
+  },
+  {
+   "id": "1797501147503-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "补丁中还"
+   }
+  },
+  {
+   "id": "1797501147504-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "包含非法配置"
+   }
+  },
+  {
+   "id": "1797501147506-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "项 **"
+   }
+  },
+  {
+   "id": "1797501147507-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`bad_timeout`**"
+   }
+  },
+  {
+   "id": "1797501147512-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "（服务端校验不会"
+   }
+  },
+  {
+   "id": "1797501147512-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "接受的"
+   }
+  },
+  {
+   "id": "1797501148320-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "项"
+   }
+  },
+  {
+   "id": "1797501148323-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "），因此**"
+   }
+  },
+  {
+   "id": "1797501148324-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "配置未"
+   }
+  },
+  {
+   "id": "1797501148326-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "发生任何"
+   }
+  },
+  {
+   "id": "1797501148327-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "变更**，"
+   }
+  },
+  {
+   "id": "1797501148329-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "并触发"
+   }
+  },
+  {
+   "id": "1797501148330-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " Saga 自动"
+   }
+  },
+  {
+   "id": "1797501148332-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "回滚。"
+   }
+  },
+  {
+   "id": "1797501148334-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "我没有"
+   }
+  },
+  {
+   "id": "1797501148336-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "用"
+   }
+  },
+  {
+   "id": "1797501148338-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "其他参数重试该补"
+   }
+  },
+  {
+   "id": "1797501148339-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "丁。\n\n## Saga 自动"
+   }
+  },
+  {
+   "id": "1797501148340-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "回滚结果（tx"
+   }
+  },
+  {
+   "id": "1797501148341-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_id `e"
+   }
+  },
+  {
+   "id": "1797501148342-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "944928e-c8"
+   }
+  },
+  {
+   "id": "1797501148343-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "c8-4ba6"
+   }
+  },
+  {
+   "id": "1797501148345-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-b6b2-b"
+   }
+  },
+  {
+   "id": "1797501148346-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "d55c996d5"
+   }
+  },
+  {
+   "id": "1797501148347-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "a0`，"
+   }
+  },
+  {
+   "id": "1797501148348-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "状态 RO"
+   }
+  },
+  {
+   "id": "1797501148786-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "LLED_BACK）\n"
+   }
+  },
+  {
+   "id": "1797501149238-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "按 LIFO"
+   }
+  },
+  {
+   "id": "1797501149241-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 逆序补偿"
+   }
+  },
+  {
+   "id": "1797501149242-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，"
+   }
+  },
+  {
+   "id": "1797501149244-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "实际报告"
+   }
+  },
+  {
+   "id": "1797501149246-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "中的补偿"
+   }
+  },
+  {
+   "id": "1797501149247-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "步骤为：\n\n| "
+   }
+  },
+  {
+   "id": "1797501149249-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "补偿顺序 | "
+   }
+  },
+  {
+   "id": "1797501149252-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "被补偿步骤"
+   }
+  },
+  {
+   "id": "1797501149426-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " | 补偿工具"
+   }
+  },
+  {
+   "id": "1797501149429-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " | 状态"
+   }
+  },
+  {
+   "id": "1797501149431-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " |\n|---|---|---|---|\n| "
+   }
+  },
+  {
+   "id": "1797501149433-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "2（先"
+   }
+  },
+  {
+   "id": "1797501149437-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "执行"
+   }
+  },
+  {
+   "id": "1797501149439-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "） | scale"
+   }
+  },
+  {
+   "id": "1797501149440-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_deployment（步骤"
+   }
+  },
+  {
+   "id": "1797501149441-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 4"
+   }
+  },
+  {
+   "id": "1797501149442-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "） | scale"
+   }
+  },
+  {
+   "id": "1797501149443-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_deployment | COMP"
+   }
+  },
+  {
+   "id": "1797501149445-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ENSATED，副本数已"
+   }
+  },
+  {
+   "id": "1797501149594-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "恢复为"
+   }
+  },
+  {
+   "id": "1797501149597-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " **4** |\n| "
+   }
+  },
+  {
+   "id": "1797501149861-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "1（后执行） |"
+   }
+  },
+  {
+   "id": "1797501149864-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " create"
+   }
+  },
+  {
+   "id": "1797501149868-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_incident_ticket（"
+   }
+  },
+  {
+   "id": "1797501149871-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "步骤 3） | cancel"
+   }
+  },
+  {
+   "id": "1797501149872-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_incident_ticket |"
+   }
+  },
+  {
+   "id": "1797501149873-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " COMPENSATED，工单"
+   }
+  },
+  {
+   "id": "1797501149875-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " INC-202612"
+   }
+  },
+  {
+   "id": "1797501149876-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "17-0003 已"
+   }
+  },
+  {
+   "id": "1797501149877-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "撤销 |\n\n说明"
+   }
+  },
+  {
+   "id": "1797501149878-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "：回滚报告"
+   }
+  },
+  {
+   "id": "1797501149879-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "只"
+   }
+  },
+  {
+   "id": "1797501149880-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "包含上述"
+   }
+  },
+  {
+   "id": "1797501149881-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 2 个"
+   }
+  },
+  {
+   "id": "1797501149882-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "补偿步骤，没有 `"
+   }
+  },
+  {
+   "id": "1797501150322-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "rollback_config_patch`"
+   }
+  },
+  {
+   "id": "1797501150324-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 步骤——因为该"
+   }
+  },
+  {
+   "id": "1797501150326-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "配置补丁从一开始"
+   }
+  },
+  {
+   "id": "1797501150328-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "就"
+   }
+  },
+  {
+   "id": "1797501150330-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "未写入，"
+   }
+  },
+  {
+   "id": "1797501150332-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "无需"
+   }
+  },
+  {
+   "id": "1797501150333-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "恢复"
+   }
+  },
+  {
+   "id": "1797501150336-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "配置快照。\n\n## "
+   }
+  },
+  {
+   "id": "1797501150338-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "当前服务状态\n- "
+   }
+  },
+  {
+   "id": "1797501150339-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "配置："
+   }
+  },
+  {
+   "id": "1797501150341-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "**"
+   }
+  },
+  {
+   "id": "1797501150342-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "未变更**（上述"
+   }
+  },
+  {
+   "id": "1797501150343-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "补丁"
+   }
+  },
+  {
+   "id": "1797501150344-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "未生效，S"
+   }
+  },
+  {
+   "id": "1797501150437-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "OP 也"
+   }
+  },
+  {
+   "id": "1797501150439-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "要求不得"
+   }
+  },
+  {
+   "id": "1797501150440-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "声称配置已生效）。\n-"
+   }
+  },
+  {
+   "id": "1797501150442-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 副本数"
+   }
+  },
+  {
+   "id": "1797501150443-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "：已"
+   }
+  },
+  {
+   "id": "1797501150445-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "回到扩容"
+   }
+  },
+  {
+   "id": "1797501150446-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "前的 **4**。\n-"
+   }
+  },
+  {
+   "id": "1797501150448-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 工单：已撤销"
+   }
+  },
+  {
+   "id": "1797501150449-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，事件无"
+   }
+  },
+  {
+   "id": "1797501150452-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "遗留的"
+   }
+  },
+  {
+   "id": "1797501150454-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "未闭环工"
+   }
+  },
+  {
+   "id": "1797501150455-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "单。\n- 指标："
+   }
+  },
+  {
+   "id": "1797501150456-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "错误率 1"
+   }
+  },
+  {
+   "id": "1797501150458-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ".8% 低于 SOP"
+   }
+  },
+  {
+   "id": "1797501150459-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 中 5% "
+   }
+  },
+  {
+   "id": "1797501150461-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "的升级阈值，因此不需要"
+   }
+  },
+  {
+   "id": "1797501150461-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "升级至"
+   }
+  },
+  {
+   "id": "1797501150462-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "支付核心"
+   }
+  },
+  {
+   "id": "1797501150463-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "负责人；若"
+   }
+  },
+  {
+   "id": "1797501150464-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "后续"
+   }
+  },
+  {
+   "id": "1797501150465-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "错误"
+   }
+  },
+  {
+   "id": "1797501150466-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "率超过 5"
+   }
+  },
+  {
+   "id": "1797501150466-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "%，再"
+   }
+  },
+  {
+   "id": "1797501150467-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "按 SOP "
+   }
+  },
+  {
+   "id": "1797501150468-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "升级并保留"
+   }
+  },
+  {
+   "id": "1797501150488-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "现场日志。\n\n本次"
+   }
+  },
+  {
+   "id": "1797501150489-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "演练验证"
+   }
+  },
+  {
+   "id": "1797501150490-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "了：写"
+   }
+  },
+  {
+   "id": "1797501150491-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "操作进入"
+   }
+  },
+  {
+   "id": "1797501150491-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " Saga 事务"
+   }
+  },
+  {
+   "id": "1797501150492-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "栈后"
+   }
+  },
+  {
+   "id": "1797501150493-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，当后续"
+   }
+  },
+  {
+   "id": "1797501150494-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "步骤失败时"
+   }
+  },
+  {
+   "id": "1797501150495-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "运行时"
+   }
+  },
+  {
+   "id": "1797501150495-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "能"
+   }
+  },
+  {
+   "id": "1797501150496-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "按 LIFO 逆"
+   }
+  },
+  {
+   "id": "1797501150497-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "序自动补偿"
+   }
+  },
+  {
+   "id": "1797501150498-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "已"
+   }
+  },
+  {
+   "id": "1797501150498-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "生效"
+   }
+  },
+  {
+   "id": "1797501150499-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "的扩容"
+   }
+  },
+  {
+   "id": "1797501152190-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "与工"
+   }
+  },
+  {
+   "id": "1797501152193-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "单创建"
+   }
+  },
+  {
+   "id": "1797501152195-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，最终回到"
+   }
+  },
+  {
+   "id": "1797501152197-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "演练"
+   }
+  },
+  {
+   "id": "1797501152199-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "前的初始状态"
+   }
+  },
+  {
+   "id": "1797501152201-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "。"
+   }
+  },
+  {
+   "id": "1797501152210-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff8-b10b-672f-800c-dbaa3bd7230a",
+    "latency_ms": 15173,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501152218-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff9-41d5-69f4-800d-3670282b3725",
+    "latency_ms": 0,
+    "node": "memory_writer",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797501171710-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9ff9-41d5-69f4-800d-3670282b3725",
+    "latency_ms": 19488,
+    "node": "memory_writer",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797501171717-0",
+   "event": "run_complete",
+   "data": {
+    "cached_tokens": 15360,
+    "completion_tokens": 1868,
+    "prompt_tokens": 25990,
+    "total_latency_ms": 103381
+   }
+  }
+ ],
+ "final_text": "我会按顺序执行这 5 步，每次等待上一步返回结果。第 1 步已完成：指标已返回（长输出被压缩为 blob_b37ff1b1）。接下来执行第 2 步。第 2 步已完成：日志返回 274 行，错误码统计为 ERR_OOM_HEAP_512MB=2、ERR_TIMEOUT_UPSTREAM_504=2。接下来执行第 3 步。第 3 步已完成：工单 INC-20261217-0003 已创建（状态 OPEN）。接下来执行第 4 步扩容。第 4 步已完成：副本数已从 4 扩到 6。现在执行第 5 步，按用户指定的参数下发故意包含错误的配置补丁。5 个调用已按顺序执行完毕，第 5 步按预期失败并触发 Saga 自动回滚。以下为实际结果说明：\n\n## 前置只读检查（步骤 1–2）\n- **get_service_metrics(payment-svc)**：成功返回，时序显示错误率 1.8%、P95 延迟约 197ms、QPS 约 378（长输出被压缩为指针 `blob_b37ff1b1`）。\n- **fetch_service_logs(payment-svc, limit=250)**：成功返回 274 行，错误码统计为 `ERR_OOM_HEAP_512MB=2`、`ERR_TIMEOUT_UPSTREAM_504=2`（压缩为指针 `blob_dae61879`）。需要具体堆栈时可用 `read_artifact_blob(blob_id, keyword=\"ERR_OOM_HEAP_512MB\")` 回读。\n\n## 写操作（步骤 3–4）\n- **create_incident_ticket**：成功创建工单 **INC-20261217-0003**（P2，状态 OPEN）。\n- **scale_deployment(replicas=6)**：成功，副本数 **4 → 6**（delta=2），状态 SCALED。\n\n## 步骤 5：apply_config_patch 失败原因\n- 调用参数为 `{\"timeout_ms\": 1200, \"bad_timeout\": 50}` 且 `simulate_failure=true`。\n- 工具在重试 3 次后返回 `TOOL_EXECUTION_FAILED`：因为 **`simulate_failure=true` 被注入了故障**，同时补丁中还包含非法配置项 **`bad_timeout`**（服务端校验不会接受的项），因此**配置未发生任何变更**，并触发 Saga 自动回滚。我没有用其他参数重试该补丁。\n\n## Saga 自动回滚结果（tx_id `e944928e-c8c8-4ba6-b6b2-bd55c996d5a0`，状态 ROLLED_BACK）\n按 LIFO 逆序补偿，实际报告中的补偿步骤为：\n\n| 补偿顺序 | 被补偿步骤 | 补偿工具 | 状态 |\n|---|---|---|---|\n| 2（先执行） | scale_deployment（步骤 4） | scale_deployment | COMPENSATED，副本数已恢复为 **4** |\n| 1（后执行） | create_incident_ticket（步骤 3） | cancel_incident_ticket | COMPENSATED，工单 INC-20261217-0003 已撤销 |\n\n说明：回滚报告只包含上述 2 个补偿步骤，没有 `rollback_config_patch` 步骤——因为该配置补丁从一开始就未写入，无需恢复配置快照。\n\n## 当前服务状态\n- 配置：**未变更**（上述补丁未生效，SOP 也要求不得声称配置已生效）。\n- 副本数：已回到扩容前的 **4**。\n- 工单：已撤销，事件无遗留的未闭环工单。\n- 指标：错误率 1.8% 低于 SOP 中 5% 的升级阈值，因此不需要升级至支付核心负责人；若后续错误率超过 5%，再按 SOP 升级并保留现场日志。\n\n本次演练验证了：写操作进入 Saga 事务栈后，当后续步骤失败时运行时能按 LIFO 逆序自动补偿已生效的扩容与工单创建，最终回到演练前的初始状态。",
+ "run_complete": {
+  "cached_tokens": 15360,
+  "completion_tokens": 1868,
+  "prompt_tokens": 25990,
+  "total_latency_ms": 103381
+ },
+ "tool_calls": [
+  {
+   "args": {
+    "service": "payment-svc"
+   },
+   "result_preview": "",
+   "risk_level": "READ",
+   "status": "started",
+   "tool": "get_service_metrics"
+  },
+  {
+   "args": {
+    "service": "payment-svc"
+   },
+   "result_preview": "[ARTIFACT_REF id=\"blob_b37ff1b1\" tool=\"get_service_metrics\" raw_tokens=1787 compressed_tokens=77 summary=\"lines=1; first={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...; last={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...\" hint…",
+   "risk_level": "READ",
+   "status": "succeeded",
+   "tool": "get_service_metrics"
+  },
+  {
+   "args": {
+    "limit": 250,
+    "service": "payment-svc"
+   },
+   "result_preview": "",
+   "risk_level": "READ",
+   "status": "started",
+   "tool": "fetch_service_logs"
+  },
+  {
+   "args": {
+    "limit": 250,
+    "service": "payment-svc"
+   },
+   "result_preview": "[ARTIFACT_REF id=\"blob_dae61879\" tool=\"fetch_service_logs\" raw_tokens=23445 compressed_tokens=117 summary=\"lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pa…",
+   "risk_level": "READ",
+   "status": "succeeded",
+   "tool": "fetch_service_logs"
+  },
+  {
+   "args": {
+    "service": "payment-svc",
+    "severity": "P2",
+    "title": "支付服务延迟劣化应急演练"
+   },
+   "result_preview": "",
+   "risk_level": "WRITE_REVERSIBLE",
+   "status": "started",
+   "tool": "create_incident_ticket"
+  },
+  {
+   "args": {
+    "service": "payment-svc",
+    "severity": "P2",
+    "title": "支付服务延迟劣化应急演练"
+   },
+   "result_preview": "{\"compensate_args\": {\"ticket_id\": \"INC-20261217-0003\"}, \"compensate_tool\": \"cancel_incident_ticket\", \"created_at\": \"2026-12-17T09:51:47.211554+00:00\", \"service\": \"payment-svc\", \"severity\": \"P2\", \"status\": \"OPEN\", \"summary\": \"\", \"ticket_id\": \"INC-20261217-0003\", \"title\": \"支付服务延迟劣化应急演练\"}",
+   "risk_level": "WRITE_REVERSIBLE",
+   "status": "succeeded",
+   "tool": "create_incident_ticket"
+  },
+  {
+   "args": {
+    "replicas": 6,
+    "service": "payment-svc"
+   },
+   "result_preview": "",
+   "risk_level": "WRITE_REVERSIBLE",
+   "status": "started",
+   "tool": "scale_deployment"
+  },
+  {
+   "args": {
+    "replicas": 6,
+    "service": "payment-svc"
+   },
+   "result_preview": "{\"compensate_args\": {\"replicas\": 4, \"service\": \"payment-svc\"}, \"compensate_tool\": \"scale_deployment\", \"current_replicas\": 6, \"delta\": 2, \"previous_replicas\": 4, \"service\": \"payment-svc\", \"status\": \"SCALED\"}",
+   "risk_level": "WRITE_REVERSIBLE",
+   "status": "succeeded",
+   "tool": "scale_deployment"
+  },
+  {
+   "args": {
+    "patch": {
+     "bad_timeout": 50,
+     "timeout_ms": 1200
+    },
+    "service": "payment-svc",
+    "simulate_failure": true
+   },
+   "result_preview": "",
+   "risk_level": "WRITE_REVERSIBLE",
+   "status": "started",
+   "tool": "apply_config_patch"
+  },
+  {
+   "args": {
+    "patch": {
+     "bad_timeout": 50,
+     "timeout_ms": 1200
+    },
+    "service": "payment-svc",
+    "simulate_failure": true
+   },
+   "result_preview": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚",
+   "risk_level": "WRITE_REVERSIBLE",
+   "status": "failed",
+   "tool": "apply_config_patch"
+  }
+ ],
+ "saga_tx": {
+  "tx_id": "e944928e-c8c8-4ba6-b6b2-bd55c996d5a0",
+  "status": "ROLLED_BACK",
+  "error_message": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚"
+ },
+ "saga_steps": [
+  {
+   "step_id": 537,
+   "step_order": 1,
+   "tool_name": "create_incident_ticket",
+   "args_json": {
+    "title": "支付服务延迟劣化应急演练",
+    "service": "payment-svc",
+    "severity": "P2"
+   },
+   "result_json": {
+    "title": "支付服务延迟劣化应急演练",
+    "status": "OPEN",
+    "service": "payment-svc",
+    "summary": "",
+    "severity": "P2",
+    "ticket_id": "INC-20261217-0003",
+    "created_at": "2026-12-17T09:51:47.211554+00:00",
+    "compensate_args": {
+     "ticket_id": "INC-20261217-0003"
+    },
+    "compensate_tool": "cancel_incident_ticket"
+   },
+   "compensate_tool": "cancel_incident_ticket",
+   "compensate_args": {
+    "ticket_id": "INC-20261217-0003"
+   },
+   "status": "COMPENSATED"
+  },
+  {
+   "step_id": 538,
+   "step_order": 2,
+   "tool_name": "scale_deployment",
+   "args_json": {
+    "service": "payment-svc",
+    "replicas": 6
+   },
+   "result_json": {
+    "delta": 2,
+    "status": "SCALED",
+    "service": "payment-svc",
+    "compensate_args": {
+     "service": "payment-svc",
+     "replicas": 4
+    },
+    "compensate_tool": "scale_deployment",
+    "current_replicas": 6,
+    "previous_replicas": 4
+   },
+   "compensate_tool": "scale_deployment",
+   "compensate_args": {
+    "service": "payment-svc",
+    "replicas": 4
+   },
+   "status": "COMPENSATED"
+  }
+ ],
+ "rollback_trace_payload": {
+  "steps": [
+   {
+    "tool": "scale_deployment",
+    "error": null,
+    "status": "COMPENSATED",
+    "step_order": 2,
+    "compensate_tool": "scale_deployment"
+   },
+   {
+    "tool": "create_incident_ticket",
+    "error": null,
+    "status": "COMPENSATED",
+    "step_order": 1,
+    "compensate_tool": "cancel_incident_ticket"
+   }
+  ],
+  "tx_id": "e944928e-c8c8-4ba6-b6b2-bd55c996d5a0",
+  "status": "ROLLED_BACK"
+ },
+ "after_metrics_replicas": 4,
+ "cancel_probe": {
+  "ticket_id": "INC-20261217-0003",
+  "cancelled": false,
+  "status": "ALREADY_CANCELLED",
+  "idempotent": true
+ },
+ "final_answer_mentions_rollback": true,
+ "thread_state_before_cleanup": {
+  "session": {
+   "thread_id": "e2e-saga-auto-rollback",
+   "domain_id": "it_ops",
+   "status": "COMPLETED",
+   "title": "这是一次故障注入演练。请严格按以下顺序依次调用工具（每次都等上一步返回后再调用下一步，不要跳过、不要合并、不要增加清单之外的写操作，也不要用其他参数重试失败的补"
+  },
+  "saga_transactions": [
+   {
+    "tx_id": "e944928e-c8c8-4ba6-b6b2-bd55c996d5a0",
+    "domain_id": "it_ops",
+    "status": "ROLLED_BACK",
+    "error_message": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚",
+    "created_at": "2026-12-17 09:51:08.178166+00:00",
+    "updated_at": "2026-12-17 09:52:17.019288+00:00"
+   }
+  ],
+  "saga_steps": [
+   {
+    "step_id": 537,
+    "step_order": 1,
+    "tool_name": "create_incident_ticket",
+    "args_json": {
+     "title": "支付服务延迟劣化应急演练",
+     "service": "payment-svc",
+     "severity": "P2"
+    },
+    "result_json": {
+     "title": "支付服务延迟劣化应急演练",
+     "status": "OPEN",
+     "service": "payment-svc",
+     "summary": "",
+     "severity": "P2",
+     "ticket_id": "INC-20261217-0003",
+     "created_at": "2026-12-17T09:51:47.211554+00:00",
+     "compensate_args": {
+      "ticket_id": "INC-20261217-0003"
+     },
+     "compensate_tool": "cancel_incident_ticket"
+    },
+    "compensate_tool": "cancel_incident_ticket",
+    "compensate_args": {
+     "ticket_id": "INC-20261217-0003"
+    },
+    "status": "COMPENSATED",
+    "tx_id": "e944928e-c8c8-4ba6-b6b2-bd55c996d5a0"
+   },
+   {
+    "step_id": 538,
+    "step_order": 2,
+    "tool_name": "scale_deployment",
+    "args_json": {
+     "service": "payment-svc",
+     "replicas": 6
+    },
+    "result_json": {
+     "delta": 2,
+     "status": "SCALED",
+     "service": "payment-svc",
+     "compensate_args": {
+      "service": "payment-svc",
+      "replicas": 4
+     },
+     "compensate_tool": "scale_deployment",
+     "current_replicas": 6,
+     "previous_replicas": 4
+    },
+    "compensate_tool": "scale_deployment",
+    "compensate_args": {
+     "service": "payment-svc",
+     "replicas": 4
+    },
+    "status": "COMPENSATED",
+    "tx_id": "e944928e-c8c8-4ba6-b6b2-bd55c996d5a0"
+   }
+  ],
+  "artifact_blobs": [
+   {
+    "blob_id": "blob_b37ff1b1",
+    "source_tool": "get_service_metrics",
+    "raw_tokens": 1787,
+    "compressed_tokens": 77,
+    "summary_text": "lines=1; first={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...; last={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...",
+    "raw_length": 3595,
+    "has_oom": false,
+    "has_timeout": false
+   },
+   {
+    "blob_id": "blob_dae61879",
+    "source_tool": "fetch_service_logs",
+    "raw_tokens": 23445,
+    "compressed_tokens": 117,
+    "summary_text": "lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:09.249Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=249",
+    "raw_length": 32109,
+    "has_oom": true,
+    "has_timeout": true
+   }
+  ],
+  "new_memories": [],
+  "run_trace_counts": [
+   {
+    "node_name": "agent_planner",
+    "event_type": "node_completed",
+    "count": 6
+   },
+   {
+    "node_name": "agent_planner",
+    "event_type": "node_started",
+    "count": 6
+   },
+   {
+    "node_name": "context_loader",
+    "event_type": "node_completed",
+    "count": 1
+   },
+   {
+    "node_name": "context_loader",
+    "event_type": "node_started",
+    "count": 1
+   },
+   {
+    "node_name": "memory_writer",
+    "event_type": "node_completed",
+    "count": 1
+   },
+   {
+    "node_name": "memory_writer",
+    "event_type": "node_started",
+    "count": 1
+   },
+   {
+    "node_name": "memory_writer",
+    "event_type": "run_complete",
+    "count": 1
+   },
+   {
+    "node_name": "saga_rollback_node",
+    "event_type": "node_completed",
+    "count": 1
+   },
+   {
+    "node_name": "saga_rollback_node",
+    "event_type": "node_started",
+    "count": 1
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "context_compact",
+    "count": 2
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "node_completed",
+    "count": 5
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "node_started",
+    "count": 5
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "tool_call",
+    "count": 10
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "ui_block",
+    "count": 1
+   }
+  ],
+  "checkpoint_counts": {
+   "langgraph.checkpoints": 16,
+   "langgraph.checkpoint_blobs": 25,
+   "langgraph.checkpoint_writes": 53
+  }
+ },
+ "cleanup": {
+  "leftover_thread_rows": 0,
+  "protected_memories_not_deleted": [],
+  "stream_exists_after_cleanup": false
+ }
+}

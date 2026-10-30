@@ -36,6 +36,13 @@ READ_ARTIFACT_BLOB_TOOL: str = "read_artifact_blob"
 # 错误码统计口径：全大写 ERR_ 开头的错误码（如 ERR_OOM_HEAP_512MB）
 _ERROR_CODE_PATTERN = re.compile(r"\bERR_[A-Z0-9_]+\b")
 
+# 单次 read_artifact_blob 返回 content 的字节安全上限；超限时在 content 末尾追加说明（不新增字段）
+_MAX_READ_CONTENT_BYTES = 16 * 1024
+_TRUNCATED_SUFFIX = (
+    "\n[CONTENT_TRUNCATED: 超过 16384 字节上限，已截断；"
+    "请用 keyword 或 offset_lines/limit_lines 缩小范围]"
+)
+
 # 内置只读工具的 Schema（ToolSchema.from_mapping 与 OpenAI function-tool 两种形态都能消费）
 READ_ARTIFACT_BLOB_PARAMETERS: dict[str, Any] = {
     "type": "object",
@@ -123,6 +130,58 @@ def format_artifact_ref(
         f'hint="Call read_artifact_blob(blob_id, keyword, offset, limit) '
         f'if exact lines are needed."]'
     )
+
+
+def resolve_artifact_text(result: Mapping[str, Any] | None, observation: str) -> str:
+    """落盘/摘要用的可读原文投影。
+
+    1) ``result`` 中 ``raw_text`` 为非空 str → 规范化换行（``\\r\\n`` / ``\\r`` → ``\\n``）后返回；
+    2) 否则 ``lines`` 为非空且全为 str 的 list → ``"\\n".join(lines)``；
+    3) 否则原样返回 canonical observation（普通结构化结果、无行式内容的工具行为不变）。
+
+    投影为空字符串或空列表视为没有投影，不把空白落盘。
+    """
+    if isinstance(result, Mapping):
+        raw_text = result.get("raw_text")
+        if isinstance(raw_text, str) and raw_text.strip():
+            return raw_text.replace("\r\n", "\n").replace("\r", "\n")
+        lines = result.get("lines")
+        if (
+            isinstance(lines, list)
+            and len(lines) > 0
+            and all(isinstance(item, str) for item in lines)
+        ):
+            return "\n".join(lines)
+    return observation
+
+
+def _decode_blob_lines(raw_content: str) -> list[str]:
+    """把落盘原文还原为物理行（只读兼容，不重写历史数据）。
+
+    - 新格式（多行可读原文）：直接 ``splitlines()``；
+    - 旧格式（单行 canonical JSON 对象）：若含非空全字符串 ``lines`` 数组则展开为该数组；
+      否则若有非空字符串 ``raw_text`` 则按其物理行展开；其余单行内容保持单行；
+    - 任何解析失败/异常均不抛出，退回原有单行行为。
+    """
+    lines = raw_content.splitlines()
+    if len(lines) != 1:
+        return lines
+    stripped = lines[0].strip()
+    if not (stripped.startswith("{") and stripped.endswith("}")):
+        return lines
+    try:
+        parsed = json.loads(stripped)
+    except (json.JSONDecodeError, ValueError):
+        return lines
+    if not isinstance(parsed, dict):
+        return lines
+    nested = parsed.get("lines")
+    if isinstance(nested, list) and nested and all(isinstance(item, str) for item in nested):
+        return list(nested)
+    raw_text = parsed.get("raw_text")
+    if isinstance(raw_text, str) and raw_text.strip():
+        return raw_text.replace("\r\n", "\n").replace("\r", "\n").splitlines()
+    return lines
 
 
 class ContextCompactor:
@@ -231,8 +290,14 @@ class ContextCompactor:
         thread_id: str,
         tool_name: str,
         raw_content: str,
+        artifact_text: str | None = None,
     ) -> CompactResult:
-        """超过阈值时把原文落 ``artifact_blobs`` 并返回 ARTIFACT_REF；等于阈值不压缩。"""
+        """超过阈值时把原文落 ``artifact_blobs`` 并返回 ARTIFACT_REF；等于阈值不压缩。
+
+        ``raw_content`` 是模型实际观测文本，也是阈值与 ``raw_tokens`` 的口径；
+        ``artifact_text`` 是可选的可读投影（缺省/空白时回退 ``raw_content``），
+        用于落盘的 ``raw_content`` 与摘要 ``summary_text``。
+        """
         raw_tokens = self.count_tokens(raw_content)
         if raw_tokens <= self._threshold_tokens:
             return CompactResult(
@@ -245,7 +310,12 @@ class ContextCompactor:
             )
 
         blob_id = f"blob_{uuid.uuid4().hex[:8]}"
-        summary_text = self.build_summary(raw_content)
+        stored_text = (
+            artifact_text
+            if artifact_text is not None and artifact_text.strip() != ""
+            else raw_content
+        )
+        summary_text = self.build_summary(stored_text)
         compressed_tokens = self.count_tokens(summary_text)
         ref_text = format_artifact_ref(
             blob_id=blob_id,
@@ -264,7 +334,7 @@ class ContextCompactor:
                         "thread_id": thread_id,
                         "source_tool": tool_name,
                         "summary_text": summary_text,
-                        "raw_content": raw_content,
+                        "raw_content": stored_text,
                         "raw_tokens": raw_tokens,
                         "compressed_tokens": compressed_tokens,
                         "now": now,
@@ -306,7 +376,7 @@ class ContextCompactor:
         if row is None:
             raise ArtifactNotFound(f"blob not found: {blob_id}")
 
-        lines = str(row[0]).splitlines()
+        lines = _decode_blob_lines(str(row[0]))
         total_lines = len(lines)
         if keyword:
             folded = keyword.casefold()
@@ -324,6 +394,12 @@ class ContextCompactor:
         selected_indices = candidates[offset : offset + limit]
         line_numbers = [index + 1 for index in selected_indices]
         content = "\n".join(lines[index] for index in selected_indices)
+        encoded = content.encode("utf-8")
+        if len(encoded) > _MAX_READ_CONTENT_BYTES:
+            content = (
+                encoded[:_MAX_READ_CONTENT_BYTES].decode("utf-8", errors="ignore")
+                + _TRUNCATED_SUFFIX
+            )
         payload: Mapping[str, Any] = {
             "blob_id": blob_id,
             "total_lines": total_lines,

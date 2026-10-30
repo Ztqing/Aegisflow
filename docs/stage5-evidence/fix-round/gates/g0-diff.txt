@@ -1,0 +1,75 @@
+### G0 final diff audit 2026-12-17T10:32:28Z
+branch=feat/stage-4-frontend
+HEAD=bd944fb docs(stage-4): add frontend design and Stage 5 handoff
+tags_at_HEAD=v0.4-frontend
+=== diff name-only (tracked) ===
+.agents/MEMORY.md
+.agents/memory/2026-12-15.md
+apps/web/src/components/ChatWorkspace.tsx
+apps/web/src/components/KnowledgeUploadPanel.tsx
+apps/web/src/components/MarkdownMessage.tsx
+apps/web/src/components/TraceSagaPanel.tsx
+backend/app/core/context/compactor.py
+backend/app/core/graph/builder.py
+backend/app/core/saga/coordinator.py
+backend/app/seed/bootstrap.py
+backend/tests/test_context_compaction.py
+backend/tests/test_stage3_hitl_fork.py
+backend/tests/test_stage3_seed.py
+docs/STAGE2_INTERFACES.md
+packages/agent-sdk/src/store.ts
+packages/agent-sdk/src/types.ts
+=== untracked (exclude fix-round) ===
+.agents/memory/2026-12-16.md
+.agents/memory/2026-12-17.md
+apps/web/src/components/ForkComparePanel.tsx
+apps/web/src/lib/forkCompare.ts
+apps/web/src/lib/markdownBlocks.ts
+apps/web/tests/markdownBlocks.test.ts
+backend/tests/test_e2e_workflows.py
+backend/tests/test_stage5_fix_hitl.py
+docs/STAGE5_FIX_BRIEF.md
+docs/STAGE5_FIX_DESIGN.md
+docs/STAGE5_FIX_TEST_PLAN.md
+docs/STAGE5_REVIEW.md
+docs/stage5-evidence/01-saga-rollback-chat.png
+docs/stage5-evidence/02-saga-stack-lifo.png
+docs/stage5-evidence/03-saga-toolcard-expanded.png
+docs/stage5-evidence/04-context-compaction-kv.png
+docs/stage5-evidence/05-artifact-modal-eval.png
+docs/stage5-evidence/06-artifact-modal-pointer-badge.png
+docs/stage5-evidence/07-compaction-readback.png
+docs/stage5-evidence/08-fork-initial.png
+docs/stage5-evidence/09-fork-after-child-run.png
+docs/stage5-evidence/10-memory-timeline-badges-diff.png
+docs/stage5-evidence/12-bitemp-current-answer.png
+docs/stage5-evidence/13-bitemp-history-asof-answer.png
+docs/stage5-evidence/14-hitl-edit-card.png
+docs/stage5-evidence/15-hitl-edit-toolcard-approved.png
+docs/stage5-evidence/16-hitl-edit-approved-final.png
+docs/stage5-evidence/17-hitl-reject-card.png
+docs/stage5-evidence/18-hitl-reject-rollback-chat.png
+docs/stage5-evidence/19-hitl-reject-saga-stack.png
+docs/stage5-evidence/20-knowledge-upload-success.png
+docs/stage5-evidence/21-knowledge-upload-error.png
+docs/stage5-evidence/QA_REPORT.md
+docs/stage5-evidence/cleanup-manifest.json
+docs/stage5-evidence/report.json
+packages/agent-sdk/src/uploadLifecycle.ts
+packages/agent-sdk/tests/toolCallPairing.test.ts
+packages/agent-sdk/tests/uploadLifecycle.test.ts
+packages/agent-sdk/tests/uploadStore.test.ts
+=== forbidden diff checks ===
+mcp_servers: 0
+backend/app/core/context/manager.py: 0
+backend/app/api: 0
+evals: 0
+README.md: 0
+backend/app/db/init.sql: 0
+package.json: 0
+pnpm-lock.yaml: 0
+apps/web/package.json: 0
+packages/agent-sdk/package.json: 0
+backend/pyproject.toml: 0
+=== diff check ===
+diff_check_exit=0

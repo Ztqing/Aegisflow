@@ -1,0 +1,109 @@
+{
+  "round": "stage5-fix-round-20261217090703",
+  "startedAt": "2026-12-17T09:07:03.654Z",
+  "environment": {
+    "vite_url": "http://127.0.0.1:5173",
+    "backend_url": "http://127.0.0.1:8000",
+    "channel": "chrome-cdp",
+    "chrome_binary": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "eval_upload_files": {
+      "A": "/tmp/aegis-fix-round-upload-20261217090703/fix-round-A-20261217090703.md",
+      "B": "/tmp/aegis-fix-round-upload-20261217090703/fix-round-B-invalid-utf8-20261217090703.md",
+      "C": "/tmp/aegis-fix-round-upload-20261217090703/fix-round-C-20261217090703.md"
+    },
+    "real_backend_pg_redis_mcp_llm": true,
+    "network_interception": "transparent fetch tee clone only; no mock",
+    "chrome_debug_port": 50546
+  },
+  "baseline": {},
+  "phases": {
+    "F": {
+      "timeline_api": {
+        "versions": [
+          {
+            "id": "71ee041a-8543-43de-a1c4-8bee6058e6a1",
+            "superseded_by": "3684fddb-66d1-4580-94eb-c511aea80049",
+            "valid_to": "2026-12-15T12:42:05.730769Z",
+            "content": "3 号井口安全告警阈值为 10.0 MPa"
+          },
+          {
+            "id": "3684fddb-66d1-4580-94eb-c511aea80049",
+            "superseded_by": null,
+            "valid_to": null,
+            "content": "经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa"
+          }
+        ],
+        "old_superseded_by": "3684fddb-66d1-4580-94eb-c511aea80049",
+        "current_id": "3684fddb-66d1-4580-94eb-c511aea80049"
+      },
+      "ui_before": {
+        "threshold": [
+          {
+            "status": "superseded",
+            "volatility": "EVOLVING",
+            "text": "v1\nSuperseded\n71ee041a\n3 号井口安全告警阈值为 10.0 MPa\n2026/12/02 20:42:05\n→\n2026/12/15 20:42:05\n被版本 3684fddb 替代\n摄入时间",
+            "contentStyle": {
+              "textDecorationLine": "line-through",
+              "className": "mt-1.5 whitespace-pre-wrap break-words text-[13px] leading-relaxed text-slate-500 line-through"
+            }
+          },
+          {
+            "status": "active",
+            "volatility": "EVOLVING",
+            "text": "v2\nActive\n3684fddb\n经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa\n2026/12/15 20:42:05\n→\n至今\n摄入时间",
+            "contentStyle": {
+              "textDecorationLine": "none",
+              "className": "mt-1.5 whitespace-pre-wrap break-words text-[13px] leading-relaxed text-slate-100"
+            }
+          }
+        ],
+        "persistent": [
+          {
+            "status": "active",
+            "volatility": "PERSISTENT",
+            "text": "v1\nPersistent\nActive\n2b067515\n3 号井口硬件设计极限耐压为 15.0 MPa，超过 13.0 MPa 必须先查联锁再人工审批关阀\n2026/12/02 20:42:05\n→\n至今\n摄入时间"
+          }
+        ],
+        "pointInput": true,
+        "entities": [
+          "well_03_max_design_limit",
+          "well_03_pressure_threshold"
+        ]
+      },
+      "ui_after": {
+        "groupText": "well_03_pressure_threshold\n2 个版本\n权威版本链\n查看版本链\n当前版本摘要：经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa\nv1\nSuperseded\n71ee041a\n3 号井口安全告警阈值为 10.0 MPa\n2026/12/02 20:42:05\n→\n2026/12/15 20:42:05\n被版本 3684fddb 替代\n摄入时间\nv2\nActive\n3684fddb\n经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa\n2026/12/15 20:42:05\n→\n至今\n摄入时间\n版本链变更（1 处内容差异）\n旧版本 · 至 2026/12/15 20:42:05\n3 号井口安全告警阈值为 10.0 MPa\n新版本 · 自 2026/12/15 20:42:05\n经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa",
+        "diffRows": [
+          "旧版本 · 至 2026/12/15 20:42:05\n3 号井口安全告警阈值为 10.0 MPa\n新版本 · 自 2026/12/15 20:42:05\n经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa"
+        ],
+        "pointInput": true,
+        "asOfInput": true,
+        "forkButtons": 0
+      },
+      "as_of_input_present": true,
+      "fork_buttons_present": 0,
+      "ok": true
+    }
+  },
+  "threads": [],
+  "knowledgeDocs": [],
+  "screenshots": [
+    "fix-F-memory-timeline.png",
+    "fix-F-memory-timeline-diff.png"
+  ],
+  "consoleErrors": [],
+  "exceptions": [],
+  "verification_booleans": {
+    "table_rendered": false,
+    "readback_multiline": false,
+    "console_errors_empty": true,
+    "exceptions_empty": true
+  },
+  "notes": [
+    "ignored favicon 404: http://127.0.0.1:5173/favicon.ico"
+  ],
+  "ok": false,
+  "browser_request_count": 5,
+  "finishedAt": "2026-12-17T09:07:16.729Z",
+  "partial": true,
+  "status": "PARTIAL — F-only no-LLM precheck; full A–E browser run pending upstream recovery; not a final acceptance report"
+}

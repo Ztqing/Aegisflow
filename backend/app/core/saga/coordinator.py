@@ -163,6 +163,20 @@ class HitlDecision(BaseModel):
     edited_args: dict[str, Any] = Field(default_factory=dict)
     reason: str | None = None
 
+    def effective_args(self, original: Mapping[str, Any]) -> dict[str, Any]:
+        """唯一的生效参数解析：approve/reject 等于原参数；edit 在原参数上浅合并 edited_args。"""
+        merged = dict(original)
+        if self.decision == "edit":
+            merged.update(self.edited_args)
+        return merged
+
+
+class HitlResolution(BaseModel):
+    """人工审批决定在运行时生效的 provenance；仅 ``resume_hitl`` 的 approve/edit 路径写入。"""
+
+    decision: Literal["approve", "edit"]
+    edited_args: dict[str, Any] = Field(default_factory=dict)  # approve 时为空 dict
+
 
 class HitlRequest(BaseModel):
     """待人工审批的高危调用；``to_payload`` 与 SPEC 8.2 ``hitl_interrupt`` 的 data 逐字段一致。"""
@@ -243,6 +257,10 @@ class ToolOutcome(BaseModel):
     rollback_report: RollbackReport | None = None
     attempts: int = 0
     step_id: int | None = None
+    # 实际用于执行/报告的生效参数（所有已进入执行的结果）
+    effective_args: dict[str, Any] | None = None
+    # 仅 approve/edit 恢复路径非空；reject/普通调用为 None
+    hitl_resolution: HitlResolution | None = None
 
 
 class SagaCoordinator:
@@ -395,16 +413,18 @@ class SagaCoordinator:
                 domain_id, target_entity, ttl=settings.LOCK_TTL_SEC
             )
             if token is None:
-                return ToolOutcome(
+                outcome = ToolOutcome(
                     tx_id=tx_id,
                     tool_name=tool_name,
                     status=ToolStatus.LOCK_CONFLICT,
                     error_code=ErrorCode.LOCK_CONFLICT.value,
                     observation=f"LOCK_CONFLICT: lock held for {domain_id}:{target_entity}",
                     attempts=0,
+                    effective_args=dict(args),
                 )
+                return outcome
         try:
-            return await self._attempt_execution(
+            outcome = await self._attempt_execution(
                 tx_id=tx_id,
                 domain_id=domain_id,
                 policy=policy,
@@ -421,6 +441,8 @@ class SagaCoordinator:
                         domain_id,
                         target_entity,
                     )
+        outcome.effective_args = dict(args)
+        return outcome
 
     async def _attempt_execution(
         self,
@@ -625,11 +647,13 @@ class SagaCoordinator:
                 rollback_report=report,
             )
 
-        # approve / edit：恢复会话后以原参数（edit 时叠加 edited_args）执行
+        # approve / edit：恢复会话后以统一解析的生效参数执行（edit 浅合并 edited_args）
         await self._set_session_status(thread_id, "ACTIVE")
-        effective_args = dict(args_dict)
-        if parsed.decision == "edit":
-            effective_args.update(parsed.edited_args)
+        effective_args = parsed.effective_args(args_dict)
+        resolution = HitlResolution(
+            decision=parsed.decision,
+            edited_args=dict(parsed.edited_args) if parsed.decision == "edit" else {},
+        )
         try:
             validate_preconditions(policy, executed_tools)
         except PreconditionViolation as exc:
@@ -640,14 +664,18 @@ class SagaCoordinator:
                 error_code=ErrorCode.PRECONDITION_VIOLATION.value,
                 observation=str(exc),
                 attempts=0,
+                effective_args=dict(effective_args),
+                hitl_resolution=resolution,
             )
-        return await self._execute_with_guards(
+        outcome = await self._execute_with_guards(
             tx_id=tx_id,
             domain_id=domain_id,
             policy=policy,
             tool_name=tool_name,
             args=effective_args,
         )
+        outcome.hitl_resolution = resolution
+        return outcome
 
     async def _set_session_status(self, thread_id: str, status: str) -> None:
         now = self._now()
@@ -740,9 +768,7 @@ class SagaCoordinator:
                 ],
             },
         )
-        return RollbackReport(
-            tx_id=tx_id, status=final_status, reason=reason, steps=step_reports
-        )
+        return RollbackReport(tx_id=tx_id, status=final_status, reason=reason, steps=step_reports)
 
     async def _load_pending_steps(self, tx_id: str) -> list[dict[str, Any]]:
         async with self._session_factory() as session:
@@ -772,9 +798,7 @@ class SagaCoordinator:
                     compensate_tool=str(row["compensate_tool"] or ""),
                     compensate_args=_decode_json_object(row["compensate_args"]),
                     status=(
-                        "COMPENSATE_FAILED"
-                        if row_status == "COMPENSATE_FAILED"
-                        else "COMPENSATED"
+                        "COMPENSATE_FAILED" if row_status == "COMPENSATE_FAILED" else "COMPENSATED"
                     ),
                     error=error_text,
                 )

@@ -157,6 +157,7 @@ export function ChatWorkspace() {
   const isSubmittingHitl = useStore(agentStore, (s) => s.isSubmittingHitl);
   const activeDomain = useStore(agentStore, (s) => s.activeDomain);
   const threadId = useStore(agentStore, (s) => s.threadId);
+  const forkOrigin = useStore(agentStore, (s) => s.forkOrigin);
   const lastAsOf = useStore(agentStore, (s) => s.lastAsOf);
   const runStatus = useStore(agentStore, (s) => s.runStatus);
   const blobs = useStore(agentStore, (s) => s.blobs);
@@ -258,6 +259,15 @@ export function ChatWorkspace() {
         >
           {threadId !== null ? shortId(threadId, 12) : '未创建'}
         </code>
+        {forkOrigin !== null && (
+          <span
+            data-testid="fork-parent-indicator"
+            title={`父线程：${forkOrigin.parentThreadId}`}
+            className="shrink-0 rounded-full border border-violet-500/40 bg-violet-500/10 px-2 py-0.5 text-[11px] text-violet-200"
+          >
+            分叉自 {shortId(forkOrigin.parentThreadId, 12)}
+          </span>
+        )}
         {lastAsOf !== null && (
           <span
             className="ml-auto truncate rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-200"
@@ -465,4 +475,3 @@ export function ChatWorkspace() {
     </section>
   );
 }
-

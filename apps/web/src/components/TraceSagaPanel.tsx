@@ -3,6 +3,7 @@ import { Check, GitFork, Loader2, RefreshCw, RotateCcw, X } from 'lucide-react';
 import { useStore } from 'zustand';
 import type { TraceNode } from '@aegisflow/agent-sdk';
 import { agentStore } from '../agentStore';
+import { ForkComparePanel } from './ForkComparePanel';
 import { StatusBadge } from './StatusBadge';
 import { compactJson, formatMs, prettyJson, shortId } from '../lib/format';
 import {
@@ -83,6 +84,9 @@ export function TraceSagaPanel() {
 
   return (
     <div className="space-y-3">
+      {/* Fork 父子轨迹对比（方案 A：Fork 后保留父快照，与当前子线程并排对比） */}
+      <ForkComparePanel />
+
       {/* 头部 */}
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="text-base font-semibold text-slate-100">轨迹与回滚</h2>

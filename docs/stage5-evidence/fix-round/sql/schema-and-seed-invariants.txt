@@ -1,0 +1,20 @@
+### DB invariants 2026-12-17T09:06:54Z
+langgraph|4
+public|10
+artifact_blobs
+domains
+eval_runs
+knowledge_chunks
+knowledge_documents
+memories
+run_traces
+saga_steps
+saga_transactions
+sessions
+checkpoint_blobs
+checkpoint_migrations
+checkpoint_writes
+checkpoints
+2b067515-4a94-40d4-894d-6c8bb6f0245b|well_03_max_design_limit|PERSISTENT|2026-12-02 12:42:05.730769+00|||
+71ee041a-8543-43de-a1c4-8bee6058e6a1|well_03_pressure_threshold|EVOLVING|2026-12-02 12:42:05.730769+00|2026-12-15 12:42:05.730769+00|3684fddb-66d1-4580-94eb-c511aea80049|
+3684fddb-66d1-4580-94eb-c511aea80049|well_03_pressure_threshold|EVOLVING|2026-12-15 12:42:05.730769+00|||

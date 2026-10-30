@@ -1,0 +1,780 @@
+{
+ "thread_id": "e2e-saga-auto-rollback",
+ "baseline_metrics_replicas": 4,
+ "events": [
+  {
+   "id": "1797500571938-0",
+   "event": "session_init",
+   "data": {
+    "domain_id": "it_ops",
+    "thread_id": "e2e-saga-auto-rollback",
+    "tx_id": "38acb3dc-df7d-458a-9baa-dcf382d1f5db"
+   }
+  },
+  {
+   "id": "1797500571943-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe3-a3ee-63e3-8000-8819885074eb",
+    "latency_ms": 0,
+    "node": "context_loader",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500578506-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe3-a3ee-63e3-8000-8819885074eb",
+    "latency_ms": 6558,
+    "node": "context_loader",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500578514-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe3-e291-638f-8001-9291111ce872",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500598444-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "我会严格按照你列出的顺序，依次调用这些工具，每次调用都等待上一步返回后再继续下一步。"
+   }
+  },
+  {
+   "id": "1797500598457-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe3-e291-638f-8001-9291111ce872",
+    "latency_ms": 19936,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500598466-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe4-a0d6-6214-8002-24e0928a101e",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500598467-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "service": "payment-svc"
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "get_service_metrics"
+   }
+  },
+  {
+   "id": "1797500598484-0",
+   "event": "context_compact",
+   "data": {
+    "blob_id": "blob_30cc93dd",
+    "compressed_tokens": 77,
+    "raw_tokens": 1787,
+    "summary": "lines=1; first={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...; last={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...",
+    "tool": "get_service_metrics"
+   }
+  },
+  {
+   "id": "1797500598486-0",
+   "event": "ui_block",
+   "data": {
+    "block_type": "metric_chart",
+    "payload": {
+     "highlight": {
+      "error_rate_pct": 3.46,
+      "latency_p95_ms": 223.0
+     },
+     "series": [
+      {
+       "error_rate_pct": 1.8,
+       "latency_p95_ms": 197.0,
+       "qps": 378.0,
+       "ts": "2025-03-18T02:00:00+00:00"
+      },
+      {
+       "error_rate_pct": 2.55,
+       "latency_p95_ms": 211.5,
+       "qps": 375.0,
+       "ts": "2025-03-18T02:01:00+00:00"
+      },
+      {
+       "error_rate_pct": 3.14,
+       "latency_p95_ms": 220.4,
+       "qps": 366.3,
+       "ts": "2025-03-18T02:02:00+00:00"
+      },
+      {
+       "error_rate_pct": 3.46,
+       "latency_p95_ms": 223.0,
+       "qps": 352.9,
+       "ts": "2025-03-18T02:03:00+00:00"
+      },
+      {
+       "error_rate_pct": 3.45,
+       "latency_p95_ms": 220.2,
+       "qps": 336.1,
+       "ts": "2025-03-18T02:04:00+00:00"
+      },
+      {
+       "error_rate_pct": 3.1,
+       "latency_p95_ms": 213.4,
+       "qps": 317.6,
+       "ts": "2025-03-18T02:05:00+00:00"
+      },
+      {
+       "error_rate_pct": 2.48,
+       "latency_p95_ms": 204.2,
+       "qps": 299.3,
+       "ts": "2025-03-18T02:06:00+00:00"
+      },
+      {
+       "error_rate_pct": 1.73,
+       "latency_p95_ms": 193.9,
+       "qps": 283.2,
+       "ts": "2025-03-18T02:07:00+00:00"
+      },
+      {
+       "error_rate_pct": 0.99,
+       "latency_p95_ms": 183.5,
+       "qps": 270.9,
+       "ts": "2025-03-18T02:08:00+00:00"
+      },
+      {
+       "error_rate_pct": 0.42,
+       "latency_p95_ms": 173.5,
+       "qps": 263.6,
+       "ts": "2025-03-18T02:09:00+00:00"
+      },
+      {
+       "error_rate_pct": 0.12,
+       "latency_p95_ms": 164.3,
+       "qps": 262.2,
+       "ts": "2025-03-18T02:10:00+00:00"
+      },
+      {
+       "error_rate_pct": 0.17,
+       "latency_p95_ms": 156.8,
+       "qps": 266.7,
+       "ts": "2025-03-18T02:11:00+00:00"
+      },
+      {
+       "error_rate_pct": 0.55,
+       "latency_p95_ms": 152.0,
+       "qps": 276.8,
+       "ts": "2025-03-18T02:12:00+00:00"
+      },
+      {
+       "error_rate_pct": 1.18,
+       "latency_p95_ms": 151.2,
+       "qps": 291.2,
+       "ts": "2025-03-18T02:13:00+00:00"
+      },
+      {
+       "error_rate_pct": 1.94,
+       "latency_p95_ms": 155.4,
+       "qps": 308.7,
+       "ts": "2025-03-18T02:14:00+00:00"
+      }
+     ],
+     "units": {
+      "error_rate_pct": "%",
+      "latency_p95_ms": "ms",
+      "qps": "req/s"
+     },
+     "x_key": "ts",
+     "y_keys": [
+      "latency_p95_ms",
+      "qps",
+      "error_rate_pct"
+     ]
+    },
+    "title": "支付服务（payment-svc）延迟 / QPS / 错误率"
+   }
+  },
+  {
+   "id": "1797500598488-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "service": "payment-svc"
+    },
+    "result_preview": "[ARTIFACT_REF id=\"blob_30cc93dd\" tool=\"get_service_metrics\" raw_tokens=1787 compressed_tokens=77 summary=\"lines=1; first={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...; last={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...\" hint…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "get_service_metrics"
+   }
+  },
+  {
+   "id": "1797500598490-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe4-a0d6-6214-8002-24e0928a101e",
+    "latency_ms": 22,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500598494-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe4-a123-64c7-8003-32f000ba7380",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500603170-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 1 步已完成，指标序列已取回，并压缩为指针 `blob_30cc93dd`。现在执行第 2 步。"
+   }
+  },
+  {
+   "id": "1797500603174-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe4-a123-64c7-8003-32f000ba7380",
+    "latency_ms": 4677,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500603178-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe4-cdcf-6bb7-8004-ca5535279083",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500603179-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "limit": 250,
+     "service": "payment-svc"
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "fetch_service_logs"
+   }
+  },
+  {
+   "id": "1797500603194-0",
+   "event": "context_compact",
+   "data": {
+    "blob_id": "blob_ba6c9ca2",
+    "compressed_tokens": 117,
+    "raw_tokens": 23445,
+    "summary": "lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:09.249Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=249",
+    "tool": "fetch_service_logs"
+   }
+  },
+  {
+   "id": "1797500603195-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "limit": 250,
+     "service": "payment-svc"
+    },
+    "result_preview": "[ARTIFACT_REF id=\"blob_ba6c9ca2\" tool=\"fetch_service_logs\" raw_tokens=23445 compressed_tokens=117 summary=\"lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pa…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "fetch_service_logs"
+   }
+  },
+  {
+   "id": "1797500603196-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe4-cdcf-6bb7-8004-ca5535279083",
+    "latency_ms": 17,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500603199-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe4-ce05-635f-8005-3240d1ac8a08",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500618691-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 2 步已完成，日志已取回，共 274 行，包含 `ERR_OOM_HEAP_512MB=2`、`ERR_TIMEOUT_UPSTREAM_504=2`，压缩为指针 `blob_ba6c9ca2`。现在执行第 3 步。"
+   }
+  },
+  {
+   "id": "1797500618705-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe4-ce05-635f-8005-3240d1ac8a08",
+    "latency_ms": 15501,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500618714-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe5-61f0-6849-8006-4c73f1699321",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500618716-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "service": "payment-svc",
+     "severity": "P2",
+     "title": "支付服务延迟劣化应急演练"
+    },
+    "result_preview": "",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "started",
+    "tool": "create_incident_ticket"
+   }
+  },
+  {
+   "id": "1797500618735-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "service": "payment-svc",
+     "severity": "P2",
+     "title": "支付服务延迟劣化应急演练"
+    },
+    "result_preview": "{\"compensate_args\": {\"ticket_id\": \"INC-20261217-0002\"}, \"compensate_tool\": \"cancel_incident_ticket\", \"created_at\": \"2026-12-17T09:43:38.730224+00:00\", \"service\": \"payment-svc\", \"severity\": \"P2\", \"status\": \"OPEN\", \"summary\": \"\", \"ticket_id\": \"INC-20261217-0002\", \"title\": \"支付服务延迟劣化应急演练\"}",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "succeeded",
+    "tool": "create_incident_ticket"
+   }
+  },
+  {
+   "id": "1797500618738-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe5-61f0-6849-8006-4c73f1699321",
+    "latency_ms": 21,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500618742-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe5-623c-6989-8007-423982c9e1f1",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500624517-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 3 步已完成，工单 `INC-20261217-0002` 已创建，状态为 OPEN。现在执行第 4 步。"
+   }
+  },
+  {
+   "id": "1797500624532-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe5-623c-6989-8007-423982c9e1f1",
+    "latency_ms": 5783,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500624541-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe5-9981-6998-8008-48d64c143579",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500624542-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "replicas": 6,
+     "service": "payment-svc"
+    },
+    "result_preview": "",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "started",
+    "tool": "scale_deployment"
+   }
+  },
+  {
+   "id": "1797500624561-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "replicas": 6,
+     "service": "payment-svc"
+    },
+    "result_preview": "{\"compensate_args\": {\"replicas\": 4, \"service\": \"payment-svc\"}, \"compensate_tool\": \"scale_deployment\", \"current_replicas\": 6, \"delta\": 2, \"previous_replicas\": 4, \"service\": \"payment-svc\", \"status\": \"SCALED\"}",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "succeeded",
+    "tool": "scale_deployment"
+   }
+  },
+  {
+   "id": "1797500624564-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe5-9981-6998-8008-48d64c143579",
+    "latency_ms": 20,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500624570-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe5-99cf-65aa-8009-b65544455a40",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500649434-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 4 步已完成，服务从 4 个副本扩到 6 个副本，`previous_replicas=4`。服务当前有 6 个副本，其中 4 个是原有副本。现在执行第 5 步：故意下发非法配置，并注入故障。"
+   }
+  },
+  {
+   "id": "1797500649832-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe5-99cf-65aa-8009-b65544455a40",
+    "latency_ms": 25258,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500649838-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe6-8ac8-646d-800a-3e3376dd6129",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500649838-1",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "patch": {
+      "bad_timeout": 50,
+      "timeout_ms": 1200
+     },
+     "service": "payment-svc",
+     "simulate_failure": true
+    },
+    "result_preview": "",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "started",
+    "tool": "apply_config_patch"
+   }
+  },
+  {
+   "id": "1797500651902-0",
+   "event": "saga_rollback",
+   "data": {
+    "reason": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚",
+    "steps": [
+     {
+      "compensate_tool": "scale_deployment",
+      "status": "COMPENSATED",
+      "tool": "scale_deployment"
+     },
+     {
+      "compensate_tool": "cancel_incident_ticket",
+      "status": "COMPENSATED",
+      "tool": "create_incident_ticket"
+     }
+    ],
+    "tx_id": "38acb3dc-df7d-458a-9baa-dcf382d1f5db"
+   }
+  },
+  {
+   "id": "1797500651903-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "patch": {
+      "bad_timeout": 50,
+      "timeout_ms": 1200
+     },
+     "service": "payment-svc",
+     "simulate_failure": true
+    },
+    "result_preview": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚",
+    "risk_level": "WRITE_REVERSIBLE",
+    "status": "failed",
+    "tool": "apply_config_patch"
+   }
+  },
+  {
+   "id": "1797500651906-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe6-8ac8-646d-800a-3e3376dd6129",
+    "latency_ms": 2066,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500651910-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe6-9e8d-6acf-800b-cf31a7cba255",
+    "latency_ms": 0,
+    "node": "saga_rollback_node",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797500651913-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe6-9e8d-6acf-800b-cf31a7cba255",
+    "latency_ms": 1,
+    "node": "saga_rollback_node",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797500651916-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1f9fe6-9e9d-69bb-800c-97d911a013b0",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  }
+ ],
+ "final_text": "我会严格按照你列出的顺序，依次调用这些工具，每次调用都等待上一步返回后再继续下一步。第 1 步已完成，指标序列已取回，并压缩为指针 `blob_30cc93dd`。现在执行第 2 步。第 2 步已完成，日志已取回，共 274 行，包含 `ERR_OOM_HEAP_512MB=2`、`ERR_TIMEOUT_UPSTREAM_504=2`，压缩为指针 `blob_ba6c9ca2`。现在执行第 3 步。第 3 步已完成，工单 `INC-20261217-0002` 已创建，状态为 OPEN。现在执行第 4 步。第 4 步已完成，服务从 4 个副本扩到 6 个副本，`previous_replicas=4`。服务当前有 6 个副本，其中 4 个是原有副本。现在执行第 5 步：故意下发非法配置，并注入故障。",
+ "thread_state_before_cleanup": {
+  "session": {
+   "thread_id": "e2e-saga-auto-rollback",
+   "domain_id": "it_ops",
+   "status": "FAILED",
+   "title": "这是一次故障注入演练。请严格按以下顺序依次调用工具（每次都等上一步返回后再调用下一步，不要跳过、不要合并、不要增加清单之外的写操作，也不要用其他参数重试失败的补"
+  },
+  "saga_transactions": [
+   {
+    "tx_id": "38acb3dc-df7d-458a-9baa-dcf382d1f5db",
+    "domain_id": "it_ops",
+    "status": "ROLLED_BACK",
+    "error_message": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚",
+    "created_at": "2026-12-17 09:42:51.936708+00:00",
+    "updated_at": "2026-12-17 09:44:11.901358+00:00"
+   }
+  ],
+  "saga_steps": [
+   {
+    "step_id": 533,
+    "step_order": 1,
+    "tool_name": "create_incident_ticket",
+    "args_json": {
+     "title": "支付服务延迟劣化应急演练",
+     "service": "payment-svc",
+     "severity": "P2"
+    },
+    "result_json": {
+     "title": "支付服务延迟劣化应急演练",
+     "status": "OPEN",
+     "service": "payment-svc",
+     "summary": "",
+     "severity": "P2",
+     "ticket_id": "INC-20261217-0002",
+     "created_at": "2026-12-17T09:43:38.730224+00:00",
+     "compensate_args": {
+      "ticket_id": "INC-20261217-0002"
+     },
+     "compensate_tool": "cancel_incident_ticket"
+    },
+    "compensate_tool": "cancel_incident_ticket",
+    "compensate_args": {
+     "ticket_id": "INC-20261217-0002"
+    },
+    "status": "COMPENSATED",
+    "tx_id": "38acb3dc-df7d-458a-9baa-dcf382d1f5db"
+   },
+   {
+    "step_id": 534,
+    "step_order": 2,
+    "tool_name": "scale_deployment",
+    "args_json": {
+     "service": "payment-svc",
+     "replicas": 6
+    },
+    "result_json": {
+     "delta": 2,
+     "status": "SCALED",
+     "service": "payment-svc",
+     "compensate_args": {
+      "service": "payment-svc",
+      "replicas": 4
+     },
+     "compensate_tool": "scale_deployment",
+     "current_replicas": 6,
+     "previous_replicas": 4
+    },
+    "compensate_tool": "scale_deployment",
+    "compensate_args": {
+     "service": "payment-svc",
+     "replicas": 4
+    },
+    "status": "COMPENSATED",
+    "tx_id": "38acb3dc-df7d-458a-9baa-dcf382d1f5db"
+   }
+  ],
+  "artifact_blobs": [
+   {
+    "blob_id": "blob_30cc93dd",
+    "source_tool": "get_service_metrics",
+    "raw_tokens": 1787,
+    "compressed_tokens": 77,
+    "summary_text": "lines=1; first={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...; last={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...",
+    "raw_length": 3595,
+    "has_oom": false,
+    "has_timeout": false
+   },
+   {
+    "blob_id": "blob_ba6c9ca2",
+    "source_tool": "fetch_service_logs",
+    "raw_tokens": 23445,
+    "compressed_tokens": 117,
+    "summary_text": "lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:09.249Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=249",
+    "raw_length": 32109,
+    "has_oom": true,
+    "has_timeout": true
+   }
+  ],
+  "new_memories": [],
+  "run_trace_counts": [
+   {
+    "node_name": "agent_planner",
+    "event_type": "node_completed",
+    "count": 5
+   },
+   {
+    "node_name": "agent_planner",
+    "event_type": "node_started",
+    "count": 6
+   },
+   {
+    "node_name": "context_loader",
+    "event_type": "node_completed",
+    "count": 1
+   },
+   {
+    "node_name": "context_loader",
+    "event_type": "node_started",
+    "count": 1
+   },
+   {
+    "node_name": "runtime",
+    "event_type": "run_failed",
+    "count": 1
+   },
+   {
+    "node_name": "saga_rollback_node",
+    "event_type": "node_completed",
+    "count": 1
+   },
+   {
+    "node_name": "saga_rollback_node",
+    "event_type": "node_started",
+    "count": 1
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "context_compact",
+    "count": 2
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "node_completed",
+    "count": 5
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "node_started",
+    "count": 5
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "tool_call",
+    "count": 10
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "ui_block",
+    "count": 1
+   }
+  ],
+  "checkpoint_counts": {
+   "langgraph.checkpoints": 14,
+   "langgraph.checkpoint_blobs": 24,
+   "langgraph.checkpoint_writes": 49
+  }
+ },
+ "cleanup": {
+  "leftover_thread_rows": 0,
+  "protected_memories_not_deleted": [],
+  "stream_exists_after_cleanup": false
+ }
+}

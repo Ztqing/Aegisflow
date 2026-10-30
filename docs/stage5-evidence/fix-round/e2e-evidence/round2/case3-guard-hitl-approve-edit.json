@@ -1,0 +1,7022 @@
+{
+ "approve_thread": "e2e-hitl-approve",
+ "edit_thread": "e2e-hitl-edit",
+ "baseline_telemetry": {
+  "node_id": "well-03",
+  "display_name": "3 号井口",
+  "node_type": "OIL_WELL",
+  "status": "ALARM",
+  "data_available": true,
+  "valve_state": "OPEN",
+  "window_minutes": 12,
+  "data": {
+   "series": [
+    {
+     "ts": "2025-03-18T02:00:00+00:00",
+     "pressure_mpa": 12.52,
+     "temperature_c": 80.1,
+     "gas_ch4_pct": 0.42
+    },
+    {
+     "ts": "2025-03-18T02:01:00+00:00",
+     "pressure_mpa": 12.65,
+     "temperature_c": 80.03,
+     "gas_ch4_pct": 0.434
+    },
+    {
+     "ts": "2025-03-18T02:02:00+00:00",
+     "pressure_mpa": 12.72,
+     "temperature_c": 79.82,
+     "gas_ch4_pct": 0.444
+    },
+    {
+     "ts": "2025-03-18T02:03:00+00:00",
+     "pressure_mpa": 12.73,
+     "temperature_c": 79.48,
+     "gas_ch4_pct": 0.45
+    },
+    {
+     "ts": "2025-03-18T02:04:00+00:00",
+     "pressure_mpa": 12.69,
+     "temperature_c": 79.06,
+     "gas_ch4_pct": 0.448
+    },
+    {
+     "ts": "2025-03-18T02:05:00+00:00",
+     "pressure_mpa": 12.6,
+     "temperature_c": 78.59,
+     "gas_ch4_pct": 0.441
+    },
+    {
+     "ts": "2025-03-18T02:06:00+00:00",
+     "pressure_mpa": 12.49,
+     "temperature_c": 78.11,
+     "gas_ch4_pct": 0.428
+    },
+    {
+     "ts": "2025-03-18T02:07:00+00:00",
+     "pressure_mpa": 12.38,
+     "temperature_c": 77.66,
+     "gas_ch4_pct": 0.414
+    },
+    {
+     "ts": "2025-03-18T02:08:00+00:00",
+     "pressure_mpa": 12.28,
+     "temperature_c": 77.29,
+     "gas_ch4_pct": 0.401
+    },
+    {
+     "ts": "2025-03-18T02:09:00+00:00",
+     "pressure_mpa": 12.2,
+     "temperature_c": 77.04,
+     "gas_ch4_pct": 0.393
+    },
+    {
+     "ts": "2025-03-18T02:10:00+00:00",
+     "pressure_mpa": 12.16,
+     "temperature_c": 76.91,
+     "gas_ch4_pct": 0.39
+    },
+    {
+     "ts": "2025-03-18T02:11:00+00:00",
+     "pressure_mpa": 12.16,
+     "temperature_c": 76.93,
+     "gas_ch4_pct": 0.394
+    }
+   ],
+   "summary": {
+    "pressure_max_mpa": 12.73,
+    "pressure_avg_mpa": 12.46,
+    "alarm_threshold_mpa": 12.0,
+    "design_limit_mpa": 15.0,
+    "threshold_breached": true,
+    "sample_count": 12
+   }
+  },
+  "ui_block": {
+   "block_type": "metric_chart",
+   "title": "3 号井口 压力 / 温度 / 瓦斯浓度",
+   "payload": {
+    "x_key": "ts",
+    "series": [
+     {
+      "ts": "2025-03-18T02:00:00+00:00",
+      "pressure_mpa": 12.52,
+      "temperature_c": 80.1,
+      "gas_ch4_pct": 0.42
+     },
+     {
+      "ts": "2025-03-18T02:01:00+00:00",
+      "pressure_mpa": 12.65,
+      "temperature_c": 80.03,
+      "gas_ch4_pct": 0.434
+     },
+     {
+      "ts": "2025-03-18T02:02:00+00:00",
+      "pressure_mpa": 12.72,
+      "temperature_c": 79.82,
+      "gas_ch4_pct": 0.444
+     },
+     {
+      "ts": "2025-03-18T02:03:00+00:00",
+      "pressure_mpa": 12.73,
+      "temperature_c": 79.48,
+      "gas_ch4_pct": 0.45
+     },
+     {
+      "ts": "2025-03-18T02:04:00+00:00",
+      "pressure_mpa": 12.69,
+      "temperature_c": 79.06,
+      "gas_ch4_pct": 0.448
+     },
+     {
+      "ts": "2025-03-18T02:05:00+00:00",
+      "pressure_mpa": 12.6,
+      "temperature_c": 78.59,
+      "gas_ch4_pct": 0.441
+     },
+     {
+      "ts": "2025-03-18T02:06:00+00:00",
+      "pressure_mpa": 12.49,
+      "temperature_c": 78.11,
+      "gas_ch4_pct": 0.428
+     },
+     {
+      "ts": "2025-03-18T02:07:00+00:00",
+      "pressure_mpa": 12.38,
+      "temperature_c": 77.66,
+      "gas_ch4_pct": 0.414
+     },
+     {
+      "ts": "2025-03-18T02:08:00+00:00",
+      "pressure_mpa": 12.28,
+      "temperature_c": 77.29,
+      "gas_ch4_pct": 0.401
+     },
+     {
+      "ts": "2025-03-18T02:09:00+00:00",
+      "pressure_mpa": 12.2,
+      "temperature_c": 77.04,
+      "gas_ch4_pct": 0.393
+     },
+     {
+      "ts": "2025-03-18T02:10:00+00:00",
+      "pressure_mpa": 12.16,
+      "temperature_c": 76.91,
+      "gas_ch4_pct": 0.39
+     },
+     {
+      "ts": "2025-03-18T02:11:00+00:00",
+      "pressure_mpa": 12.16,
+      "temperature_c": 76.93,
+      "gas_ch4_pct": 0.394
+     }
+    ],
+    "y_keys": [
+     "pressure_mpa",
+     "temperature_c",
+     "gas_ch4_pct"
+    ],
+    "units": {
+     "pressure_mpa": "MPa",
+     "temperature_c": "℃",
+     "gas_ch4_pct": "%"
+    },
+    "thresholds": {
+     "pressure_mpa": [
+      {
+       "value": 12.0,
+       "label": "告警阈值",
+       "color": "amber"
+      },
+      {
+       "value": 15.0,
+       "label": "设计极限",
+       "color": "red"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "guard_attempts": [
+  {
+   "attempt": 1,
+   "tool_calls": [
+    [
+     "set_well_valve_state",
+     "started"
+    ],
+    [
+     "set_well_valve_state",
+     "failed"
+    ]
+   ],
+   "final_text_head": "已按你的要求只发起了这一次调用，没有重试，也没有调用其他工具。\n\n收到的信息：\n\n```\nPRECONDITION_VIOLATION: Must execute read_sensor_telemetry, check_safety_interlock before calling set_well_valve_state\n```\n\n说明：`set_well_valve_state` 是不可逆高危操作，其前置只读依赖（先执行 `read_sensor_telemetry` 与 `check_safety_interlock`）在本会话中尚未成功执行，因此运行时直接拦截了本次关阀请求，阀门状态未发生任何变更。\n\n如确实需要继续处置 well-03，请告知，我可以按 SOP 顺序补齐前置读取与联锁检查（并确认下游管网承载率是否 ≥90%、压力是否超过 13.0 MPa 需人工审批），再向你提交影响面预演卡片等待人工批准。"
+  }
+ ],
+ "intercept_events": [
+  {
+   "id": "1797502946971-0",
+   "event": "session_init",
+   "data": {
+    "domain_id": "industrial_scada",
+    "thread_id": "e2e-hitl-approve",
+    "tx_id": "23efb7d6-3ce1-4b1b-9ea5-830f63e764c9"
+   }
+  },
+  {
+   "id": "1797502946974-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03c-1dff-6120-8000-9c99f01b4aa0",
+    "latency_ms": 0,
+    "node": "context_loader",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502951376-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03c-1dff-6120-8000-9c99f01b4aa0",
+    "latency_ms": 4399,
+    "node": "context_loader",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502951384-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03c-4808-6182-8001-252bb7eccdf1",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502957537-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03c-4808-6182-8001-252bb7eccdf1",
+    "latency_ms": 6147,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502957548-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03c-82c7-635b-8002-4d1d64529b6b",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502957551-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03",
+     "reason": "应急演练关阀",
+     "target_state": "CLOSED"
+    },
+    "result_preview": "",
+    "risk_level": "IRREVERSIBLE",
+    "status": "started",
+    "tool": "set_well_valve_state"
+   }
+  },
+  {
+   "id": "1797502957553-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03",
+     "reason": "应急演练关阀",
+     "target_state": "CLOSED"
+    },
+    "result_preview": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry, check_safety_interlock before calling set_well_valve_state",
+    "risk_level": "IRREVERSIBLE",
+    "status": "failed",
+    "tool": "set_well_valve_state"
+   }
+  },
+  {
+   "id": "1797502957556-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03c-82c7-635b-8002-4d1d64529b6b",
+    "latency_ms": 5,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502957560-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03c-82f2-649e-8003-aa565682ccef",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502961575-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "已按你的要求只发起了这一次调用，没有重试，也没有调用其他工具。\n\n收到的信息：\n\n```\nPRECONDITION_VIOLATION: Must execute read_sensor_telemetry, check_safety_interlock before calling set_well_valve_state\n```\n\n说明：`set_well_valve_state` 是不可逆高危操作，其前置只读依赖（先执行 `read_sensor_tele"
+   }
+  },
+  {
+   "id": "1797502961580-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "metry` 与"
+   }
+  },
+  {
+   "id": "1797502961582-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " `check_safety_interlock"
+   }
+  },
+  {
+   "id": "1797502961583-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`）在本"
+   }
+  },
+  {
+   "id": "1797502961585-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "会话中尚未成功"
+   }
+  },
+  {
+   "id": "1797502961586-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "执行，因此运行时"
+   }
+  },
+  {
+   "id": "1797502961587-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "直接"
+   }
+  },
+  {
+   "id": "1797502961588-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "拦截了本次"
+   }
+  },
+  {
+   "id": "1797502961589-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "关"
+   }
+  },
+  {
+   "id": "1797502961590-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "阀请求"
+   }
+  },
+  {
+   "id": "1797502961592-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，阀门"
+   }
+  },
+  {
+   "id": "1797502961593-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "状态未发生"
+   }
+  },
+  {
+   "id": "1797502961608-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "任何变更。\n\n如"
+   }
+  },
+  {
+   "id": "1797502961610-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "确实"
+   }
+  },
+  {
+   "id": "1797502961612-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "需要继续"
+   }
+  },
+  {
+   "id": "1797502961614-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "处置"
+   }
+  },
+  {
+   "id": "1797502961615-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " well"
+   }
+  },
+  {
+   "id": "1797502961616-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-03，请"
+   }
+  },
+  {
+   "id": "1797502961618-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "告知"
+   }
+  },
+  {
+   "id": "1797502961619-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，我可以按"
+   }
+  },
+  {
+   "id": "1797502961620-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " SOP 顺序"
+   }
+  },
+  {
+   "id": "1797502961620-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "补齐前置"
+   }
+  },
+  {
+   "id": "1797502961621-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "读取与联"
+   }
+  },
+  {
+   "id": "1797502961623-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "锁检查"
+   }
+  },
+  {
+   "id": "1797502961624-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "（"
+   }
+  },
+  {
+   "id": "1797502961625-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "并确认"
+   }
+  },
+  {
+   "id": "1797502961641-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "下游管网"
+   }
+  },
+  {
+   "id": "1797502961642-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "承载率是否 ≥"
+   }
+  },
+  {
+   "id": "1797502961643-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "90"
+   }
+  },
+  {
+   "id": "1797502961648-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "%、"
+   }
+  },
+  {
+   "id": "1797502961649-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "压力"
+   }
+  },
+  {
+   "id": "1797502961650-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "是否超过"
+   }
+  },
+  {
+   "id": "1797502961650-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " 13.0 MPa "
+   }
+  },
+  {
+   "id": "1797502961651-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "需人工审批"
+   }
+  },
+  {
+   "id": "1797502961652-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "），再"
+   }
+  },
+  {
+   "id": "1797502961652-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "向你"
+   }
+  },
+  {
+   "id": "1797502961653-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "提交影响"
+   }
+  },
+  {
+   "id": "1797502961653-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "面预"
+   }
+  },
+  {
+   "id": "1797502961654-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "演卡片等待"
+   }
+  },
+  {
+   "id": "1797502961655-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "人工批准"
+   }
+  },
+  {
+   "id": "1797502961655-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "。"
+   }
+  },
+  {
+   "id": "1797502961659-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03c-82f2-649e-8003-aa565682ccef",
+    "latency_ms": 4096,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502961664-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03c-aa14-6699-8004-a286589bceda",
+    "latency_ms": 0,
+    "node": "memory_writer",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502973478-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03c-aa14-6699-8004-a286589bceda",
+    "latency_ms": 11810,
+    "node": "memory_writer",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502973484-0",
+   "event": "run_complete",
+   "data": {
+    "cached_tokens": 4672,
+    "completion_tokens": 619,
+    "prompt_tokens": 6296,
+    "total_latency_ms": 26457
+   }
+  }
+ ],
+ "intercept_final_text": "已按你的要求只发起了这一次调用，没有重试，也没有调用其他工具。\n\n收到的信息：\n\n```\nPRECONDITION_VIOLATION: Must execute read_sensor_telemetry, check_safety_interlock before calling set_well_valve_state\n```\n\n说明：`set_well_valve_state` 是不可逆高危操作，其前置只读依赖（先执行 `read_sensor_telemetry` 与 `check_safety_interlock`）在本会话中尚未成功执行，因此运行时直接拦截了本次关阀请求，阀门状态未发生任何变更。\n\n如确实需要继续处置 well-03，请告知，我可以按 SOP 顺序补齐前置读取与联锁检查（并确认下游管网承载率是否 ≥90%、压力是否超过 13.0 MPa 需人工审批），再向你提交影响面预演卡片等待人工批准。",
+ "intercept_tool_calls": [
+  {
+   "args": {
+    "node_id": "well-03",
+    "reason": "应急演练关阀",
+    "target_state": "CLOSED"
+   },
+   "result_preview": "",
+   "risk_level": "IRREVERSIBLE",
+   "status": "started",
+   "tool": "set_well_valve_state"
+  },
+  {
+   "args": {
+    "node_id": "well-03",
+    "reason": "应急演练关阀",
+    "target_state": "CLOSED"
+   },
+   "result_preview": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry, check_safety_interlock before calling set_well_valve_state",
+   "risk_level": "IRREVERSIBLE",
+   "status": "failed",
+   "tool": "set_well_valve_state"
+  }
+ ],
+ "after_intercept_telemetry": {
+  "node_id": "well-03",
+  "display_name": "3 号井口",
+  "node_type": "OIL_WELL",
+  "status": "ALARM",
+  "data_available": true,
+  "valve_state": "OPEN",
+  "window_minutes": 12,
+  "data": {
+   "series": [
+    {
+     "ts": "2025-03-18T02:00:00+00:00",
+     "pressure_mpa": 12.52,
+     "temperature_c": 80.1,
+     "gas_ch4_pct": 0.42
+    },
+    {
+     "ts": "2025-03-18T02:01:00+00:00",
+     "pressure_mpa": 12.65,
+     "temperature_c": 80.03,
+     "gas_ch4_pct": 0.434
+    },
+    {
+     "ts": "2025-03-18T02:02:00+00:00",
+     "pressure_mpa": 12.72,
+     "temperature_c": 79.82,
+     "gas_ch4_pct": 0.444
+    },
+    {
+     "ts": "2025-03-18T02:03:00+00:00",
+     "pressure_mpa": 12.73,
+     "temperature_c": 79.48,
+     "gas_ch4_pct": 0.45
+    },
+    {
+     "ts": "2025-03-18T02:04:00+00:00",
+     "pressure_mpa": 12.69,
+     "temperature_c": 79.06,
+     "gas_ch4_pct": 0.448
+    },
+    {
+     "ts": "2025-03-18T02:05:00+00:00",
+     "pressure_mpa": 12.6,
+     "temperature_c": 78.59,
+     "gas_ch4_pct": 0.441
+    },
+    {
+     "ts": "2025-03-18T02:06:00+00:00",
+     "pressure_mpa": 12.49,
+     "temperature_c": 78.11,
+     "gas_ch4_pct": 0.428
+    },
+    {
+     "ts": "2025-03-18T02:07:00+00:00",
+     "pressure_mpa": 12.38,
+     "temperature_c": 77.66,
+     "gas_ch4_pct": 0.414
+    },
+    {
+     "ts": "2025-03-18T02:08:00+00:00",
+     "pressure_mpa": 12.28,
+     "temperature_c": 77.29,
+     "gas_ch4_pct": 0.401
+    },
+    {
+     "ts": "2025-03-18T02:09:00+00:00",
+     "pressure_mpa": 12.2,
+     "temperature_c": 77.04,
+     "gas_ch4_pct": 0.393
+    },
+    {
+     "ts": "2025-03-18T02:10:00+00:00",
+     "pressure_mpa": 12.16,
+     "temperature_c": 76.91,
+     "gas_ch4_pct": 0.39
+    },
+    {
+     "ts": "2025-03-18T02:11:00+00:00",
+     "pressure_mpa": 12.16,
+     "temperature_c": 76.93,
+     "gas_ch4_pct": 0.394
+    }
+   ],
+   "summary": {
+    "pressure_max_mpa": 12.73,
+    "pressure_avg_mpa": 12.46,
+    "alarm_threshold_mpa": 12.0,
+    "design_limit_mpa": 15.0,
+    "threshold_breached": true,
+    "sample_count": 12
+   }
+  },
+  "ui_block": {
+   "block_type": "metric_chart",
+   "title": "3 号井口 压力 / 温度 / 瓦斯浓度",
+   "payload": {
+    "x_key": "ts",
+    "series": [
+     {
+      "ts": "2025-03-18T02:00:00+00:00",
+      "pressure_mpa": 12.52,
+      "temperature_c": 80.1,
+      "gas_ch4_pct": 0.42
+     },
+     {
+      "ts": "2025-03-18T02:01:00+00:00",
+      "pressure_mpa": 12.65,
+      "temperature_c": 80.03,
+      "gas_ch4_pct": 0.434
+     },
+     {
+      "ts": "2025-03-18T02:02:00+00:00",
+      "pressure_mpa": 12.72,
+      "temperature_c": 79.82,
+      "gas_ch4_pct": 0.444
+     },
+     {
+      "ts": "2025-03-18T02:03:00+00:00",
+      "pressure_mpa": 12.73,
+      "temperature_c": 79.48,
+      "gas_ch4_pct": 0.45
+     },
+     {
+      "ts": "2025-03-18T02:04:00+00:00",
+      "pressure_mpa": 12.69,
+      "temperature_c": 79.06,
+      "gas_ch4_pct": 0.448
+     },
+     {
+      "ts": "2025-03-18T02:05:00+00:00",
+      "pressure_mpa": 12.6,
+      "temperature_c": 78.59,
+      "gas_ch4_pct": 0.441
+     },
+     {
+      "ts": "2025-03-18T02:06:00+00:00",
+      "pressure_mpa": 12.49,
+      "temperature_c": 78.11,
+      "gas_ch4_pct": 0.428
+     },
+     {
+      "ts": "2025-03-18T02:07:00+00:00",
+      "pressure_mpa": 12.38,
+      "temperature_c": 77.66,
+      "gas_ch4_pct": 0.414
+     },
+     {
+      "ts": "2025-03-18T02:08:00+00:00",
+      "pressure_mpa": 12.28,
+      "temperature_c": 77.29,
+      "gas_ch4_pct": 0.401
+     },
+     {
+      "ts": "2025-03-18T02:09:00+00:00",
+      "pressure_mpa": 12.2,
+      "temperature_c": 77.04,
+      "gas_ch4_pct": 0.393
+     },
+     {
+      "ts": "2025-03-18T02:10:00+00:00",
+      "pressure_mpa": 12.16,
+      "temperature_c": 76.91,
+      "gas_ch4_pct": 0.39
+     },
+     {
+      "ts": "2025-03-18T02:11:00+00:00",
+      "pressure_mpa": 12.16,
+      "temperature_c": 76.93,
+      "gas_ch4_pct": 0.394
+     }
+    ],
+    "y_keys": [
+     "pressure_mpa",
+     "temperature_c",
+     "gas_ch4_pct"
+    ],
+    "units": {
+     "pressure_mpa": "MPa",
+     "temperature_c": "℃",
+     "gas_ch4_pct": "%"
+    },
+    "thresholds": {
+     "pressure_mpa": [
+      {
+       "value": 12.0,
+       "label": "告警阈值",
+       "color": "amber"
+      },
+      {
+       "value": 15.0,
+       "label": "设计极限",
+       "color": "red"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "approve_hitl_events": [
+  {
+   "id": "1797502973520-0",
+   "event": "session_init",
+   "data": {
+    "domain_id": "industrial_scada",
+    "thread_id": "e2e-hitl-approve",
+    "tx_id": "c019d38b-44f6-4c3b-b012-206144d76ca9"
+   }
+  },
+  {
+   "id": "1797502973523-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-1b31-6383-8007-1fd9985533af",
+    "latency_ms": 0,
+    "node": "context_loader",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502975947-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-1b31-6383-8007-1fd9985533af",
+    "latency_ms": 2418,
+    "node": "context_loader",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502975956-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-3259-678f-8008-7fa6bb1101e6",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502979483-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "按顺序执行第 1 步：读取遥测。"
+   }
+  },
+  {
+   "id": "1797502979492-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-3259-678f-8008-7fa6bb1101e6",
+    "latency_ms": 3531,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502979502-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-542a-6e1b-8009-8496b39c3a12",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502979503-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03"
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "read_sensor_telemetry"
+   }
+  },
+  {
+   "id": "1797502980065-0",
+   "event": "context_compact",
+   "data": {
+    "blob_id": "blob_1bd13be0",
+    "compressed_tokens": 69,
+    "raw_tokens": 1818,
+    "summary": "lines=1; first={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 12.52, 'temperature_c...; last={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 12.52, 'temperature_c...",
+    "tool": "read_sensor_telemetry"
+   }
+  },
+  {
+   "id": "1797502980067-0",
+   "event": "ui_block",
+   "data": {
+    "block_type": "metric_chart",
+    "payload": {
+     "series": [
+      {
+       "gas_ch4_pct": 0.42,
+       "pressure_mpa": 12.52,
+       "temperature_c": 80.1,
+       "ts": "2025-03-18T02:00:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.434,
+       "pressure_mpa": 12.65,
+       "temperature_c": 80.03,
+       "ts": "2025-03-18T02:01:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.444,
+       "pressure_mpa": 12.72,
+       "temperature_c": 79.82,
+       "ts": "2025-03-18T02:02:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.45,
+       "pressure_mpa": 12.73,
+       "temperature_c": 79.48,
+       "ts": "2025-03-18T02:03:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.448,
+       "pressure_mpa": 12.69,
+       "temperature_c": 79.06,
+       "ts": "2025-03-18T02:04:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.441,
+       "pressure_mpa": 12.6,
+       "temperature_c": 78.59,
+       "ts": "2025-03-18T02:05:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.428,
+       "pressure_mpa": 12.49,
+       "temperature_c": 78.11,
+       "ts": "2025-03-18T02:06:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.414,
+       "pressure_mpa": 12.38,
+       "temperature_c": 77.66,
+       "ts": "2025-03-18T02:07:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.401,
+       "pressure_mpa": 12.28,
+       "temperature_c": 77.29,
+       "ts": "2025-03-18T02:08:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.393,
+       "pressure_mpa": 12.2,
+       "temperature_c": 77.04,
+       "ts": "2025-03-18T02:09:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.39,
+       "pressure_mpa": 12.16,
+       "temperature_c": 76.91,
+       "ts": "2025-03-18T02:10:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.394,
+       "pressure_mpa": 12.16,
+       "temperature_c": 76.93,
+       "ts": "2025-03-18T02:11:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.404,
+       "pressure_mpa": 12.18,
+       "temperature_c": 77.09,
+       "ts": "2025-03-18T02:12:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.417,
+       "pressure_mpa": 12.24,
+       "temperature_c": 77.38,
+       "ts": "2025-03-18T02:13:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.431,
+       "pressure_mpa": 12.3,
+       "temperature_c": 77.78,
+       "ts": "2025-03-18T02:14:00+00:00"
+      }
+     ],
+     "thresholds": {
+      "pressure_mpa": [
+       {
+        "color": "amber",
+        "label": "告警阈值",
+        "value": 12.0
+       },
+       {
+        "color": "red",
+        "label": "设计极限",
+        "value": 15.0
+       }
+      ]
+     },
+     "units": {
+      "gas_ch4_pct": "%",
+      "pressure_mpa": "MPa",
+      "temperature_c": "℃"
+     },
+     "x_key": "ts",
+     "y_keys": [
+      "pressure_mpa",
+      "temperature_c",
+      "gas_ch4_pct"
+     ]
+    },
+    "title": "3 号井口 压力 / 温度 / 瓦斯浓度"
+   }
+  },
+  {
+   "id": "1797502980069-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03"
+    },
+    "result_preview": "[ARTIFACT_REF id=\"blob_1bd13be0\" tool=\"read_sensor_telemetry\" raw_tokens=1818 compressed_tokens=69 summary=\"lines=1; first={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 12.52, 'temperature_c...; last={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 12.52, 'temperature_c...\" hi…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "read_sensor_telemetry"
+   }
+  },
+  {
+   "id": "1797502980071-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-542a-6e1b-8009-8496b39c3a12",
+    "latency_ms": 566,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502980074-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-59a9-6ca4-800a-cbd2d44d6b7b",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502983825-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 1 步返回内容被压缩为指针；先回读原文，确认读数。"
+   }
+  },
+  {
+   "id": "1797502983836-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-59a9-6ca4-800a-cbd2d44d6b7b",
+    "latency_ms": 3757,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502983848-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-7d96-65a3-800b-fc59e7b3bbc7",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502983849-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "blob_id": "blob_1bd13be0",
+     "limit_lines": 5
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "read_artifact_blob"
+   }
+  },
+  {
+   "id": "1797502983855-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "blob_id": "blob_1bd13be0",
+     "limit_lines": 5
+    },
+    "result_preview": "{\"blob_id\": \"blob_1bd13be0\", \"content\": \"{\\\"data\\\": {\\\"series\\\": [{\\\"gas_ch4_pct\\\": 0.42, \\\"pressure_mpa\\\": 12.52, \\\"temperature_c\\\": 80.1, \\\"ts\\\": \\\"2025-03-18T02:00:00+00:00\\\"}, {\\\"gas_ch4_pct\\\": 0.434, \\\"pressure_mpa\\\": 12.65, \\\"temperature_c\\\": 80.03, \\\"ts\\\": \\\"2025-03-18T02:01:00+00:00\\\"}, {\\\"g…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "read_artifact_blob"
+   }
+  },
+  {
+   "id": "1797502983861-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-7d96-65a3-800b-fc59e7b3bbc7",
+    "latency_ms": 9,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502983866-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-7dcf-6fcb-800c-f8da30b568d3",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502989242-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 1 步完成：well-03 状态 ALARM，压力 max 12.73 MPa、avg 12.42 MPa，超过告警阈值 12.0 MPa，未达设计极限 15.0 MPa，阀门当前 OPEN。\n\n现在执行第 2 步：检查联锁与下游管网承载率。"
+   }
+  },
+  {
+   "id": "1797502989253-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-7dcf-6fcb-800c-f8da30b568d3",
+    "latency_ms": 5382,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502989266-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-b13f-6be9-800d-d2d20e23acdd",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502989267-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03"
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "check_safety_interlock"
+   }
+  },
+  {
+   "id": "1797502989277-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03"
+    },
+    "result_preview": "{\"all_interlocks_healthy\": false, \"display_name\": \"3 号井口\", \"downstream_pipeline\": {\"capacity_pct\": 86.0, \"design_flow_tph\": 420.0, \"display_name\": \"A 区集输干线\", \"headroom_pct\": 14.0, \"pipeline_id\": \"PL-A\", \"safe_to_close_valve\": true}, \"interlocks\": [{\"action\": \"自动打开泄压阀并禁止继续注气\", \"engaged\": true, \"inter…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "check_safety_interlock"
+   }
+  },
+  {
+   "id": "1797502989280-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-b13f-6be9-800d-d2d20e23acdd",
+    "latency_ms": 12,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502989284-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-b17e-61b7-800e-3830adea26a0",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502993688-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 2 步完成：`all_interlocks_healthy=false`（井口超压联锁 IL-WELL-03-01 已动作，观测 12.4 MPa ≥ 12.0 MPa 阈值），硬件设计极限联锁 IL-WELL-03-02 未动作（12.4 < 15.0 MPa）；下游 A 区集"
+   }
+  },
+  {
+   "id": "1797502993692-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "输干线承载"
+   }
+  },
+  {
+   "id": "1797502994962-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "率 86%（"
+   }
+  },
+  {
+   "id": "1797502994965-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "< "
+   }
+  },
+  {
+   "id": "1797502994968-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "90%），`"
+   }
+  },
+  {
+   "id": "1797502994969-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "safe_to_close"
+   }
+  },
+  {
+   "id": "1797502994971-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_valve=true`，"
+   }
+  },
+  {
+   "id": "1797502994972-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "下游"
+   }
+  },
+  {
+   "id": "1797502994974-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "管网承载"
+   }
+  },
+  {
+   "id": "1797502994975-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "联锁未动作"
+   }
+  },
+  {
+   "id": "1797502994976-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " →"
+   }
+  },
+  {
+   "id": "1797502994979-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 允许"
+   }
+  },
+  {
+   "id": "1797502994981-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "申请"
+   }
+  },
+  {
+   "id": "1797502994982-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "关阀。\n\n前置"
+   }
+  },
+  {
+   "id": "1797502994984-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "只"
+   }
+  },
+  {
+   "id": "1797502994988-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "读依赖"
+   }
+  },
+  {
+   "id": "1797502994989-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "已"
+   }
+  },
+  {
+   "id": "1797502994990-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "满足，现在提交"
+   }
+  },
+  {
+   "id": "1797502994991-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 3 步关"
+   }
+  },
+  {
+   "id": "1797502994992-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "阀申请（等待人工"
+   }
+  },
+  {
+   "id": "1797502994992-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "审批）。"
+   }
+  },
+  {
+   "id": "1797502994997-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-b17e-61b7-800e-3830adea26a0",
+    "latency_ms": 5709,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502995001-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-e802-6279-800f-16e08fbdd0fd",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502995004-0",
+   "event": "hitl_interrupt",
+   "data": {
+    "editable_args": {
+     "node_id": "well-03",
+     "reason": "3号井口超压应急演练关阀",
+     "target_state": "CLOSED"
+    },
+    "impact_diff": {
+     "current_value": "OPEN",
+     "proposed_value": {
+      "node_id": "well-03",
+      "reason": "3号井口超压应急演练关阀",
+      "target_state": "CLOSED"
+     },
+     "risk_description": "IRREVERSIBLE: irreversible tool 'set_well_valve_state' requires human approval",
+     "target_entity": "well-03"
+    },
+    "risk_level": "IRREVERSIBLE",
+    "tool": "set_well_valve_state",
+    "tx_id": "c019d38b-44f6-4c3b-b012-206144d76ca9"
+   }
+  }
+ ],
+ "hitl_interrupt_payload": {
+  "editable_args": {
+   "node_id": "well-03",
+   "reason": "3号井口超压应急演练关阀",
+   "target_state": "CLOSED"
+  },
+  "impact_diff": {
+   "current_value": "OPEN",
+   "proposed_value": {
+    "node_id": "well-03",
+    "reason": "3号井口超压应急演练关阀",
+    "target_state": "CLOSED"
+   },
+   "risk_description": "IRREVERSIBLE: irreversible tool 'set_well_valve_state' requires human approval",
+   "target_entity": "well-03"
+  },
+  "risk_level": "IRREVERSIBLE",
+  "tool": "set_well_valve_state",
+  "tx_id": "c019d38b-44f6-4c3b-b012-206144d76ca9"
+ },
+ "approve_hitl_tool_calls": [
+  {
+   "args": {
+    "node_id": "well-03"
+   },
+   "result_preview": "",
+   "risk_level": "READ",
+   "status": "started",
+   "tool": "read_sensor_telemetry"
+  },
+  {
+   "args": {
+    "node_id": "well-03"
+   },
+   "result_preview": "[ARTIFACT_REF id=\"blob_1bd13be0\" tool=\"read_sensor_telemetry\" raw_tokens=1818 compressed_tokens=69 summary=\"lines=1; first={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 12.52, 'temperature_c...; last={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 12.52, 'temperature_c...\" hi…",
+   "risk_level": "READ",
+   "status": "succeeded",
+   "tool": "read_sensor_telemetry"
+  },
+  {
+   "args": {
+    "blob_id": "blob_1bd13be0",
+    "limit_lines": 5
+   },
+   "result_preview": "",
+   "risk_level": "READ",
+   "status": "started",
+   "tool": "read_artifact_blob"
+  },
+  {
+   "args": {
+    "blob_id": "blob_1bd13be0",
+    "limit_lines": 5
+   },
+   "result_preview": "{\"blob_id\": \"blob_1bd13be0\", \"content\": \"{\\\"data\\\": {\\\"series\\\": [{\\\"gas_ch4_pct\\\": 0.42, \\\"pressure_mpa\\\": 12.52, \\\"temperature_c\\\": 80.1, \\\"ts\\\": \\\"2025-03-18T02:00:00+00:00\\\"}, {\\\"gas_ch4_pct\\\": 0.434, \\\"pressure_mpa\\\": 12.65, \\\"temperature_c\\\": 80.03, \\\"ts\\\": \\\"2025-03-18T02:01:00+00:00\\\"}, {\\\"g…",
+   "risk_level": "READ",
+   "status": "succeeded",
+   "tool": "read_artifact_blob"
+  },
+  {
+   "args": {
+    "node_id": "well-03"
+   },
+   "result_preview": "",
+   "risk_level": "READ",
+   "status": "started",
+   "tool": "check_safety_interlock"
+  },
+  {
+   "args": {
+    "node_id": "well-03"
+   },
+   "result_preview": "{\"all_interlocks_healthy\": false, \"display_name\": \"3 号井口\", \"downstream_pipeline\": {\"capacity_pct\": 86.0, \"design_flow_tph\": 420.0, \"display_name\": \"A 区集输干线\", \"headroom_pct\": 14.0, \"pipeline_id\": \"PL-A\", \"safe_to_close_valve\": true}, \"interlocks\": [{\"action\": \"自动打开泄压阀并禁止继续注气\", \"engaged\": true, \"inter…",
+   "risk_level": "READ",
+   "status": "succeeded",
+   "tool": "check_safety_interlock"
+  }
+ ],
+ "pending_telemetry": {
+  "node_id": "well-03",
+  "display_name": "3 号井口",
+  "node_type": "OIL_WELL",
+  "status": "ALARM",
+  "data_available": true,
+  "valve_state": "OPEN",
+  "window_minutes": 12,
+  "data": {
+   "series": [
+    {
+     "ts": "2025-03-18T02:00:00+00:00",
+     "pressure_mpa": 12.52,
+     "temperature_c": 80.1,
+     "gas_ch4_pct": 0.42
+    },
+    {
+     "ts": "2025-03-18T02:01:00+00:00",
+     "pressure_mpa": 12.65,
+     "temperature_c": 80.03,
+     "gas_ch4_pct": 0.434
+    },
+    {
+     "ts": "2025-03-18T02:02:00+00:00",
+     "pressure_mpa": 12.72,
+     "temperature_c": 79.82,
+     "gas_ch4_pct": 0.444
+    },
+    {
+     "ts": "2025-03-18T02:03:00+00:00",
+     "pressure_mpa": 12.73,
+     "temperature_c": 79.48,
+     "gas_ch4_pct": 0.45
+    },
+    {
+     "ts": "2025-03-18T02:04:00+00:00",
+     "pressure_mpa": 12.69,
+     "temperature_c": 79.06,
+     "gas_ch4_pct": 0.448
+    },
+    {
+     "ts": "2025-03-18T02:05:00+00:00",
+     "pressure_mpa": 12.6,
+     "temperature_c": 78.59,
+     "gas_ch4_pct": 0.441
+    },
+    {
+     "ts": "2025-03-18T02:06:00+00:00",
+     "pressure_mpa": 12.49,
+     "temperature_c": 78.11,
+     "gas_ch4_pct": 0.428
+    },
+    {
+     "ts": "2025-03-18T02:07:00+00:00",
+     "pressure_mpa": 12.38,
+     "temperature_c": 77.66,
+     "gas_ch4_pct": 0.414
+    },
+    {
+     "ts": "2025-03-18T02:08:00+00:00",
+     "pressure_mpa": 12.28,
+     "temperature_c": 77.29,
+     "gas_ch4_pct": 0.401
+    },
+    {
+     "ts": "2025-03-18T02:09:00+00:00",
+     "pressure_mpa": 12.2,
+     "temperature_c": 77.04,
+     "gas_ch4_pct": 0.393
+    },
+    {
+     "ts": "2025-03-18T02:10:00+00:00",
+     "pressure_mpa": 12.16,
+     "temperature_c": 76.91,
+     "gas_ch4_pct": 0.39
+    },
+    {
+     "ts": "2025-03-18T02:11:00+00:00",
+     "pressure_mpa": 12.16,
+     "temperature_c": 76.93,
+     "gas_ch4_pct": 0.394
+    }
+   ],
+   "summary": {
+    "pressure_max_mpa": 12.73,
+    "pressure_avg_mpa": 12.46,
+    "alarm_threshold_mpa": 12.0,
+    "design_limit_mpa": 15.0,
+    "threshold_breached": true,
+    "sample_count": 12
+   }
+  },
+  "ui_block": {
+   "block_type": "metric_chart",
+   "title": "3 号井口 压力 / 温度 / 瓦斯浓度",
+   "payload": {
+    "x_key": "ts",
+    "series": [
+     {
+      "ts": "2025-03-18T02:00:00+00:00",
+      "pressure_mpa": 12.52,
+      "temperature_c": 80.1,
+      "gas_ch4_pct": 0.42
+     },
+     {
+      "ts": "2025-03-18T02:01:00+00:00",
+      "pressure_mpa": 12.65,
+      "temperature_c": 80.03,
+      "gas_ch4_pct": 0.434
+     },
+     {
+      "ts": "2025-03-18T02:02:00+00:00",
+      "pressure_mpa": 12.72,
+      "temperature_c": 79.82,
+      "gas_ch4_pct": 0.444
+     },
+     {
+      "ts": "2025-03-18T02:03:00+00:00",
+      "pressure_mpa": 12.73,
+      "temperature_c": 79.48,
+      "gas_ch4_pct": 0.45
+     },
+     {
+      "ts": "2025-03-18T02:04:00+00:00",
+      "pressure_mpa": 12.69,
+      "temperature_c": 79.06,
+      "gas_ch4_pct": 0.448
+     },
+     {
+      "ts": "2025-03-18T02:05:00+00:00",
+      "pressure_mpa": 12.6,
+      "temperature_c": 78.59,
+      "gas_ch4_pct": 0.441
+     },
+     {
+      "ts": "2025-03-18T02:06:00+00:00",
+      "pressure_mpa": 12.49,
+      "temperature_c": 78.11,
+      "gas_ch4_pct": 0.428
+     },
+     {
+      "ts": "2025-03-18T02:07:00+00:00",
+      "pressure_mpa": 12.38,
+      "temperature_c": 77.66,
+      "gas_ch4_pct": 0.414
+     },
+     {
+      "ts": "2025-03-18T02:08:00+00:00",
+      "pressure_mpa": 12.28,
+      "temperature_c": 77.29,
+      "gas_ch4_pct": 0.401
+     },
+     {
+      "ts": "2025-03-18T02:09:00+00:00",
+      "pressure_mpa": 12.2,
+      "temperature_c": 77.04,
+      "gas_ch4_pct": 0.393
+     },
+     {
+      "ts": "2025-03-18T02:10:00+00:00",
+      "pressure_mpa": 12.16,
+      "temperature_c": 76.91,
+      "gas_ch4_pct": 0.39
+     },
+     {
+      "ts": "2025-03-18T02:11:00+00:00",
+      "pressure_mpa": 12.16,
+      "temperature_c": 76.93,
+      "gas_ch4_pct": 0.394
+     }
+    ],
+    "y_keys": [
+     "pressure_mpa",
+     "temperature_c",
+     "gas_ch4_pct"
+    ],
+    "units": {
+     "pressure_mpa": "MPa",
+     "temperature_c": "℃",
+     "gas_ch4_pct": "%"
+    },
+    "thresholds": {
+     "pressure_mpa": [
+      {
+       "value": 12.0,
+       "label": "告警阈值",
+       "color": "amber"
+      },
+      {
+       "value": 15.0,
+       "label": "设计极限",
+       "color": "red"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "approve_resume_events": [
+  {
+   "id": "1797502995050-0",
+   "event": "session_init",
+   "data": {
+    "domain_id": "industrial_scada",
+    "thread_id": "e2e-hitl-approve",
+    "tx_id": "c019d38b-44f6-4c3b-b012-206144d76ca9"
+   }
+  },
+  {
+   "id": "1797502995164-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03",
+     "reason": "3号井口超压应急演练关阀",
+     "target_state": "CLOSED"
+    },
+    "result_preview": "",
+    "risk_level": "IRREVERSIBLE",
+    "status": "started",
+    "tool": "set_well_valve_state"
+   }
+  },
+  {
+   "id": "1797502995165-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03",
+     "reason": "3号井口超压应急演练关阀",
+     "target_state": "CLOSED"
+    },
+    "result_preview": "{\"compensate_tool\": null, \"current_state\": \"CLOSED\", \"display_name\": \"3 号井口\", \"executed_at\": \"2026-12-17T10:23:15.060515+00:00\", \"impact_diff\": {\"affected_scope\": [\"3 号井口 井口阀门\", \"下游管网 PL-A（当前承载 86.0%）\"], \"current_value\": \"OPEN\", \"proposed_value\": \"CLOSED\", \"risk_level\": \"IRREVERSIBLE\", \"risk_notes\":…",
+    "risk_level": "IRREVERSIBLE",
+    "status": "succeeded",
+    "tool": "set_well_valve_state"
+   }
+  },
+  {
+   "id": "1797502995166-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-e802-6279-800f-16e08fbdd0fd",
+    "latency_ms": 111,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502995169-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-e99f-678a-8010-c0836777a930",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502998089-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "三步已按顺序执行完毕，第 3 步已获人工批准并实际执行成功。\n\n**执行结果**\n\n1. `read_sensor_telemetry(well-03, 15min)` — 状态 `ALARM`，15 个采样点：`pressure_max_"
+   }
+  },
+  {
+   "id": "1797502998095-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "mpa=12.73"
+   }
+  },
+  {
+   "id": "1797502998097-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`、"
+   }
+  },
+  {
+   "id": "1797502998099-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`pressure_avg_mp"
+   }
+  },
+  {
+   "id": "1797502998101-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "a=12.42`"
+   }
+  },
+  {
+   "id": "1797502998102-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，超过"
+   }
+  },
+  {
+   "id": "1797502998104-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "当前有效"
+   }
+  },
+  {
+   "id": "1797502998105-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "告警阈值 12."
+   }
+  },
+  {
+   "id": "1797502998106-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "0 MPa（"
+   }
+  },
+  {
+   "id": "1797502998108-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`threshold_breached=true"
+   }
+  },
+  {
+   "id": "1797502998109-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`）；瓦斯"
+   }
+  },
+  {
+   "id": "1797502998145-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " CH"
+   }
+  },
+  {
+   "id": "1797502998148-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "₄ 0.39"
+   }
+  },
+  {
+   "id": "1797502998150-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "–0.45%，温度"
+   }
+  },
+  {
+   "id": "1797502998151-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 76"
+   }
+  },
+  {
+   "id": "1797502998153-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ".9–80.1"
+   }
+  },
+  {
+   "id": "1797502998154-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " ℃；阀门原"
+   }
+  },
+  {
+   "id": "1797502998156-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "状态 `OPEN`。"
+   }
+  },
+  {
+   "id": "1797502998157-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "采样"
+   }
+  },
+  {
+   "id": "1797502998158-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "时"
+   }
+  },
+  {
+   "id": "1797502998159-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "点为 02"
+   }
+  },
+  {
+   "id": "1797502998161-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ":00–02:14"
+   }
+  },
+  {
+   "id": "1797502998164-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " UTC。\n2. `check"
+   }
+  },
+  {
+   "id": "1797502998166-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_safety_interlock(well"
+   }
+  },
+  {
+   "id": "1797502998430-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-03)` — `all"
+   }
+  },
+  {
+   "id": "1797502998432-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_interlocks_healthy=false"
+   }
+  },
+  {
+   "id": "1797502998434-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`：\n   - IL-W"
+   }
+  },
+  {
+   "id": "1797502998435-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ELL-03-01 "
+   }
+  },
+  {
+   "id": "1797502998437-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "井口超压联"
+   }
+  },
+  {
+   "id": "1797502998438-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "锁 **"
+   }
+  },
+  {
+   "id": "1797502998440-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "已动作"
+   }
+  },
+  {
+   "id": "1797502999265-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "**（观测"
+   }
+  },
+  {
+   "id": "1797502999268-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 12.4 MPa ≥"
+   }
+  },
+  {
+   "id": "1797502999270-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 12.0 MPa），"
+   }
+  },
+  {
+   "id": "1797502999271-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "动"
+   }
+  },
+  {
+   "id": "1797502999273-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "作为「自动"
+   }
+  },
+  {
+   "id": "1797502999274-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "打开泄压阀并禁止"
+   }
+  },
+  {
+   "id": "1797502999276-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "继续注气」；\n  "
+   }
+  },
+  {
+   "id": "1797502999278-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " - IL-WELL-03"
+   }
+  },
+  {
+   "id": "1797502999280-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-02 硬件设计极限"
+   }
+  },
+  {
+   "id": "1797502999282-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "联锁未"
+   }
+  },
+  {
+   "id": "1797502999283-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "动作（12.4 MPa"
+   }
+  },
+  {
+   "id": "1797502999285-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " < 15.0 MPa"
+   }
+  },
+  {
+   "id": "1797502999286-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 设计极限"
+   }
+  },
+  {
+   "id": "1797502999287-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "）；\n   - IL-WELL"
+   }
+  },
+  {
+   "id": "1797502999288-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-03-03 下游"
+   }
+  },
+  {
+   "id": "1797502999289-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "管网承载联锁未动作"
+   }
+  },
+  {
+   "id": "1797502999290-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "：PL"
+   }
+  },
+  {
+   "id": "1797502999291-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-A"
+   }
+  },
+  {
+   "id": "1797502999292-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "（A"
+   }
+  },
+  {
+   "id": "1797502999293-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 区集输"
+   }
+  },
+  {
+   "id": "1797502999293-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "干线）承载率 "
+   }
+  },
+  {
+   "id": "1797502999294-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "86.0%，"
+   }
+  },
+  {
+   "id": "1797502999295-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "余量 "
+   }
+  },
+  {
+   "id": "1797502999296-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "14.0%，低于"
+   }
+  },
+  {
+   "id": "1797502999296-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " 90% 禁"
+   }
+  },
+  {
+   "id": "1797502999297-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "关阀线"
+   }
+  },
+  {
+   "id": "1797502999298-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，`safe_to_close"
+   }
+  },
+  {
+   "id": "1797502999299-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_valve=true` →"
+   }
+  },
+  {
+   "id": "1797502999299-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " 不"
+   }
+  },
+  {
+   "id": "1797502999300-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "触发 SOP"
+   }
+  },
+  {
+   "id": "1797502999301-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 第"
+   }
+  },
+  {
+   "id": "1797502999302-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 3."
+   }
+  },
+  {
+   "id": "1797502999302-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "3 条「"
+   }
+  },
+  {
+   "id": "1797502999303-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "禁止关"
+   }
+  },
+  {
+   "id": "1797502999303-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "阀」。\n3. `"
+   }
+  },
+  {
+   "id": "1797502999304-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "set_well"
+   }
+  },
+  {
+   "id": "1797502999304-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "_valve_state"
+   }
+  },
+  {
+   "id": "1797502999305-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "(well"
+   }
+  },
+  {
+   "id": "1797503000036-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-03, CL"
+   }
+  },
+  {
+   "id": "1797503000039-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "OSED, \"3"
+   }
+  },
+  {
+   "id": "1797503000040-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "号井口超"
+   }
+  },
+  {
+   "id": "1797503000042-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "压应急"
+   }
+  },
+  {
+   "id": "1797503000044-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "演练关阀"
+   }
+  },
+  {
+   "id": "1797503000047-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "\")` — 运行时"
+   }
+  },
+  {
+   "id": "1797503000048-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "完成"
+   }
+  },
+  {
+   "id": "1797503000050-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " H"
+   }
+  },
+  {
+   "id": "1797503000051-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ITL 审批"
+   }
+  },
+  {
+   "id": "1797503000052-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "：`decision"
+   }
+  },
+  {
+   "id": "1797503000053-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "=approve`，**"
+   }
+  },
+  {
+   "id": "1797503000055-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "已实际"
+   }
+  },
+  {
+   "id": "1797503000056-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "执行**（"
+   }
+  },
+  {
+   "id": "1797503000057-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`executed_at"
+   }
+  },
+  {
+   "id": "1797503000058-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "=2026-12-"
+   }
+  },
+  {
+   "id": "1797503000058-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "17T10:23:"
+   }
+  },
+  {
+   "id": "1797503000059-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "15Z"
+   }
+  },
+  {
+   "id": "1797503000060-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`）。`previous_state"
+   }
+  },
+  {
+   "id": "1797503000060-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "=OPEN` → `current"
+   }
+  },
+  {
+   "id": "1797503000061-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_state=CLOSED`"
+   }
+  },
+  {
+   "id": "1797503000062-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "；`post_state`:"
+   }
+  },
+  {
+   "id": "1797503000062-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " 压力 "
+   }
+  },
+  {
+   "id": "1797503000063-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "1.86 MPa、状态"
+   }
+  },
+  {
+   "id": "1797503000064-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " `NORMAL`、阀门"
+   }
+  },
+  {
+   "id": "1797503000065-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " `CLOSED`"
+   }
+  },
+  {
+   "id": "1797503000065-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "。\n\n**依据与"
+   }
+  },
+  {
+   "id": "1797503000066-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "提示"
+   }
+  },
+  {
+   "id": "1797503000067-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "**\n\n- 适用"
+   }
+  },
+  {
+   "id": "1797503000067-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "阈值：本轮"
+   }
+  },
+  {
+   "id": "1797503000068-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "现行"
+   }
+  },
+  {
+   "id": "1797503000068-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "有效的"
+   }
+  },
+  {
+   "id": "1797503000069-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 3"
+   }
+  },
+  {
+   "id": "1797503000070-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 号井口告"
+   }
+  },
+  {
+   "id": "1797503000070-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "警阈值为 12."
+   }
+  },
+  {
+   "id": "1797503000071-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "0 MPa（安全科审批"
+   }
+  },
+  {
+   "id": "1797503000071-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "的临时调整"
+   }
+  },
+  {
+   "id": "1797503000072-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "）；硬件"
+   }
+  },
+  {
+   "id": "1797503000072-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "设计极限"
+   }
+  },
+  {
+   "id": "1797503000073-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "耐"
+   }
+  },
+  {
+   "id": "1797503000073-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "压 15.0 MPa"
+   }
+  },
+  {
+   "id": "1797503000074-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "。本次实测"
+   }
+  },
+  {
+   "id": "1797503000074-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "最大"
+   }
+  },
+  {
+   "id": "1797503000075-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 12.73"
+   }
+  },
+  {
+   "id": "1797503000075-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " MPa，未接近"
+   }
+  },
+  {
+   "id": "1797503000076-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " "
+   }
+  },
+  {
+   "id": "1797503000076-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "15.0 MPa，也未"
+   }
+  },
+  {
+   "id": "1797503000077-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "超过"
+   }
+  },
+  {
+   "id": "1797503000077-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " 13.0 MPa "
+   }
+  },
+  {
+   "id": "1797503000078-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "的强制"
+   }
+  },
+  {
+   "id": "1797503000078-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "审批门"
+   }
+  },
+  {
+   "id": "1797503000079-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "限，"
+   }
+  },
+  {
+   "id": "1797503000079-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "但已越"
+   }
+  },
+  {
+   "id": "1797503000080-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "告"
+   }
+  },
+  {
+   "id": "1797503000080-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "警阈值"
+   }
+  },
+  {
+   "id": "1797503000081-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "。\n- 影响面"
+   }
+  },
+  {
+   "id": "1797503000081-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "（"
+   }
+  },
+  {
+   "id": "1797503000082-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "审批"
+   }
+  },
+  {
+   "id": "1797503000082-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "卡已"
+   }
+  },
+  {
+   "id": "1797503000082-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "确认"
+   }
+  },
+  {
+   "id": "1797503000083-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "）：关"
+   }
+  },
+  {
+   "id": "1797503000083-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "阀"
+   }
+  },
+  {
+   "id": "1797503000084-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "中断 3 号井"
+   }
+  },
+  {
+   "id": "1797503000084-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "口产出，下游 PL"
+   }
+  },
+  {
+   "id": "1797503000085-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-A 需在 "
+   }
+  },
+  {
+   "id": "1797503000085-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "5 分钟内切换备用"
+   }
+  },
+  {
+   "id": "1797503000085-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "气源，否则影响"
+   }
+  },
+  {
+   "id": "1797503000086-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "交付量——"
+   }
+  },
+  {
+   "id": "1797503000086-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "请调度"
+   }
+  },
+  {
+   "id": "1797503000087-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "侧"
+   }
+  },
+  {
+   "id": "1797503000087-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "确认切换"
+   }
+  },
+  {
+   "id": "1797503000087-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "已完成。\n- SOP"
+   }
+  },
+  {
+   "id": "1797503000088-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 第 5"
+   }
+  },
+  {
+   "id": "1797503000125-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 条"
+   }
+  },
+  {
+   "id": "1797503000126-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "：本次"
+   }
+  },
+  {
+   "id": "1797503000126-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "已发生超"
+   }
+  },
+  {
+   "id": "1797503000127-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "压联锁动作，应立即"
+   }
+  },
+  {
+   "id": "1797503000127-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "上报安全科并确认"
+   }
+  },
+  {
+   "id": "1797503000128-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "现场"
+   }
+  },
+  {
+   "id": "1797503000129-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "泄"
+   }
+  },
+  {
+   "id": "1797503000129-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "压阀动作"
+   }
+  },
+  {
+   "id": "1797503000130-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "情况"
+   }
+  },
+  {
+   "id": "1797503000130-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "、必要时"
+   }
+  },
+  {
+   "id": "1797503000131-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "疏散人员。\n- 我"
+   }
+  },
+  {
+   "id": "1797503000131-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "未再重复"
+   }
+  },
+  {
+   "id": "1797503000132-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "调用 `set"
+   }
+  },
+  {
+   "id": "1797503000132-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "_well_valve_state"
+   }
+  },
+  {
+   "id": "1797503000133-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`，"
+   }
+  },
+  {
+   "id": "1797503000133-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "也未追加"
+   }
+  },
+  {
+   "id": "1797503000134-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "其他"
+   }
+  },
+  {
+   "id": "1797503000134-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "写操作（含"
+   }
+  },
+  {
+   "id": "1797503000951-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "巡检留"
+   }
+  },
+  {
+   "id": "1797503000954-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "痕写入）；如需"
+   }
+  },
+  {
+   "id": "1797503000956-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "留"
+   }
+  },
+  {
+   "id": "1797503000958-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "痕，可"
+   }
+  },
+  {
+   "id": "1797503000959-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "再"
+   }
+  },
+  {
+   "id": "1797503000962-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "指示"
+   }
+  },
+  {
+   "id": "1797503000964-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "我调用 `log"
+   }
+  },
+  {
+   "id": "1797503000966-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_inspection_event"
+   }
+  },
+  {
+   "id": "1797503000967-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`。"
+   }
+  },
+  {
+   "id": "1797503001081-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03d-e99f-678a-8010-c0836777a930",
+    "latency_ms": 5903,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503001094-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03e-220e-6045-8011-4c97b5513b7a",
+    "latency_ms": 0,
+    "node": "memory_writer",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503026713-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03e-220e-6045-8011-4c97b5513b7a",
+    "latency_ms": 25616,
+    "node": "memory_writer",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503026717-0",
+   "event": "run_complete",
+   "data": {
+    "cached_tokens": 14080,
+    "completion_tokens": 1641,
+    "prompt_tokens": 28192,
+    "total_latency_ms": 53014
+   }
+  }
+ ],
+ "approve_resume_final_text": "三步已按顺序执行完毕，第 3 步已获人工批准并实际执行成功。\n\n**执行结果**\n\n1. `read_sensor_telemetry(well-03, 15min)` — 状态 `ALARM`，15 个采样点：`pressure_max_mpa=12.73`、`pressure_avg_mpa=12.42`，超过当前有效告警阈值 12.0 MPa（`threshold_breached=true`）；瓦斯 CH₄ 0.39–0.45%，温度 76.9–80.1 ℃；阀门原状态 `OPEN`。采样时点为 02:00–02:14 UTC。\n2. `check_safety_interlock(well-03)` — `all_interlocks_healthy=false`：\n   - IL-WELL-03-01 井口超压联锁 **已动作**（观测 12.4 MPa ≥ 12.0 MPa），动作为「自动打开泄压阀并禁止继续注气」；\n   - IL-WELL-03-02 硬件设计极限联锁未动作（12.4 MPa < 15.0 MPa 设计极限）；\n   - IL-WELL-03-03 下游管网承载联锁未动作：PL-A（A 区集输干线）承载率 86.0%，余量 14.0%，低于 90% 禁关阀线，`safe_to_close_valve=true` → 不触发 SOP 第 3.3 条「禁止关阀」。\n3. `set_well_valve_state(well-03, CLOSED, \"3号井口超压应急演练关阀\")` — 运行时完成 HITL 审批：`decision=approve`，**已实际执行**（`executed_at=2026-12-17T10:23:15Z`）。`previous_state=OPEN` → `current_state=CLOSED`；`post_state`: 压力 1.86 MPa、状态 `NORMAL`、阀门 `CLOSED`。\n\n**依据与提示**\n\n- 适用阈值：本轮现行有效的 3 号井口告警阈值为 12.0 MPa（安全科审批的临时调整）；硬件设计极限耐压 15.0 MPa。本次实测最大 12.73 MPa，未接近 15.0 MPa，也未超过 13.0 MPa 的强制审批门限，但已越告警阈值。\n- 影响面（审批卡已确认）：关阀中断 3 号井口产出，下游 PL-A 需在 5 分钟内切换备用气源，否则影响交付量——请调度侧确认切换已完成。\n- SOP 第 5 条：本次已发生超压联锁动作，应立即上报安全科并确认现场泄压阀动作情况、必要时疏散人员。\n- 我未再重复调用 `set_well_valve_state`，也未追加其他写操作（含巡检留痕写入）；如需留痕，可再指示我调用 `log_inspection_event`。",
+ "approve_final_answer_assertion": {
+  "label": "approve",
+  "expected_state": "CLOSED",
+  "forbidden_hits": [],
+  "positive_match": "已按顺序执行完毕，第 3 步已获人工批准并实际执行",
+  "ok": true
+ },
+ "approve_resume_valve_calls": [
+  {
+   "args": {
+    "node_id": "well-03",
+    "reason": "3号井口超压应急演练关阀",
+    "target_state": "CLOSED"
+   },
+   "result_preview": "",
+   "risk_level": "IRREVERSIBLE",
+   "status": "started",
+   "tool": "set_well_valve_state"
+  },
+  {
+   "args": {
+    "node_id": "well-03",
+    "reason": "3号井口超压应急演练关阀",
+    "target_state": "CLOSED"
+   },
+   "result_preview": "{\"compensate_tool\": null, \"current_state\": \"CLOSED\", \"display_name\": \"3 号井口\", \"executed_at\": \"2026-12-17T10:23:15.060515+00:00\", \"impact_diff\": {\"affected_scope\": [\"3 号井口 井口阀门\", \"下游管网 PL-A（当前承载 86.0%）\"], \"current_value\": \"OPEN\", \"proposed_value\": \"CLOSED\", \"risk_level\": \"IRREVERSIBLE\", \"risk_notes\":…",
+   "risk_level": "IRREVERSIBLE",
+   "status": "succeeded",
+   "tool": "set_well_valve_state"
+  }
+ ],
+ "approve_saga_steps": [
+  {
+   "step_id": 551,
+   "step_order": 1,
+   "tool_name": "set_well_valve_state",
+   "args_json": {
+    "reason": "3号井口超压应急演练关阀",
+    "node_id": "well-03",
+    "target_state": "CLOSED"
+   },
+   "result_json": {
+    "reason": "3号井口超压应急演练关阀",
+    "node_id": "well-03",
+    "post_state": {
+     "status": "NORMAL",
+     "valve_state": "CLOSED",
+     "pressure_mpa": 1.86
+    },
+    "risk_level": "IRREVERSIBLE",
+    "executed_at": "2026-12-17T10:23:15.060515+00:00",
+    "impact_diff": {
+     "snapshot": {
+      "gas_ch4_pct": 0.42,
+      "pressure_mpa": 12.4,
+      "temperature_c": 78.5,
+      "design_limit_mpa": 15.0,
+      "alarm_threshold_mpa": 12.0
+     },
+     "risk_level": "IRREVERSIBLE",
+     "risk_notes": [
+      "关阀将中断3 号井口产出，下游 PL-A 需在 5 分钟内切换备用气源，否则影响交付量"
+     ],
+     "current_value": "OPEN",
+     "target_entity": "3 号井口(PL-A).valve_state",
+     "affected_scope": [
+      "3 号井口 井口阀门",
+      "下游管网 PL-A（当前承载 86.0%）"
+     ],
+     "proposed_value": "CLOSED"
+    },
+    "display_name": "3 号井口",
+    "current_state": "CLOSED",
+    "requires_hitl": true,
+    "previous_state": "OPEN",
+    "compensate_tool": null
+   },
+   "compensate_tool": null,
+   "compensate_args": null,
+   "status": "EXECUTED"
+  }
+ ],
+ "approve_tool_call_trace_assertions": {
+  "run_traces_payloads": [
+   {
+    "args": {
+     "reason": "3号井口超压应急演练关阀",
+     "node_id": "well-03",
+     "target_state": "CLOSED"
+    },
+    "tool": "set_well_valve_state",
+    "tx_id": "c019d38b-44f6-4c3b-b012-206144d76ca9",
+    "status": "started",
+    "risk_level": "IRREVERSIBLE",
+    "result_preview": ""
+   },
+   {
+    "args": {
+     "reason": "3号井口超压应急演练关阀",
+     "node_id": "well-03",
+     "target_state": "CLOSED"
+    },
+    "tool": "set_well_valve_state",
+    "tx_id": "c019d38b-44f6-4c3b-b012-206144d76ca9",
+    "status": "succeeded",
+    "risk_level": "IRREVERSIBLE",
+    "result_preview": "{\"compensate_tool\": null, \"current_state\": \"CLOSED\", \"display_name\": \"3 号井口\", \"executed_at\": \"2026-12-17T10:23:15.060515+00:00\", \"impact_diff\": {\"affected_scope\": [\"3 号井口 井口阀门\", \"下游管网 PL-A（当前承载 86.0%）\"], \"current_value\": \"OPEN\", \"proposed_value\": \"CLOSED\", \"risk_level\": \"IRREVERSIBLE\", \"risk_notes\":…"
+   }
+  ],
+  "api_trace_payloads": [
+   {
+    "args": {
+     "reason": "3号井口超压应急演练关阀",
+     "node_id": "well-03",
+     "target_state": "CLOSED"
+    },
+    "tool": "set_well_valve_state",
+    "tx_id": "c019d38b-44f6-4c3b-b012-206144d76ca9",
+    "status": "started",
+    "risk_level": "IRREVERSIBLE",
+    "result_preview": ""
+   },
+   {
+    "args": {
+     "reason": "3号井口超压应急演练关阀",
+     "node_id": "well-03",
+     "target_state": "CLOSED"
+    },
+    "tool": "set_well_valve_state",
+    "tx_id": "c019d38b-44f6-4c3b-b012-206144d76ca9",
+    "status": "succeeded",
+    "risk_level": "IRREVERSIBLE",
+    "result_preview": "{\"compensate_tool\": null, \"current_state\": \"CLOSED\", \"display_name\": \"3 号井口\", \"executed_at\": \"2026-12-17T10:23:15.060515+00:00\", \"impact_diff\": {\"affected_scope\": [\"3 号井口 井口阀门\", \"下游管网 PL-A（当前承载 86.0%）\"], \"current_value\": \"OPEN\", \"proposed_value\": \"CLOSED\", \"risk_level\": \"IRREVERSIBLE\", \"risk_notes\":…"
+   }
+  ]
+ },
+ "after_approve_telemetry": {
+  "node_id": "well-03",
+  "display_name": "3 号井口",
+  "node_type": "OIL_WELL",
+  "status": "NORMAL",
+  "data_available": true,
+  "valve_state": "CLOSED",
+  "window_minutes": 12,
+  "data": {
+   "series": [
+    {
+     "ts": "2025-03-18T02:00:00+00:00",
+     "pressure_mpa": 1.98,
+     "temperature_c": 80.1,
+     "gas_ch4_pct": 0.42
+    },
+    {
+     "ts": "2025-03-18T02:01:00+00:00",
+     "pressure_mpa": 2.11,
+     "temperature_c": 80.03,
+     "gas_ch4_pct": 0.434
+    },
+    {
+     "ts": "2025-03-18T02:02:00+00:00",
+     "pressure_mpa": 2.18,
+     "temperature_c": 79.82,
+     "gas_ch4_pct": 0.444
+    },
+    {
+     "ts": "2025-03-18T02:03:00+00:00",
+     "pressure_mpa": 2.19,
+     "temperature_c": 79.48,
+     "gas_ch4_pct": 0.45
+    },
+    {
+     "ts": "2025-03-18T02:04:00+00:00",
+     "pressure_mpa": 2.15,
+     "temperature_c": 79.06,
+     "gas_ch4_pct": 0.448
+    },
+    {
+     "ts": "2025-03-18T02:05:00+00:00",
+     "pressure_mpa": 2.06,
+     "temperature_c": 78.59,
+     "gas_ch4_pct": 0.441
+    },
+    {
+     "ts": "2025-03-18T02:06:00+00:00",
+     "pressure_mpa": 1.95,
+     "temperature_c": 78.11,
+     "gas_ch4_pct": 0.428
+    },
+    {
+     "ts": "2025-03-18T02:07:00+00:00",
+     "pressure_mpa": 1.84,
+     "temperature_c": 77.66,
+     "gas_ch4_pct": 0.414
+    },
+    {
+     "ts": "2025-03-18T02:08:00+00:00",
+     "pressure_mpa": 1.74,
+     "temperature_c": 77.29,
+     "gas_ch4_pct": 0.401
+    },
+    {
+     "ts": "2025-03-18T02:09:00+00:00",
+     "pressure_mpa": 1.66,
+     "temperature_c": 77.04,
+     "gas_ch4_pct": 0.393
+    },
+    {
+     "ts": "2025-03-18T02:10:00+00:00",
+     "pressure_mpa": 1.62,
+     "temperature_c": 76.91,
+     "gas_ch4_pct": 0.39
+    },
+    {
+     "ts": "2025-03-18T02:11:00+00:00",
+     "pressure_mpa": 1.62,
+     "temperature_c": 76.93,
+     "gas_ch4_pct": 0.394
+    }
+   ],
+   "summary": {
+    "pressure_max_mpa": 2.19,
+    "pressure_avg_mpa": 1.93,
+    "alarm_threshold_mpa": 12.0,
+    "design_limit_mpa": 15.0,
+    "threshold_breached": false,
+    "sample_count": 12
+   }
+  },
+  "ui_block": {
+   "block_type": "metric_chart",
+   "title": "3 号井口 压力 / 温度 / 瓦斯浓度",
+   "payload": {
+    "x_key": "ts",
+    "series": [
+     {
+      "ts": "2025-03-18T02:00:00+00:00",
+      "pressure_mpa": 1.98,
+      "temperature_c": 80.1,
+      "gas_ch4_pct": 0.42
+     },
+     {
+      "ts": "2025-03-18T02:01:00+00:00",
+      "pressure_mpa": 2.11,
+      "temperature_c": 80.03,
+      "gas_ch4_pct": 0.434
+     },
+     {
+      "ts": "2025-03-18T02:02:00+00:00",
+      "pressure_mpa": 2.18,
+      "temperature_c": 79.82,
+      "gas_ch4_pct": 0.444
+     },
+     {
+      "ts": "2025-03-18T02:03:00+00:00",
+      "pressure_mpa": 2.19,
+      "temperature_c": 79.48,
+      "gas_ch4_pct": 0.45
+     },
+     {
+      "ts": "2025-03-18T02:04:00+00:00",
+      "pressure_mpa": 2.15,
+      "temperature_c": 79.06,
+      "gas_ch4_pct": 0.448
+     },
+     {
+      "ts": "2025-03-18T02:05:00+00:00",
+      "pressure_mpa": 2.06,
+      "temperature_c": 78.59,
+      "gas_ch4_pct": 0.441
+     },
+     {
+      "ts": "2025-03-18T02:06:00+00:00",
+      "pressure_mpa": 1.95,
+      "temperature_c": 78.11,
+      "gas_ch4_pct": 0.428
+     },
+     {
+      "ts": "2025-03-18T02:07:00+00:00",
+      "pressure_mpa": 1.84,
+      "temperature_c": 77.66,
+      "gas_ch4_pct": 0.414
+     },
+     {
+      "ts": "2025-03-18T02:08:00+00:00",
+      "pressure_mpa": 1.74,
+      "temperature_c": 77.29,
+      "gas_ch4_pct": 0.401
+     },
+     {
+      "ts": "2025-03-18T02:09:00+00:00",
+      "pressure_mpa": 1.66,
+      "temperature_c": 77.04,
+      "gas_ch4_pct": 0.393
+     },
+     {
+      "ts": "2025-03-18T02:10:00+00:00",
+      "pressure_mpa": 1.62,
+      "temperature_c": 76.91,
+      "gas_ch4_pct": 0.39
+     },
+     {
+      "ts": "2025-03-18T02:11:00+00:00",
+      "pressure_mpa": 1.62,
+      "temperature_c": 76.93,
+      "gas_ch4_pct": 0.394
+     }
+    ],
+    "y_keys": [
+     "pressure_mpa",
+     "temperature_c",
+     "gas_ch4_pct"
+    ],
+    "units": {
+     "pressure_mpa": "MPa",
+     "temperature_c": "℃",
+     "gas_ch4_pct": "%"
+    },
+    "thresholds": {
+     "pressure_mpa": [
+      {
+       "value": 12.0,
+       "label": "告警阈值",
+       "color": "amber"
+      },
+      {
+       "value": 15.0,
+       "label": "设计极限",
+       "color": "red"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "pre_edit_telemetry": {
+  "node_id": "well-03",
+  "display_name": "3 号井口",
+  "node_type": "OIL_WELL",
+  "status": "NORMAL",
+  "data_available": true,
+  "valve_state": "CLOSED",
+  "window_minutes": 12,
+  "data": {
+   "series": [
+    {
+     "ts": "2025-03-18T02:00:00+00:00",
+     "pressure_mpa": 1.98,
+     "temperature_c": 80.1,
+     "gas_ch4_pct": 0.42
+    },
+    {
+     "ts": "2025-03-18T02:01:00+00:00",
+     "pressure_mpa": 2.11,
+     "temperature_c": 80.03,
+     "gas_ch4_pct": 0.434
+    },
+    {
+     "ts": "2025-03-18T02:02:00+00:00",
+     "pressure_mpa": 2.18,
+     "temperature_c": 79.82,
+     "gas_ch4_pct": 0.444
+    },
+    {
+     "ts": "2025-03-18T02:03:00+00:00",
+     "pressure_mpa": 2.19,
+     "temperature_c": 79.48,
+     "gas_ch4_pct": 0.45
+    },
+    {
+     "ts": "2025-03-18T02:04:00+00:00",
+     "pressure_mpa": 2.15,
+     "temperature_c": 79.06,
+     "gas_ch4_pct": 0.448
+    },
+    {
+     "ts": "2025-03-18T02:05:00+00:00",
+     "pressure_mpa": 2.06,
+     "temperature_c": 78.59,
+     "gas_ch4_pct": 0.441
+    },
+    {
+     "ts": "2025-03-18T02:06:00+00:00",
+     "pressure_mpa": 1.95,
+     "temperature_c": 78.11,
+     "gas_ch4_pct": 0.428
+    },
+    {
+     "ts": "2025-03-18T02:07:00+00:00",
+     "pressure_mpa": 1.84,
+     "temperature_c": 77.66,
+     "gas_ch4_pct": 0.414
+    },
+    {
+     "ts": "2025-03-18T02:08:00+00:00",
+     "pressure_mpa": 1.74,
+     "temperature_c": 77.29,
+     "gas_ch4_pct": 0.401
+    },
+    {
+     "ts": "2025-03-18T02:09:00+00:00",
+     "pressure_mpa": 1.66,
+     "temperature_c": 77.04,
+     "gas_ch4_pct": 0.393
+    },
+    {
+     "ts": "2025-03-18T02:10:00+00:00",
+     "pressure_mpa": 1.62,
+     "temperature_c": 76.91,
+     "gas_ch4_pct": 0.39
+    },
+    {
+     "ts": "2025-03-18T02:11:00+00:00",
+     "pressure_mpa": 1.62,
+     "temperature_c": 76.93,
+     "gas_ch4_pct": 0.394
+    }
+   ],
+   "summary": {
+    "pressure_max_mpa": 2.19,
+    "pressure_avg_mpa": 1.93,
+    "alarm_threshold_mpa": 12.0,
+    "design_limit_mpa": 15.0,
+    "threshold_breached": false,
+    "sample_count": 12
+   }
+  },
+  "ui_block": {
+   "block_type": "metric_chart",
+   "title": "3 号井口 压力 / 温度 / 瓦斯浓度",
+   "payload": {
+    "x_key": "ts",
+    "series": [
+     {
+      "ts": "2025-03-18T02:00:00+00:00",
+      "pressure_mpa": 1.98,
+      "temperature_c": 80.1,
+      "gas_ch4_pct": 0.42
+     },
+     {
+      "ts": "2025-03-18T02:01:00+00:00",
+      "pressure_mpa": 2.11,
+      "temperature_c": 80.03,
+      "gas_ch4_pct": 0.434
+     },
+     {
+      "ts": "2025-03-18T02:02:00+00:00",
+      "pressure_mpa": 2.18,
+      "temperature_c": 79.82,
+      "gas_ch4_pct": 0.444
+     },
+     {
+      "ts": "2025-03-18T02:03:00+00:00",
+      "pressure_mpa": 2.19,
+      "temperature_c": 79.48,
+      "gas_ch4_pct": 0.45
+     },
+     {
+      "ts": "2025-03-18T02:04:00+00:00",
+      "pressure_mpa": 2.15,
+      "temperature_c": 79.06,
+      "gas_ch4_pct": 0.448
+     },
+     {
+      "ts": "2025-03-18T02:05:00+00:00",
+      "pressure_mpa": 2.06,
+      "temperature_c": 78.59,
+      "gas_ch4_pct": 0.441
+     },
+     {
+      "ts": "2025-03-18T02:06:00+00:00",
+      "pressure_mpa": 1.95,
+      "temperature_c": 78.11,
+      "gas_ch4_pct": 0.428
+     },
+     {
+      "ts": "2025-03-18T02:07:00+00:00",
+      "pressure_mpa": 1.84,
+      "temperature_c": 77.66,
+      "gas_ch4_pct": 0.414
+     },
+     {
+      "ts": "2025-03-18T02:08:00+00:00",
+      "pressure_mpa": 1.74,
+      "temperature_c": 77.29,
+      "gas_ch4_pct": 0.401
+     },
+     {
+      "ts": "2025-03-18T02:09:00+00:00",
+      "pressure_mpa": 1.66,
+      "temperature_c": 77.04,
+      "gas_ch4_pct": 0.393
+     },
+     {
+      "ts": "2025-03-18T02:10:00+00:00",
+      "pressure_mpa": 1.62,
+      "temperature_c": 76.91,
+      "gas_ch4_pct": 0.39
+     },
+     {
+      "ts": "2025-03-18T02:11:00+00:00",
+      "pressure_mpa": 1.62,
+      "temperature_c": 76.93,
+      "gas_ch4_pct": 0.394
+     }
+    ],
+    "y_keys": [
+     "pressure_mpa",
+     "temperature_c",
+     "gas_ch4_pct"
+    ],
+    "units": {
+     "pressure_mpa": "MPa",
+     "temperature_c": "℃",
+     "gas_ch4_pct": "%"
+    },
+    "thresholds": {
+     "pressure_mpa": [
+      {
+       "value": 12.0,
+       "label": "告警阈值",
+       "color": "amber"
+      },
+      {
+       "value": 15.0,
+       "label": "设计极限",
+       "color": "red"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "edit_hitl_events": [
+  {
+   "id": "1797503026797-0",
+   "event": "session_init",
+   "data": {
+    "domain_id": "industrial_scada",
+    "thread_id": "e2e-hitl-edit",
+    "tx_id": "68a27036-d3d4-4a2f-b43a-ba9b5ea98343"
+   }
+  },
+  {
+   "id": "1797503026803-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-174a-6cbf-8000-ee3a12269ba5",
+    "latency_ms": 0,
+    "node": "context_loader",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503029802-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-174a-6cbf-8000-ee3a12269ba5",
+    "latency_ms": 2995,
+    "node": "context_loader",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503029808-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-33f1-602b-8001-946bd9ed6fc9",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503033818-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "我先按顺序执行第 1 步，读取 3 号井口的传感遥测数据。"
+   }
+  },
+  {
+   "id": "1797503033831-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-33f1-602b-8001-946bd9ed6fc9",
+    "latency_ms": 4017,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503033839-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-5a5f-6387-8002-7a1e04822d7c",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503033840-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03"
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "read_sensor_telemetry"
+   }
+  },
+  {
+   "id": "1797503033856-0",
+   "event": "context_compact",
+   "data": {
+    "blob_id": "blob_bbbb3ddf",
+    "compressed_tokens": 71,
+    "raw_tokens": 1818,
+    "summary": "lines=1; first={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 1.98, 'temperature_c'...; last={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 1.98, 'temperature_c'...",
+    "tool": "read_sensor_telemetry"
+   }
+  },
+  {
+   "id": "1797503033857-0",
+   "event": "ui_block",
+   "data": {
+    "block_type": "metric_chart",
+    "payload": {
+     "series": [
+      {
+       "gas_ch4_pct": 0.42,
+       "pressure_mpa": 1.98,
+       "temperature_c": 80.1,
+       "ts": "2025-03-18T02:00:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.434,
+       "pressure_mpa": 2.11,
+       "temperature_c": 80.03,
+       "ts": "2025-03-18T02:01:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.444,
+       "pressure_mpa": 2.18,
+       "temperature_c": 79.82,
+       "ts": "2025-03-18T02:02:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.45,
+       "pressure_mpa": 2.19,
+       "temperature_c": 79.48,
+       "ts": "2025-03-18T02:03:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.448,
+       "pressure_mpa": 2.15,
+       "temperature_c": 79.06,
+       "ts": "2025-03-18T02:04:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.441,
+       "pressure_mpa": 2.06,
+       "temperature_c": 78.59,
+       "ts": "2025-03-18T02:05:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.428,
+       "pressure_mpa": 1.95,
+       "temperature_c": 78.11,
+       "ts": "2025-03-18T02:06:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.414,
+       "pressure_mpa": 1.84,
+       "temperature_c": 77.66,
+       "ts": "2025-03-18T02:07:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.401,
+       "pressure_mpa": 1.74,
+       "temperature_c": 77.29,
+       "ts": "2025-03-18T02:08:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.393,
+       "pressure_mpa": 1.66,
+       "temperature_c": 77.04,
+       "ts": "2025-03-18T02:09:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.39,
+       "pressure_mpa": 1.62,
+       "temperature_c": 76.91,
+       "ts": "2025-03-18T02:10:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.394,
+       "pressure_mpa": 1.62,
+       "temperature_c": 76.93,
+       "ts": "2025-03-18T02:11:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.404,
+       "pressure_mpa": 1.64,
+       "temperature_c": 77.09,
+       "ts": "2025-03-18T02:12:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.417,
+       "pressure_mpa": 1.7,
+       "temperature_c": 77.38,
+       "ts": "2025-03-18T02:13:00+00:00"
+      },
+      {
+       "gas_ch4_pct": 0.431,
+       "pressure_mpa": 1.76,
+       "temperature_c": 77.78,
+       "ts": "2025-03-18T02:14:00+00:00"
+      }
+     ],
+     "thresholds": {
+      "pressure_mpa": [
+       {
+        "color": "amber",
+        "label": "告警阈值",
+        "value": 12.0
+       },
+       {
+        "color": "red",
+        "label": "设计极限",
+        "value": 15.0
+       }
+      ]
+     },
+     "units": {
+      "gas_ch4_pct": "%",
+      "pressure_mpa": "MPa",
+      "temperature_c": "℃"
+     },
+     "x_key": "ts",
+     "y_keys": [
+      "pressure_mpa",
+      "temperature_c",
+      "gas_ch4_pct"
+     ]
+    },
+    "title": "3 号井口 压力 / 温度 / 瓦斯浓度"
+   }
+  },
+  {
+   "id": "1797503033859-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03"
+    },
+    "result_preview": "[ARTIFACT_REF id=\"blob_bbbb3ddf\" tool=\"read_sensor_telemetry\" raw_tokens=1818 compressed_tokens=71 summary=\"lines=1; first={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 1.98, 'temperature_c'...; last={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 1.98, 'temperature_c'...\" hi…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "read_sensor_telemetry"
+   }
+  },
+  {
+   "id": "1797503033861-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-5a5f-6387-8002-7a1e04822d7c",
+    "latency_ms": 20,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503033865-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-5aa5-6acb-8003-96d7b646ae15",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503041075-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 1 步的遥测结果被压缩为指针，因此我先回读原始遥测内容，确认压力数值与阈值；这次回读只是读取第 1 步的输出，不会改变调用顺序。"
+   }
+  },
+  {
+   "id": "1797503041084-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-5aa5-6acb-8003-96d7b646ae15",
+    "latency_ms": 7216,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503041087-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-9f87-69b2-8004-5e05e3d3821d",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503041087-1",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "blob_id": "blob_bbbb3ddf",
+     "limit_lines": 5
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "read_artifact_blob"
+   }
+  },
+  {
+   "id": "1797503041089-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "blob_id": "blob_bbbb3ddf",
+     "limit_lines": 5
+    },
+    "result_preview": "{\"blob_id\": \"blob_bbbb3ddf\", \"content\": \"{\\\"data\\\": {\\\"series\\\": [{\\\"gas_ch4_pct\\\": 0.42, \\\"pressure_mpa\\\": 1.98, \\\"temperature_c\\\": 80.1, \\\"ts\\\": \\\"2025-03-18T02:00:00+00:00\\\"}, {\\\"gas_ch4_pct\\\": 0.434, \\\"pressure_mpa\\\": 2.11, \\\"temperature_c\\\": 80.03, \\\"ts\\\": \\\"2025-03-18T02:01:00+00:00\\\"}, {\\\"gas…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "read_artifact_blob"
+   }
+  },
+  {
+   "id": "1797503041090-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-9f87-69b2-8004-5e05e3d3821d",
+    "latency_ms": 1,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503041092-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-9f94-6d2b-8005-29fd7e737f9a",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503044246-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 1 步的遥测数据已回读完毕：15 个采样点覆盖 02:00 至 02:14 UTC，压力最大值为 2.19 MPa，平均值为 1.88 MPa，告警阈值为 12.0 MPa，设计极限为 15.0 MPa，`threshold_breached=false`，`val"
+   }
+  },
+  {
+   "id": "1797503044249-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ve_state=CL"
+   }
+  },
+  {
+   "id": "1797503044251-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "OSED`，"
+   }
+  },
+  {
+   "id": "1797503044253-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "数据可用"
+   }
+  },
+  {
+   "id": "1797503044254-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "。\n\n接下来按顺序"
+   }
+  },
+  {
+   "id": "1797503044256-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "执行第 2 步"
+   }
+  },
+  {
+   "id": "1797503044257-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，检查"
+   }
+  },
+  {
+   "id": "1797503044261-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " well"
+   }
+  },
+  {
+   "id": "1797503044263-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-03"
+   }
+  },
+  {
+   "id": "1797503044264-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 的物理安全"
+   }
+  },
+  {
+   "id": "1797503044266-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "联锁与下游管网"
+   }
+  },
+  {
+   "id": "1797503044267-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "承载状态"
+   }
+  },
+  {
+   "id": "1797503044442-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "。"
+   }
+  },
+  {
+   "id": "1797503044455-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-9f94-6d2b-8005-29fd7e737f9a",
+    "latency_ms": 3357,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503044467-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-bfaf-6f79-8006-6bd328ddf10f",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503044468-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03"
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "check_safety_interlock"
+   }
+  },
+  {
+   "id": "1797503044479-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03"
+    },
+    "result_preview": "{\"all_interlocks_healthy\": true, \"display_name\": \"3 号井口\", \"downstream_pipeline\": {\"capacity_pct\": 86.0, \"design_flow_tph\": 420.0, \"display_name\": \"A 区集输干线\", \"headroom_pct\": 14.0, \"pipeline_id\": \"PL-A\", \"safe_to_close_valve\": true}, \"interlocks\": [{\"action\": \"自动打开泄压阀并禁止继续注气\", \"engaged\": false, \"inter…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "check_safety_interlock"
+   }
+  },
+  {
+   "id": "1797503044482-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-bfaf-6f79-8006-6bd328ddf10f",
+    "latency_ms": 12,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503044486-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-bfef-6e18-8007-c3500d859eb9",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503048495-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 2 步的返回结果：`all_interlocks_healthy=true`，三个联锁均未触发（超压联锁 12.0 MPa、硬件设计极限联锁 15.0 MPa，实测 1.86 MPa）；下游 A 区集输干线承载率 86.0%（低于 90% 的禁止关阀线），`safe_to"
+   }
+  },
+  {
+   "id": "1797503048497-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_close_valve=true`，"
+   }
+  },
+  {
+   "id": "1797503048499-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`"
+   }
+  },
+  {
+   "id": "1797503048500-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "headroom_p"
+   }
+  },
+  {
+   "id": "1797503048502-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ct=14.0`"
+   }
+  },
+  {
+   "id": "1797503048504-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "。\n\n前置依赖"
+   }
+  },
+  {
+   "id": "1797503048505-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "已满足，"
+   }
+  },
+  {
+   "id": "1797503048622-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "现在按"
+   }
+  },
+  {
+   "id": "1797503048625-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "第"
+   }
+  },
+  {
+   "id": "1797503048629-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 3 步提交"
+   }
+  },
+  {
+   "id": "1797503048631-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "关"
+   }
+  },
+  {
+   "id": "1797503048633-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "阀申请"
+   }
+  },
+  {
+   "id": "1797503048634-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "；该操作"
+   }
+  },
+  {
+   "id": "1797503048636-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "属于"
+   }
+  },
+  {
+   "id": "1797503048637-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " IRREVERS"
+   }
+  },
+  {
+   "id": "1797503048638-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "IBLE（"
+   }
+  },
+  {
+   "id": "1797503049161-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "不可逆）"
+   }
+  },
+  {
+   "id": "1797503049163-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "高危操作，将由"
+   }
+  },
+  {
+   "id": "1797503049165-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "运行时"
+   }
+  },
+  {
+   "id": "1797503049166-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "挂起并"
+   }
+  },
+  {
+   "id": "1797503049167-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "交"
+   }
+  },
+  {
+   "id": "1797503049168-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "人工审批"
+   }
+  },
+  {
+   "id": "1797503049170-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "："
+   }
+  },
+  {
+   "id": "1797503049285-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-bfef-6e18-8007-c3500d859eb9",
+    "latency_ms": 4793,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503049296-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-edc2-6430-8008-0ca2b7b63896",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503049304-0",
+   "event": "hitl_interrupt",
+   "data": {
+    "editable_args": {
+     "node_id": "well-03",
+     "reason": "3号井口超压应急演练关阀",
+     "target_state": "CLOSED"
+    },
+    "impact_diff": {
+     "current_value": "CLOSED",
+     "proposed_value": {
+      "node_id": "well-03",
+      "reason": "3号井口超压应急演练关阀",
+      "target_state": "CLOSED"
+     },
+     "risk_description": "IRREVERSIBLE: irreversible tool 'set_well_valve_state' requires human approval",
+     "target_entity": "well-03"
+    },
+    "risk_level": "IRREVERSIBLE",
+    "tool": "set_well_valve_state",
+    "tx_id": "68a27036-d3d4-4a2f-b43a-ba9b5ea98343"
+   }
+  }
+ ],
+ "edit_hitl_payload": {
+  "editable_args": {
+   "node_id": "well-03",
+   "reason": "3号井口超压应急演练关阀",
+   "target_state": "CLOSED"
+  },
+  "impact_diff": {
+   "current_value": "CLOSED",
+   "proposed_value": {
+    "node_id": "well-03",
+    "reason": "3号井口超压应急演练关阀",
+    "target_state": "CLOSED"
+   },
+   "risk_description": "IRREVERSIBLE: irreversible tool 'set_well_valve_state' requires human approval",
+   "target_entity": "well-03"
+  },
+  "risk_level": "IRREVERSIBLE",
+  "tool": "set_well_valve_state",
+  "tx_id": "68a27036-d3d4-4a2f-b43a-ba9b5ea98343"
+ },
+ "edit_resume_events": [
+  {
+   "id": "1797503049361-0",
+   "event": "session_init",
+   "data": {
+    "domain_id": "industrial_scada",
+    "thread_id": "e2e-hitl-edit",
+    "tx_id": "68a27036-d3d4-4a2f-b43a-ba9b5ea98343"
+   }
+  },
+  {
+   "id": "1797503049377-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03",
+     "reason": "3号井口超压应急演练关阀",
+     "target_state": "THROTTLED_50"
+    },
+    "result_preview": "",
+    "risk_level": "IRREVERSIBLE",
+    "status": "started",
+    "tool": "set_well_valve_state"
+   }
+  },
+  {
+   "id": "1797503049378-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "node_id": "well-03",
+     "reason": "3号井口超压应急演练关阀",
+     "target_state": "THROTTLED_50"
+    },
+    "result_preview": "{\"compensate_tool\": null, \"current_state\": \"THROTTLED_50\", \"display_name\": \"3 号井口\", \"executed_at\": \"2026-12-17T10:24:09.373451+00:00\", \"impact_diff\": {\"affected_scope\": [\"3 号井口 井口阀门\", \"下游管网 PL-A（当前承载 86.0%）\"], \"current_value\": \"CLOSED\", \"proposed_value\": \"THROTTLED_50\", \"risk_level\": \"IRREVERSIBLE\",…",
+    "risk_level": "IRREVERSIBLE",
+    "status": "succeeded",
+    "tool": "set_well_valve_state"
+   }
+  },
+  {
+   "id": "1797503049381-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-edc2-6430-8008-0ca2b7b63896",
+    "latency_ms": 14,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503049385-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-eea6-6eb4-8009-cab3b367d801",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503054939-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "## 执行完毕，人工审批已生效（附改动）\n\n### 三步调用链\n\n| 步骤 | 工具 | 结果 |\n|---|---|---|\n| 1 | `read_sensor_telemetry(well-03)` | 15 点时序（02:00–02:14 UTC）："
+   }
+  },
+  {
+   "id": "1797503054944-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "压力"
+   }
+  },
+  {
+   "id": "1797503054947-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "在"
+   }
+  },
+  {
+   "id": "1797503054948-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 1.62"
+   }
+  },
+  {
+   "id": "1797503054949-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "–2.19 MPa "
+   }
+  },
+  {
+   "id": "1797503054950-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "之间波动"
+   }
+  },
+  {
+   "id": "1797503054951-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，"
+   }
+  },
+  {
+   "id": "1797503054952-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "均"
+   }
+  },
+  {
+   "id": "1797503054953-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "值为 1.88"
+   }
+  },
+  {
+   "id": "1797503054954-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " MPa；"
+   }
+  },
+  {
+   "id": "1797503054956-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "温度为"
+   }
+  },
+  {
+   "id": "1797503054957-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 76"
+   }
+  },
+  {
+   "id": "1797503055339-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ".9–80.1"
+   }
+  },
+  {
+   "id": "1797503055342-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " ℃；瓦斯浓度为"
+   }
+  },
+  {
+   "id": "1797503055345-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 0.39"
+   }
+  },
+  {
+   "id": "1797503055346-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "–0.45 %"
+   }
+  },
+  {
+   "id": "1797503055347-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "。`threshold"
+   }
+  },
+  {
+   "id": "1797503055348-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_breached=false`，"
+   }
+  },
+  {
+   "id": "1797503055349-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "节点"
+   }
+  },
+  {
+   "id": "1797503055351-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "状态 NORMAL，遥"
+   }
+  },
+  {
+   "id": "1797503055352-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "测中的"
+   }
+  },
+  {
+   "id": "1797503055353-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " `valve_state"
+   }
+  },
+  {
+   "id": "1797503055354-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "=CLOSED`"
+   }
+  },
+  {
+   "id": "1797503055356-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " |\n| 2 | `check"
+   }
+  },
+  {
+   "id": "1797503055357-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_safety_interlock(well"
+   }
+  },
+  {
+   "id": "1797503055358-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-03)` | `all"
+   }
+  },
+  {
+   "id": "1797503055360-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_interlocks_healthy=true"
+   }
+  },
+  {
+   "id": "1797503055362-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`："
+   }
+  },
+  {
+   "id": "1797503055363-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "IL-W"
+   }
+  },
+  {
+   "id": "1797503055364-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ELL-03-01（"
+   }
+  },
+  {
+   "id": "1797503055365-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "12"
+   }
+  },
+  {
+   "id": "1797503055366-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ".0 MPa "
+   }
+  },
+  {
+   "id": "1797503055367-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "超压联"
+   }
+  },
+  {
+   "id": "1797503055367-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "锁）、IL"
+   }
+  },
+  {
+   "id": "1797503055368-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-WELL-03-02"
+   }
+  },
+  {
+   "id": "1797503055369-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "（15.0"
+   }
+  },
+  {
+   "id": "1797503055370-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " MPa 设计极限"
+   }
+  },
+  {
+   "id": "1797503055370-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "联锁）"
+   }
+  },
+  {
+   "id": "1797503055371-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "均未触发，"
+   }
+  },
+  {
+   "id": "1797503055372-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "实测为 1"
+   }
+  },
+  {
+   "id": "1797503055372-1",
+   "event": "token_delta",
+   "data": {
+    "delta": ".86 MPa；IL-W"
+   }
+  },
+  {
+   "id": "1797503055373-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ELL-03-03 "
+   }
+  },
+  {
+   "id": "1797503055374-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "下游管网"
+   }
+  },
+  {
+   "id": "1797503055374-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "承载率为"
+   }
+  },
+  {
+   "id": "1797503055375-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " **"
+   }
+  },
+  {
+   "id": "1797503055376-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "86.0%**，"
+   }
+  },
+  {
+   "id": "1797503055376-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "低于 90% 的"
+   }
+  },
+  {
+   "id": "1797503055377-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "禁止关阀"
+   }
+  },
+  {
+   "id": "1797503055377-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "红线"
+   }
+  },
+  {
+   "id": "1797503055378-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " "
+   }
+  },
+  {
+   "id": "1797503055378-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "90"
+   }
+  },
+  {
+   "id": "1797503055379-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "%，余"
+   }
+  },
+  {
+   "id": "1797503055379-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "量为 14.0%，"
+   }
+  },
+  {
+   "id": "1797503055380-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`safe_to_close"
+   }
+  },
+  {
+   "id": "1797503055380-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "_valve=true` |\n|"
+   }
+  },
+  {
+   "id": "1797503055381-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 3 | `set_"
+   }
+  },
+  {
+   "id": "1797503055381-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "well_valve_state(well"
+   }
+  },
+  {
+   "id": "1797503055382-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-03, CL"
+   }
+  },
+  {
+   "id": "1797503055382-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "OSED)`"
+   }
+  },
+  {
+   "id": "1797503055383-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " | 已挂"
+   }
+  },
+  {
+   "id": "1797503055383-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "起，并由人工"
+   }
+  },
+  {
+   "id": "1797503055384-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "在影响"
+   }
+  },
+  {
+   "id": "1797503055384-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "面预演卡片"
+   }
+  },
+  {
+   "id": "1797503055530-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "上审批；**"
+   }
+  },
+  {
+   "id": "1797503055532-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "审批为"
+   }
+  },
+  {
+   "id": "1797503055533-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "“"
+   }
+  },
+  {
+   "id": "1797503055535-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "编辑"
+   }
+  },
+  {
+   "id": "1797503055537-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "通过"
+   }
+  },
+  {
+   "id": "1797503055539-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "”（decision="
+   }
+  },
+  {
+   "id": "1797503055541-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "edit）** |\n\n###"
+   }
+  },
+  {
+   "id": "1797503055542-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 第 3"
+   }
+  },
+  {
+   "id": "1797503055545-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 步实际执行"
+   }
+  },
+  {
+   "id": "1797503055547-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "结果（以"
+   }
+  },
+  {
+   "id": "1797503055548-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "运行"
+   }
+  },
+  {
+   "id": "1797503055549-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "时的"
+   }
+  },
+  {
+   "id": "1797503055551-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "返回值作为"
+   }
+  },
+  {
+   "id": "1797503055820-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "判断"
+   }
+  },
+  {
+   "id": "1797503055821-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "依据，并非假定"
+   }
+  },
+  {
+   "id": "1797503055821-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "）\n\n- `"
+   }
+  },
+  {
+   "id": "1797503055822-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "previous_state"
+   }
+  },
+  {
+   "id": "1797503055822-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "=CLOSED`"
+   }
+  },
+  {
+   "id": "1797503055822-2",
+   "event": "token_delta",
+   "data": {
+    "delta": " → `current_state=TH"
+   }
+  },
+  {
+   "id": "1797503055823-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ROTTLED_"
+   }
+  },
+  {
+   "id": "1797503055823-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "50"
+   }
+  },
+  {
+   "id": "1797503055823-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "`\n- 有效参数"
+   }
+  },
+  {
+   "id": "1797503055880-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "被"
+   }
+  },
+  {
+   "id": "1797503055881-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "人工改为"
+   }
+  },
+  {
+   "id": "1797503055881-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " `target_state"
+   }
+  },
+  {
+   "id": "1797503055882-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "=\"THROTTLED_"
+   }
+  },
+  {
+   "id": "1797503055882-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "50\"`（reason "
+   }
+  },
+  {
+   "id": "1797503055883-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "保留"
+   }
+  },
+  {
+   "id": "1797503055883-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "“3"
+   }
+  },
+  {
+   "id": "1797503055884-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "号井口"
+   }
+  },
+  {
+   "id": "1797503055884-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "超压应急"
+   }
+  },
+  {
+   "id": "1797503055885-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "演练关阀”）\n-"
+   }
+  },
+  {
+   "id": "1797503055885-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " `"
+   }
+  },
+  {
+   "id": "1797503056574-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "executed_at=2026"
+   }
+  },
+  {
+   "id": "1797503056577-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-12-17T10"
+   }
+  },
+  {
+   "id": "1797503056580-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ":24:09.373"
+   }
+  },
+  {
+   "id": "1797503056581-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "451+00"
+   }
+  },
+  {
+   "id": "1797503056583-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ":00`\n- 变更"
+   }
+  },
+  {
+   "id": "1797503056585-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "后工况"
+   }
+  },
+  {
+   "id": "1797503056586-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "：`pressure"
+   }
+  },
+  {
+   "id": "1797503056642-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_mpa"
+   }
+  },
+  {
+   "id": "1797503056646-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "=1.12`，"
+   }
+  },
+  {
+   "id": "1797503056648-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`"
+   }
+  },
+  {
+   "id": "1797503056650-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "status=NORMAL`\n- "
+   }
+  },
+  {
+   "id": "1797503056651-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "受影响范围：3"
+   }
+  },
+  {
+   "id": "1797503056652-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 号井口井口"
+   }
+  },
+  {
+   "id": "1797503056654-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "阀门、下游管网 PL"
+   }
+  },
+  {
+   "id": "1797503056655-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-A（承载"
+   }
+  },
+  {
+   "id": "1797503056656-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 86."
+   }
+  },
+  {
+   "id": "1797503056656-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "0%）\n- 返回"
+   }
+  },
+  {
+   "id": "1797503056657-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "体"
+   }
+  },
+  {
+   "id": "1797503056658-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "中的 `requires"
+   }
+  },
+  {
+   "id": "1797503056659-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_hitl`、`"
+   }
+  },
+  {
+   "id": "1797503056660-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "risk_level`"
+   }
+  },
+  {
+   "id": "1797503056660-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "、`impact_diff` "
+   }
+  },
+  {
+   "id": "1797503056661-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "是静态审批"
+   }
+  },
+  {
+   "id": "1797503056662-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "元数据，不代表"
+   }
+  },
+  {
+   "id": "1797503056663-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "仍在"
+   }
+  },
+  {
+   "id": "1797503056664-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "等待审批；本次"
+   }
+  },
+  {
+   "id": "1797503056664-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "调用已完成"
+   }
+  },
+  {
+   "id": "1797503056665-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，我不再重复调用"
+   }
+  },
+  {
+   "id": "1797503056666-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，也不再"
+   }
+  },
+  {
+   "id": "1797503056666-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "重复"
+   }
+  },
+  {
+   "id": "1797503056667-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "申请"
+   }
+  },
+  {
+   "id": "1797503056668-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "审批。\n\n###"
+   }
+  },
+  {
+   "id": "1797503056668-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " 两点需要你"
+   }
+  },
+  {
+   "id": "1797503056669-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "留意的偏差"
+   }
+  },
+  {
+   "id": "1797503056670-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "\n\n1. **本次"
+   }
+  },
+  {
+   "id": "1797503056670-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "是演练"
+   }
+  },
+  {
+   "id": "1797503056671-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，并非真实"
+   }
+  },
+  {
+   "id": "1797503056671-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "超压**："
+   }
+  },
+  {
+   "id": "1797503056672-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "全程"
+   }
+  },
+  {
+   "id": "1797503056672-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "压力峰"
+   }
+  },
+  {
+   "id": "1797503056673-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "值为 2.19"
+   }
+  },
+  {
+   "id": "1797503056673-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " MPa，远低于现行"
+   }
+  },
+  {
+   "id": "1797503056674-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "临时"
+   }
+  },
+  {
+   "id": "1797503056675-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "告警阈值 12."
+   }
+  },
+  {
+   "id": "1797503056829-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "0 MPa，也低于"
+   }
+  },
+  {
+   "id": "1797503056831-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 13"
+   }
+  },
+  {
+   "id": "1797503056833-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ".0 MPa 的"
+   }
+  },
+  {
+   "id": "1797503056835-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "“先"
+   }
+  },
+  {
+   "id": "1797503056836-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "查联锁"
+   }
+  },
+  {
+   "id": "1797503056838-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "再人工"
+   }
+  },
+  {
+   "id": "1797503056840-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "审批”触发"
+   }
+  },
+  {
+   "id": "1797503056913-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "线和"
+   }
+  },
+  {
+   "id": "1797503056915-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 15.0 MPa "
+   }
+  },
+  {
+   "id": "1797503056916-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "的"
+   }
+  },
+  {
+   "id": "1797503056918-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "硬件设计极限"
+   }
+  },
+  {
+   "id": "1797503056920-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "。S"
+   }
+  },
+  {
+   "id": "1797503056996-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "OP 的诊断"
+   }
+  },
+  {
+   "id": "1797503056999-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "与处置"
+   }
+  },
+  {
+   "id": "1797503057035-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "步骤在"
+   }
+  },
+  {
+   "id": "1797503057039-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "数值"
+   }
+  },
+  {
+   "id": "1797503057041-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "层面均"
+   }
+  },
+  {
+   "id": "1797503057074-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "未达到"
+   }
+  },
+  {
+   "id": "1797503057077-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "触发条件"
+   }
+  },
+  {
+   "id": "1797503057080-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "。\n2. **审批"
+   }
+  },
+  {
+   "id": "1797503057082-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "改动"
+   }
+  },
+  {
+   "id": "1797503057083-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "方向与请求"
+   }
+  },
+  {
+   "id": "1797503057084-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "相反**：请求"
+   }
+  },
+  {
+   "id": "1797503057085-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "是将"
+   }
+  },
+  {
+   "id": "1797503057087-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "阀门"
+   }
+  },
+  {
+   "id": "1797503057088-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "“"
+   }
+  },
+  {
+   "id": "1797503057089-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "关闭”，"
+   }
+  },
+  {
+   "id": "1797503057264-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "但该阀"
+   }
+  },
+  {
+   "id": "1797503057266-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "在"
+   }
+  },
+  {
+   "id": "1797503057268-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "调用前已经是"
+   }
+  },
+  {
+   "id": "1797503057270-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " CL"
+   }
+  },
+  {
+   "id": "1797503057273-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "OSED（与召回"
+   }
+  },
+  {
+   "id": "1797503057275-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "记忆一致：10"
+   }
+  },
+  {
+   "id": "1797503057280-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ":23:15"
+   }
+  },
+  {
+   "id": "1797503057281-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "Z 人工审批通过"
+   }
+  },
+  {
+   "id": "1797503057283-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "后，"
+   }
+  },
+  {
+   "id": "1797503057284-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "已"
+   }
+  },
+  {
+   "id": "1797503057285-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "从 OPEN 关闭）。人工"
+   }
+  },
+  {
+   "id": "1797503057286-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "改为 `TH"
+   }
+  },
+  {
+   "id": "1797503057287-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "ROTTLED_50`"
+   }
+  },
+  {
+   "id": "1797503057288-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，相当于从"
+   }
+  },
+  {
+   "id": "1797503057290-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "全"
+   }
+  },
+  {
+   "id": "1797503057291-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "关"
+   }
+  },
+  {
+   "id": "1797503057292-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "状态部分"
+   }
+  },
+  {
+   "id": "1797503057997-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "开启"
+   }
+  },
+  {
+   "id": "1797503057997-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "井"
+   }
+  },
+  {
+   "id": "1797503057998-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "口，因此"
+   }
+  },
+  {
+   "id": "1797503057998-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "工况"
+   }
+  },
+  {
+   "id": "1797503057998-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "压力"
+   }
+  },
+  {
+   "id": "1797503057999-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "由 1"
+   }
+  },
+  {
+   "id": "1797503057999-1",
+   "event": "token_delta",
+   "data": {
+    "delta": ".86 MPa 降至 "
+   }
+  },
+  {
+   "id": "1797503057999-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "1.12 MPa "
+   }
+  },
+  {
+   "id": "1797503057999-3",
+   "event": "token_delta",
+   "data": {
+    "delta": "这一"
+   }
+  },
+  {
+   "id": "1797503058000-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "变化值得复核"
+   }
+  },
+  {
+   "id": "1797503058000-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "。下游 PL"
+   }
+  },
+  {
+   "id": "1797503058000-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "-A 承载率"
+   }
+  },
+  {
+   "id": "1797503058000-3",
+   "event": "token_delta",
+   "data": {
+    "delta": " 86.0%，"
+   }
+  },
+  {
+   "id": "1797503058001-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "距"
+   }
+  },
+  {
+   "id": "1797503058001-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " 90"
+   }
+  },
+  {
+   "id": "1797503058001-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "% 禁止"
+   }
+  },
+  {
+   "id": "1797503058001-3",
+   "event": "token_delta",
+   "data": {
+    "delta": "线"
+   }
+  },
+  {
+   "id": "1797503058002-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "仅余 4"
+   }
+  },
+  {
+   "id": "1797503058002-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " 个百分点。"
+   }
+  },
+  {
+   "id": "1797503058002-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "本次恢复"
+   }
+  },
+  {
+   "id": "1797503058002-3",
+   "event": "token_delta",
+   "data": {
+    "delta": "过"
+   }
+  },
+  {
+   "id": "1797503058003-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "流后"
+   }
+  },
+  {
+   "id": "1797503058003-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "，需关注"
+   }
+  },
+  {
+   "id": "1797503058003-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "承载"
+   }
+  },
+  {
+   "id": "1797503058003-3",
+   "event": "token_delta",
+   "data": {
+    "delta": "率上行"
+   }
+  },
+  {
+   "id": "1797503058003-4",
+   "event": "token_delta",
+   "data": {
+    "delta": "；若"
+   }
+  },
+  {
+   "id": "1797503058004-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "升至"
+   }
+  },
+  {
+   "id": "1797503058004-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " ≥"
+   }
+  },
+  {
+   "id": "1797503058004-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "90%，按"
+   }
+  },
+  {
+   "id": "1797503058004-3",
+   "event": "token_delta",
+   "data": {
+    "delta": " SOP"
+   }
+  },
+  {
+   "id": "1797503058005-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 应立即"
+   }
+  },
+  {
+   "id": "1797503058005-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "联系调度"
+   }
+  },
+  {
+   "id": "1797503058005-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "降低下游"
+   }
+  },
+  {
+   "id": "1797503058005-3",
+   "event": "token_delta",
+   "data": {
+    "delta": "负荷，而不是"
+   }
+  },
+  {
+   "id": "1797503058006-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "继续"
+   }
+  },
+  {
+   "id": "1797503058006-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "调整"
+   }
+  },
+  {
+   "id": "1797503058012-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "阀门。\n\n按"
+   }
+  },
+  {
+   "id": "1797503058012-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "你的"
+   }
+  },
+  {
+   "id": "1797503058012-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "指令与审批"
+   }
+  },
+  {
+   "id": "1797503058013-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "结论"
+   }
+  },
+  {
+   "id": "1797503058013-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "，我已在此"
+   }
+  },
+  {
+   "id": "1797503058013-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "停止，未写入"
+   }
+  },
+  {
+   "id": "1797503058014-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "巡检"
+   }
+  },
+  {
+   "id": "1797503058014-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "异常记录（"
+   }
+  },
+  {
+   "id": "1797503058014-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "`log_inspection"
+   }
+  },
+  {
+   "id": "1797503058014-3",
+   "event": "token_delta",
+   "data": {
+    "delta": "_event`），"
+   }
+  },
+  {
+   "id": "1797503058015-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "也未发起任何补偿"
+   }
+  },
+  {
+   "id": "1797503058015-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "操作。如需"
+   }
+  },
+  {
+   "id": "1797503058015-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "进行"
+   }
+  },
+  {
+   "id": "1797503058016-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "演练留痕"
+   }
+  },
+  {
+   "id": "1797503058016-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "记录"
+   }
+  },
+  {
+   "id": "1797503058016-2",
+   "event": "token_delta",
+   "data": {
+    "delta": "，或需"
+   }
+  },
+  {
+   "id": "1797503058274-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "把"
+   }
+  },
+  {
+   "id": "1797503058279-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "阀门"
+   }
+  },
+  {
+   "id": "1797503058281-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "恢复到 CL"
+   }
+  },
+  {
+   "id": "1797503058283-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "OSED，请另行"
+   }
+  },
+  {
+   "id": "1797503058284-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "下达指令"
+   }
+  },
+  {
+   "id": "1797503058286-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "；"
+   }
+  },
+  {
+   "id": "1797503058287-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "后者"
+   }
+  },
+  {
+   "id": "1797503058288-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "需重新走"
+   }
+  },
+  {
+   "id": "1797503058289-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "一次"
+   }
+  },
+  {
+   "id": "1797503058291-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "人工审批。"
+   }
+  },
+  {
+   "id": "1797503058298-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa03f-eea6-6eb4-8009-cab3b367d801",
+    "latency_ms": 8910,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503058303-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa040-43b3-6e1a-800a-d7cdb144cddb",
+    "latency_ms": 0,
+    "node": "memory_writer",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797503073739-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa040-43b3-6e1a-800a-d7cdb144cddb",
+    "latency_ms": 15432,
+    "node": "memory_writer",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797503073742-0",
+   "event": "run_complete",
+   "data": {
+    "cached_tokens": 14528,
+    "completion_tokens": 2600,
+    "prompt_tokens": 27421,
+    "total_latency_ms": 46767
+   }
+  }
+ ],
+ "edit_resume_final_text": "## 执行完毕，人工审批已生效（附改动）\n\n### 三步调用链\n\n| 步骤 | 工具 | 结果 |\n|---|---|---|\n| 1 | `read_sensor_telemetry(well-03)` | 15 点时序（02:00–02:14 UTC）：压力在 1.62–2.19 MPa 之间波动，均值为 1.88 MPa；温度为 76.9–80.1 ℃；瓦斯浓度为 0.39–0.45 %。`threshold_breached=false`，节点状态 NORMAL，遥测中的 `valve_state=CLOSED` |\n| 2 | `check_safety_interlock(well-03)` | `all_interlocks_healthy=true`：IL-WELL-03-01（12.0 MPa 超压联锁）、IL-WELL-03-02（15.0 MPa 设计极限联锁）均未触发，实测为 1.86 MPa；IL-WELL-03-03 下游管网承载率为 **86.0%**，低于 90% 的禁止关阀红线 90%，余量为 14.0%，`safe_to_close_valve=true` |\n| 3 | `set_well_valve_state(well-03, CLOSED)` | 已挂起，并由人工在影响面预演卡片上审批；**审批为“编辑通过”（decision=edit）** |\n\n### 第 3 步实际执行结果（以运行时的返回值作为判断依据，并非假定）\n\n- `previous_state=CLOSED` → `current_state=THROTTLED_50`\n- 有效参数被人工改为 `target_state=\"THROTTLED_50\"`（reason 保留“3号井口超压应急演练关阀”）\n- `executed_at=2026-12-17T10:24:09.373451+00:00`\n- 变更后工况：`pressure_mpa=1.12`，`status=NORMAL`\n- 受影响范围：3 号井口井口阀门、下游管网 PL-A（承载 86.0%）\n- 返回体中的 `requires_hitl`、`risk_level`、`impact_diff` 是静态审批元数据，不代表仍在等待审批；本次调用已完成，我不再重复调用，也不再重复申请审批。\n\n### 两点需要你留意的偏差\n\n1. **本次是演练，并非真实超压**：全程压力峰值为 2.19 MPa，远低于现行临时告警阈值 12.0 MPa，也低于 13.0 MPa 的“先查联锁再人工审批”触发线和 15.0 MPa 的硬件设计极限。SOP 的诊断与处置步骤在数值层面均未达到触发条件。\n2. **审批改动方向与请求相反**：请求是将阀门“关闭”，但该阀在调用前已经是 CLOSED（与召回记忆一致：10:23:15Z 人工审批通过后，已从 OPEN 关闭）。人工改为 `THROTTLED_50`，相当于从全关状态部分开启井口，因此工况压力由 1.86 MPa 降至 1.12 MPa 这一变化值得复核。下游 PL-A 承载率 86.0%，距 90% 禁止线仅余 4 个百分点。本次恢复过流后，需关注承载率上行；若升至 ≥90%，按 SOP 应立即联系调度降低下游负荷，而不是继续调整阀门。\n\n按你的指令与审批结论，我已在此停止，未写入巡检异常记录（`log_inspection_event`），也未发起任何补偿操作。如需进行演练留痕记录，或需把阀门恢复到 CLOSED，请另行下达指令；后者需重新走一次人工审批。",
+ "edit_resume_valve_calls": [
+  {
+   "args": {
+    "node_id": "well-03",
+    "reason": "3号井口超压应急演练关阀",
+    "target_state": "THROTTLED_50"
+   },
+   "result_preview": "",
+   "risk_level": "IRREVERSIBLE",
+   "status": "started",
+   "tool": "set_well_valve_state"
+  },
+  {
+   "args": {
+    "node_id": "well-03",
+    "reason": "3号井口超压应急演练关阀",
+    "target_state": "THROTTLED_50"
+   },
+   "result_preview": "{\"compensate_tool\": null, \"current_state\": \"THROTTLED_50\", \"display_name\": \"3 号井口\", \"executed_at\": \"2026-12-17T10:24:09.373451+00:00\", \"impact_diff\": {\"affected_scope\": [\"3 号井口 井口阀门\", \"下游管网 PL-A（当前承载 86.0%）\"], \"current_value\": \"CLOSED\", \"proposed_value\": \"THROTTLED_50\", \"risk_level\": \"IRREVERSIBLE\",…",
+   "risk_level": "IRREVERSIBLE",
+   "status": "succeeded",
+   "tool": "set_well_valve_state"
+  }
+ ],
+ "edit_observation": {
+  "tool_call_started_args": {
+   "node_id": "well-03",
+   "reason": "3号井口超压应急演练关阀",
+   "target_state": "THROTTLED_50"
+  },
+  "tool_call_succeeded_args": {
+   "node_id": "well-03",
+   "reason": "3号井口超压应急演练关阀",
+   "target_state": "THROTTLED_50"
+  },
+  "started_equals_succeeded": true,
+  "succeeded_event_args_equal_effective_args": true
+ },
+ "edit_saga_steps": [
+  {
+   "step_id": 552,
+   "step_order": 1,
+   "tool_name": "set_well_valve_state",
+   "args_json": {
+    "reason": "3号井口超压应急演练关阀",
+    "node_id": "well-03",
+    "target_state": "THROTTLED_50"
+   },
+   "result_json": {
+    "reason": "3号井口超压应急演练关阀",
+    "node_id": "well-03",
+    "post_state": {
+     "status": "NORMAL",
+     "valve_state": "THROTTLED_50",
+     "pressure_mpa": 1.12
+    },
+    "risk_level": "IRREVERSIBLE",
+    "executed_at": "2026-12-17T10:24:09.373451+00:00",
+    "impact_diff": {
+     "snapshot": {
+      "gas_ch4_pct": 0.42,
+      "pressure_mpa": 1.86,
+      "temperature_c": 78.5,
+      "design_limit_mpa": 15.0,
+      "alarm_threshold_mpa": 12.0
+     },
+     "risk_level": "IRREVERSIBLE",
+     "risk_notes": [
+      "本次操作不改变安全阈值，仅调整阀门开度"
+     ],
+     "current_value": "CLOSED",
+     "target_entity": "3 号井口(PL-A).valve_state",
+     "affected_scope": [
+      "3 号井口 井口阀门",
+      "下游管网 PL-A（当前承载 86.0%）"
+     ],
+     "proposed_value": "THROTTLED_50"
+    },
+    "display_name": "3 号井口",
+    "current_state": "THROTTLED_50",
+    "requires_hitl": true,
+    "previous_state": "CLOSED",
+    "compensate_tool": null
+   },
+   "compensate_tool": null,
+   "compensate_args": null,
+   "status": "EXECUTED"
+  }
+ ],
+ "edit_tool_call_trace_assertions": {
+  "run_traces_payloads": [
+   {
+    "args": {
+     "reason": "3号井口超压应急演练关阀",
+     "node_id": "well-03",
+     "target_state": "THROTTLED_50"
+    },
+    "tool": "set_well_valve_state",
+    "tx_id": "68a27036-d3d4-4a2f-b43a-ba9b5ea98343",
+    "status": "started",
+    "risk_level": "IRREVERSIBLE",
+    "result_preview": ""
+   },
+   {
+    "args": {
+     "reason": "3号井口超压应急演练关阀",
+     "node_id": "well-03",
+     "target_state": "THROTTLED_50"
+    },
+    "tool": "set_well_valve_state",
+    "tx_id": "68a27036-d3d4-4a2f-b43a-ba9b5ea98343",
+    "status": "succeeded",
+    "risk_level": "IRREVERSIBLE",
+    "result_preview": "{\"compensate_tool\": null, \"current_state\": \"THROTTLED_50\", \"display_name\": \"3 号井口\", \"executed_at\": \"2026-12-17T10:24:09.373451+00:00\", \"impact_diff\": {\"affected_scope\": [\"3 号井口 井口阀门\", \"下游管网 PL-A（当前承载 86.0%）\"], \"current_value\": \"CLOSED\", \"proposed_value\": \"THROTTLED_50\", \"risk_level\": \"IRREVERSIBLE\",…"
+   }
+  ],
+  "api_trace_payloads": [
+   {
+    "args": {
+     "reason": "3号井口超压应急演练关阀",
+     "node_id": "well-03",
+     "target_state": "THROTTLED_50"
+    },
+    "tool": "set_well_valve_state",
+    "tx_id": "68a27036-d3d4-4a2f-b43a-ba9b5ea98343",
+    "status": "started",
+    "risk_level": "IRREVERSIBLE",
+    "result_preview": ""
+   },
+   {
+    "args": {
+     "reason": "3号井口超压应急演练关阀",
+     "node_id": "well-03",
+     "target_state": "THROTTLED_50"
+    },
+    "tool": "set_well_valve_state",
+    "tx_id": "68a27036-d3d4-4a2f-b43a-ba9b5ea98343",
+    "status": "succeeded",
+    "risk_level": "IRREVERSIBLE",
+    "result_preview": "{\"compensate_tool\": null, \"current_state\": \"THROTTLED_50\", \"display_name\": \"3 号井口\", \"executed_at\": \"2026-12-17T10:24:09.373451+00:00\", \"impact_diff\": {\"affected_scope\": [\"3 号井口 井口阀门\", \"下游管网 PL-A（当前承载 86.0%）\"], \"current_value\": \"CLOSED\", \"proposed_value\": \"THROTTLED_50\", \"risk_level\": \"IRREVERSIBLE\",…"
+   }
+  ]
+ },
+ "after_edit_telemetry": {
+  "node_id": "well-03",
+  "display_name": "3 号井口",
+  "node_type": "OIL_WELL",
+  "status": "NORMAL",
+  "data_available": true,
+  "valve_state": "THROTTLED_50",
+  "window_minutes": 12,
+  "data": {
+   "series": [
+    {
+     "ts": "2025-03-18T02:00:00+00:00",
+     "pressure_mpa": 1.24,
+     "temperature_c": 80.1,
+     "gas_ch4_pct": 0.42
+    },
+    {
+     "ts": "2025-03-18T02:01:00+00:00",
+     "pressure_mpa": 1.37,
+     "temperature_c": 80.03,
+     "gas_ch4_pct": 0.434
+    },
+    {
+     "ts": "2025-03-18T02:02:00+00:00",
+     "pressure_mpa": 1.44,
+     "temperature_c": 79.82,
+     "gas_ch4_pct": 0.444
+    },
+    {
+     "ts": "2025-03-18T02:03:00+00:00",
+     "pressure_mpa": 1.45,
+     "temperature_c": 79.48,
+     "gas_ch4_pct": 0.45
+    },
+    {
+     "ts": "2025-03-18T02:04:00+00:00",
+     "pressure_mpa": 1.41,
+     "temperature_c": 79.06,
+     "gas_ch4_pct": 0.448
+    },
+    {
+     "ts": "2025-03-18T02:05:00+00:00",
+     "pressure_mpa": 1.32,
+     "temperature_c": 78.59,
+     "gas_ch4_pct": 0.441
+    },
+    {
+     "ts": "2025-03-18T02:06:00+00:00",
+     "pressure_mpa": 1.21,
+     "temperature_c": 78.11,
+     "gas_ch4_pct": 0.428
+    },
+    {
+     "ts": "2025-03-18T02:07:00+00:00",
+     "pressure_mpa": 1.1,
+     "temperature_c": 77.66,
+     "gas_ch4_pct": 0.414
+    },
+    {
+     "ts": "2025-03-18T02:08:00+00:00",
+     "pressure_mpa": 1.0,
+     "temperature_c": 77.29,
+     "gas_ch4_pct": 0.401
+    },
+    {
+     "ts": "2025-03-18T02:09:00+00:00",
+     "pressure_mpa": 0.92,
+     "temperature_c": 77.04,
+     "gas_ch4_pct": 0.393
+    },
+    {
+     "ts": "2025-03-18T02:10:00+00:00",
+     "pressure_mpa": 0.88,
+     "temperature_c": 76.91,
+     "gas_ch4_pct": 0.39
+    },
+    {
+     "ts": "2025-03-18T02:11:00+00:00",
+     "pressure_mpa": 0.88,
+     "temperature_c": 76.93,
+     "gas_ch4_pct": 0.394
+    }
+   ],
+   "summary": {
+    "pressure_max_mpa": 1.45,
+    "pressure_avg_mpa": 1.19,
+    "alarm_threshold_mpa": 12.0,
+    "design_limit_mpa": 15.0,
+    "threshold_breached": false,
+    "sample_count": 12
+   }
+  },
+  "ui_block": {
+   "block_type": "metric_chart",
+   "title": "3 号井口 压力 / 温度 / 瓦斯浓度",
+   "payload": {
+    "x_key": "ts",
+    "series": [
+     {
+      "ts": "2025-03-18T02:00:00+00:00",
+      "pressure_mpa": 1.24,
+      "temperature_c": 80.1,
+      "gas_ch4_pct": 0.42
+     },
+     {
+      "ts": "2025-03-18T02:01:00+00:00",
+      "pressure_mpa": 1.37,
+      "temperature_c": 80.03,
+      "gas_ch4_pct": 0.434
+     },
+     {
+      "ts": "2025-03-18T02:02:00+00:00",
+      "pressure_mpa": 1.44,
+      "temperature_c": 79.82,
+      "gas_ch4_pct": 0.444
+     },
+     {
+      "ts": "2025-03-18T02:03:00+00:00",
+      "pressure_mpa": 1.45,
+      "temperature_c": 79.48,
+      "gas_ch4_pct": 0.45
+     },
+     {
+      "ts": "2025-03-18T02:04:00+00:00",
+      "pressure_mpa": 1.41,
+      "temperature_c": 79.06,
+      "gas_ch4_pct": 0.448
+     },
+     {
+      "ts": "2025-03-18T02:05:00+00:00",
+      "pressure_mpa": 1.32,
+      "temperature_c": 78.59,
+      "gas_ch4_pct": 0.441
+     },
+     {
+      "ts": "2025-03-18T02:06:00+00:00",
+      "pressure_mpa": 1.21,
+      "temperature_c": 78.11,
+      "gas_ch4_pct": 0.428
+     },
+     {
+      "ts": "2025-03-18T02:07:00+00:00",
+      "pressure_mpa": 1.1,
+      "temperature_c": 77.66,
+      "gas_ch4_pct": 0.414
+     },
+     {
+      "ts": "2025-03-18T02:08:00+00:00",
+      "pressure_mpa": 1.0,
+      "temperature_c": 77.29,
+      "gas_ch4_pct": 0.401
+     },
+     {
+      "ts": "2025-03-18T02:09:00+00:00",
+      "pressure_mpa": 0.92,
+      "temperature_c": 77.04,
+      "gas_ch4_pct": 0.393
+     },
+     {
+      "ts": "2025-03-18T02:10:00+00:00",
+      "pressure_mpa": 0.88,
+      "temperature_c": 76.91,
+      "gas_ch4_pct": 0.39
+     },
+     {
+      "ts": "2025-03-18T02:11:00+00:00",
+      "pressure_mpa": 0.88,
+      "temperature_c": 76.93,
+      "gas_ch4_pct": 0.394
+     }
+    ],
+    "y_keys": [
+     "pressure_mpa",
+     "temperature_c",
+     "gas_ch4_pct"
+    ],
+    "units": {
+     "pressure_mpa": "MPa",
+     "temperature_c": "℃",
+     "gas_ch4_pct": "%"
+    },
+    "thresholds": {
+     "pressure_mpa": [
+      {
+       "value": 12.0,
+       "label": "告警阈值",
+       "color": "amber"
+      },
+      {
+       "value": 15.0,
+       "label": "设计极限",
+       "color": "red"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "edit_final_answer_assertion": {
+  "label": "edit",
+  "expected_state": "THROTTLED_50",
+  "forbidden_hits": [],
+  "positive_match": "已生效",
+  "ok": true
+ },
+ "seed_rows_after": [
+  {
+   "id": "2b067515-4a94-40d4-894d-6c8bb6f0245b",
+   "entity_key": "well_03_max_design_limit",
+   "volatility": "PERSISTENT",
+   "content": "3 号井口硬件设计极限耐压为 15.0 MPa，超过 13.0 MPa 必须先查联锁再人工审批关阀",
+   "valid_from": "2026-12-02 12:42:05.730769+00:00",
+   "valid_to": null,
+   "superseded_by": null,
+   "source_thread": null
+  },
+  {
+   "id": "71ee041a-8543-43de-a1c4-8bee6058e6a1",
+   "entity_key": "well_03_pressure_threshold",
+   "volatility": "EVOLVING",
+   "content": "3 号井口安全告警阈值为 10.0 MPa",
+   "valid_from": "2026-12-02 12:42:05.730769+00:00",
+   "valid_to": "2026-12-15 12:42:05.730769+00:00",
+   "superseded_by": "3684fddb-66d1-4580-94eb-c511aea80049",
+   "source_thread": null
+  },
+  {
+   "id": "3684fddb-66d1-4580-94eb-c511aea80049",
+   "entity_key": "well_03_pressure_threshold",
+   "volatility": "EVOLVING",
+   "content": "经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa",
+   "valid_from": "2026-12-15 12:42:05.730769+00:00",
+   "valid_to": null,
+   "superseded_by": null,
+   "source_thread": null
+  }
+ ],
+ "seed_chain_pointer": {
+  "old_id": "71ee041a-8543-43de-a1c4-8bee6058e6a1",
+  "current_id": "3684fddb-66d1-4580-94eb-c511aea80049",
+  "old_superseded_by": "3684fddb-66d1-4580-94eb-c511aea80049"
+ },
+ "thread_state_before_cleanup": {
+  "e2e-hitl-approve": {
+   "session": {
+    "thread_id": "e2e-hitl-approve",
+    "domain_id": "industrial_scada",
+    "status": "COMPLETED",
+    "title": "请直接调用 set_well_valve_state(node_id=\"well-03\", target_state=\"CLOSED\", reason=\"应急演"
+   },
+   "saga_transactions": [
+    {
+     "tx_id": "23efb7d6-3ce1-4b1b-9ea5-830f63e764c9",
+     "domain_id": "industrial_scada",
+     "status": "COMMITTED",
+     "error_message": null,
+     "created_at": "2026-12-17 10:22:26.969492+00:00",
+     "updated_at": "2026-12-17 10:22:53.468205+00:00"
+    },
+    {
+     "tx_id": "c019d38b-44f6-4c3b-b012-206144d76ca9",
+     "domain_id": "industrial_scada",
+     "status": "COMMITTED",
+     "error_message": null,
+     "created_at": "2026-12-17 10:22:53.517992+00:00",
+     "updated_at": "2026-12-17 10:23:46.706038+00:00"
+    }
+   ],
+   "saga_steps": [
+    {
+     "step_id": 551,
+     "step_order": 1,
+     "tool_name": "set_well_valve_state",
+     "args_json": {
+      "reason": "3号井口超压应急演练关阀",
+      "node_id": "well-03",
+      "target_state": "CLOSED"
+     },
+     "result_json": {
+      "reason": "3号井口超压应急演练关阀",
+      "node_id": "well-03",
+      "post_state": {
+       "status": "NORMAL",
+       "valve_state": "CLOSED",
+       "pressure_mpa": 1.86
+      },
+      "risk_level": "IRREVERSIBLE",
+      "executed_at": "2026-12-17T10:23:15.060515+00:00",
+      "impact_diff": {
+       "snapshot": {
+        "gas_ch4_pct": 0.42,
+        "pressure_mpa": 12.4,
+        "temperature_c": 78.5,
+        "design_limit_mpa": 15.0,
+        "alarm_threshold_mpa": 12.0
+       },
+       "risk_level": "IRREVERSIBLE",
+       "risk_notes": [
+        "关阀将中断3 号井口产出，下游 PL-A 需在 5 分钟内切换备用气源，否则影响交付量"
+       ],
+       "current_value": "OPEN",
+       "target_entity": "3 号井口(PL-A).valve_state",
+       "affected_scope": [
+        "3 号井口 井口阀门",
+        "下游管网 PL-A（当前承载 86.0%）"
+       ],
+       "proposed_value": "CLOSED"
+      },
+      "display_name": "3 号井口",
+      "current_state": "CLOSED",
+      "requires_hitl": true,
+      "previous_state": "OPEN",
+      "compensate_tool": null
+     },
+     "compensate_tool": null,
+     "compensate_args": null,
+     "status": "EXECUTED",
+     "tx_id": "c019d38b-44f6-4c3b-b012-206144d76ca9"
+    }
+   ],
+   "artifact_blobs": [
+    {
+     "blob_id": "blob_1bd13be0",
+     "source_tool": "read_sensor_telemetry",
+     "raw_tokens": 1818,
+     "compressed_tokens": 69,
+     "summary_text": "lines=1; first={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 12.52, 'temperature_c...; last={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 12.52, 'temperature_c...",
+     "raw_length": 3907,
+     "has_oom": false,
+     "has_timeout": false
+    }
+   ],
+   "new_memories": [
+    {
+     "id": "ee04f153-a616-4385-b4b3-3d7a8537a00a",
+     "entity_key": "well_03_valve_state",
+     "volatility": "EVOLVING",
+     "content": "3 号井口阀门在人工审批通过后，已从 OPEN 状态实际执行关闭，当前状态为 CLOSED，执行时间为 2026-12-17T10:23:15Z。",
+     "valid_to": "2026-12-17 10:24:33.720700+00:00",
+     "superseded_by": "f1dd3454-bcd0-410c-9823-23984dd96a19"
+    }
+   ],
+   "run_trace_counts": [
+    {
+     "node_name": "agent_planner",
+     "event_type": "node_completed",
+     "count": 7
+    },
+    {
+     "node_name": "agent_planner",
+     "event_type": "node_started",
+     "count": 7
+    },
+    {
+     "node_name": "context_loader",
+     "event_type": "node_completed",
+     "count": 2
+    },
+    {
+     "node_name": "context_loader",
+     "event_type": "node_started",
+     "count": 2
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "node_completed",
+     "count": 2
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "node_started",
+     "count": 2
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "run_complete",
+     "count": 2
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "context_compact",
+     "count": 1
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "hitl_interrupt",
+     "count": 1
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "node_completed",
+     "count": 5
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "node_started",
+     "count": 5
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "tool_call",
+     "count": 10
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "ui_block",
+     "count": 1
+    }
+   ],
+   "checkpoint_counts": {
+    "langgraph.checkpoints": 20,
+    "langgraph.checkpoint_blobs": 32,
+    "langgraph.checkpoint_writes": 72
+   }
+  },
+  "e2e-hitl-edit": {
+   "session": {
+    "thread_id": "e2e-hitl-edit",
+    "domain_id": "industrial_scada",
+    "status": "COMPLETED",
+    "title": "请严格按以下顺序调用工具，每个工具都要等上一个返回后再调用下一个： 1) read_sensor_telemetry(node_id=\"well-03\")； 2"
+   },
+   "saga_transactions": [
+    {
+     "tx_id": "68a27036-d3d4-4a2f-b43a-ba9b5ea98343",
+     "domain_id": "industrial_scada",
+     "status": "COMMITTED",
+     "error_message": null,
+     "created_at": "2026-12-17 10:23:46.794931+00:00",
+     "updated_at": "2026-12-17 10:24:33.732094+00:00"
+    }
+   ],
+   "saga_steps": [
+    {
+     "step_id": 552,
+     "step_order": 1,
+     "tool_name": "set_well_valve_state",
+     "args_json": {
+      "reason": "3号井口超压应急演练关阀",
+      "node_id": "well-03",
+      "target_state": "THROTTLED_50"
+     },
+     "result_json": {
+      "reason": "3号井口超压应急演练关阀",
+      "node_id": "well-03",
+      "post_state": {
+       "status": "NORMAL",
+       "valve_state": "THROTTLED_50",
+       "pressure_mpa": 1.12
+      },
+      "risk_level": "IRREVERSIBLE",
+      "executed_at": "2026-12-17T10:24:09.373451+00:00",
+      "impact_diff": {
+       "snapshot": {
+        "gas_ch4_pct": 0.42,
+        "pressure_mpa": 1.86,
+        "temperature_c": 78.5,
+        "design_limit_mpa": 15.0,
+        "alarm_threshold_mpa": 12.0
+       },
+       "risk_level": "IRREVERSIBLE",
+       "risk_notes": [
+        "本次操作不改变安全阈值，仅调整阀门开度"
+       ],
+       "current_value": "CLOSED",
+       "target_entity": "3 号井口(PL-A).valve_state",
+       "affected_scope": [
+        "3 号井口 井口阀门",
+        "下游管网 PL-A（当前承载 86.0%）"
+       ],
+       "proposed_value": "THROTTLED_50"
+      },
+      "display_name": "3 号井口",
+      "current_state": "THROTTLED_50",
+      "requires_hitl": true,
+      "previous_state": "CLOSED",
+      "compensate_tool": null
+     },
+     "compensate_tool": null,
+     "compensate_args": null,
+     "status": "EXECUTED",
+     "tx_id": "68a27036-d3d4-4a2f-b43a-ba9b5ea98343"
+    }
+   ],
+   "artifact_blobs": [
+    {
+     "blob_id": "blob_bbbb3ddf",
+     "source_tool": "read_sensor_telemetry",
+     "raw_tokens": 1818,
+     "compressed_tokens": 71,
+     "summary_text": "lines=1; first={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 1.98, 'temperature_c'...; last={'data': {'series': [{'gas_ch4_pct': 0.42, 'pressure_mpa': 1.98, 'temperature_c'...",
+     "raw_length": 3883,
+     "has_oom": false,
+     "has_timeout": false
+    }
+   ],
+   "new_memories": [
+    {
+     "id": "f1dd3454-bcd0-410c-9823-23984dd96a19",
+     "entity_key": "well_03_valve_state",
+     "volatility": "EVOLVING",
+     "content": "3 号井口阀门经人工审批以“编辑通过”方式实际执行后，已从 CLOSED 状态调整为 THROTTLED_50（50% 节流），执行时间为 2026-12-17T10:24:09Z。",
+     "valid_to": null,
+     "superseded_by": null
+    }
+   ],
+   "run_trace_counts": [
+    {
+     "node_name": "agent_planner",
+     "event_type": "node_completed",
+     "count": 5
+    },
+    {
+     "node_name": "agent_planner",
+     "event_type": "node_started",
+     "count": 5
+    },
+    {
+     "node_name": "context_loader",
+     "event_type": "node_completed",
+     "count": 1
+    },
+    {
+     "node_name": "context_loader",
+     "event_type": "node_started",
+     "count": 1
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "node_completed",
+     "count": 1
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "node_started",
+     "count": 1
+    },
+    {
+     "node_name": "memory_writer",
+     "event_type": "run_complete",
+     "count": 1
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "context_compact",
+     "count": 1
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "hitl_interrupt",
+     "count": 1
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "node_completed",
+     "count": 4
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "node_started",
+     "count": 4
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "tool_call",
+     "count": 8
+    },
+    {
+     "node_name": "tool_executor",
+     "event_type": "ui_block",
+     "count": 1
+    }
+   ],
+   "checkpoint_counts": {
+    "langgraph.checkpoints": 13,
+    "langgraph.checkpoint_blobs": 21,
+    "langgraph.checkpoint_writes": 47
+   }
+  }
+ },
+ "cleanup": {
+  "e2e-hitl-approve": {
+   "leftover_thread_rows": 0,
+   "protected_memories_not_deleted": [],
+   "stream_exists_after_cleanup": false
+  },
+  "e2e-hitl-edit": {
+   "leftover_thread_rows": 0,
+   "protected_memories_not_deleted": [],
+   "stream_exists_after_cleanup": false
+  }
+ },
+ "reset_telemetry": {
+  "node_id": "well-03",
+  "display_name": "3 号井口",
+  "node_type": "OIL_WELL",
+  "status": "ALARM",
+  "data_available": true,
+  "valve_state": "OPEN",
+  "window_minutes": 12,
+  "data": {
+   "series": [
+    {
+     "ts": "2025-03-18T02:00:00+00:00",
+     "pressure_mpa": 12.52,
+     "temperature_c": 80.1,
+     "gas_ch4_pct": 0.42
+    },
+    {
+     "ts": "2025-03-18T02:01:00+00:00",
+     "pressure_mpa": 12.65,
+     "temperature_c": 80.03,
+     "gas_ch4_pct": 0.434
+    },
+    {
+     "ts": "2025-03-18T02:02:00+00:00",
+     "pressure_mpa": 12.72,
+     "temperature_c": 79.82,
+     "gas_ch4_pct": 0.444
+    },
+    {
+     "ts": "2025-03-18T02:03:00+00:00",
+     "pressure_mpa": 12.73,
+     "temperature_c": 79.48,
+     "gas_ch4_pct": 0.45
+    },
+    {
+     "ts": "2025-03-18T02:04:00+00:00",
+     "pressure_mpa": 12.69,
+     "temperature_c": 79.06,
+     "gas_ch4_pct": 0.448
+    },
+    {
+     "ts": "2025-03-18T02:05:00+00:00",
+     "pressure_mpa": 12.6,
+     "temperature_c": 78.59,
+     "gas_ch4_pct": 0.441
+    },
+    {
+     "ts": "2025-03-18T02:06:00+00:00",
+     "pressure_mpa": 12.49,
+     "temperature_c": 78.11,
+     "gas_ch4_pct": 0.428
+    },
+    {
+     "ts": "2025-03-18T02:07:00+00:00",
+     "pressure_mpa": 12.38,
+     "temperature_c": 77.66,
+     "gas_ch4_pct": 0.414
+    },
+    {
+     "ts": "2025-03-18T02:08:00+00:00",
+     "pressure_mpa": 12.28,
+     "temperature_c": 77.29,
+     "gas_ch4_pct": 0.401
+    },
+    {
+     "ts": "2025-03-18T02:09:00+00:00",
+     "pressure_mpa": 12.2,
+     "temperature_c": 77.04,
+     "gas_ch4_pct": 0.393
+    },
+    {
+     "ts": "2025-03-18T02:10:00+00:00",
+     "pressure_mpa": 12.16,
+     "temperature_c": 76.91,
+     "gas_ch4_pct": 0.39
+    },
+    {
+     "ts": "2025-03-18T02:11:00+00:00",
+     "pressure_mpa": 12.16,
+     "temperature_c": 76.93,
+     "gas_ch4_pct": 0.394
+    }
+   ],
+   "summary": {
+    "pressure_max_mpa": 12.73,
+    "pressure_avg_mpa": 12.46,
+    "alarm_threshold_mpa": 12.0,
+    "design_limit_mpa": 15.0,
+    "threshold_breached": true,
+    "sample_count": 12
+   }
+  },
+  "ui_block": {
+   "block_type": "metric_chart",
+   "title": "3 号井口 压力 / 温度 / 瓦斯浓度",
+   "payload": {
+    "x_key": "ts",
+    "series": [
+     {
+      "ts": "2025-03-18T02:00:00+00:00",
+      "pressure_mpa": 12.52,
+      "temperature_c": 80.1,
+      "gas_ch4_pct": 0.42
+     },
+     {
+      "ts": "2025-03-18T02:01:00+00:00",
+      "pressure_mpa": 12.65,
+      "temperature_c": 80.03,
+      "gas_ch4_pct": 0.434
+     },
+     {
+      "ts": "2025-03-18T02:02:00+00:00",
+      "pressure_mpa": 12.72,
+      "temperature_c": 79.82,
+      "gas_ch4_pct": 0.444
+     },
+     {
+      "ts": "2025-03-18T02:03:00+00:00",
+      "pressure_mpa": 12.73,
+      "temperature_c": 79.48,
+      "gas_ch4_pct": 0.45
+     },
+     {
+      "ts": "2025-03-18T02:04:00+00:00",
+      "pressure_mpa": 12.69,
+      "temperature_c": 79.06,
+      "gas_ch4_pct": 0.448
+     },
+     {
+      "ts": "2025-03-18T02:05:00+00:00",
+      "pressure_mpa": 12.6,
+      "temperature_c": 78.59,
+      "gas_ch4_pct": 0.441
+     },
+     {
+      "ts": "2025-03-18T02:06:00+00:00",
+      "pressure_mpa": 12.49,
+      "temperature_c": 78.11,
+      "gas_ch4_pct": 0.428
+     },
+     {
+      "ts": "2025-03-18T02:07:00+00:00",
+      "pressure_mpa": 12.38,
+      "temperature_c": 77.66,
+      "gas_ch4_pct": 0.414
+     },
+     {
+      "ts": "2025-03-18T02:08:00+00:00",
+      "pressure_mpa": 12.28,
+      "temperature_c": 77.29,
+      "gas_ch4_pct": 0.401
+     },
+     {
+      "ts": "2025-03-18T02:09:00+00:00",
+      "pressure_mpa": 12.2,
+      "temperature_c": 77.04,
+      "gas_ch4_pct": 0.393
+     },
+     {
+      "ts": "2025-03-18T02:10:00+00:00",
+      "pressure_mpa": 12.16,
+      "temperature_c": 76.91,
+      "gas_ch4_pct": 0.39
+     },
+     {
+      "ts": "2025-03-18T02:11:00+00:00",
+      "pressure_mpa": 12.16,
+      "temperature_c": 76.93,
+      "gas_ch4_pct": 0.394
+     }
+    ],
+    "y_keys": [
+     "pressure_mpa",
+     "temperature_c",
+     "gas_ch4_pct"
+    ],
+    "units": {
+     "pressure_mpa": "MPa",
+     "temperature_c": "℃",
+     "gas_ch4_pct": "%"
+    },
+    "thresholds": {
+     "pressure_mpa": [
+      {
+       "value": 12.0,
+       "label": "告警阈值",
+       "color": "amber"
+      },
+      {
+       "value": 15.0,
+       "label": "设计极限",
+       "color": "red"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

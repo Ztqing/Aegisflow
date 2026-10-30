@@ -1,0 +1,51 @@
+# Final read-only state BEFORE lead cleanup / G6 (2026-12-17T11:35:17+00:00)
+## Health
+backend_8000: {"status":"ok","checks":{"database":true,"redis":true,"mcp":{"it_ops":true,"industrial_scada":true},"seed":"ok"},"seed_error":null}
+vite_5174_proxy_health: {"status":"ok","checks":{"database":true,"redis":true,"mcp":{"it_ops":true,"industrial_scada":true},"seed":"ok"},"seed_error":null}
+## MCP read-only state after browser final run
+{
+  "industrial": {
+    "valve_state": "CLOSED",
+    "status": "NORMAL",
+    "summary": {
+      "pressure_max_mpa": 0.33,
+      "pressure_avg_mpa": 0.13,
+      "alarm_threshold_mpa": 12.0,
+      "design_limit_mpa": 15.0,
+      "threshold_breached": false,
+      "sample_count": 12
+    }
+  },
+  "it_ops_payment": {
+    "replicas": 4,
+    "status": "DEGRADED"
+  }
+}
+Note: industrial valve_state CLOSED is the expected result of the final approved browser set_well_valve_state(CLOSED); pressure is low. Lead resets MCP industrial during cleanup/G6 (QA did not restart shared MCP). it_ops payment-svc replicas/status shown above; no QA writes to it_ops MCP during fix-round browser (only knowledge upload docs).
+## DB totals before lead cleanup (read-only; from sql/browser-db-verification.json)
+- sessions: 36 total; baseline user session 9324417c95c84a13b6a15370c2cf5de9 preserved; QA browser sessions to clean: 35 (final run 6 + earlier failed browser attempts 29; e2e threads self-cleaned, none remain).
+- memories: 17 total; 3 seed rows (source_thread NULL) preserved; QA browser-generated rows to clean: 14 (entity well_03_valve_state chain; source_thread non-null).
+- knowledge_documents: 7 total = 2 seed SOP + 5 QA fix-round upload docs (A/C from final run + earlier failed/successful pre-final browser runs); QA chunks: 5 (seed chunks 14 -> total 19).
+- artifact_blobs: 31 total = 2 baseline user blobs (blob_c72ca6c1, blob_ecea1353) + 29 QA browser blobs; QA blobs to clean: 29.
+- domains: 2; eval_runs: 0.
+- run_traces: 965; saga_transactions: 41; saga_steps: 17 (for QA sessions plus baseline); lead cleanup must clear QA sessions/traces/sagas/checkpoints/memories/docs/blobs consistently.
+- langgraph.checkpoint_migrations: 10.
+## Cleanup manifest
+Full exact IDs: `fix-cleanup-manifest.json` (threads 35, knowledge_docs 5, memories 14, blobs 29). Lead should clean only QA rows listed there; preserve baseline user session 9324417c95c84a13b6a15370c2cf5de9, its 2 blobs, 3 seed memories, 2 seed SOP docs, eval_runs=0.
+## Ports
+COMMAND   PID        USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+node    88441 zhutongqing   29u  IPv4 0xed9bb89809a6ffa7      0t0  TCP 127.0.0.1:5173 (LISTEN)
+---
+COMMAND   PID        USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+node    88108 zhutongqing   26u  IPv4 0x8db911803f6a20ad      0t0  TCP 127.0.0.1:5183 (LISTEN)
+---
+COMMAND   PID        USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+node    92815 zhutongqing   16u  IPv4 0x1450a97ab49d81c8      0t0  TCP 127.0.0.1:5174 (LISTEN)
+---
+  PID  PPID  ELAPSED COMMAND
+88108 88092 02:22:07 node /Users/zhutongqing/Workspace/Work/简历制作/node_modules/.bin/vite --port 5183 --strictPort
+92815 92814 01:01:24 node ./node_modules/.bin/../vite/bin/vite.js --host 127.0.0.1 --port 5174 --strictPort
+88441 88423 02:20:12 node /Users/zhutongqing/Workspace/Work/简历制作/node_modules/.bin/vite --port 5173 --strictPort
+## Artifacts / temp
+- QA-owned Vite (PID 92815, 127.0.0.1:5174) is stopped after this evidence collection; user processes 88441/88108 are untouched.
+- Browser screenshots (21) and JSON report are final run evidence under fix-round; /tmp scripts and upload fixtures are outside repo, not deliverables.

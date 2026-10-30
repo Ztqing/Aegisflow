@@ -5,6 +5,13 @@ import type { ApiClient, StreamCallOptions } from './apiClient.js';
 import { isAbortError } from './sseClient.js';
 import type { SseStreamSummary } from './sseClient.js';
 import { EMPTY_TOKEN_STATS, isJsonObject } from './types.js';
+import {
+  uploadBeginPatch,
+  uploadDomainChangePatch,
+  uploadLocalRejectPatch,
+  uploadSettlePatch,
+} from './uploadLifecycle.js';
+import type { UploadGate, UploadRuntime, UploadSettlement } from './uploadLifecycle.js';
 import type {
   ArtifactBlob,
   ChatMessage,
@@ -15,6 +22,7 @@ import type {
   EvalLatestRun,
   EvalRunResponse,
   ForkRequest,
+  ForkOrigin,
   HitlDecisionType,
   HitlInterruptData,
   ImpactDiff,
@@ -31,6 +39,7 @@ import type {
   ServerSseEvent,
   StoreAction,
   StoreError,
+  ThreadTraceSnapshot,
   TokenStats,
   ToolCallRecord,
   TraceNode,
@@ -75,6 +84,7 @@ export interface AgentState {
   isSubmittingHitl: boolean;
   isForking: boolean;
   isRefreshingTrace: boolean;
+  forkOrigin: ForkOrigin | null; // 最近一次 Fork 的父子关系与父轨迹快照；新会话/切域清空
   runStatus: RunStatus;
   activeTxId: string | null;
   lastAsOf: string | null; // 本轮发送使用的 as_of（ISO）
@@ -99,8 +109,14 @@ export interface AgentActions {
   /** 主动中止当前流（不报错）；之后到达的事件因代号不匹配被丢弃。 */
   abortStream(): void;
 
-  /** POST fork → 切到 new_thread_id → 清空线程级运行态、保留 messages 并追加系统分隔消息 → 返回新线程 id；失败返回 null。不自动发送新消息。 */
+  /** POST fork → 保存父线程标识与父轨迹快照到 forkOrigin → 切到 new_thread_id → 清空线程级运行态、保留 messages 并追加系统分隔消息 → 返回新线程 id；失败返回 null。不自动发送新消息。 */
   forkFromCheckpoint(checkpointId: string, overrideMessage?: string, overrideArgs?: JsonObject): Promise<string | null>;
+  /**
+   * 方案 A 的父轨迹回取：GET /trace(parentThreadId)，把权威轨迹回填到 forkOrigin.parentSnapshot
+   * 的 traceRecords/sagaTx/sagaSteps/blobs（不覆盖 Fork 时刻的实时 traceNodes/toolCalls 快照，避免把父线程
+   * 分叉后的新运行混入分叉点之前的快照）；失败只写入 parentTraceError，不影响当前线程。
+   */
+  refreshForkParentTrace(): Promise<void>;
   /** GET trace，回填 traceRecords/sagaTx/sagaSteps/blobs；并执行恢复规则 R1/R2。 */
   refreshTrace(): Promise<void>;
   /** 取 blob 原文：先查 state.blobs，未命中则 refreshTrace 后再查；仍无返回 null。 */
@@ -316,6 +332,7 @@ export function createAgentStore(
     isSubmittingHitl: false,
     isForking: false,
     isRefreshingTrace: false,
+    forkOrigin: null,
     runStatus: 'idle',
     activeTxId: null,
     lastAsOf: null,
@@ -738,6 +755,8 @@ export function createAgentStore(
         }
         cancelActiveStream();
         threadEpoch += 1;
+        const previousError = get().error;
+        uploadCounter += 1;
         set({
           activeDomain: domainId,
           threadId: null,
@@ -762,12 +781,13 @@ export function createAgentStore(
           isSubmittingHitl: false,
           isForking: false,
           isRefreshingTrace: false,
+          forkOrigin: null,
           memories: [],
           memoryTimeline: null,
           selectedMemoryEntity: null,
           isLoadingTimeline: false,
           timelineLoadingEntity: null,
-          lastUpload: null,
+          ...uploadDomainChangePatch(previousError),
         });
         await get().loadMemories(domainId);
       },
@@ -798,6 +818,7 @@ export function createAgentStore(
           isSubmittingHitl: false,
           isForking: false,
           isRefreshingTrace: false,
+          forkOrigin: null,
         });
       },
 
@@ -953,34 +974,117 @@ export function createAgentStore(
             createdAt: nowIso(),
             streaming: false,
           };
-          set((cur) => ({
-            isForking: false,
-            threadId: newThreadId,
-            traceNodes: [],
-            toolCalls: [],
-            uiBlocks: [],
-            compactedBlobs: [],
-            rollbackEvent: null,
-            sagaTx: null,
-            sagaSteps: [],
-            traceRecords: [],
-            blobs: [],
-            pendingHitl: null,
-            tokenStats: copyEmptyTokenStats(),
-            runStatus: 'idle',
-            activeTxId: null,
-            activeAssistantId: null,
-            lastEventId: null,
-            lastAsOf: null,
-            isStreaming: false,
-            isSubmittingHitl: false,
-            isRefreshingTrace: false,
-            messages: [...cur.messages, sysMsg],
-          }));
+          set((cur) => {
+            if (cur.threadId !== oldThreadId) return { isForking: false };
+            const forkedAt = nowIso();
+            const parentSnapshot: ThreadTraceSnapshot = {
+              threadId: oldThreadId,
+              capturedAt: forkedAt,
+              runStatus: cur.runStatus,
+              traceNodes: [...cur.traceNodes],
+              traceRecords: [...cur.traceRecords],
+              toolCalls: [...cur.toolCalls],
+              uiBlocks: [...cur.uiBlocks],
+              compactedBlobs: [...cur.compactedBlobs],
+              sagaTx: cur.sagaTx,
+              sagaSteps: [...cur.sagaSteps],
+              blobs: [...cur.blobs],
+              tokenStats: { ...cur.tokenStats },
+              activeTxId: cur.activeTxId,
+            };
+            const forkOrigin: ForkOrigin = {
+              parentThreadId: oldThreadId,
+              childThreadId: newThreadId,
+              checkpointId,
+              forkedAt,
+              parentSnapshot,
+              parentSyncedAt: null,
+              isRefreshingParent: false,
+              parentTraceError: null,
+            };
+            return {
+              isForking: false,
+              threadId: newThreadId,
+              traceNodes: [],
+              toolCalls: [],
+              uiBlocks: [],
+              compactedBlobs: [],
+              rollbackEvent: null,
+              sagaTx: null,
+              sagaSteps: [],
+              traceRecords: [],
+              blobs: [],
+              pendingHitl: null,
+              tokenStats: copyEmptyTokenStats(),
+              runStatus: 'idle',
+              activeTxId: null,
+              activeAssistantId: null,
+              lastEventId: null,
+              lastAsOf: null,
+              isStreaming: false,
+              isSubmittingHitl: false,
+              isRefreshingTrace: false,
+              forkOrigin,
+              messages: [...cur.messages, sysMsg],
+            };
+          });
           return newThreadId;
         } catch (err) {
           set({ isForking: false, error: toStoreError('forkFromCheckpoint', err) });
           return null;
+        }
+      },
+
+      refreshForkParentTrace: async () => {
+        const origin = get().forkOrigin;
+        if (origin === null || origin.isRefreshingParent) return;
+        const parentId = origin.parentThreadId;
+        set((cur) =>
+          cur.forkOrigin !== null && cur.forkOrigin.parentThreadId === parentId
+            ? {
+                forkOrigin: {
+                  ...cur.forkOrigin,
+                  isRefreshingParent: true,
+                  parentTraceError: null,
+                },
+              }
+            : {},
+        );
+        try {
+          const res = await api.getTrace(parentId);
+          set((cur) => {
+            const current = cur.forkOrigin;
+            if (current === null || current.parentThreadId !== parentId) return {};
+            const parentSnapshot: ThreadTraceSnapshot = {
+              ...current.parentSnapshot,
+              traceRecords: Array.isArray(res.traces) ? res.traces : [],
+              sagaTx: res.saga_tx ?? null,
+              sagaSteps: Array.isArray(res.saga_steps) ? res.saga_steps : [],
+              blobs: Array.isArray(res.blobs) ? res.blobs : [],
+            };
+            return {
+              forkOrigin: {
+                ...current,
+                parentSnapshot,
+                parentSyncedAt: nowIso(),
+                isRefreshingParent: false,
+                parentTraceError: null,
+              },
+            };
+          });
+        } catch (err) {
+          const message = errorText(err);
+          set((cur) =>
+            cur.forkOrigin !== null && cur.forkOrigin.parentThreadId === parentId
+              ? {
+                  forkOrigin: {
+                    ...cur.forkOrigin,
+                    isRefreshingParent: false,
+                    parentTraceError: message,
+                  },
+                }
+              : {},
+          );
         }
       },
 
@@ -1133,39 +1237,54 @@ export function createAgentStore(
         filename?: string,
       ): Promise<KnowledgeUploadResponse | null> => {
         const domainId = get().activeDomain;
+        if (get().isUploadingKnowledge) return null;
         if (domainId.length === 0) {
-          set({ error: makeError('uploadKnowledge', 'INVALID_DOMAIN', '当前未选择有效场景。') });
+          uploadCounter += 1;
+          set(
+            uploadLocalRejectPatch(
+              makeError('uploadKnowledge', 'INVALID_DOMAIN', '当前未选择有效场景。'),
+            ),
+          );
           return null;
         }
         if (file.size > MAX_UPLOAD_BYTES) {
-          set({
-            error: makeError(
-              'uploadKnowledge',
-              'INVALID_ARGUMENTS',
-              '文件超过 10 MiB 上限，后端会拒绝。',
+          uploadCounter += 1;
+          set(
+            uploadLocalRejectPatch(
+              makeError(
+                'uploadKnowledge',
+                'INVALID_ARGUMENTS',
+                '文件超过 10 MiB 上限，后端会拒绝。',
+              ),
             ),
-          });
+          );
           return null;
         }
-        if (get().isUploadingKnowledge) return null;
         const name =
           filename !== undefined && filename.length > 0 ? filename : blobFallbackName(file);
-        const uploadSeq = ++uploadCounter;
-        set({ isUploadingKnowledge: true, error: null });
+        const gate: UploadGate = { attemptId: ++uploadCounter, domainId };
+        set(uploadBeginPatch());
         try {
           const res = await api.uploadKnowledge(domainId, file, name);
-          if (get().activeDomain !== domainId || uploadSeq !== uploadCounter) {
-            if (uploadSeq === uploadCounter) set({ isUploadingKnowledge: false });
-            return null;
-          }
-          set({ lastUpload: res, isUploadingKnowledge: false });
-          return res;
+          const runtime: UploadRuntime = {
+            latestAttemptId: uploadCounter,
+            activeDomain: get().activeDomain,
+          };
+          const settlement: UploadSettlement = { kind: 'success', response: res };
+          const patch = uploadSettlePatch(gate, runtime, settlement);
+          if (patch !== null) set(patch);
+          return patch !== null ? res : null;
         } catch (err) {
-          if (get().activeDomain !== domainId || uploadSeq !== uploadCounter) {
-            if (uploadSeq === uploadCounter) set({ isUploadingKnowledge: false });
-            return null;
-          }
-          set({ isUploadingKnowledge: false, error: toStoreError('uploadKnowledge', err) });
+          const runtime: UploadRuntime = {
+            latestAttemptId: uploadCounter,
+            activeDomain: get().activeDomain,
+          };
+          const settlement: UploadSettlement = {
+            kind: 'failure',
+            error: toStoreError('uploadKnowledge', err),
+          };
+          const patch = uploadSettlePatch(gate, runtime, settlement);
+          if (patch !== null) set(patch);
           return null;
         }
       },

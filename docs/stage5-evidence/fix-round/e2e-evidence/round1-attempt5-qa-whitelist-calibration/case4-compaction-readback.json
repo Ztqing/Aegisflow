@@ -1,0 +1,1327 @@
+{
+ "thread_id": "e2e-compaction-readback",
+ "events": [
+  {
+   "id": "1797502418270-0",
+   "event": "session_init",
+   "data": {
+    "domain_id": "it_ops",
+    "thread_id": "e2e-compaction-readback",
+    "tx_id": "88a4ee7b-61ad-4866-9e01-7c1c21a65a94"
+   }
+  },
+  {
+   "id": "1797502418274-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa028-6bec-61af-8000-19ca9afceefc",
+    "latency_ms": 0,
+    "node": "context_loader",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502420854-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa028-6bec-61af-8000-19ca9afceefc",
+    "latency_ms": 2575,
+    "node": "context_loader",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502420864-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa028-8497-6545-8001-2713265d95f4",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502431327-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "我会按你指定的顺序执行这些步骤。"
+   }
+  },
+  {
+   "id": "1797502432518-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa028-8497-6545-8001-2713265d95f4",
+    "latency_ms": 11646,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502432531-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa028-f3d0-6ec1-8002-c7b3ec43bd90",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502432532-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "limit": 250,
+     "service": "payment-svc"
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "fetch_service_logs"
+   }
+  },
+  {
+   "id": "1797502432561-0",
+   "event": "context_compact",
+   "data": {
+    "blob_id": "blob_d903fbc0",
+    "compressed_tokens": 117,
+    "raw_tokens": 23445,
+    "summary": "lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:09.249Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=249",
+    "tool": "fetch_service_logs"
+   }
+  },
+  {
+   "id": "1797502432562-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "limit": 250,
+     "service": "payment-svc"
+    },
+    "result_preview": "[ARTIFACT_REF id=\"blob_d903fbc0\" tool=\"fetch_service_logs\" raw_tokens=23445 compressed_tokens=117 summary=\"lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pa…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "fetch_service_logs"
+   }
+  },
+  {
+   "id": "1797502432565-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa028-f3d0-6ec1-8002-c7b3ec43bd90",
+    "latency_ms": 31,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502432568-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa028-f43c-6ddd-8003-1d234061f77a",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502434281-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa028-f43c-6ddd-8003-1d234061f77a",
+    "latency_ms": 1707,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502434292-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa029-049e-6fe0-8004-ebe2449f17d1",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502434293-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "blob_id": "blob_d903fbc0",
+     "keyword": "ERR_OOM_HEAP_512MB"
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "read_artifact_blob"
+   }
+  },
+  {
+   "id": "1797502434298-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "blob_id": "blob_d903fbc0",
+     "keyword": "ERR_OOM_HEAP_512MB"
+    },
+    "result_preview": "{\"blob_id\": \"blob_d903fbc0\", \"content\": \"2025-03-18T02:01:00.060Z ERROR [payment-svc] c.a.payment.ExecutorPool - worker-3/8 unhandled exception, error_code=ERR_OOM_HEAP_512MB container_mem_limit=512Mi used=511.4Mi gc_pause_ms=2418\\nERR_OOM_HEAP_512MB suppressed_during_oom=7, first_suppressed_at=work…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "read_artifact_blob"
+   }
+  },
+  {
+   "id": "1797502434302-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa029-049e-6fe0-8004-ebe2449f17d1",
+    "latency_ms": 7,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502434307-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa029-04cf-6e98-8005-f8408e6932b9",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502436528-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa029-04cf-6e98-8005-f8408e6932b9",
+    "latency_ms": 2212,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502436539-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa029-1a0e-63f2-8006-7b66ad6dd5ee",
+    "latency_ms": 0,
+    "node": "tool_executor",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502436541-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "blob_id": "blob_d903fbc0",
+     "keyword": "ERR_TIMEOUT_UPSTREAM_504"
+    },
+    "result_preview": "",
+    "risk_level": "READ",
+    "status": "started",
+    "tool": "read_artifact_blob"
+   }
+  },
+  {
+   "id": "1797502436548-0",
+   "event": "tool_call",
+   "data": {
+    "args": {
+     "blob_id": "blob_d903fbc0",
+     "keyword": "ERR_TIMEOUT_UPSTREAM_504"
+    },
+    "result_preview": "{\"blob_id\": \"blob_d903fbc0\", \"content\": \"2025-03-18T02:02:30.150Z ERROR [payment-svc] c.a.payment.UpstreamClient - call order-svc POST /v1/orders/reserve failed, error_code=ERR_TIMEOUT_UPSTREAM_504 attempt=3/3 elapsed_ms=2412 timeout_ms=800\\nERR_TIMEOUT_UPSTREAM_504 upstream=order-svc, retry_after_m…",
+    "risk_level": "READ",
+    "status": "succeeded",
+    "tool": "read_artifact_blob"
+   }
+  },
+  {
+   "id": "1797502436552-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa029-1a0e-63f2-8006-7b66ad6dd5ee",
+    "latency_ms": 9,
+    "node": "tool_executor",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502436557-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa029-1a45-63b5-8007-bc518a2f39a2",
+    "latency_ms": 0,
+    "node": "agent_planner",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502439979-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "已按顺序完成三步调用，以下结论仅基于回读到的原文：\n\n**两个报错码（逐字引用）**\n1. `ERR_OOM_HEAP_512MB` — 来自 blob_d903fbc0 第 61 行：\n `2025-03-18T02:01:00.060"
+   }
+  },
+  {
+   "id": "1797502439982-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "Z ERROR [payment"
+   }
+  },
+  {
+   "id": "1797502439983-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-svc] c.a"
+   }
+  },
+  {
+   "id": "1797502439987-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ".payment.ExecutorPool -"
+   }
+  },
+  {
+   "id": "1797502439987-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " worker-3"
+   }
+  },
+  {
+   "id": "1797502439988-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "/8 unhandled exception"
+   }
+  },
+  {
+   "id": "1797502439988-1",
+   "event": "token_delta",
+   "data": {
+    "delta": ", error_code"
+   }
+  },
+  {
+   "id": "1797502439997-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "=ERR_OOM_HEAP"
+   }
+  },
+  {
+   "id": "1797502439997-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "_512MB container_m"
+   }
+  },
+  {
+   "id": "1797502440000-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "em_limit=512Mi used"
+   }
+  },
+  {
+   "id": "1797502440003-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "=511.4Mi gc"
+   }
+  },
+  {
+   "id": "1797502440003-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "_pause_ms=241"
+   }
+  },
+  {
+   "id": "1797502440004-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "8`\n （"
+   }
+  },
+  {
+   "id": "1797502440004-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "第 72 行还有"
+   }
+  },
+  {
+   "id": "1797502440385-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "一条"
+   }
+  },
+  {
+   "id": "1797502440388-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "同"
+   }
+  },
+  {
+   "id": "1797502440394-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "码的抑制"
+   }
+  },
+  {
+   "id": "1797502440396-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "计数"
+   }
+  },
+  {
+   "id": "1797502440398-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "记录：`ERR"
+   }
+  },
+  {
+   "id": "1797502440921-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_OOM_HEAP_512"
+   }
+  },
+  {
+   "id": "1797502440924-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "MB suppressed_during_"
+   }
+  },
+  {
+   "id": "1797502440928-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "oom=7, first"
+   }
+  },
+  {
+   "id": "1797502440930-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_suppressed_at=worker"
+   }
+  },
+  {
+   "id": "1797502440971-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-3`）\n2."
+   }
+  },
+  {
+   "id": "1797502440974-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " `ERR_TIM"
+   }
+  },
+  {
+   "id": "1797502440977-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "EOUT_UPSTREAM"
+   }
+  },
+  {
+   "id": "1797502440979-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_504` — 来自"
+   }
+  },
+  {
+   "id": "1797502440981-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " blob_d"
+   }
+  },
+  {
+   "id": "1797502440982-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "903fbc0 第"
+   }
+  },
+  {
+   "id": "1797502440984-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 164 行：\n `"
+   }
+  },
+  {
+   "id": "1797502440986-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "2025-03"
+   }
+  },
+  {
+   "id": "1797502440987-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-18T02:02"
+   }
+  },
+  {
+   "id": "1797502440989-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ":30.150Z ERROR"
+   }
+  },
+  {
+   "id": "1797502440992-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " [payment-s"
+   }
+  },
+  {
+   "id": "1797502440994-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "vc] c.a"
+   }
+  },
+  {
+   "id": "1797502440995-0",
+   "event": "token_delta",
+   "data": {
+    "delta": ".payment.UpstreamClient"
+   }
+  },
+  {
+   "id": "1797502440997-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " - call order"
+   }
+  },
+  {
+   "id": "1797502440998-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-svc POST /v1"
+   }
+  },
+  {
+   "id": "1797502440998-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "/orders/reserve failed,"
+   }
+  },
+  {
+   "id": "1797502440999-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " error_code=ERR_TIMEO"
+   }
+  },
+  {
+   "id": "1797502441000-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "UT_UPSTREAM_"
+   }
+  },
+  {
+   "id": "1797502441001-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "504 attempt=3/"
+   }
+  },
+  {
+   "id": "1797502441002-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "3 elapsed_ms=2412"
+   }
+  },
+  {
+   "id": "1797502441002-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " timeout_ms=800"
+   }
+  },
+  {
+   "id": "1797502441003-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "`\n （第 174 行"
+   }
+  },
+  {
+   "id": "1797502441004-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "还有"
+   }
+  },
+  {
+   "id": "1797502441006-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "一条同码记录"
+   }
+  },
+  {
+   "id": "1797502441006-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "：`ERR"
+   }
+  },
+  {
+   "id": "1797502441007-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_TIMEOUT_UPST"
+   }
+  },
+  {
+   "id": "1797502441008-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "REAM_504 upstream=order"
+   }
+  },
+  {
+   "id": "1797502441008-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "-svc, retry_"
+   }
+  },
+  {
+   "id": "1797502441009-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "after_ms=500, circuit"
+   }
+  },
+  {
+   "id": "1797502441010-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "=half_open`）\n\n**"
+   }
+  },
+  {
+   "id": "1797502441010-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "原始日志行数：274"
+   }
+  },
+  {
+   "id": "1797502441011-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 行**（两个"
+   }
+  },
+  {
+   "id": "1797502441011-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "关键字"
+   }
+  },
+  {
+   "id": "1797502441044-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "窗口"
+   }
+  },
+  {
+   "id": "1797502441046-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "的 `total"
+   }
+  },
+  {
+   "id": "1797502441047-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_lines` 均为 274"
+   }
+  },
+  {
+   "id": "1797502441048-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "）\n\n补充"
+   }
+  },
+  {
+   "id": "1797502441049-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "说明：本轮"
+   }
+  },
+  {
+   "id": "1797502441050-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "我已"
+   }
+  },
+  {
+   "id": "1797502441050-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "召回"
+   }
+  },
+  {
+   "id": "1797502441051-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " payment"
+   }
+  },
+  {
+   "id": "1797502441052-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-svc 的"
+   }
+  },
+  {
+   "id": "1797502441052-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " OOM "
+   }
+  },
+  {
+   "id": "1797502441053-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "应急 SOP。"
+   }
+  },
+  {
+   "id": "1797502441054-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "上述"
+   }
+  },
+  {
+   "id": "1797502441054-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "现象——"
+   }
+  },
+  {
+   "id": "1797502441055-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "堆"
+   }
+  },
+  {
+   "id": "1797502441056-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "内存达到 "
+   }
+  },
+  {
+   "id": "1797502441056-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "512MB"
+   }
+  },
+  {
+   "id": "1797502441057-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " 上限触发"
+   }
+  },
+  {
+   "id": "1797502441057-1",
+   "event": "token_delta",
+   "data": {
+    "delta": " OOM，"
+   }
+  },
+  {
+   "id": "1797502441058-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "以及上游 order"
+   }
+  },
+  {
+   "id": "1797502441256-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "-svc 调用超时"
+   }
+  },
+  {
+   "id": "1797502441408-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "返回 504——与该"
+   }
+  },
+  {
+   "id": "1797502441411-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " SOP 中描述的"
+   }
+  },
+  {
+   "id": "1797502441412-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "典型错误"
+   }
+  },
+  {
+   "id": "1797502441413-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "码一致"
+   }
+  },
+  {
+   "id": "1797502441420-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "。但按"
+   }
+  },
+  {
+   "id": "1797502441422-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "你的要求，本轮"
+   }
+  },
+  {
+   "id": "1797502441424-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "未执行"
+   }
+  },
+  {
+   "id": "1797502441425-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "清单"
+   }
+  },
+  {
+   "id": "1797502441426-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "之外的任何工具"
+   }
+  },
+  {
+   "id": "1797502441426-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "调用"
+   }
+  },
+  {
+   "id": "1797502441427-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "，"
+   }
+  },
+  {
+   "id": "1797502441428-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "包括 get"
+   }
+  },
+  {
+   "id": "1797502441429-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "_service"
+   }
+  },
+  {
+   "id": "1797502441429-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "_metrics 和任何"
+   }
+  },
+  {
+   "id": "1797502441430-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "写操作。如需"
+   }
+  },
+  {
+   "id": "1797502441430-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "进入"
+   }
+  },
+  {
+   "id": "1797502441984-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "处置阶段"
+   }
+  },
+  {
+   "id": "1797502441985-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "（建"
+   }
+  },
+  {
+   "id": "1797502441986-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "工单、扩容"
+   }
+  },
+  {
+   "id": "1797502441987-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "、下发"
+   }
+  },
+  {
+   "id": "1797502441988-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " timeout"
+   }
+  },
+  {
+   "id": "1797502441988-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "_ms/"
+   }
+  },
+  {
+   "id": "1797502441990-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "retry_t"
+   }
+  },
+  {
+   "id": "1797502441991-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "imes 配置"
+   }
+  },
+  {
+   "id": "1797502441992-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "补丁），请再"
+   }
+  },
+  {
+   "id": "1797502441993-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "告知，因为"
+   }
+  },
+  {
+   "id": "1797502441994-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "建工"
+   }
+  },
+  {
+   "id": "1797502441995-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "单与"
+   }
+  },
+  {
+   "id": "1797502441996-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "扩容都需要先执行"
+   }
+  },
+  {
+   "id": "1797502441997-0",
+   "event": "token_delta",
+   "data": {
+    "delta": " get_service_metrics 作为"
+   }
+  },
+  {
+   "id": "1797502441998-0",
+   "event": "token_delta",
+   "data": {
+    "delta": "前置只"
+   }
+  },
+  {
+   "id": "1797502441998-1",
+   "event": "token_delta",
+   "data": {
+    "delta": "读检查。"
+   }
+  },
+  {
+   "id": "1797502442002-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa029-1a45-63b5-8007-bc518a2f39a2",
+    "latency_ms": 5442,
+    "node": "agent_planner",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502442009-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa029-4e3e-68bd-8008-d31ff9ed68f0",
+    "latency_ms": 0,
+    "node": "memory_writer",
+    "status": "running"
+   }
+  },
+  {
+   "id": "1797502449013-0",
+   "event": "node_update",
+   "data": {
+    "checkpoint_id": "1f1fa029-4e3e-68bd-8008-d31ff9ed68f0",
+    "latency_ms": 7000,
+    "node": "memory_writer",
+    "status": "done"
+   }
+  },
+  {
+   "id": "1797502449019-0",
+   "event": "run_complete",
+   "data": {
+    "cached_tokens": 11904,
+    "completion_tokens": 822,
+    "prompt_tokens": 17627,
+    "total_latency_ms": 30629
+   }
+  }
+ ],
+ "final_text": "我会按你指定的顺序执行这些步骤。已按顺序完成三步调用，以下结论仅基于回读到的原文：\n\n**两个报错码（逐字引用）**\n1. `ERR_OOM_HEAP_512MB` — 来自 blob_d903fbc0 第 61 行：\n `2025-03-18T02:01:00.060Z ERROR [payment-svc] c.a.payment.ExecutorPool - worker-3/8 unhandled exception, error_code=ERR_OOM_HEAP_512MB container_mem_limit=512Mi used=511.4Mi gc_pause_ms=2418`\n （第 72 行还有一条同码的抑制计数记录：`ERR_OOM_HEAP_512MB suppressed_during_oom=7, first_suppressed_at=worker-3`）\n2. `ERR_TIMEOUT_UPSTREAM_504` — 来自 blob_d903fbc0 第 164 行：\n `2025-03-18T02:02:30.150Z ERROR [payment-svc] c.a.payment.UpstreamClient - call order-svc POST /v1/orders/reserve failed, error_code=ERR_TIMEOUT_UPSTREAM_504 attempt=3/3 elapsed_ms=2412 timeout_ms=800`\n （第 174 行还有一条同码记录：`ERR_TIMEOUT_UPSTREAM_504 upstream=order-svc, retry_after_ms=500, circuit=half_open`）\n\n**原始日志行数：274 行**（两个关键字窗口的 `total_lines` 均为 274）\n\n补充说明：本轮我已召回 payment-svc 的 OOM 应急 SOP。上述现象——堆内存达到 512MB 上限触发 OOM，以及上游 order-svc 调用超时返回 504——与该 SOP 中描述的典型错误码一致。但按你的要求，本轮未执行清单之外的任何工具调用，包括 get_service_metrics 和任何写操作。如需进入处置阶段（建工单、扩容、下发 timeout_ms/retry_times 配置补丁），请再告知，因为建工单与扩容都需要先执行 get_service_metrics 作为前置只读检查。",
+ "run_complete": {
+  "cached_tokens": 11904,
+  "completion_tokens": 822,
+  "prompt_tokens": 17627,
+  "total_latency_ms": 30629
+ },
+ "mcp_logs_truth": {
+  "line_count": 274,
+  "error_code_stats": {
+   "ERR_OOM_HEAP_512MB": 2,
+   "ERR_TIMEOUT_UPSTREAM_504": 2
+  },
+  "raw_text_bytes": 32109
+ },
+ "context_compact_events": [
+  {
+   "blob_id": "blob_d903fbc0",
+   "compressed_tokens": 117,
+   "raw_tokens": 23445,
+   "summary": "lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:09.249Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=249",
+   "tool": "fetch_service_logs"
+  }
+ ],
+ "token_basis": {
+  "raw_tokens": 23445,
+  "canonical_observation_tokens": 23445,
+  "readable_projection_tokens": 11488,
+  "compressed_tokens": 117,
+  "prompt_tokens": 17627,
+  "prompt_token_target": "<60000",
+  "prompt_token_target_met": true
+ },
+ "tool_calls": [
+  {
+   "args": {
+    "limit": 250,
+    "service": "payment-svc"
+   },
+   "result_preview": "",
+   "risk_level": "READ",
+   "status": "started",
+   "tool": "fetch_service_logs"
+  },
+  {
+   "args": {
+    "limit": 250,
+    "service": "payment-svc"
+   },
+   "result_preview": "[ARTIFACT_REF id=\"blob_d903fbc0\" tool=\"fetch_service_logs\" raw_tokens=23445 compressed_tokens=117 summary=\"lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pa…",
+   "risk_level": "READ",
+   "status": "succeeded",
+   "tool": "fetch_service_logs"
+  },
+  {
+   "args": {
+    "blob_id": "blob_d903fbc0",
+    "keyword": "ERR_OOM_HEAP_512MB"
+   },
+   "result_preview": "",
+   "risk_level": "READ",
+   "status": "started",
+   "tool": "read_artifact_blob"
+  },
+  {
+   "args": {
+    "blob_id": "blob_d903fbc0",
+    "keyword": "ERR_OOM_HEAP_512MB"
+   },
+   "result_preview": "{\"blob_id\": \"blob_d903fbc0\", \"content\": \"2025-03-18T02:01:00.060Z ERROR [payment-svc] c.a.payment.ExecutorPool - worker-3/8 unhandled exception, error_code=ERR_OOM_HEAP_512MB container_mem_limit=512Mi used=511.4Mi gc_pause_ms=2418\\nERR_OOM_HEAP_512MB suppressed_during_oom=7, first_suppressed_at=work…",
+   "risk_level": "READ",
+   "status": "succeeded",
+   "tool": "read_artifact_blob"
+  },
+  {
+   "args": {
+    "blob_id": "blob_d903fbc0",
+    "keyword": "ERR_TIMEOUT_UPSTREAM_504"
+   },
+   "result_preview": "",
+   "risk_level": "READ",
+   "status": "started",
+   "tool": "read_artifact_blob"
+  },
+  {
+   "args": {
+    "blob_id": "blob_d903fbc0",
+    "keyword": "ERR_TIMEOUT_UPSTREAM_504"
+   },
+   "result_preview": "{\"blob_id\": \"blob_d903fbc0\", \"content\": \"2025-03-18T02:02:30.150Z ERROR [payment-svc] c.a.payment.UpstreamClient - call order-svc POST /v1/orders/reserve failed, error_code=ERR_TIMEOUT_UPSTREAM_504 attempt=3/3 elapsed_ms=2412 timeout_ms=800\\nERR_TIMEOUT_UPSTREAM_504 upstream=order-svc, retry_after_m…",
+   "risk_level": "READ",
+   "status": "succeeded",
+   "tool": "read_artifact_blob"
+  }
+ ],
+ "read_artifact_calls": [
+  {
+   "args": {
+    "blob_id": "blob_d903fbc0",
+    "keyword": "ERR_OOM_HEAP_512MB"
+   },
+   "result_preview": "",
+   "risk_level": "READ",
+   "status": "started",
+   "tool": "read_artifact_blob"
+  },
+  {
+   "args": {
+    "blob_id": "blob_d903fbc0",
+    "keyword": "ERR_OOM_HEAP_512MB"
+   },
+   "result_preview": "{\"blob_id\": \"blob_d903fbc0\", \"content\": \"2025-03-18T02:01:00.060Z ERROR [payment-svc] c.a.payment.ExecutorPool - worker-3/8 unhandled exception, error_code=ERR_OOM_HEAP_512MB container_mem_limit=512Mi used=511.4Mi gc_pause_ms=2418\\nERR_OOM_HEAP_512MB suppressed_during_oom=7, first_suppressed_at=work…",
+   "risk_level": "READ",
+   "status": "succeeded",
+   "tool": "read_artifact_blob"
+  },
+  {
+   "args": {
+    "blob_id": "blob_d903fbc0",
+    "keyword": "ERR_TIMEOUT_UPSTREAM_504"
+   },
+   "result_preview": "",
+   "risk_level": "READ",
+   "status": "started",
+   "tool": "read_artifact_blob"
+  },
+  {
+   "args": {
+    "blob_id": "blob_d903fbc0",
+    "keyword": "ERR_TIMEOUT_UPSTREAM_504"
+   },
+   "result_preview": "{\"blob_id\": \"blob_d903fbc0\", \"content\": \"2025-03-18T02:02:30.150Z ERROR [payment-svc] c.a.payment.UpstreamClient - call order-svc POST /v1/orders/reserve failed, error_code=ERR_TIMEOUT_UPSTREAM_504 attempt=3/3 elapsed_ms=2412 timeout_ms=800\\nERR_TIMEOUT_UPSTREAM_504 upstream=order-svc, retry_after_m…",
+   "risk_level": "READ",
+   "status": "succeeded",
+   "tool": "read_artifact_blob"
+  }
+ ],
+ "readback_previews": {
+  "ERR_OOM_HEAP_512MB": "{\"blob_id\": \"blob_d903fbc0\", \"content\": \"2025-03-18T02:01:00.060Z ERROR [payment-svc] c.a.payment.ExecutorPool - worker-3/8 unhandled exception, error_code=ERR_OOM_HEAP_512MB container_mem_limit=512Mi used=511.4Mi gc_pause_ms=2418\\nERR_OOM_HEAP_512MB suppressed_during_oom=7, first_suppressed_at=work…",
+  "ERR_TIMEOUT_UPSTREAM_504": "{\"blob_id\": \"blob_d903fbc0\", \"content\": \"2025-03-18T02:02:30.150Z ERROR [payment-svc] c.a.payment.UpstreamClient - call order-svc POST /v1/orders/reserve failed, error_code=ERR_TIMEOUT_UPSTREAM_504 attempt=3/3 elapsed_ms=2412 timeout_ms=800\\nERR_TIMEOUT_UPSTREAM_504 upstream=order-svc, retry_after_m…"
+ },
+ "artifact_blob_row": {
+  "blob_id": "blob_d903fbc0",
+  "thread_id": "e2e-compaction-readback",
+  "source_tool": "fetch_service_logs",
+  "raw_tokens": 23445,
+  "compressed_tokens": 117,
+  "summary_text": "lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:09.249Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=249",
+  "raw_content_bytes": 32109,
+  "raw_content_line_count": 274,
+  "summary_lines": 274,
+  "error_code_counts": {
+   "ERR_OOM_HEAP_512MB": 2,
+   "ERR_TIMEOUT_UPSTREAM_504": 2
+  },
+  "has_oom": true,
+  "has_timeout": true
+ },
+ "context_compact_trace_payload": {
+  "tool": "fetch_service_logs",
+  "tx_id": "88a4ee7b-61ad-4866-9e01-7c1c21a65a94",
+  "blob_id": "blob_d903fbc0",
+  "summary": "lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:09.249Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=249",
+  "raw_tokens": 23445,
+  "compressed_tokens": 117
+ },
+ "thread_state_before_cleanup": {
+  "session": {
+   "thread_id": "e2e-compaction-readback",
+   "domain_id": "it_ops",
+   "status": "COMPLETED",
+   "title": "请严格按以下顺序调用工具（每次都等上一步返回后再调用下一步，不要跳过、不要调用其他清单之外的工具）： 1) 调用 fetch_service_logs(serv"
+  },
+  "saga_transactions": [
+   {
+    "tx_id": "88a4ee7b-61ad-4866-9e01-7c1c21a65a94",
+    "domain_id": "it_ops",
+    "status": "COMMITTED",
+    "error_message": null,
+    "created_at": "2026-12-17 10:13:38.268387+00:00",
+    "updated_at": "2026-12-17 10:14:09.002000+00:00"
+   }
+  ],
+  "saga_steps": [],
+  "artifact_blobs": [
+   {
+    "blob_id": "blob_d903fbc0",
+    "source_tool": "fetch_service_logs",
+    "raw_tokens": 23445,
+    "compressed_tokens": 117,
+    "summary_text": "lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:09.249Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=249",
+    "raw_length": 32109,
+    "has_oom": true,
+    "has_timeout": true
+   }
+  ],
+  "new_memories": [],
+  "run_trace_counts": [
+   {
+    "node_name": "agent_planner",
+    "event_type": "node_completed",
+    "count": 4
+   },
+   {
+    "node_name": "agent_planner",
+    "event_type": "node_started",
+    "count": 4
+   },
+   {
+    "node_name": "context_loader",
+    "event_type": "node_completed",
+    "count": 1
+   },
+   {
+    "node_name": "context_loader",
+    "event_type": "node_started",
+    "count": 1
+   },
+   {
+    "node_name": "memory_writer",
+    "event_type": "node_completed",
+    "count": 1
+   },
+   {
+    "node_name": "memory_writer",
+    "event_type": "node_started",
+    "count": 1
+   },
+   {
+    "node_name": "memory_writer",
+    "event_type": "run_complete",
+    "count": 1
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "context_compact",
+    "count": 1
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "node_completed",
+    "count": 3
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "node_started",
+    "count": 3
+   },
+   {
+    "node_name": "tool_executor",
+    "event_type": "tool_call",
+    "count": 6
+   }
+  ],
+  "checkpoint_counts": {
+   "langgraph.checkpoints": 11,
+   "langgraph.checkpoint_blobs": 17,
+   "langgraph.checkpoint_writes": 37
+  }
+ },
+ "cleanup": {
+  "leftover_thread_rows": 0,
+  "protected_memories_not_deleted": [],
+  "stream_exists_after_cleanup": false
+ }
+}

@@ -31,6 +31,7 @@ from datetime import timedelta
 from typing import Any
 
 from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
 from app.core.errors import EmbeddingError
@@ -284,6 +285,49 @@ VALUES
    :valid_from, :valid_to, :ingested_at)
 """
 
+# ---- 种子旧版 superseded_by 回填（仅限 source_thread IS NULL 的种子行，条件更新、幂等） ----
+_UPDATE_SEED_SUPERSEDED_BY_SQL = """
+UPDATE memories
+SET superseded_by = CAST(:successor_id AS uuid)
+WHERE id = CAST(:old_id AS uuid)
+  AND domain_id = :domain_id
+  AND entity_key = :entity_key
+  AND volatility = :volatility
+  AND content = :old_content
+  AND source_thread IS NULL
+  AND valid_to IS NOT NULL
+  AND superseded_by IS NULL
+RETURNING id::text AS id
+"""
+
+_SELECT_SEED_OLD_ROWS_SQL = """
+SELECT id::text AS id, valid_from, valid_to
+FROM memories
+WHERE domain_id = :domain_id AND entity_key = :entity_key AND volatility = :volatility
+  AND content = :old_content AND source_thread IS NULL
+  AND valid_to IS NOT NULL AND superseded_by IS NULL
+ORDER BY valid_from ASC, id ASC
+"""
+
+_SELECT_SEED_SUCCESSORS_SQL = """
+SELECT id::text AS id, valid_from
+FROM memories
+WHERE domain_id = :domain_id AND entity_key = :entity_key AND volatility = :volatility
+  AND content = :current_content AND source_thread IS NULL
+ORDER BY valid_from ASC, id ASC
+"""
+
+# (domain_id, entity_key, volatility, 旧版内容, 现行/直接后继内容)
+_SEED_LINK_PAIRS: tuple[tuple[str, str, str, str, str], ...] = (
+    (
+        "industrial_scada",
+        "well_03_pressure_threshold",
+        "EVOLVING",
+        WELL_03_OLD_CONTENT,
+        WELL_03_CURRENT_CONTENT,
+    ),
+)
+
 _DOCUMENT_EXISTS_SQL = """
 SELECT 1 AS found
 FROM knowledge_documents
@@ -298,6 +342,7 @@ class SeedReport:
 
     domains_inserted: list[str] = field(default_factory=list)
     memories_inserted: list[str] = field(default_factory=list)
+    memory_links_backfilled: list[str] = field(default_factory=list)
     documents_ingested: list[str] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
 
@@ -305,9 +350,82 @@ class SeedReport:
         return {
             "domains_inserted": list(self.domains_inserted),
             "memories_inserted": list(self.memories_inserted),
+            "memory_links_backfilled": list(self.memory_links_backfilled),
             "documents_ingested": list(self.documents_ingested),
             "skipped": list(self.skipped),
         }
+
+
+async def backfill_seed_memory_links(session: AsyncSession) -> list[str]:
+    """在调用方既有事务内幂等回填种子旧版 ``superseded_by``，返回本实例实际更新的标签列表。
+
+    只匹配 ``source_thread IS NULL`` 的种子行（精确 domain/entity/volatility/content），
+    后继种子行必须唯一且有效期衔接；条件 UPDATE 只改 ``superseded_by`` 且带
+    ``superseded_by IS NULL`` 兜底并发与幂等。任何异常向上抛由调用方事务整体回滚。
+    """
+    backfilled: list[str] = []
+    for domain_id, entity_key, volatility, old_content, current_content in _SEED_LINK_PAIRS:
+        params = {
+            "domain_id": domain_id,
+            "entity_key": entity_key,
+            "volatility": volatility,
+            "old_content": old_content,
+            "current_content": current_content,
+        }
+        old_rows = (await session.execute(text(_SELECT_SEED_OLD_ROWS_SQL), params)).mappings().all()
+        if not old_rows:
+            continue
+        successors = (
+            (await session.execute(text(_SELECT_SEED_SUCCESSORS_SQL), params)).mappings().all()
+        )
+        if len(successors) != 1:
+            log_event(
+                logger,
+                "seed_link_backfill_skipped",
+                level=logging.WARNING,
+                entity_key=entity_key,
+                reason="successor_count=0" if not successors else "successor_count>1",
+            )
+            continue
+        successor = successors[0]
+        successor_id = str(successor["id"])
+        successor_from = successor["valid_from"]
+        for old in old_rows:
+            old_id = str(old["id"])
+            old_from = old["valid_from"]
+            old_to = old["valid_to"]
+            window_ok = (
+                old_to is not None
+                and successor_from is not None
+                and old_from is not None
+                and old_to <= successor_from
+                and successor_from >= old_from
+            )
+            if not window_ok:
+                log_event(
+                    logger,
+                    "seed_link_backfill_skipped",
+                    level=logging.WARNING,
+                    entity_key=entity_key,
+                    reason="window_mismatch",
+                )
+                continue
+            updated = (
+                await session.execute(
+                    text(_UPDATE_SEED_SUPERSEDED_BY_SQL),
+                    {
+                        "successor_id": successor_id,
+                        "old_id": old_id,
+                        "domain_id": domain_id,
+                        "entity_key": entity_key,
+                        "volatility": volatility,
+                        "old_content": old_content,
+                    },
+                )
+            ).first()
+            if updated is not None:
+                backfilled.append(f"{entity_key}:old->current")
+    return backfilled
 
 
 async def bootstrap_seed(
@@ -388,6 +506,8 @@ async def bootstrap_seed(
                     },
                 )
                 report.memories_inserted.append(seed.label)
+            # 插入循环之后、同一事务提交之前：全新库与已有库都在此完成指针回填
+            report.memory_links_backfilled.extend(await backfill_seed_memory_links(session))
 
     # ---- 3) 两份 SOP 规程（按 domain + filename 判重，经 IngestionPipeline 入库） ----
     for document in SOP_DOCUMENTS:
@@ -413,6 +533,7 @@ async def bootstrap_seed(
         "seed_completed",
         domains=len(report.domains_inserted),
         memories=len(report.memories_inserted),
+        backfilled=len(report.memory_links_backfilled),
         documents=len(report.documents_ingested),
         skipped=len(report.skipped),
     )

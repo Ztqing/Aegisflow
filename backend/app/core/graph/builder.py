@@ -51,7 +51,11 @@ from pydantic import ValidationError
 from sqlalchemy import text
 
 from app.config import settings
-from app.core.context.compactor import READ_ARTIFACT_BLOB_TOOL, ContextCompactor
+from app.core.context.compactor import (
+    READ_ARTIFACT_BLOB_TOOL,
+    ContextCompactor,
+    resolve_artifact_text,
+)
 from app.core.context.manager import ContextManager
 from app.core.errors import AegisError, ErrorCode
 from app.core.graph.state import AgentState, GraphContext
@@ -74,7 +78,7 @@ from app.core.saga.coordinator import (
     ToolOutcome,
     ToolStatus,
 )
-from app.core.saga.policy import RiskLevel, get_tool_policy
+from app.core.saga.policy import RiskLevel, ToolPolicy, get_tool_policy
 from app.core.stream import (
     EVENT_CONTEXT_COMPACT,
     EVENT_HITL_INTERRUPT,
@@ -92,6 +96,7 @@ logger = logging.getLogger(__name__)
 _MAX_TRANSCRIPT_CHARS = 6000
 _MAX_FACTS_PER_TURN = 5
 _MAX_PREVIEW_CHARS = 300
+HITL_EXECUTED_MARKER = "HITL_APPROVED_AND_EXECUTED"
 
 _MEMORY_EXTRACTION_SYSTEM_PROMPT = """你是 AegisFlow 的双时态记忆抽取器。请从本轮对话中抽取\
 值得跨会话长期记住的、关于当前行业场景的新事实或状态变化（例如告警阈值、硬件设计极限、\
@@ -300,6 +305,66 @@ def _parse_facts_json(raw_text: str) -> list[dict[str, Any]]:
     if isinstance(parsed, list):
         return [item for item in parsed if isinstance(item, Mapping)]
     return []
+
+
+# ================================================================= HITL 运行时结果视图（缺陷 A）
+
+
+def _notice_scalar(value: Any) -> str:
+    """说明文本中的标量展示：字符串原样，其余用确定性 JSON 表示。"""
+    if isinstance(value, str):
+        return value
+    return canonical_json(value)
+
+
+def build_hitl_executed_notice(tool_name: str, outcome: ToolOutcome, policy: ToolPolicy) -> str:
+    """仅当「本次由人工 approve/edit 恢复」且「工具 SUCCEEDED」且「策略 IRREVERSIBLE」时
+    返回确定性说明，否则返回空串。
+
+    判定只读控制面证据 ``outcome.hitl_resolution`` 与 ``outcome.status``，
+    绝不读取工具返回体里的 ``requires_hitl`` / ``risk_level`` 字段。
+    """
+    resolution = outcome.hitl_resolution
+    if resolution is None:
+        return ""
+    if outcome.status is not ToolStatus.SUCCEEDED:
+        return ""
+    if policy.risk_level is not RiskLevel.IRREVERSIBLE:
+        return ""
+    result: Mapping[str, Any] = outcome.result if isinstance(outcome.result, Mapping) else {}
+    current_state = result.get("current_state")
+    if current_state is None:
+        found, fallback_value = _state_from_payload(result)
+        current_state = fallback_value if found else "unknown"
+    previous_state = result.get("previous_state")
+    executed_at = result.get("executed_at")
+    effective_args = outcome.effective_args if outcome.effective_args is not None else {}
+    segments = [
+        f"{HITL_EXECUTED_MARKER}: decision={resolution.decision}; tool={tool_name}; "
+        f"人工审批已生效，工具已实际执行成功； current_state={_notice_scalar(current_state)};"
+    ]
+    if previous_state is not None:
+        segments.append(f" previous_state={_notice_scalar(previous_state)};")
+    if executed_at is not None:
+        segments.append(f" executed_at={_notice_scalar(executed_at)};")
+    segments.append(
+        f" effective_args={canonical_json(dict(effective_args))}；"
+        "返回体中的 requires_hitl、risk_level、impact_diff、compensate_tool "
+        "是工具的静态审批元数据，"
+        "不代表当前仍在等待审批，请以 current_state、previous_state、post_state、executed_at 为准。"
+        "本次调用已完成，不得再次调用同一工具或再次请求人工审批，不得声称操作仍待审批或未执行。"
+    )
+    return "".join(segments)
+
+
+def _strip_runtime_notice(content: str) -> str:
+    """把 ToolMessage.content 剥离前置运行时说明，还原供解析的 observation/ARTIFACT_REF。"""
+    if not content.startswith(HITL_EXECUTED_MARKER):
+        return content
+    separator = content.find("\n\n")
+    if separator == -1:
+        return ""
+    return content[separator + 2 :]
 
 
 # ============================================================================ 图编排
@@ -743,16 +808,23 @@ class AgentGraph:
                     executed_tools=executed,
                     current_value=await self._infer_current_value(state["messages"]),
                 )
-                effective_args = dict(args)
-                if decision.decision == "edit":
-                    effective_args.update(decision.edited_args)
                 if outcome.status is not ToolStatus.REJECTED:
-                    await _emit_tool("started", "", event_args=effective_args)
+                    await _emit_tool(
+                        "started",
+                        "",
+                        event_args=(
+                            dict(outcome.effective_args)
+                            if outcome.effective_args is not None
+                            else args
+                        ),
+                    )
             else:
                 # 前置校验未通过等确定性结果：不触发 HITL
                 await _emit_tool("started", "")
 
-        return await self._finish_tool_call(state, runtime, started, call, outcome, executed)
+        return await self._finish_tool_call(
+            state, runtime, started, call, outcome, executed, effective_args=outcome.effective_args
+        )
 
     async def _finish_tool_call(
         self,
@@ -762,8 +834,14 @@ class AgentGraph:
         call: dict[str, Any],
         outcome: ToolOutcome,
         executed: list[str],
+        *,
+        effective_args: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """处理工具执行结果：压缩、事件、观测消息与 saga_failed 标记。"""
+        """处理工具执行结果：压缩、事件、观测消息与 saga_failed 标记。
+
+        ``effective_args`` 为执行层盖章的实际生效参数（人工 edit 合并后）；
+        ``None`` 时回退模型原提议 ``call["args"]``（仅未进入执行的分支）。
+        """
         deps = self._deps
         thread_id = state["thread_id"]
         tool_name = call["name"]
@@ -778,7 +856,9 @@ class AgentGraph:
             payload = {
                 "tool": tool_name,
                 "risk_level": risk_value,
-                "args": dict(call["args"]),
+                "args": (
+                    dict(effective_args) if effective_args is not None else dict(call["args"])
+                ),
                 "status": status_value,
                 "result_preview": preview,
             }
@@ -787,10 +867,33 @@ class AgentGraph:
 
         if status is ToolStatus.SUCCEEDED:
             result = outcome.result or {}
-            compact = await deps.compactor.compact_tool_output(
-                thread_id=thread_id, tool_name=tool_name, raw_content=observation
+            artifact_text = resolve_artifact_text(
+                result if isinstance(result, Mapping) else None, observation
             )
-            content = compact.text
+            compact = await deps.compactor.compact_tool_output(
+                thread_id=thread_id,
+                tool_name=tool_name,
+                raw_content=observation,
+                artifact_text=artifact_text,
+            )
+            base_content = compact.text
+            notice = build_hitl_executed_notice(tool_name, outcome, policy)
+            model_content = f"{notice}\n\n{base_content}" if notice else base_content
+            if notice:
+                log_event(
+                    logger,
+                    "hitl_approved_executed",
+                    thread_id=thread_id,
+                    tx_id=state["tx_id"],
+                    node="tool_executor",
+                    tool=tool_name,
+                    decision=(
+                        outcome.hitl_resolution.decision
+                        if outcome.hitl_resolution is not None
+                        else ""
+                    ),
+                    effective_args=dict(effective_args) if effective_args is not None else {},
+                )
             if compact.compacted:
                 await self._trace_event(
                     state,
@@ -818,10 +921,10 @@ class AgentGraph:
                 }
                 await deps.event_publisher.publish(thread_id, EVENT_UI_BLOCK, ui_payload)
                 await self._trace_event(state, runtime, "tool_executor", EVENT_UI_BLOCK, ui_payload)
-            await _emit_final("succeeded", _preview(content))
+            await _emit_final("succeeded", _preview(base_content))
             update: dict[str, Any] = {
                 "messages": [
-                    ToolMessage(content=content, tool_call_id=tool_call_id, name=tool_name)
+                    ToolMessage(content=model_content, tool_call_id=tool_call_id, name=tool_name)
                 ]
             }
             if tool_name not in executed:
@@ -954,7 +1057,7 @@ class AgentGraph:
         for message in reversed(messages):
             if not isinstance(message, ToolMessage):
                 continue
-            raw = _content_text(message.content).strip()
+            raw = _strip_runtime_notice(_content_text(message.content)).strip()
             parsed: Any = None
             if raw.startswith("{"):
                 try:
@@ -997,9 +1100,7 @@ class AgentGraph:
         started = await self._enter_node(state, runtime, "saga_rollback_node")
         deps = self._deps
         tx_id = state["tx_id"]
-        report = await deps.coordinator.rollback_transaction(
-            tx_id, reason="SAGA_ROLLBACK_REPLAY"
-        )
+        report = await deps.coordinator.rollback_transaction(tx_id, reason="SAGA_ROLLBACK_REPLAY")
         steps_view = [
             {
                 "tool": step.tool_name,

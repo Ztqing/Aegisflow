@@ -1,0 +1,29 @@
+### backup record 2026-12-17T08:39:57Z
+-rw-r--r--@ 1 zhutongqing  wheel  45007 Dec 17 16:24 /tmp/aegis-stage5-memories-pre-fix-20261217.sql
+133cff0af1f9d5bbb4dce3f060414f235be427689ab34ac3223a706fc8411c40  /tmp/aegis-stage5-memories-pre-fix-20261217.sql
+--- seed memories baseline ---
+                  id                  |         entity_key         | volatility |                                content_head                                 |          valid_from           |           valid_to            |          ingested_at          |            superseded_by             | source_thread 
+--------------------------------------+----------------------------+------------+-----------------------------------------------------------------------------+-------------------------------+-------------------------------+-------------------------------+--------------------------------------+---------------
+ 2b067515-4a94-40d4-894d-6c8bb6f0245b | well_03_max_design_limit   | PERSISTENT | 3 号井口硬件设计极限耐压为 15.0 MPa，超过 13.0 MPa 必须先查联锁再人工审批关 | 2026-12-02 12:42:05.730769+00 |                               | 2026-12-16 12:42:05.730769+00 |                                      | 
+ 71ee041a-8543-43de-a1c4-8bee6058e6a1 | well_03_pressure_threshold | EVOLVING   | 3 号井口安全告警阈值为 10.0 MPa                                             | 2026-12-02 12:42:05.730769+00 | 2026-12-15 12:42:05.730769+00 | 2026-12-16 12:42:05.730769+00 | 3684fddb-66d1-4580-94eb-c511aea80049 | 
+ 3684fddb-66d1-4580-94eb-c511aea80049 | well_03_pressure_threshold | EVOLVING   | 经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa                           | 2026-12-15 12:42:05.730769+00 |                               | 2026-12-16 12:42:05.730769+00 |                                      | 
+(3 rows)
+
+--- counts ---
+artifact_blobs|2
+domains|2
+eval_runs|0
+knowledge_chunks|14
+knowledge_documents|2
+langgraph.checkpoint_blobs|27
+langgraph.checkpoints|16
+langgraph.checkpoint_writes|57
+memories|3
+run_traces|37
+saga_steps|0
+saga_transactions|2
+sessions|1
+--- redis keys ---
+aegis:stream:9324417c95c84a13b6a15370c2cf5de9
+aegis:ver:industrial_scada
+aegis:ver:it_ops

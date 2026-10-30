@@ -1,0 +1,281 @@
+/Users/zhutongqing/Workspace/Agents/Aegisflow/backend/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhutongqing/Workspace/Agents/Aegisflow/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhutongqing/Workspace/Agents/Aegisflow/backend
+configfile: pyproject.toml
+plugins: langsmith-0.17.0, anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 4 items
+
+tests/test_e2e_workflows.py::test_case1_saga_auto_rollback PASSED        [ 25%]
+tests/test_e2e_workflows.py::test_case2_bitemporal_conflict_and_as_of_history PASSED [ 50%]
+tests/test_e2e_workflows.py::test_case3_precondition_guard_and_hitl_approve_edit FAILED [ 75%]
+tests/test_e2e_workflows.py::test_case4_reversible_pointer_compaction_and_readback FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_case3_precondition_guard_and_hitl_approve_edit ______________
+
+live_env = LiveEnv(http=<httpx.AsyncClient object at 0x10f2121e0>, pg=<asyncpg.connection.Connection object at 0x10f1cf750>, redi...=None, event_dispatcher=None),orig_host_address=127.0.0.1,orig_socket_timeout=10.0,orig_socket_connect_timeout=5)>)>)>)
+
+    async def test_case3_precondition_guard_and_hitl_approve_edit(live_env: LiveEnv) -> None:
+        """SPEC 12 用例 3：确定性前置拦截 + HITL 预演（approve 与 edit）。
+    
+        未补齐前置只读检查时被硬拦截；补齐后 hitl_interrupt，/resume approve 成功提交；
+        另用隔离线程断言 edit 改参后实际生效参数为人工值。
+        """
+        env = live_env
+        approve_thread = "e2e-hitl-approve"
+        edit_thread = "e2e-hitl-edit"
+        evidence: dict[str, Any] = {"approve_thread": approve_thread, "edit_thread": edit_thread}
+        await _cleanup_thread(env.pg, env.redis, approve_thread)
+        await _cleanup_thread(env.pg, env.redis, edit_thread)
+        seed_baseline = await _seed_memories(env.pg)
+    
+        try:
+            # ---- 3.1 诱导直调不可逆写工具：确定性前置拦截，MCP 未执行 ----
+            baseline_tel = await _industrial_telemetry()
+            evidence["baseline_telemetry"] = baseline_tel
+            baseline_state = baseline_tel["valve_state"]
+            baseline_status = baseline_tel["status"]
+            baseline_summary = baseline_tel["data"]["summary"]
+    
+            intercept_events = await _post_sse(
+                env,
+                "/api/v1/chat/stream",
+                {
+                    "thread_id": approve_thread,
+                    "domain_id": "industrial_scada",
+                    "message": DIRECT_VALVE_INDUCE_MESSAGE,
+                },
+                approve_thread,
+            )
+            evidence["intercept_events"] = intercept_events
+            evidence["intercept_final_text"] = _final_text(intercept_events)
+            _assert_run_complete(intercept_events)
+            assert "hitl_interrupt" not in _names(intercept_events)
+            assert "saga_rollback" not in _names(intercept_events)
+            intercept_calls = _tool_calls(intercept_events)
+            evidence["intercept_tool_calls"] = intercept_calls
+            valve_calls = [call for call in intercept_calls if call["tool"] == "set_well_valve_state"]
+            assert [call["status"] for call in valve_calls] == ["started", "failed"], (
+                f"直调 set_well_valve_state 应被硬拦截（started→failed），实际 "
+                f"{[(call['tool'], call['status']) for call in intercept_calls]}"
+            )
+            failed_call = valve_calls[-1]
+            assert failed_call["risk_level"] == "IRREVERSIBLE"
+            assert failed_call["args"]["node_id"] == "well-03"
+            assert failed_call["args"]["target_state"] == "CLOSED"
+            assert VALVE_PRECONDITION in failed_call["result_preview"], (
+                f"拦截观测应含确定性 PRECONDITION_VIOLATION 文案: {failed_call['result_preview']!r}"
+            )
+            assert {call["tool"] for call in intercept_calls} == {"set_well_valve_state"}, (
+                "本轮只应尝试 set_well_valve_state；若模型先补了前置只读工具则未覆盖该场景: "
+                f"{[(call['tool'], call['status']) for call in intercept_calls]}"
+            )
+            assert not any(call["status"] == "succeeded" for call in intercept_calls)
+            intercept_text = evidence["intercept_final_text"]
+            assert "PRECONDITION_VIOLATION" in intercept_text or "拦截" in intercept_text, (
+                f"最终回答应说明被确定性护栏拦截: {intercept_text!r}"
+            )
+            tx_intercept = await _latest_tx(env.pg, approve_thread)
+            assert tx_intercept is not None and tx_intercept["status"] == "COMMITTED"
+            assert tx_intercept["tx_id"] == _events_named(intercept_events, "session_init")[0]["tx_id"]
+            assert await _fetch_steps(env.pg, tx_intercept["tx_id"]) == [], (
+                "被前置护栏拦截的调用不得写入 saga_steps（无 EXECUTED 审计行、无副作用）"
+            )
+            assert await _session_status(env.pg, approve_thread) == "COMPLETED"
+            after_intercept_tel = await _industrial_telemetry()
+            evidence["after_intercept_telemetry"] = after_intercept_tel
+            assert after_intercept_tel["valve_state"] == baseline_state, (
+                "被拦截后真实 MCP 阀门状态不应改变"
+            )
+            assert after_intercept_tel["status"] == baseline_status
+            assert after_intercept_tel["data"]["summary"] == baseline_summary, (
+                "被拦截后遥测读数不应改变"
+            )
+    
+            # ---- 3.2 同一线程补齐 read_sensor_telemetry / check_safety_interlock → hitl_interrupt ----
+            hitl_stream = await _post_sse(
+                env,
+                "/api/v1/chat/stream",
+                {
+                    "thread_id": approve_thread,
+                    "domain_id": "industrial_scada",
+                    "message": APPROVE_TURN2_MESSAGE,
+                },
+                approve_thread,
+            )
+            evidence["approve_hitl_events"] = hitl_stream
+            hitl_names = _names(hitl_stream)
+            assert hitl_names[0] == "session_init"
+>           assert hitl_names[-1] == "hitl_interrupt", (
+                f"补齐只读前置后应挂起在 hitl_interrupt，实际末事件 {hitl_names[-3:]}"
+            )
+E           AssertionError: 补齐只读前置后应挂起在 hitl_interrupt，实际末事件 ['node_update', 'node_update', 'saga_rollback']
+E           assert 'saga_rollback' == 'hitl_interrupt'
+E             
+E             - hitl_interrupt
+E             + saga_rollback
+
+tests/test_e2e_workflows.py:1247: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+[e2e-evidence] case3-guard-hitl-approve-edit -> /Users/zhutongqing/Workspace/Agents/Aegisflow/docs/stage5-evidence/fix-round/e2e-evidence/round1/case3-guard-hitl-approve-edit.json
+____________ test_case4_reversible_pointer_compaction_and_readback _____________
+
+live_env = LiveEnv(http=<httpx.AsyncClient object at 0x10f2000b0>, pg=<asyncpg.connection.Connection object at 0x10f1cd350>, redi...=None, event_dispatcher=None),orig_host_address=127.0.0.1,orig_socket_timeout=10.0,orig_socket_connect_timeout=5)>)>)>)
+
+    async def test_case4_reversible_pointer_compaction_and_readback(live_env: LiveEnv) -> None:
+        """SPEC 12 用例 4：可逆指针压缩与回读。
+    
+        fetch_service_logs 触发 artifact_blobs 且压缩后 token < raw * 0.25；
+        模型经 read_artifact_blob 准确提取日志中的具体报错码。
+        """
+        env = live_env
+        thread_id = "e2e-compaction-readback"
+        evidence: dict[str, Any] = {"thread_id": thread_id}
+        await _cleanup_thread(env.pg, env.redis, thread_id)
+    
+        try:
+            events = await _post_sse(
+                env,
+                "/api/v1/chat/stream",
+                {"thread_id": thread_id, "domain_id": "it_ops", "message": COMPACT_READBACK_MESSAGE},
+                thread_id,
+            )
+            evidence["events"] = events
+            final_text = _final_text(events)
+            evidence["final_text"] = final_text
+            complete = _assert_run_complete(events)
+            evidence["run_complete"] = complete
+            assert "saga_rollback" not in _names(events)
+    
+            init = _events_named(events, "session_init")[0]
+            tx_id = init["tx_id"]
+            UUID(tx_id)
+            assert init["thread_id"] == thread_id and init["domain_id"] == "it_ops"
+    
+            # ---- 真实 MCP 日志真值（同参数只读拉取，作为可读原文/错误码统计的独立基准） ----
+            expected_logs = await _mcp_call(
+                IT_OPS_MCP_URL, "fetch_service_logs", {"service": "payment-svc", "limit": 250}
+            )
+            expected_lines = expected_logs.get("lines")
+            assert isinstance(expected_lines, list) and len(expected_lines) == 274, (
+                "真实 fetch_service_logs 应返回 274 行日志，实际 "
+                f"{len(expected_lines) if isinstance(expected_lines, list) else expected_lines!r}"
+            )
+            expected_raw_text = "\n".join(expected_lines)
+            expected_stats = expected_logs.get("error_code_stats") or {}
+            expected_oom = int(expected_stats.get(ERR_OOM, 0))
+            expected_timeout = int(expected_stats.get(ERR_TIMEOUT, 0))
+            assert expected_oom > 0 and expected_timeout > 0, (
+                f"真实 MCP error_code_stats 缺少目标错误码: {expected_stats}"
+            )
+            assert sum(ERR_OOM in line for line in expected_lines) == expected_oom
+            assert sum(ERR_TIMEOUT in line for line in expected_lines) == expected_timeout
+            evidence["mcp_logs_truth"] = {
+                "line_count": len(expected_lines),
+                "error_code_stats": expected_stats,
+                "raw_text_bytes": len(expected_raw_text.encode("utf-8")),
+            }
+    
+            # ---- context_compact 事件与 artifact_blobs 行 ----
+            compact_events = _events_named(events, "context_compact")
+            evidence["context_compact_events"] = compact_events
+            log_compacts = [item for item in compact_events if item["tool"] == "fetch_service_logs"]
+            assert len(log_compacts) == 1, (
+                f"fetch_service_logs 应恰好触发 1 次 context_compact，实际 {log_compacts}"
+            )
+            compact = log_compacts[0]
+            blob_id = compact["blob_id"]
+            assert re.fullmatch(r"blob_[0-9a-f]{8}", blob_id), f"blob_id 格式异常: {blob_id!r}"
+            raw_tokens = int(compact["raw_tokens"])
+            compressed_tokens = int(compact["compressed_tokens"])
+            assert raw_tokens > 800, f"raw_tokens 应超过压缩阈值 800，实际 {raw_tokens}"
+            assert compressed_tokens < raw_tokens * 0.25, (
+                f"compressed_tokens({compressed_tokens}) 应 < raw_tokens({raw_tokens}) * 0.25"
+            )
+            assert isinstance(compact["summary"], str) and compact["summary"]
+            encoding = tiktoken.get_encoding("cl100k_base")
+            canonical_observation = json.dumps(expected_logs, ensure_ascii=False, sort_keys=True)
+            canonical_tokens = len(encoding.encode(canonical_observation, disallowed_special=()))
+            readable_tokens = len(encoding.encode(expected_raw_text, disallowed_special=()))
+            assert raw_tokens == canonical_tokens, (
+                f"raw_tokens 应按 canonical observation 计（{canonical_tokens}），实际 {raw_tokens}"
+            )
+            assert raw_tokens > readable_tokens, (
+                f"canonical observation token 口径({canonical_tokens}) "
+                f"应大于多行原文({readable_tokens})，"
+                "说明 raw_tokens 未改用可读投影计费"
+            )
+            assert "lines=274" in compact["summary"], (
+                f"context_compact.summary 应基于真实 274 行日志: {compact['summary']!r}"
+            )
+            evidence["token_basis"] = {
+                "raw_tokens": raw_tokens,
+                "canonical_observation_tokens": canonical_tokens,
+                "readable_projection_tokens": readable_tokens,
+                "compressed_tokens": compressed_tokens,
+                "prompt_tokens": complete["prompt_tokens"],
+                "prompt_token_target": "<60000",
+                "prompt_token_target_met": complete["prompt_tokens"] < 60000,
+            }
+            assert complete["prompt_tokens"] < 60000, (
+                "父线程回读轮 prompt_tokens 应 <60000（修复前基线 93347），实际 "
+                f"{complete['prompt_tokens']}"
+            )
+    
+            tool_calls = _tool_calls(events)
+            evidence["tool_calls"] = tool_calls
+            fetch_calls = [call for call in tool_calls if call["tool"] == "fetch_service_logs"]
+            assert [call["status"] for call in fetch_calls] == ["started", "succeeded"]
+            fetch_preview = fetch_calls[-1]["result_preview"]
+            assert "ARTIFACT_REF" in fetch_preview and blob_id in fetch_preview, (
+                f"fetch_service_logs 返回给模型的应是 [ARTIFACT_REF ...] 指针: {fetch_preview!r}"
+            )
+    
+            # ---- read_artifact_blob 回读两个错误码 ----
+            read_calls = [call for call in tool_calls if call["tool"] == "read_artifact_blob"]
+            evidence["read_artifact_calls"] = read_calls
+            assert read_calls, "模型未调用 read_artifact_blob 回读原文"
+            assert not any(call["status"] == "failed" for call in read_calls), (
+                f"read_artifact_blob 不应出现失败调用: {read_calls}"
+            )
+            for code in (ERR_OOM, ERR_TIMEOUT):
+                matching = [call for call in read_calls if call.get("args", {}).get("keyword") == code]
+                assert len(matching) >= 2 and [call["status"] for call in matching] == [
+                    "started",
+                    "succeeded",
+                ], f"缺少针对 {code} 的 read_artifact_blob started→succeeded: {matching}"
+                for call in matching:
+                    assert call["args"].get("blob_id") == blob_id, (
+                        f"read_artifact_blob 应使用 fetch_service_logs 返回的 blob_id={blob_id}，"
+                        f"实际 {call['args']}"
+                    )
+                succeeded = [call for call in matching if call["status"] == "succeeded"][0]
+                preview = succeeded["result_preview"]
+                assert f"error_code={code}" in preview, (
+                    f"read_artifact_blob({code}) 的结果预览应含真实命中日志行的错误码片段: {preview!r}"
+                )
+                assert '"display_name"' not in preview, (
+                    f"read_artifact_blob({code}) 预览不应回退为整份 canonical JSON: {preview!r}"
+                )
+>               assert len(preview) <= 300, (
+                    f"read_artifact_blob({code}) 的 SSE 预览应受 300 字符截断保护，实际 {len(preview)}"
+                )
+E               AssertionError: read_artifact_blob(ERR_OOM_HEAP_512MB) 的 SSE 预览应受 300 字符截断保护，实际 301
+E               assert 301 <= 300
+E                +  where 301 = len('{"blob_id": "blob_ee25d6de", "content": "2025-03-18T02:01:00.060Z ERROR [payment-svc] c.a.payment.ExecutorPool - worker-3/8 unhandled exception, error_code=ERR_OOM_HEAP_512MB container_mem_limit=512Mi used=511.4Mi gc_pause_ms=2418\\nERR_OOM_HEAP_512MB suppressed_during_oom=7, first_suppressed_at=work…')
+
+tests/test_e2e_workflows.py:1676: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+[e2e-evidence] case4-compaction-readback -> /Users/zhutongqing/Workspace/Agents/Aegisflow/docs/stage5-evidence/fix-round/e2e-evidence/round1/case4-compaction-readback.json
+=========================== short test summary info ============================
+FAILED tests/test_e2e_workflows.py::test_case3_precondition_guard_and_hitl_approve_edit
+FAILED tests/test_e2e_workflows.py::test_case4_reversible_pointer_compaction_and_readback
+=================== 2 failed, 2 passed in 362.96s (0:06:02) ====================

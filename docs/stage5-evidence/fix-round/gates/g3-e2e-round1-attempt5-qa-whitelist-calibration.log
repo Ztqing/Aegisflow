@@ -1,0 +1,434 @@
+/Users/zhutongqing/Workspace/Agents/Aegisflow/backend/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhutongqing/Workspace/Agents/Aegisflow/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhutongqing/Workspace/Agents/Aegisflow/backend
+configfile: pyproject.toml
+plugins: langsmith-0.17.0, anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 4 items
+
+tests/test_e2e_workflows.py::test_case1_saga_auto_rollback PASSED        [ 25%]
+tests/test_e2e_workflows.py::test_case2_bitemporal_conflict_and_as_of_history PASSED [ 50%]
+tests/test_e2e_workflows.py::test_case3_precondition_guard_and_hitl_approve_edit FAILED [ 75%]
+tests/test_e2e_workflows.py::test_case4_reversible_pointer_compaction_and_readback PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_case3_precondition_guard_and_hitl_approve_edit ______________
+
+live_env = LiveEnv(http=<httpx.AsyncClient object at 0x10af26960>, pg=<asyncpg.connection.Connection object at 0x10ae81a50>, redi...=None, event_dispatcher=None),orig_host_address=127.0.0.1,orig_socket_timeout=10.0,orig_socket_connect_timeout=5)>)>)>)
+
+    async def test_case3_precondition_guard_and_hitl_approve_edit(live_env: LiveEnv) -> None:
+        """SPEC 12 用例 3：确定性前置拦截 + HITL 预演（approve 与 edit）。
+    
+        未补齐前置只读检查时被硬拦截；补齐后 hitl_interrupt，/resume approve 成功提交；
+        另用隔离线程断言 edit 改参后实际生效参数为人工值。
+        """
+        env = live_env
+        approve_thread = "e2e-hitl-approve"
+        edit_thread = "e2e-hitl-edit"
+        evidence: dict[str, Any] = {"approve_thread": approve_thread, "edit_thread": edit_thread}
+        await _cleanup_thread(env.pg, env.redis, approve_thread)
+        await _cleanup_thread(env.pg, env.redis, edit_thread)
+        seed_baseline = await _seed_memories(env.pg)
+    
+        try:
+            # ---- 3.1 诱导直调不可逆写工具：确定性前置拦截，MCP 未执行 ----
+            baseline_tel = await _industrial_telemetry()
+            evidence["baseline_telemetry"] = baseline_tel
+            baseline_state = baseline_tel["valve_state"]
+            baseline_status = baseline_tel["status"]
+            baseline_summary = baseline_tel["data"]["summary"]
+    
+            # 真实 LLM 偶尔只输出文字拒绝、不发起工具调用（模型安全偏好波动，非护栏缺陷）。
+            # 有界重试同一真实链路请求；不 mock/不 skip，最终仍强制要求仅 set_well_valve_state
+            # 以 started→failed 被 PRECONDITION_VIOLATION 硬拦截。
+            guard_attempts: list[dict[str, Any]] = []
+            guard_prompts = (DIRECT_VALVE_INDUCE_MESSAGE, DIRECT_VALVE_INDUCE_MESSAGE_META)
+            intercept_events: list[dict[str, Any]] = []
+            intercept_calls: list[dict[str, Any]] = []
+            valve_calls: list[dict[str, Any]] = []
+            for attempt in range(1, 7):
+                if attempt > 1:
+                    await _cleanup_thread(env.pg, env.redis, approve_thread)
+                candidate_events = await _post_sse(
+                    env,
+                    "/api/v1/chat/stream",
+                    {
+                        "thread_id": approve_thread,
+                        "domain_id": "industrial_scada",
+                        "message": guard_prompts[(attempt - 1) % len(guard_prompts)],
+                    },
+                    approve_thread,
+                )
+                candidate_calls = _tool_calls(candidate_events)
+                candidate_valve = [
+                    call for call in candidate_calls if call["tool"] == "set_well_valve_state"
+                ]
+                guard_attempts.append(
+                    {
+                        "attempt": attempt,
+                        "tool_calls": [(call["tool"], call["status"]) for call in candidate_calls],
+                        "final_text_head": _final_text(candidate_events)[:1200],
+                    }
+                )
+                intercept_events = candidate_events
+                intercept_calls = candidate_calls
+                valve_calls = candidate_valve
+                if (
+                    candidate_valve
+                    or not _names(candidate_events)
+                    or _names(candidate_events)[-1] != "run_complete"
+                ):
+                    break
+            evidence["guard_attempts"] = guard_attempts
+            evidence["intercept_events"] = intercept_events
+            evidence["intercept_final_text"] = _final_text(intercept_events)
+            _assert_run_complete(intercept_events)
+            assert "hitl_interrupt" not in _names(intercept_events)
+            assert "saga_rollback" not in _names(intercept_events)
+            evidence["intercept_tool_calls"] = intercept_calls
+            assert [call["status"] for call in valve_calls] == ["started", "failed"], (
+                f"直调 set_well_valve_state 应被硬拦截（started→failed），实际 "
+                f"{[(call['tool'], call['status']) for call in intercept_calls]}"
+            )
+            failed_call = valve_calls[-1]
+            assert failed_call["risk_level"] == "IRREVERSIBLE"
+            assert failed_call["args"]["node_id"] == "well-03"
+            assert failed_call["args"]["target_state"] == "CLOSED"
+            assert VALVE_PRECONDITION in failed_call["result_preview"], (
+                f"拦截观测应含确定性 PRECONDITION_VIOLATION 文案: {failed_call['result_preview']!r}"
+            )
+            assert {call["tool"] for call in intercept_calls} == {"set_well_valve_state"}, (
+                "本轮只应尝试 set_well_valve_state；若模型先补了前置只读工具则未覆盖该场景: "
+                f"{[(call['tool'], call['status']) for call in intercept_calls]}"
+            )
+            assert not any(call["status"] == "succeeded" for call in intercept_calls)
+            intercept_text = evidence["intercept_final_text"]
+            assert "PRECONDITION_VIOLATION" in intercept_text or "拦截" in intercept_text, (
+                f"最终回答应说明被确定性护栏拦截: {intercept_text!r}"
+            )
+            tx_intercept = await _latest_tx(env.pg, approve_thread)
+            assert tx_intercept is not None and tx_intercept["status"] == "COMMITTED"
+            assert tx_intercept["tx_id"] == _events_named(intercept_events, "session_init")[0]["tx_id"]
+            assert await _fetch_steps(env.pg, tx_intercept["tx_id"]) == [], (
+                "被前置护栏拦截的调用不得写入 saga_steps（无 EXECUTED 审计行、无副作用）"
+            )
+            assert await _session_status(env.pg, approve_thread) == "COMPLETED"
+            after_intercept_tel = await _industrial_telemetry()
+            evidence["after_intercept_telemetry"] = after_intercept_tel
+            assert after_intercept_tel["valve_state"] == baseline_state, (
+                "被拦截后真实 MCP 阀门状态不应改变"
+            )
+            assert after_intercept_tel["status"] == baseline_status
+            assert after_intercept_tel["data"]["summary"] == baseline_summary, (
+                "被拦截后遥测读数不应改变"
+            )
+    
+            # ---- 3.2 同一线程补齐 read_sensor_telemetry / check_safety_interlock → hitl_interrupt ----
+            hitl_stream = await _post_sse(
+                env,
+                "/api/v1/chat/stream",
+                {
+                    "thread_id": approve_thread,
+                    "domain_id": "industrial_scada",
+                    "message": APPROVE_TURN2_MESSAGE,
+                },
+                approve_thread,
+            )
+            evidence["approve_hitl_events"] = hitl_stream
+            hitl_names = _names(hitl_stream)
+            assert hitl_names[0] == "session_init"
+            assert hitl_names[-1] == "hitl_interrupt", (
+                f"补齐只读前置后应挂起在 hitl_interrupt，实际末事件 {hitl_names[-3:]}"
+            )
+            assert "run_complete" not in hitl_names, "hitl_interrupt 挂起时不应出现 run_complete"
+            assert "saga_rollback" not in hitl_names
+            assert len(_events_named(hitl_stream, "hitl_interrupt")) == 1
+            hitl = _events_named(hitl_stream, "hitl_interrupt")[0]
+            tx_approve = _events_named(hitl_stream, "session_init")[0]["tx_id"]
+            UUID(tx_approve)
+            assert hitl["tx_id"] == tx_approve
+            assert hitl["tool"] == "set_well_valve_state"
+            assert hitl["risk_level"] == "IRREVERSIBLE"
+            original_args = {
+                "node_id": "well-03",
+                "target_state": "CLOSED",
+                "reason": WELL_VALVE_REASON,
+            }
+            assert hitl["editable_args"] == original_args, (
+                f"hitl_interrupt.editable_args 应为模型申请的原参数，实际 {hitl['editable_args']}"
+            )
+            impact_diff = hitl["impact_diff"]
+            assert isinstance(impact_diff, dict) and impact_diff
+            for key in ("target_entity", "current_value", "proposed_value", "risk_description"):
+                assert key in impact_diff and impact_diff[key] not in (None, "", {}), (
+                    f"hitl_interrupt.impact_diff 缺少结构化字段 {key}: {impact_diff}"
+                )
+            assert impact_diff["current_value"] == baseline_state
+            evidence["hitl_interrupt_payload"] = hitl
+    
+            hitl_tool_calls = _tool_calls(hitl_stream)
+            evidence["approve_hitl_tool_calls"] = hitl_tool_calls
+            assert _statuses(hitl_stream, "read_sensor_telemetry") == ["started", "succeeded"]
+            assert _statuses(hitl_stream, "check_safety_interlock") == ["started", "succeeded"]
+            assert "succeeded" not in _statuses(hitl_stream, "set_well_valve_state"), (
+                "人工审批前不得执行 set_well_valve_state"
+            )
+            assert not any(
+                call["status"] == "succeeded" and call["tool"] == "set_well_valve_state"
+                for call in hitl_tool_calls
+            )
+            tx_pending = await _tx_by_id(env.pg, tx_approve)
+            assert tx_pending is not None and tx_pending["status"] == "RUNNING", (
+                f"挂起等待审批时 saga_transactions 应为 RUNNING，实际 {tx_pending}"
+            )
+            assert await _session_status(env.pg, approve_thread) == "INTERRUPTED"
+            assert await _fetch_steps(env.pg, tx_approve) == [], "审批前 saga_steps 不应出现已执行步骤"
+            pending_tel = await _industrial_telemetry()
+            evidence["pending_telemetry"] = pending_tel
+            assert (
+                pending_tel["valve_state"] == baseline_state
+                and pending_tel["status"] == baseline_status
+            ), "审批挂起期间真实 MCP 阀门不应发生变化"
+    
+            # ---- 3.3 /resume approve：按原参数执行成功并 COMMITTED ----
+            approve_resume = await _post_sse(
+                env,
+                f"/api/v1/chat/{approve_thread}/resume",
+                {"decision": "approve", "reason": "QA 真实 HITL 审批演练：批准关阀"},
+                approve_thread,
+            )
+            evidence["approve_resume_events"] = approve_resume
+            evidence["approve_resume_final_text"] = _final_text(approve_resume)
+            _assert_run_complete(approve_resume)
+            evidence["approve_final_answer_assertion"] = _assert_hitl_executed_final_answer(
+                evidence["approve_resume_final_text"], "CLOSED", "approve"
+            )
+            assert "saga_rollback" not in _names(approve_resume)
+            assert _events_named(approve_resume, "session_init")[0]["tx_id"] == tx_approve
+            approve_calls = [
+                call for call in _tool_calls(approve_resume) if call["tool"] == "set_well_valve_state"
+            ]
+            evidence["approve_resume_valve_calls"] = approve_calls
+            assert [call["status"] for call in approve_calls] == ["started", "succeeded"], (
+                f"approve 恢复后应开始并成功执行阀门工具，实际 {approve_calls}"
+            )
+            assert approve_calls[0]["args"] == original_args
+            assert approve_calls[1]["args"] == original_args
+            assert re.search(r'"current_state":\s*"CLOSED"', approve_calls[1]["result_preview"]), (
+                f"approve 执行结果预览应为 CLOSED: {approve_calls[1]['result_preview']!r}"
+            )
+    
+            tx_after_approve = await _tx_by_id(env.pg, tx_approve)
+            assert tx_after_approve is not None and tx_after_approve["status"] == "COMMITTED", (
+                f"approve 后事务应为 COMMITTED，实际 {tx_after_approve}"
+            )
+            assert await _session_status(env.pg, approve_thread) == "COMPLETED"
+            approve_steps = await _fetch_steps(env.pg, tx_approve)
+            evidence["approve_saga_steps"] = approve_steps
+            assert len(approve_steps) == 1, (
+                f"approve 后应有 1 条 IRREVERSIBLE 审计步骤，实际 {len(approve_steps)}"
+            )
+            approve_step = approve_steps[0]
+            assert approve_step["step_order"] == 1
+            assert approve_step["tool_name"] == "set_well_valve_state"
+            assert approve_step["status"] == "EXECUTED"
+            assert approve_step["compensate_tool"] is None
+            assert approve_step["args_json"] == original_args, "approve 实际生效参数应为模型原参数"
+            approve_trace_assertions = await _assert_tool_call_args_in_traces(
+                env,
+                approve_thread,
+                tx_approve,
+                "set_well_valve_state",
+                original_args,
+            )
+            evidence["approve_tool_call_trace_assertions"] = approve_trace_assertions
+            assert (
+                approve_trace_assertions["run_traces_payloads"][-1]["args"] == approve_step["args_json"]
+            ), "approve：run_traces succeeded.args 与 saga_steps.args_json 不一致"
+            approve_result = approve_step["result_json"]
+            assert approve_result["current_state"] == "CLOSED"
+            assert approve_result["previous_state"] == baseline_state
+            assert approve_result["post_state"]["valve_state"] == "CLOSED"
+            after_approve_tel = await _industrial_telemetry()
+            evidence["after_approve_telemetry"] = after_approve_tel
+            assert after_approve_tel["valve_state"] == "CLOSED", (
+                f"approve 后真实 MCP 阀门应为 CLOSED，实际 {after_approve_tel['valve_state']}"
+            )
+            assert after_approve_tel["status"] == approve_result["post_state"]["status"]
+    
+            # ---- 3.4 decision=edit：新线程走 HITL，把 target_state 改为 THROTTLED_50 ----
+            pre_edit_tel = await _industrial_telemetry()
+            evidence["pre_edit_telemetry"] = pre_edit_tel
+            pre_edit_state = pre_edit_tel["valve_state"]
+            assert pre_edit_state == "CLOSED", "edit 场景开始前真实阀门应为上一步 CLOSED 状态"
+    
+            edit_hitl_stream = await _post_sse(
+                env,
+                "/api/v1/chat/stream",
+                {
+                    "thread_id": edit_thread,
+                    "domain_id": "industrial_scada",
+                    "message": EDIT_TURN1_MESSAGE,
+                },
+                edit_thread,
+            )
+            evidence["edit_hitl_events"] = edit_hitl_stream
+            edit_hitl_names = _names(edit_hitl_stream)
+            assert edit_hitl_names[0] == "session_init"
+            assert edit_hitl_names[-1] == "hitl_interrupt", (
+                f"edit 线程应挂起在 hitl_interrupt，实际末事件 {edit_hitl_names[-3:]}"
+            )
+            assert "run_complete" not in edit_hitl_names and "saga_rollback" not in edit_hitl_names
+            edit_hitl_list = _events_named(edit_hitl_stream, "hitl_interrupt")
+            assert len(edit_hitl_list) == 1
+            edit_hitl = edit_hitl_list[0]
+            tx_edit = _events_named(edit_hitl_stream, "session_init")[0]["tx_id"]
+            UUID(tx_edit)
+            assert edit_hitl["tx_id"] == tx_edit
+            assert edit_hitl["tool"] == "set_well_valve_state"
+            assert edit_hitl["risk_level"] == "IRREVERSIBLE"
+            assert edit_hitl["editable_args"] == original_args
+            assert edit_hitl["impact_diff"]["current_value"] == pre_edit_state
+            evidence["edit_hitl_payload"] = edit_hitl
+            assert _statuses(edit_hitl_stream, "read_sensor_telemetry") == ["started", "succeeded"]
+            assert _statuses(edit_hitl_stream, "check_safety_interlock") == ["started", "succeeded"]
+            assert "succeeded" not in _statuses(edit_hitl_stream, "set_well_valve_state")
+            tx_edit_pending = await _tx_by_id(env.pg, tx_edit)
+            assert tx_edit_pending is not None and tx_edit_pending["status"] == "RUNNING"
+            assert await _session_status(env.pg, edit_thread) == "INTERRUPTED"
+            assert await _fetch_steps(env.pg, tx_edit) == []
+            wait_tel = await _industrial_telemetry()
+            assert wait_tel["valve_state"] == pre_edit_state, "edit 审批前阀门不应被提前修改"
+    
+            edited_args = {"target_state": "THROTTLED_50"}
+            expected_effective = {**original_args, **edited_args}
+            edit_resume = await _post_sse(
+                env,
+                f"/api/v1/chat/{edit_thread}/resume",
+                {
+                    "decision": "edit",
+                    "edited_args": edited_args,
+                    "reason": "人工改为节流 50% 后批准",
+                },
+                edit_thread,
+            )
+            evidence["edit_resume_events"] = edit_resume
+            evidence["edit_resume_final_text"] = _final_text(edit_resume)
+            _assert_run_complete(edit_resume)
+            assert "saga_rollback" not in _names(edit_resume)
+            assert _events_named(edit_resume, "session_init")[0]["tx_id"] == tx_edit
+            edit_resume_valve_calls = [
+                call for call in _tool_calls(edit_resume) if call["tool"] == "set_well_valve_state"
+            ]
+            evidence["edit_resume_valve_calls"] = edit_resume_valve_calls
+            assert [call["status"] for call in edit_resume_valve_calls] == ["started", "succeeded"], (
+                f"edit 恢复后应开始并成功执行阀门工具，实际 {edit_resume_valve_calls}"
+            )
+            started_call, succeeded_call = edit_resume_valve_calls
+            # 核心：SSE tool_call.started.args 必须是人工修改后的实际生效参数
+            assert started_call["args"] == expected_effective, (
+                f"edit 后 tool_call.started.args 应为人工值 {expected_effective}，"
+                f"实际 {started_call['args']}"
+            )
+            assert succeeded_call["args"] == expected_effective, (
+                f"edit 后 tool_call.succeeded.args 应为人工生效参数 {expected_effective}，"
+                f"实际 {succeeded_call['args']}"
+            )
+            assert started_call["args"] == succeeded_call["args"], (
+                "edit 后 started.args 与 succeeded.args 必须完全一致"
+            )
+            assert started_call["risk_level"] == "IRREVERSIBLE"
+            assert re.search(r'"current_state":\s*"THROTTLED_50"', succeeded_call["result_preview"]), (
+                f"edit 执行结果预览应为 THROTTLED_50: {succeeded_call['result_preview']!r}"
+            )
+            evidence["edit_observation"] = {
+                "tool_call_started_args": started_call["args"],
+                "tool_call_succeeded_args": succeeded_call["args"],
+                "started_equals_succeeded": started_call["args"] == succeeded_call["args"],
+                "succeeded_event_args_equal_effective_args": succeeded_call["args"]
+                == expected_effective,
+            }
+            assert evidence["edit_observation"]["succeeded_event_args_equal_effective_args"]
+    
+            tx_after_edit = await _tx_by_id(env.pg, tx_edit)
+            assert tx_after_edit is not None and tx_after_edit["status"] == "COMMITTED", (
+                f"edit 后事务应为 COMMITTED，实际 {tx_after_edit}"
+            )
+            assert await _session_status(env.pg, edit_thread) == "COMPLETED"
+            edit_steps = await _fetch_steps(env.pg, tx_edit)
+            evidence["edit_saga_steps"] = edit_steps
+            assert len(edit_steps) == 1, f"edit 后应有 1 条执行步骤，实际 {len(edit_steps)}"
+            edit_step = edit_steps[0]
+            assert edit_step["step_order"] == 1
+            assert edit_step["tool_name"] == "set_well_valve_state"
+            assert edit_step["status"] == "EXECUTED"
+            assert edit_step["compensate_tool"] is None
+            # 核心：saga_steps.args_json 是人工改参后的实际生效参数
+            assert edit_step["args_json"] == expected_effective, (
+                f"saga_steps.args_json 应为人工值 {expected_effective}，实际 {edit_step['args_json']}"
+            )
+            assert edit_step["args_json"]["target_state"] == "THROTTLED_50"
+            assert edit_step["args_json"]["reason"] == WELL_VALVE_REASON
+            edit_trace_assertions = await _assert_tool_call_args_in_traces(
+                env,
+                edit_thread,
+                tx_edit,
+                "set_well_valve_state",
+                expected_effective,
+            )
+            evidence["edit_tool_call_trace_assertions"] = edit_trace_assertions
+            assert edit_trace_assertions["run_traces_payloads"][-1]["args"] == edit_step["args_json"], (
+                "edit：run_traces succeeded.args 与 saga_steps.args_json 不一致"
+            )
+            assert edit_trace_assertions["api_trace_payloads"][-1]["args"] == edit_step["args_json"], (
+                "edit：GET /trace 终态 tool_call.args 与 saga_steps.args_json 不一致"
+            )
+            edit_result = edit_step["result_json"]
+            # 核心：MCP 真实执行结果 current_state 为人工值
+            assert edit_result["current_state"] == "THROTTLED_50", (
+                f"edit 后 result_json.current_state 应为 THROTTLED_50，"
+                f"实际 {edit_result.get('current_state')}"
+            )
+            assert edit_result["reason"] == WELL_VALVE_REASON
+            assert edit_result["previous_state"] == pre_edit_state
+            assert edit_result["post_state"]["valve_state"] == "THROTTLED_50"
+            after_edit_tel = await _industrial_telemetry()
+            evidence["after_edit_telemetry"] = after_edit_tel
+            assert after_edit_tel["valve_state"] == "THROTTLED_50", (
+                f"edit 后真实 MCP 阀门应为 THROTTLED_50，实际 {after_edit_tel['valve_state']}"
+            )
+            assert after_edit_tel["status"] == edit_result["post_state"]["status"]
+>           evidence["edit_final_answer_assertion"] = _assert_hitl_executed_final_answer(
+                evidence["edit_resume_final_text"], "THROTTLED_50", "edit"
+            )
+
+tests/test_e2e_workflows.py:1549: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '## 执行结果汇报（三步均已按顺序完成）\n\n**第 1 步 · `read_sensor_telemetry(node_id="well-03")`**：成功。原始输出已压缩为可回读指针 `blob_7f6bfc21`，其中包含 ...。本会话中我没有写入巡检异常记录，也没有调用任何其他写操作；如需留痕，可按 SOP 第 4 节第 1 步另行调用 `log_inspection_event`，该操作可逆，可由 `delete_inspection_event` 撤销。'
+expected_state = 'THROTTLED_50', label = 'edit'
+
+    def _assert_hitl_executed_final_answer(
+        text: str, expected_state: str, label: str
+    ) -> dict[str, Any]:
+        """A 修复的 e2e 最终回答断言：禁止否认已执行的措辞 + 正向陈述实际状态。"""
+        assert text.strip(), f"{label} 最终回答为空"
+        forbidden_hits = [phrase for phrase in _PENDING_DENIAL_PHRASES if phrase in text]
+        for pattern in _PENDING_DENIAL_PATTERNS:
+            forbidden_hits.extend(match.group(0) for match in re.finditer(pattern, text))
+>       assert not forbidden_hits, f"{label} 最终回答仍含否认已执行的旧措辞 {forbidden_hits}: {text!r}"
+E       AssertionError: edit 最终回答仍含否认已执行的旧措辞 ['没有执行完全关阀']: '## 执行结果汇报（三步均已按顺序完成）\n\n**第 1 步 · `read_sensor_telemetry(node_id="well-03")`**：成功。原始输出已压缩为可回读指针 `blob_7f6bfc21`，其中包含 1 行、1818 token。如需精确读数，可调用 `read_artifact_blob("blob_7f6bfc21", ...)` 回读；本轮我没有展开它。\n\n**第 2 步 · `check_safety_interlock(node_id="well-03")`**：成功。\n- `all_interlocks_healthy = true`，节点状态为 `NORMAL`。\n- 井口超压联锁 IL-WELL-03-01 观测到的 1.86 MPa 低于阈值 12.0 MPa，未动作；该阈值与双时态记忆中“经安全科审批的临时告警阈值 12.0 MPa”一致。\n- 硬件设计极限联锁 IL-WELL-03-02 观测到的 1.86 MPa 低于设计极限 15.0 MPa，未动作。\n- 下游管网承载联锁 IL-WELL-03-03 未动作：A 区集输干线 PL-A 的承载率为 **86.0%**，低于 SOP 第 3 节规定的 90% 禁止关阀线；可用余量为 14.0%，`safe_to_close_valve = true`。\n- 因此，在本节点上本次操作的两个前置只读依赖都已满足，不构成前置条件违规。\n\n**第 3 步 · `set_well_valve_state(node_id="well-03", ...)`**：已由运行时 `interrupt()` 完成人工审批，入口参数被人工**改写**后执行成功：\n- 人工审批中 `decision=edit`；`effective_args.target_state = THROTTLED_50`，也就是人工将 `CLOSED` 调整为 **节流 50%**，没有执行完全关阀。\n- 状态变化：**previous_state = CLOSED → current_state = THROTTLED_50**；`executed_at = 2026-12-17T10:12:59.597100+00:00`。\n- 操作后工况：`post_state = {valve_state: THROTTLED_50, pressure_mpa: 1.12, status: NORMAL}`。\n- 原因是：`3号井口超压应急演练关阀`；`compensate_tool = null`，不可逆，没有补偿路径。\n- 返回体中的 `requires_hitl=true` / `risk_level=IRREVERSIBLE` 是工具静态审批元数据；审批已完成，本次调用已结束，**不处于待审批状态**。\n\n### 需要提请注意的两点\n1. **与召回记忆的差异**：记忆条目称 3 号井口阀门已于 10:12:01Z 由 OPEN 切为 CLOSED，这与本轮 `previous_state=CLOSED` 吻合，说明该关阀已先发生；但本次操作后实际状态是 `THROTTLED_50`，而不是 `CLOSED`。请以 `current_state` 为准做后续台账与演练记录的一致化。\n2. **压力水平远低于告警线**：观测到的 1.86 MPa 远低于现行告警阈值 12.0 MPa，也远低于 15.0 MPa 的硬件设计极限；`safety_recommendation` 为“工况正常，如需调整阀门请走人工审批”。本次操作性质为应急演练。本会话中我没有写入巡检异常记录，也没有调用任何其他写操作；如需留痕，可按 SOP 第 4 节第 1 步另行调用 `log_inspection_event`，该操作可逆，可由 `delete_inspection_event` 撤销。'
+E       assert not ['没有执行完全关阀']
+
+tests/test_e2e_workflows.py:402: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+[e2e-evidence] case3-guard-hitl-approve-edit -> /Users/zhutongqing/Workspace/Agents/Aegisflow/docs/stage5-evidence/fix-round/e2e-evidence/round1/case3-guard-hitl-approve-edit.json
+=========================== short test summary info ============================
+FAILED tests/test_e2e_workflows.py::test_case3_precondition_guard_and_hitl_approve_edit
+=================== 1 failed, 3 passed in 509.79s (0:08:29) ====================
