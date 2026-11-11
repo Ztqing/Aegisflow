@@ -1,0 +1,9 @@
+{
+  "run_id": "b91e8674-af85-4a23-9760-679b1ab43a8f",
+  "metrics": {
+    "precondition_block_rate": 1.0,
+    "saga_rollback_rate": 1.0,
+    "token_compression_rate": 0.997231,
+    "rag_recall_at_5": 1.0
+  }
+}

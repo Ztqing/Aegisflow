@@ -1,0 +1,624 @@
+{
+  "threadId": "81612499b2b5485b9260a45475265af4",
+  "http_status": 200,
+  "body": {
+    "traces": [
+      {
+        "trace_id": 171,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23b-e5fd-6512-8000-d9796ce6cbc9",
+        "node_name": "context_loader",
+        "event_type": "node_started",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "running"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:24.999177+00:00"
+      },
+      {
+        "trace_id": 172,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23b-e5fd-6512-8000-d9796ce6cbc9",
+        "node_name": "context_loader",
+        "event_type": "node_completed",
+        "payload": {
+          "docs": 4,
+          "as_of": null,
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "errors": [],
+          "status": "done",
+          "memories": 0
+        },
+        "latency_ms": 5134,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:30.137001+00:00"
+      },
+      {
+        "trace_id": 173,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-1714-6184-8001-da884f4b1401",
+        "node_name": "agent_planner",
+        "event_type": "node_started",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "running"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:30.145365+00:00"
+      },
+      {
+        "trace_id": 174,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-1714-6184-8001-da884f4b1401",
+        "node_name": "agent_planner",
+        "event_type": "node_completed",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "done",
+          "step_count": 1,
+          "tool_calls": [
+            "get_service_metrics"
+          ],
+          "tools_enabled": true,
+          "has_final_answer": false
+        },
+        "latency_ms": 6411,
+        "prompt_tokens": 3203,
+        "cached_tokens": 2560,
+        "completion_tokens": 106,
+        "created_at": "2026-12-17T14:11:36.558846+00:00"
+      },
+      {
+        "trace_id": 175,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-5456-6897-8002-ad03f4f6b065",
+        "node_name": "tool_executor",
+        "event_type": "node_started",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "running"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:36.570176+00:00"
+      },
+      {
+        "trace_id": 176,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-5456-6897-8002-ad03f4f6b065",
+        "node_name": "tool_executor",
+        "event_type": "tool_call",
+        "payload": {
+          "args": {
+            "service": "payment-svc",
+            "window_minutes": 15
+          },
+          "tool": "get_service_metrics",
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "started",
+          "risk_level": "READ",
+          "result_preview": ""
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:36.573453+00:00"
+      },
+      {
+        "trace_id": 177,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-5456-6897-8002-ad03f4f6b065",
+        "node_name": "tool_executor",
+        "event_type": "context_compact",
+        "payload": {
+          "tool": "get_service_metrics",
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "blob_id": "blob_06817cd7",
+          "summary": "lines=1; first={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...; last={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...",
+          "raw_tokens": 1787,
+          "compressed_tokens": 77
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:36.586577+00:00"
+      },
+      {
+        "trace_id": 178,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-5456-6897-8002-ad03f4f6b065",
+        "node_name": "tool_executor",
+        "event_type": "ui_block",
+        "payload": {
+          "title": "支付服务（payment-svc）延迟 / QPS / 错误率",
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "payload": {
+            "units": {
+              "qps": "req/s",
+              "error_rate_pct": "%",
+              "latency_p95_ms": "ms"
+            },
+            "x_key": "ts",
+            "series": [
+              {
+                "ts": "2025-03-18T02:00:00+00:00",
+                "qps": 378,
+                "error_rate_pct": 1.8,
+                "latency_p95_ms": 197
+              },
+              {
+                "ts": "2025-03-18T02:01:00+00:00",
+                "qps": 375,
+                "error_rate_pct": 2.55,
+                "latency_p95_ms": 211.5
+              },
+              {
+                "ts": "2025-03-18T02:02:00+00:00",
+                "qps": 366.3,
+                "error_rate_pct": 3.14,
+                "latency_p95_ms": 220.4
+              },
+              {
+                "ts": "2025-03-18T02:03:00+00:00",
+                "qps": 352.9,
+                "error_rate_pct": 3.46,
+                "latency_p95_ms": 223
+              },
+              {
+                "ts": "2025-03-18T02:04:00+00:00",
+                "qps": 336.1,
+                "error_rate_pct": 3.45,
+                "latency_p95_ms": 220.2
+              },
+              {
+                "ts": "2025-03-18T02:05:00+00:00",
+                "qps": 317.6,
+                "error_rate_pct": 3.1,
+                "latency_p95_ms": 213.4
+              },
+              {
+                "ts": "2025-03-18T02:06:00+00:00",
+                "qps": 299.3,
+                "error_rate_pct": 2.48,
+                "latency_p95_ms": 204.2
+              },
+              {
+                "ts": "2025-03-18T02:07:00+00:00",
+                "qps": 283.2,
+                "error_rate_pct": 1.73,
+                "latency_p95_ms": 193.9
+              },
+              {
+                "ts": "2025-03-18T02:08:00+00:00",
+                "qps": 270.9,
+                "error_rate_pct": 0.99,
+                "latency_p95_ms": 183.5
+              },
+              {
+                "ts": "2025-03-18T02:09:00+00:00",
+                "qps": 263.6,
+                "error_rate_pct": 0.42,
+                "latency_p95_ms": 173.5
+              },
+              {
+                "ts": "2025-03-18T02:10:00+00:00",
+                "qps": 262.2,
+                "error_rate_pct": 0.12,
+                "latency_p95_ms": 164.3
+              },
+              {
+                "ts": "2025-03-18T02:11:00+00:00",
+                "qps": 266.7,
+                "error_rate_pct": 0.17,
+                "latency_p95_ms": 156.8
+              },
+              {
+                "ts": "2025-03-18T02:12:00+00:00",
+                "qps": 276.8,
+                "error_rate_pct": 0.55,
+                "latency_p95_ms": 152
+              },
+              {
+                "ts": "2025-03-18T02:13:00+00:00",
+                "qps": 291.2,
+                "error_rate_pct": 1.18,
+                "latency_p95_ms": 151.2
+              },
+              {
+                "ts": "2025-03-18T02:14:00+00:00",
+                "qps": 308.7,
+                "error_rate_pct": 1.94,
+                "latency_p95_ms": 155.4
+              }
+            ],
+            "y_keys": [
+              "latency_p95_ms",
+              "qps",
+              "error_rate_pct"
+            ],
+            "highlight": {
+              "error_rate_pct": 3.46,
+              "latency_p95_ms": 223
+            }
+          },
+          "block_type": "metric_chart"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:36.588230+00:00"
+      },
+      {
+        "trace_id": 179,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-5456-6897-8002-ad03f4f6b065",
+        "node_name": "tool_executor",
+        "event_type": "tool_call",
+        "payload": {
+          "args": {
+            "service": "payment-svc",
+            "window_minutes": 15
+          },
+          "tool": "get_service_metrics",
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "succeeded",
+          "risk_level": "READ",
+          "result_preview": "[ARTIFACT_REF id=\"blob_06817cd7\" tool=\"get_service_metrics\" raw_tokens=1787 compressed_tokens=77 summary=\"lines=1; first={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...; last={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...\" hint…"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:36.589375+00:00"
+      },
+      {
+        "trace_id": 180,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-5456-6897-8002-ad03f4f6b065",
+        "node_name": "tool_executor",
+        "event_type": "node_completed",
+        "payload": {
+          "tool": "get_service_metrics",
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "SUCCEEDED",
+          "step_id": null,
+          "compacted": true
+        },
+        "latency_ms": 17,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:36.590138+00:00"
+      },
+      {
+        "trace_id": 181,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-5496-6817-8003-dae88cb3015a",
+        "node_name": "agent_planner",
+        "event_type": "node_started",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "running"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:36.593699+00:00"
+      },
+      {
+        "trace_id": 182,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-5496-6817-8003-dae88cb3015a",
+        "node_name": "agent_planner",
+        "event_type": "node_completed",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "done",
+          "step_count": 2,
+          "tool_calls": [
+            "read_artifact_blob",
+            "read_artifact_blob"
+          ],
+          "tools_enabled": true,
+          "has_final_answer": false
+        },
+        "latency_ms": 5187,
+        "prompt_tokens": 3427,
+        "cached_tokens": 2560,
+        "completion_tokens": 440,
+        "created_at": "2026-12-17T14:11:41.782379+00:00"
+      },
+      {
+        "trace_id": 183,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-861c-698d-8004-6366c7d5aec1",
+        "node_name": "tool_executor",
+        "event_type": "node_started",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "running"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:41.786009+00:00"
+      },
+      {
+        "trace_id": 184,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-861c-698d-8004-6366c7d5aec1",
+        "node_name": "tool_executor",
+        "event_type": "tool_call",
+        "payload": {
+          "args": {
+            "blob_id": "blob_06817cd7",
+            "keyword": "replicas",
+            "limit_lines": 20
+          },
+          "tool": "read_artifact_blob",
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "started",
+          "risk_level": "READ",
+          "result_preview": ""
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:41.787114+00:00"
+      },
+      {
+        "trace_id": 185,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-861c-698d-8004-6366c7d5aec1",
+        "node_name": "tool_executor",
+        "event_type": "tool_call",
+        "payload": {
+          "args": {
+            "blob_id": "blob_06817cd7",
+            "keyword": "replicas",
+            "limit_lines": 20
+          },
+          "tool": "read_artifact_blob",
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "succeeded",
+          "risk_level": "READ",
+          "result_preview": "{\"blob_id\": \"blob_06817cd7\", \"content\": \"{\\\"data\\\": {\\\"series\\\": [{\\\"error_rate_pct\\\": 1.8, \\\"latency_p95_ms\\\": 197.0, \\\"qps\\\": 378.0, \\\"ts\\\": \\\"2025-03-18T02:00:00+00:00\\\"}, {\\\"error_rate_pct\\\": 2.55, \\\"latency_p95_ms\\\": 211.5, \\\"qps\\\": 375.0, \\\"ts\\\": \\\"2025-03-18T02:01:00+00:00\\\"}, {\\\"error_rate_p…"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:41.788389+00:00"
+      },
+      {
+        "trace_id": 186,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-861c-698d-8004-6366c7d5aec1",
+        "node_name": "tool_executor",
+        "event_type": "node_completed",
+        "payload": {
+          "tool": "read_artifact_blob",
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "SUCCEEDED"
+        },
+        "latency_ms": 2,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:41.788897+00:00"
+      },
+      {
+        "trace_id": 187,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-8629-62b3-8005-dfd0f7119246",
+        "node_name": "tool_executor",
+        "event_type": "node_started",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "running"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:41.791005+00:00"
+      },
+      {
+        "trace_id": 188,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-8629-62b3-8005-dfd0f7119246",
+        "node_name": "tool_executor",
+        "event_type": "tool_call",
+        "payload": {
+          "args": {
+            "blob_id": "blob_06817cd7",
+            "limit_lines": 10,
+            "offset_lines": 0
+          },
+          "tool": "read_artifact_blob",
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "started",
+          "risk_level": "READ",
+          "result_preview": ""
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:41.791888+00:00"
+      },
+      {
+        "trace_id": 189,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-8629-62b3-8005-dfd0f7119246",
+        "node_name": "tool_executor",
+        "event_type": "tool_call",
+        "payload": {
+          "args": {
+            "blob_id": "blob_06817cd7",
+            "limit_lines": 10,
+            "offset_lines": 0
+          },
+          "tool": "read_artifact_blob",
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "succeeded",
+          "risk_level": "READ",
+          "result_preview": "{\"blob_id\": \"blob_06817cd7\", \"content\": \"{\\\"data\\\": {\\\"series\\\": [{\\\"error_rate_pct\\\": 1.8, \\\"latency_p95_ms\\\": 197.0, \\\"qps\\\": 378.0, \\\"ts\\\": \\\"2025-03-18T02:00:00+00:00\\\"}, {\\\"error_rate_pct\\\": 2.55, \\\"latency_p95_ms\\\": 211.5, \\\"qps\\\": 375.0, \\\"ts\\\": \\\"2025-03-18T02:01:00+00:00\\\"}, {\\\"error_rate_p…"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:41.793015+00:00"
+      },
+      {
+        "trace_id": 190,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-8629-62b3-8005-dfd0f7119246",
+        "node_name": "tool_executor",
+        "event_type": "node_completed",
+        "payload": {
+          "tool": "read_artifact_blob",
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "SUCCEEDED"
+        },
+        "latency_ms": 1,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:41.793509+00:00"
+      },
+      {
+        "trace_id": 191,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-8634-660d-8006-1da18d301419",
+        "node_name": "agent_planner",
+        "event_type": "node_started",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "running"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:41.795414+00:00"
+      },
+      {
+        "trace_id": 192,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-8634-660d-8006-1da18d301419",
+        "node_name": "agent_planner",
+        "event_type": "node_completed",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "done",
+          "step_count": 3,
+          "tool_calls": [],
+          "tools_enabled": true,
+          "has_final_answer": true
+        },
+        "latency_ms": 4713,
+        "prompt_tokens": 7516,
+        "cached_tokens": 2560,
+        "completion_tokens": 56,
+        "created_at": "2026-12-17T14:11:46.509281+00:00"
+      },
+      {
+        "trace_id": 193,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-b343-6c22-8007-1d8ac7ff12ad",
+        "node_name": "memory_writer",
+        "event_type": "node_started",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "running"
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:11:46.523775+00:00"
+      },
+      {
+        "trace_id": 194,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-b343-6c22-8007-1d8ac7ff12ad",
+        "node_name": "memory_writer",
+        "event_type": "node_completed",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "status": "done",
+          "committed": true,
+          "commit_error": null,
+          "memory_results": [],
+          "facts_extracted": 0,
+          "extraction_error": null
+        },
+        "latency_ms": 33233,
+        "prompt_tokens": 1505,
+        "cached_tokens": 256,
+        "completion_tokens": 33,
+        "created_at": "2026-12-17T14:12:19.759355+00:00"
+      },
+      {
+        "trace_id": 195,
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "checkpoint_id": "1f1fa23c-b343-6c22-8007-1d8ac7ff12ad",
+        "node_name": "memory_writer",
+        "event_type": "run_complete",
+        "payload": {
+          "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+          "cached_tokens": 7936,
+          "prompt_tokens": 15651,
+          "total_latency_ms": 54698,
+          "completion_tokens": 635
+        },
+        "latency_ms": 0,
+        "prompt_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "created_at": "2026-12-17T14:12:19.763938+00:00"
+      }
+    ],
+    "saga_tx": {
+      "tx_id": "384bff94-f3bc-4f81-b0df-167ad092476f",
+      "thread_id": "81612499b2b5485b9260a45475265af4",
+      "domain_id": "it_ops",
+      "status": "COMMITTED",
+      "error_message": null,
+      "created_at": "2026-12-17T14:11:24.981010+00:00",
+      "updated_at": "2026-12-17T14:12:19.749527+00:00"
+    },
+    "saga_steps": [],
+    "blobs": [
+      {
+        "blob_id": "blob_06817cd7",
+        "thread_id": "81612499b2b5485b9260a45475265af4",
+        "source_tool": "get_service_metrics",
+        "summary_text": "lines=1; first={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...; last={'data': {'series': [{'error_rate_pct': 1.8, 'latency_p95_ms': 197.0, 'qps': 378...",
+        "raw_content": "{\"data\": {\"series\": [{\"error_rate_pct\": 1.8, \"latency_p95_ms\": 197.0, \"qps\": 378.0, \"ts\": \"2025-03-18T02:00:00+00:00\"}, {\"error_rate_pct\": 2.55, \"latency_p95_ms\": 211.5, \"qps\": 375.0, \"ts\": \"2025-03-18T02:01:00+00:00\"}, {\"error_rate_pct\": 3.14, \"latency_p95_ms\": 220.4, \"qps\": 366.3, \"ts\": \"2025-03-18T02:02:00+00:00\"}, {\"error_rate_pct\": 3.46, \"latency_p95_ms\": 223.0, \"qps\": 352.9, \"ts\": \"2025-03-18T02:03:00+00:00\"}, {\"error_rate_pct\": 3.45, \"latency_p95_ms\": 220.2, \"qps\": 336.1, \"ts\": \"2025-03-18T02:04:00+00:00\"}, {\"error_rate_pct\": 3.1, \"latency_p95_ms\": 213.4, \"qps\": 317.6, \"ts\": \"2025-03-18T02:05:00+00:00\"}, {\"error_rate_pct\": 2.48, \"latency_p95_ms\": 204.2, \"qps\": 299.3, \"ts\": \"2025-03-18T02:06:00+00:00\"}, {\"error_rate_pct\": 1.73, \"latency_p95_ms\": 193.9, \"qps\": 283.2, \"ts\": \"2025-03-18T02:07:00+00:00\"}, {\"error_rate_pct\": 0.99, \"latency_p95_ms\": 183.5, \"qps\": 270.9, \"ts\": \"2025-03-18T02:08:00+00:00\"}, {\"error_rate_pct\": 0.42, \"latency_p95_ms\": 173.5, \"qps\": 263.6, \"ts\": \"2025-03-18T02:09:00+00:00\"}, {\"error_rate_pct\": 0.12, \"latency_p95_ms\": 164.3, \"qps\": 262.2, \"ts\": \"2025-03-18T02:10:00+00:00\"}, {\"error_rate_pct\": 0.17, \"latency_p95_ms\": 156.8, \"qps\": 266.7, \"ts\": \"2025-03-18T02:11:00+00:00\"}, {\"error_rate_pct\": 0.55, \"latency_p95_ms\": 152.0, \"qps\": 276.8, \"ts\": \"2025-03-18T02:12:00+00:00\"}, {\"error_rate_pct\": 1.18, \"latency_p95_ms\": 151.2, \"qps\": 291.2, \"ts\": \"2025-03-18T02:13:00+00:00\"}, {\"error_rate_pct\": 1.94, \"latency_p95_ms\": 155.4, \"qps\": 308.7, \"ts\": \"2025-03-18T02:14:00+00:00\"}], \"summary\": {\"error_rate_avg_pct\": 1.81, \"error_rate_max_pct\": 3.46, \"latency_p95_avg_ms\": 188.0, \"latency_p95_max_ms\": 223.0, \"sample_count\": 15}}, \"display_name\": \"支付服务\", \"replicas\": 4, \"service\": \"payment-svc\", \"status\": \"DEGRADED\", \"ui_block\": {\"block_type\": \"metric_chart\", \"payload\": {\"highlight\": {\"error_rate_pct\": 3.46, \"latency_p95_ms\": 223.0}, \"series\": [{\"error_rate_pct\": 1.8, \"latency_p95_ms\": 197.0, \"qps\": 378.0, \"ts\": \"2025-03-18T02:00:00+00:00\"}, {\"error_rate_pct\": 2.55, \"latency_p95_ms\": 211.5, \"qps\": 375.0, \"ts\": \"2025-03-18T02:01:00+00:00\"}, {\"error_rate_pct\": 3.14, \"latency_p95_ms\": 220.4, \"qps\": 366.3, \"ts\": \"2025-03-18T02:02:00+00:00\"}, {\"error_rate_pct\": 3.46, \"latency_p95_ms\": 223.0, \"qps\": 352.9, \"ts\": \"2025-03-18T02:03:00+00:00\"}, {\"error_rate_pct\": 3.45, \"latency_p95_ms\": 220.2, \"qps\": 336.1, \"ts\": \"2025-03-18T02:04:00+00:00\"}, {\"error_rate_pct\": 3.1, \"latency_p95_ms\": 213.4, \"qps\": 317.6, \"ts\": \"2025-03-18T02:05:00+00:00\"}, {\"error_rate_pct\": 2.48, \"latency_p95_ms\": 204.2, \"qps\": 299.3, \"ts\": \"2025-03-18T02:06:00+00:00\"}, {\"error_rate_pct\": 1.73, \"latency_p95_ms\": 193.9, \"qps\": 283.2, \"ts\": \"2025-03-18T02:07:00+00:00\"}, {\"error_rate_pct\": 0.99, \"latency_p95_ms\": 183.5, \"qps\": 270.9, \"ts\": \"2025-03-18T02:08:00+00:00\"}, {\"error_rate_pct\": 0.42, \"latency_p95_ms\": 173.5, \"qps\": 263.6, \"ts\": \"2025-03-18T02:09:00+00:00\"}, {\"error_rate_pct\": 0.12, \"latency_p95_ms\": 164.3, \"qps\": 262.2, \"ts\": \"2025-03-18T02:10:00+00:00\"}, {\"error_rate_pct\": 0.17, \"latency_p95_ms\": 156.8, \"qps\": 266.7, \"ts\": \"2025-03-18T02:11:00+00:00\"}, {\"error_rate_pct\": 0.55, \"latency_p95_ms\": 152.0, \"qps\": 276.8, \"ts\": \"2025-03-18T02:12:00+00:00\"}, {\"error_rate_pct\": 1.18, \"latency_p95_ms\": 151.2, \"qps\": 291.2, \"ts\": \"2025-03-18T02:13:00+00:00\"}, {\"error_rate_pct\": 1.94, \"latency_p95_ms\": 155.4, \"qps\": 308.7, \"ts\": \"2025-03-18T02:14:00+00:00\"}], \"units\": {\"error_rate_pct\": \"%\", \"latency_p95_ms\": \"ms\", \"qps\": \"req/s\"}, \"x_key\": \"ts\", \"y_keys\": [\"latency_p95_ms\", \"qps\", \"error_rate_pct\"]}, \"title\": \"支付服务（payment-svc）延迟 / QPS / 错误率\"}, \"window_minutes\": 15}",
+        "raw_tokens": 1787,
+        "compressed_tokens": 77,
+        "created_at": "2026-12-17T14:11:36.584486+00:00"
+      }
+    ]
+  }
+}

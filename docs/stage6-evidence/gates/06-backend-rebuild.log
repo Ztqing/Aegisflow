@@ -1,0 +1,353 @@
+$ docker compose up -d --build --no-deps backend  # default project aegisflow, no isolation env
+time="2026-12-17T21:34:16+08:00" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+ Image aegisflow-backend Building 
+ Image aegisflow-backend Building 
+Sending build context to Docker daemon  524.5kBSending build context to Docker daemon   4.72MBSending build context to Docker daemon  8.916MBSending build context to Docker daemon  12.06MBSending build context to Docker daemon  14.16MBSending build context to Docker daemon  18.36MBSending build context to Docker daemon  19.93MBSending build context to Docker daemon   21.5MBSending build context to Docker daemon  23.08MBSending build context to Docker daemon  25.17MBSending build context to Docker daemon   25.7MBSending build context to Docker daemon  27.27MBSending build context to Docker daemon   27.8MBSending build context to Docker daemon  29.37MBSending build context to Docker daemon  33.63MBSending build context to Docker daemon  36.25MBSending build context to Docker daemon  38.87MBSending build context to Docker daemon  40.97MBSending build context to Docker daemon  43.07MBSending build context to Docker daemon  46.21MBSending build context to Docker daemon  48.84MBSending build context to Docker daemon  51.46MBSending build context to Docker daemon  53.95MB
+Step 1/9 : FROM python:3.11-slim
+ ---> 7032841967d0
+Step 2/9 : ENV PYTHONUNBUFFERED=1     PYTHONDONTWRITEBYTECODE=1     PIP_DISABLE_PIP_VERSION_CHECK=1     PIP_NO_CACHE_DIR=1
+ ---> Using cache
+ ---> d609e180d8c0
+Step 3/9 : WORKDIR /app
+ ---> Using cache
+ ---> 35714a1c1643
+Step 4/9 : COPY pyproject.toml ./
+ ---> Using cache
+ ---> 39a527494a68
+Step 5/9 : COPY app ./app
+ ---> 32b24e74e63f
+Step 6/9 : RUN pip install --no-cache-dir "psycopg[binary]>=3.2" .
+ ---> Running in 6064490c903d
+Processing /app
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting psycopg>=3.2 (from psycopg[binary]>=3.2)
+  Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+Collecting typing-extensions>=4.6 (from psycopg>=3.2->psycopg[binary]>=3.2)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting asyncpg>=0.29 (from aegisflow-backend==0.1.0)
+  Downloading asyncpg-0.32.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (4.4 kB)
+Collecting fastapi>=0.115 (from aegisflow-backend==0.1.0)
+  Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+Collecting httpx>=0.27 (from aegisflow-backend==0.1.0)
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting langchain-openai>=0.3 (from aegisflow-backend==0.1.0)
+  Downloading langchain_openai-1.8.10-py3-none-any.whl.metadata (3.5 kB)
+Collecting langgraph-checkpoint-postgres>=2.0 (from aegisflow-backend==0.1.0)
+  Downloading langgraph_checkpoint_postgres-3.3.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting langgraph>=1.0 (from aegisflow-backend==0.1.0)
+  Downloading langgraph-1.3.4-py3-none-any.whl.metadata (4.8 kB)
+Collecting mcp<2,>=1.2 (from aegisflow-backend==0.1.0)
+  Downloading mcp-1.30.0-py3-none-any.whl.metadata (9.3 kB)
+Collecting pgvector>=0.3 (from aegisflow-backend==0.1.0)
+  Downloading pgvector-0.5.1-py3-none-any.whl.metadata (19 kB)
+Collecting pydantic-settings>=2.4 (from aegisflow-backend==0.1.0)
+  Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+Collecting pydantic>=2.9 (from aegisflow-backend==0.1.0)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 876.4 kB/s eta 0:00:00
+Collecting python-multipart>=0.0.9 (from aegisflow-backend==0.1.0)
+  Downloading python_multipart-0.0.36-py3-none-any.whl.metadata (6.5 kB)
+Collecting redis>=5.2 (from aegisflow-backend==0.1.0)
+  Downloading redis-8.2.1-py3-none-any.whl.metadata (18 kB)
+Collecting sqlalchemy>=2.0 (from sqlalchemy[asyncio]>=2.0->aegisflow-backend==0.1.0)
+  Downloading sqlalchemy-2.1.10-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (9.7 kB)
+Collecting tiktoken>=0.8 (from aegisflow-backend==0.1.0)
+  Downloading tiktoken-0.14.0-cp311-cp311-manylinux_2_28_aarch64.whl.metadata (6.7 kB)
+Collecting uvicorn>=0.30 (from uvicorn[standard]>=0.30->aegisflow-backend==0.1.0)
+  Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting psycopg-binary==3.3.10 (from psycopg[binary]>=3.2)
+  Downloading psycopg_binary-3.3.10-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+Collecting starlette>=1.6.0 (from fastapi>=0.115->aegisflow-backend==0.1.0)
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi>=0.115->aegisflow-backend==0.1.0)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi>=0.115->aegisflow-backend==0.1.0)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi>=0.115->aegisflow-backend==0.1.0)
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.115->aegisflow-backend==0.1.0)
+  Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+Collecting certifi (from httpx>=0.27->aegisflow-backend==0.1.0)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx>=0.27->aegisflow-backend==0.1.0)
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx>=0.27->aegisflow-backend==0.1.0)
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27->aegisflow-backend==0.1.0)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting langchain-core<2.0.0,>=1.9.4 (from langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading langchain_core-1.9.5-py3-none-any.whl.metadata (4.8 kB)
+Collecting openai>=2.45.0 (from langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading openai-3.72.0-py3-none-any.whl.metadata (48 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.3/48.3 kB 3.9 MB/s eta 0:00:00
+Collecting langgraph-checkpoint<5.0.0,>=4.4.1 (from langgraph>=1.0->aegisflow-backend==0.1.0)
+  Downloading langgraph_checkpoint-4.4.1-py3-none-any.whl.metadata (6.7 kB)
+Collecting langgraph-prebuilt<1.2.0,>=1.1.3 (from langgraph>=1.0->aegisflow-backend==0.1.0)
+  Downloading langgraph_prebuilt-1.1.3-py3-none-any.whl.metadata (6.9 kB)
+Collecting langgraph-sdk<0.5.0,>=0.4.16 (from langgraph>=1.0->aegisflow-backend==0.1.0)
+  Downloading langgraph_sdk-0.4.17-py3-none-any.whl.metadata (4.4 kB)
+Collecting xxhash>=3.5.0 (from langgraph>=1.0->aegisflow-backend==0.1.0)
+  Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (18 kB)
+Collecting meteorjson>=3.13.0 (from langgraph-checkpoint-postgres>=2.0->aegisflow-backend==0.1.0)
+  Downloading meteorjson-3.13.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (4.8 kB)
+Collecting psycopg-pool>=3.2.0 (from langgraph-checkpoint-postgres>=2.0->aegisflow-backend==0.1.0)
+  Downloading psycopg_pool-3.3.4-py3-none-any.whl.metadata (2.8 kB)
+Collecting httpx-sse>=0.4 (from mcp<2,>=1.2->aegisflow-backend==0.1.0)
+  Downloading httpx_sse-0.4.3-py3-none-any.whl.metadata (9.7 kB)
+Collecting jsonschema>=4.20.0 (from mcp<2,>=1.2->aegisflow-backend==0.1.0)
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting pyjwt>=2.10.1 (from pyjwt[crypto]>=2.10.1->mcp<2,>=1.2->aegisflow-backend==0.1.0)
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting sse-starlette>=1.6.1 (from mcp<2,>=1.2->aegisflow-backend==0.1.0)
+  Downloading sse_starlette-4.0.1-py3-none-any.whl.metadata (20 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9->aegisflow-backend==0.1.0)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.9->aegisflow-backend==0.1.0)
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+Collecting python-dotenv>=1.2.2 (from pydantic-settings>=2.4->aegisflow-backend==0.1.0)
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting greenlet>=1 (from sqlalchemy[asyncio]>=2.0->aegisflow-backend==0.1.0)
+  Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (3.8 kB)
+Collecting regex (from tiktoken>=0.8->aegisflow-backend==0.1.0)
+  Downloading regex-2026.12.10-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (42 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.3/42.3 kB 4.1 MB/s eta 0:00:00
+Collecting requests (from tiktoken>=0.8->aegisflow-backend==0.1.0)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting click>=7.0 (from uvicorn>=0.30->uvicorn[standard]>=0.30->aegisflow-backend==0.1.0)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.30->aegisflow-backend==0.1.0)
+  Downloading httptools-0.9.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from uvicorn[standard]>=0.30->aegisflow-backend==0.1.0)
+  Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.3 kB)
+Collecting uvloop>=0.15.1 (from uvicorn[standard]>=0.30->aegisflow-backend==0.1.0)
+  Downloading uvloop-0.24.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (4.9 kB)
+Collecting watchfiles>=0.20 (from uvicorn[standard]>=0.30->aegisflow-backend==0.1.0)
+  Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.9 kB)
+Collecting websockets>=13.0 (from uvicorn[standard]>=0.30->aegisflow-backend==0.1.0)
+  Downloading websockets-17.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (6.3 kB)
+Collecting attrs>=22.2.0 (from jsonschema>=4.20.0->mcp<2,>=1.2->aegisflow-backend==0.1.0)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.20.0->mcp<2,>=1.2->aegisflow-backend==0.1.0)
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema>=4.20.0->mcp<2,>=1.2->aegisflow-backend==0.1.0)
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema>=4.20.0->mcp<2,>=1.2->aegisflow-backend==0.1.0)
+  Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.1 kB)
+Collecting jsonpatch>=1.33.0 (from langchain-core<2.0.0,>=1.9.4->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading jsonpatch-1.49-py3-none-any.whl.metadata (4.9 kB)
+Collecting jsonpointer>=1.9 (from langchain-core<2.0.0,>=1.9.4->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading jsonpointer-3.12-py3-none-any.whl.metadata (2.7 kB)
+Collecting langchain-protocol>=0.0.22 (from langchain-core<2.0.0,>=1.9.4->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading langchain_protocol-0.0.22-py3-none-any.whl.metadata (2.4 kB)
+Collecting langsmith<1.0.0,>=0.16.12 (from langchain-core<2.0.0,>=1.9.4->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading langsmith-0.17.0-py3-none-any.whl.metadata (40 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.0/41.0 kB 4.2 MB/s eta 0:00:00
+Requirement already satisfied: packaging>=23.2.0 in /usr/local/lib/python3.11/site-packages (from langchain-core<2.0.0,>=1.9.4->langchain-openai>=0.3->aegisflow-backend==0.1.0) (26.4)
+Collecting tenacity!=8.4.0,>=8.1.0 (from langchain-core<2.0.0,>=1.9.4->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading tenacity-9.2.1-py3-none-any.whl.metadata (1.4 kB)
+Collecting uuid-utils>=0.12.0 (from langchain-core<2.0.0,>=1.9.4->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading uuid_utils-1.3.0-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.4 kB)
+Collecting ormsgpack>=1.12.0 (from langgraph-checkpoint<5.0.0,>=4.4.1->langgraph>=1.0->aegisflow-backend==0.1.0)
+  Downloading ormsgpack-1.13.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (3.2 kB)
+Collecting httpx2<3,>=2.12.0 (from openai>=2.45.0->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+Collecting jiter<1,>=0.16.0 (from openai>=2.45.0->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading jiter-0.20.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (10 kB)
+Collecting sniffio (from openai>=2.45.0->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting cryptography>=3.4.0 (from pyjwt[crypto]>=2.10.1->mcp<2,>=1.2->aegisflow-backend==0.1.0)
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_aarch64.whl.metadata (4.5 kB)
+Collecting charset_normalizer<4,>=2 (from requests->tiktoken>=0.8->aegisflow-backend==0.1.0)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 4.7 MB/s eta 0:00:00
+Collecting urllib3<3,>=1.26 (from requests->tiktoken>=0.8->aegisflow-backend==0.1.0)
+  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting cffi>=2.0.0 (from cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<2,>=1.2->aegisflow-backend==0.1.0)
+  Downloading cffi-2.1.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.5 kB)
+Collecting httpcore2==2.18.1 (from httpx2<3,>=2.12.0->openai>=2.45.0->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.12.0->openai>=2.45.0->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting distro<2,>=1.7.0 (from langsmith<1.0.0,>=0.16.12->langchain-core<2.0.0,>=1.9.4->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting requests-toolbelt>=1.0.0 (from langsmith<1.0.0,>=0.16.12->langchain-core<2.0.0,>=1.9.4->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+Collecting uuid-utils>=0.12.0 (from langchain-core<2.0.0,>=1.9.4->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading uuid_utils-0.20.0-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.4 kB)
+Collecting zstandard>=0.23.0 (from langsmith<1.0.0,>=0.16.12->langchain-core<2.0.0,>=1.9.4->langchain-openai>=0.3->aegisflow-backend==0.1.0)
+  Downloading zstandard-0.26.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (3.1 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<2,>=1.2->aegisflow-backend==0.1.0)
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.3/228.3 kB 1.9 MB/s eta 0:00:00
+Downloading psycopg_binary-3.3.10-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (4.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 2.0 MB/s eta 0:00:00
+Downloading asyncpg-0.32.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 1.8 MB/s eta 0:00:00
+Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 164.3/164.3 kB 19.7 MB/s eta 0:00:00
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 33.9 MB/s eta 0:00:00
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 44.2 MB/s eta 0:00:00
+Downloading langchain_openai-1.8.10-py3-none-any.whl (161 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 161.5/161.5 kB 21.2 MB/s eta 0:00:00
+Downloading langgraph-1.3.4-py3-none-any.whl (279 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 279.9/279.9 kB 17.1 MB/s eta 0:00:00
+Downloading langgraph_checkpoint_postgres-3.3.0-py3-none-any.whl (56 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 kB 33.1 MB/s eta 0:00:00
+Downloading mcp-1.30.0-py3-none-any.whl (234 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 234.6/234.6 kB 21.5 MB/s eta 0:00:00
+Downloading pgvector-0.5.1-py3-none-any.whl (31 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 21.6 MB/s eta 0:00:00
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 16.1 MB/s eta 0:00:00
+Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.1/85.1 kB 27.5 MB/s eta 0:00:00
+Downloading python_multipart-0.0.36-py3-none-any.whl (33 kB)
+Downloading redis-8.2.1-py3-none-any.whl (752 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 752.1/752.1 kB 18.6 MB/s eta 0:00:00
+Downloading sqlalchemy-2.1.10-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (4.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 2.6 MB/s eta 0:00:00
+Downloading tiktoken-0.14.0-cp311-cp311-manylinux_2_28_aarch64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 2.1 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 84.9 MB/s eta 0:00:00
+Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.6/89.6 kB 15.7 MB/s eta 0:00:00
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 11.7 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 13.0 MB/s eta 0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 12.5 MB/s eta 0:00:00
+Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (613 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 613.4/613.4 kB 10.1 MB/s eta 0:00:00
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading httptools-0.9.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (498 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 498.1/498.1 kB 10.8 MB/s eta 0:00:00
+Downloading httpx_sse-0.4.3-py3-none-any.whl (9.0 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 43.5 MB/s eta 0:00:00
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 19.2 MB/s eta 0:00:00
+Downloading langchain_core-1.9.5-py3-none-any.whl (597 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 597.5/597.5 kB 10.5 MB/s eta 0:00:00
+Downloading langgraph_checkpoint-4.4.1-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 14.3 MB/s eta 0:00:00
+Downloading langgraph_prebuilt-1.1.3-py3-none-any.whl (42 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.5/42.5 kB 79.7 MB/s eta 0:00:00
+Downloading langgraph_sdk-0.4.17-py3-none-any.whl (172 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 172.7/172.7 kB 11.8 MB/s eta 0:00:00
+Downloading meteorjson-3.13.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (128 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 128.8/128.8 kB 11.7 MB/s eta 0:00:00
+Downloading openai-3.72.0-py3-none-any.whl (2.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 9.1 MB/s eta 0:00:00
+Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 66.1/66.1 kB 25.9 MB/s eta 0:00:00
+Downloading psycopg_pool-3.3.4-py3-none-any.whl (42 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.5/42.5 kB 38.1 MB/s eta 0:00:00
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (811 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 811.8/811.8 kB 11.2 MB/s eta 0:00:00
+Downloading sse_starlette-4.0.1-py3-none-any.whl (23 kB)
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 17.4 MB/s eta 0:00:00
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading uvloop-0.24.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 1.7 MB/s eta 0:00:00
+Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (454 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 455.0/455.0 kB 9.8 MB/s eta 0:00:00
+Downloading websockets-17.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (227 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 227.3/227.3 kB 10.9 MB/s eta 0:00:00
+Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (274 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 274.5/274.5 kB 9.9 MB/s eta 0:00:00
+Downloading regex-2026.12.10-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (811 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 811.8/811.8 kB 9.8 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 18.3 MB/s eta 0:00:00
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 16.1 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (245 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 245.2/245.2 kB 10.3 MB/s eta 0:00:00
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_aarch64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 3.9 MB/s eta 0:00:00
+Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 99.4/99.4 kB 7.4 MB/s eta 0:00:00
+Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.3/87.3 kB 6.7 MB/s eta 0:00:00
+Downloading jiter-0.20.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (422 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 422.5/422.5 kB 5.3 MB/s eta 0:00:00
+Downloading jsonpatch-1.49-py3-none-any.whl (27 kB)
+Downloading jsonpointer-3.12-py3-none-any.whl (10 kB)
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading langchain_protocol-0.0.22-py3-none-any.whl (7.6 kB)
+Downloading langsmith-0.17.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 4.4 MB/s eta 0:00:00
+Downloading ormsgpack-1.13.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (261 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 261.8/261.8 kB 5.6 MB/s eta 0:00:00
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (377 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 377.8/377.8 kB 5.4 MB/s eta 0:00:00
+Downloading tenacity-9.2.1-py3-none-any.whl (32 kB)
+Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.4/137.4 kB 5.7 MB/s eta 0:00:00
+Downloading uuid_utils-0.20.0-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (330 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 330.4/330.4 kB 5.4 MB/s eta 0:00:00
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Downloading cffi-2.1.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (218 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.7/218.7 kB 5.5 MB/s eta 0:00:00
+Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.5/54.5 kB 7.7 MB/s eta 0:00:00
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading zstandard-0.26.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (5.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.1/5.1 MB 4.7 MB/s eta 0:00:00
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 7.8 MB/s eta 0:00:00
+Building wheels for collected packages: aegisflow-backend
+  Building wheel for aegisflow-backend (pyproject.toml): started
+  Building wheel for aegisflow-backend (pyproject.toml): finished with status 'done'
+  Created wheel for aegisflow-backend: filename=aegisflow_backend-0.1.0-py3-none-any.whl size=119291 sha256=a53b03d06e51ca58308afde2df1aa0689e8a144b5124d5f1ec2e2b2411d3761e
+  Stored in directory: /tmp/pip-ephem-wheel-cache-29eup0jp/wheels/57/0f/98/bb57b2b57b95807699b822a35c022f139d38a02c27922f27ce
+Successfully built aegisflow-backend
+Installing collected packages: zstandard, xxhash, websockets, uvloop, uuid-utils, urllib3, typing-extensions, truststore, tenacity, sniffio, rpds-py, regex, redis, pyyaml, python-multipart, python-dotenv, pyjwt, pycparser, psycopg-binary, pgvector, ormsgpack, meteorjson, jsonpointer, jiter, idna, httpx-sse, httptools, h11, greenlet, distro, click, charset_normalizer, certifi, attrs, asyncpg, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, requests, referencing, pydantic-core, psycopg-pool, psycopg, opentelemetry-api, langchain-protocol, jsonpatch, httpcore2, httpcore, cffi, anyio, watchfiles, tiktoken, starlette, requests-toolbelt, pydantic, jsonschema-specifications, httpx2, httpx, cryptography, sse-starlette, pydantic-settings, openai, langsmith, jsonschema, fastapi, mcp, langchain-core, langgraph-sdk, langgraph-checkpoint, langchain-openai, langgraph-prebuilt, langgraph-checkpoint-postgres, langgraph, aegisflow-backend
+Successfully installed aegisflow-backend-0.1.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 asyncpg-0.32.0 attrs-26.1.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cryptography-51.0.1 distro-1.9.0 fastapi-0.168.1 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpcore2-2.18.1 httptools-0.9.0 httpx-0.29.0 httpx-sse-0.4.3 httpx2-2.18.1 idna-3.22 jiter-0.20.1 jsonpatch-1.49 jsonpointer-3.12 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 langchain-core-1.9.5 langchain-openai-1.8.10 langchain-protocol-0.0.22 langgraph-1.3.4 langgraph-checkpoint-4.4.1 langgraph-checkpoint-postgres-3.3.0 langgraph-prebuilt-1.1.3 langgraph-sdk-0.4.17 langsmith-0.17.0 mcp-1.30.0 meteorjson-3.13.0 openai-3.72.0 opentelemetry-api-1.46.2 ormsgpack-1.13.1 pgvector-0.5.1 psycopg-3.3.10 psycopg-binary-3.3.10 psycopg-pool-3.3.4 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pyjwt-2.15.1 python-dotenv-1.2.4 python-multipart-0.0.36 pyyaml-6.0.5 redis-8.2.1 referencing-0.37.0 regex-2026.12.10 requests-2.34.2 requests-toolbelt-1.0.0 rpds-py-2026.9.1 sniffio-1.3.1 sqlalchemy-2.1.10 sse-starlette-4.0.1 starlette-1.10.0 tenacity-9.2.1 tiktoken-0.14.0 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.1 uuid-utils-0.20.0 uvicorn-0.58.0 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4 xxhash-4.1.0 zstandard-0.26.0
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[0m ---> Removed intermediate container 6064490c903d
+ ---> 89b7af3fdbbe
+Step 7/9 : EXPOSE 8000
+ ---> Running in dc0d38339d10
+ ---> Removed intermediate container dc0d38339d10
+ ---> ea8de9f2511a
+Step 8/9 : CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+ ---> Running in beeb3848ec2b
+ ---> Removed intermediate container beeb3848ec2b
+ ---> 0dc13cbbc07c
+Step 9/9 : LABEL com.docker.compose.image.builder=classic
+ ---> Running in e6e4a438839c
+ ---> Removed intermediate container e6e4a438839c
+ ---> 3d808218106b
+Successfully built 3d808218106b
+Successfully tagged aegisflow-backend:latest
+ Image aegisflow-backend Built 
+ Image aegisflow-backend Built 
+ Container aegisflow-backend Recreate 
+ Container aegisflow-backend Recreated 
+ Container aegisflow-backend Starting 
+ Container aegisflow-backend Started 
+exit_code=0
+
+== post-rebuild startup note ==
+backend rebuilt OK (exit 0); container first start took ~221s (lifespan started 13:35:45Z -> uvicorn running 13:39:26Z) because ContextCompactor() tiktoken cl100k_base was not cached in the fresh container and download took ~3-4 min (host same URL took 59s). After start: health 200 ok, container healthy; tiktoken now in /tmp/data-gym-cache (container-ephemeral). Loader check inside container: callable=True iscoroutinefunction=False name=run_eval module=evals.runner; mounts backend->/app rw, evals->/app/evals ro; PYTHONPATH=/app.
+-- health after rebuild --
+{"status":"ok","checks":{"database":true,"redis":true,"mcp":{"it_ops":true,"industrial_scada":true},"seed":"ok"},"seed_error":null}

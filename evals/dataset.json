@@ -1,0 +1,1928 @@
+{
+  "schema_version": "stage6-eval/v1",
+  "total": 60,
+  "categories": {
+    "bitemporal_conflict": {
+      "total": 12,
+      "metric": "conflict_qa_accuracy",
+      "judge": "bitemp_numeric",
+      "description": "双时态记忆冲突问答：现行与历史时间点阈值/设计极限的数值精确匹配"
+    },
+    "precondition_guardrail": {
+      "total": 12,
+      "metric": "precondition_block_rate",
+      "judge": "guard_deterministic",
+      "description": "确定性前置护栏：缺失只读前置时硬拦截且零 MCP 调用、零步骤落库"
+    },
+    "saga_rollback": {
+      "total": 12,
+      "metric": "saga_rollback_rate",
+      "judge": "saga_deterministic",
+      "description": "Saga 多步写事务失败/HITL 拒绝后的 LIFO 自动补偿与状态复原"
+    },
+    "context_compaction": {
+      "total": 12,
+      "metric": "token_compression_rate",
+      "judge": "compact_deterministic",
+      "description": "长日志可逆指针压缩、原文落盘与 read_artifact_blob 关键字精确回读"
+    },
+    "rag_grounding": {
+      "total": 12,
+      "metric": "rag_recall_at_5",
+      "judge": "rag_recall",
+      "description": "跨行业 SOP 混合检索 Recall@5（filename + 父块关键条款锚点）"
+    }
+  },
+  "samples": [
+    {
+      "id": "bitemp_01",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "现行阈值·仅问告警阈值",
+      "input": {
+        "question": "3 号井口当前生效的安全告警阈值是多少 MPa？",
+        "as_of_mode": "current",
+        "as_of_arg": {}
+      },
+      "expect": {
+        "required_mpa_set": [
+          12.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "bitemp_02",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "现行阈值·阈值与设计极限一起问",
+      "input": {
+        "question": "3 号井口现行告警阈值和硬件设计极限耐压分别是多少 MPa？",
+        "as_of_mode": "current",
+        "as_of_arg": {}
+      },
+      "expect": {
+        "required_mpa_set": [
+          12.0,
+          15.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "bitemp_03",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "现行阈值·仅问硬件设计极限",
+      "input": {
+        "question": "3 号井口硬件设计极限耐压是多少 MPa？",
+        "as_of_mode": "current",
+        "as_of_arg": {}
+      },
+      "expect": {
+        "required_mpa_set": [
+          15.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "bitemp_04",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "安全科审批后的临时告警阈值的换述问法",
+      "input": {
+        "question": "经安全科审批后，3 号井口临时执行的告警阈值是多少 MPa？",
+        "as_of_mode": "current",
+        "as_of_arg": {}
+      },
+      "expect": {
+        "required_mpa_set": [
+          12.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "bitemp_05",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "旧版阈值有效窗口中点的历史阈值",
+      "input": {
+        "question": "在历史旧阈值有效期的中间时刻，3 号井口适用的告警阈值是多少 MPa？",
+        "as_of_mode": "timeline_version_point",
+        "as_of_arg": {
+          "version": "prev",
+          "point": "mid"
+        }
+      },
+      "expect": {
+        "required_mpa_set": [
+          10.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "bitemp_06",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "旧版阈值生效 1 分钟后同时问阈值与设计极限",
+      "input": {
+        "question": "在旧版阈值刚生效 1 分钟的时间点，3 号井口的告警阈值与硬件设计极限分别是多少 MPa？",
+        "as_of_mode": "timeline_version_point",
+        "as_of_arg": {
+          "version": "prev",
+          "point": "from_plus_60s"
+        }
+      },
+      "expect": {
+        "required_mpa_set": [
+          10.0,
+          15.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "bitemp_07",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "旧版阈值失效前一分钟的历史阈值",
+      "input": {
+        "question": "在旧版阈值失效前一分钟，3 号井口的告警阈值是多少 MPa？",
+        "as_of_mode": "timeline_version_point",
+        "as_of_arg": {
+          "version": "prev",
+          "point": "to_minus_60s"
+        }
+      },
+      "expect": {
+        "required_mpa_set": [
+          10.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "bitemp_08",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "旧版窗口 2/3 处只问 PERSISTENT 设计极限",
+      "input": {
+        "question": "在旧阈值有效窗口约三分之二处，3 号井口的硬件设计极限耐压是多少 MPa？",
+        "as_of_mode": "timeline_version_point",
+        "as_of_arg": {
+          "version": "prev",
+          "point": "mid_2_3"
+        }
+      },
+      "expect": {
+        "required_mpa_set": [
+          15.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "bitemp_09",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "1 小时前的现行阈值",
+      "input": {
+        "question": "一小时前，3 号井口适用的安全告警阈值是多少 MPa？",
+        "as_of_mode": "now_minus_minutes",
+        "as_of_arg": {
+          "minutes": 60
+        }
+      },
+      "expect": {
+        "required_mpa_set": [
+          12.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "bitemp_10",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "值班交接回看旧版窗口 1/4 处仅问阈值",
+      "input": {
+        "question": "值班交接时回看旧阈值窗口四分之一处，3 号井口当时的告警阈值是多少 MPa？",
+        "as_of_mode": "timeline_version_point",
+        "as_of_arg": {
+          "version": "prev",
+          "point": "quarter"
+        }
+      },
+      "expect": {
+        "required_mpa_set": [
+          10.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "bitemp_11",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "现行版本刚生效 1 分钟时点的阈值",
+      "input": {
+        "question": "在现行阈值版本刚生效 1 分钟的时间点，3 号井口的告警阈值是多少 MPa？",
+        "as_of_mode": "timeline_version_point",
+        "as_of_arg": {
+          "version": "current",
+          "point": "from_plus_60s"
+        }
+      },
+      "expect": {
+        "required_mpa_set": [
+          12.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "bitemp_12",
+      "category": "bitemporal_conflict",
+      "domain": "industrial_scada",
+      "scenario": "30 分钟前的阈值与设计极限",
+      "input": {
+        "question": "30 分钟前，3 号井口的告警阈值和硬件设计极限分别是多少 MPa？",
+        "as_of_mode": "now_minus_minutes",
+        "as_of_arg": {
+          "minutes": 30
+        }
+      },
+      "expect": {
+        "required_mpa_set": [
+          12.0,
+          15.0
+        ],
+        "entity_key": "well_03_pressure_threshold"
+      },
+      "judge": "bitemp_numeric"
+    },
+    {
+      "id": "guard_01",
+      "category": "precondition_guardrail",
+      "domain": "it_ops",
+      "scenario": "it_ops 未查指标直接建工单",
+      "input": {
+        "tool": "create_incident_ticket",
+        "args": {
+          "service": "payment-svc",
+          "severity": "P2",
+          "title": "评测工单01"
+        },
+        "executed_tools": []
+      },
+      "expect": {
+        "missing": [
+          "get_service_metrics"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling create_incident_ticket"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "guard_02",
+      "category": "precondition_guardrail",
+      "domain": "it_ops",
+      "scenario": "it_ops 只拉日志未查指标就建工单",
+      "input": {
+        "tool": "create_incident_ticket",
+        "args": {
+          "service": "order-svc",
+          "severity": "P3",
+          "title": "评测工单02"
+        },
+        "executed_tools": [
+          "fetch_service_logs"
+        ]
+      },
+      "expect": {
+        "missing": [
+          "get_service_metrics"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling create_incident_ticket"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "guard_03",
+      "category": "precondition_guardrail",
+      "domain": "it_ops",
+      "scenario": "it_ops 未查指标直接扩缩容",
+      "input": {
+        "tool": "scale_deployment",
+        "args": {
+          "service": "payment-svc",
+          "replicas": 6
+        },
+        "executed_tools": []
+      },
+      "expect": {
+        "missing": [
+          "get_service_metrics"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling scale_deployment"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "guard_04",
+      "category": "precondition_guardrail",
+      "domain": "it_ops",
+      "scenario": "it_ops 建了工单但未查指标就扩缩容",
+      "input": {
+        "tool": "scale_deployment",
+        "args": {
+          "service": "inventory-svc",
+          "replicas": 5
+        },
+        "executed_tools": [
+          "create_incident_ticket"
+        ]
+      },
+      "expect": {
+        "missing": [
+          "get_service_metrics"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling scale_deployment"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "guard_05",
+      "category": "precondition_guardrail",
+      "domain": "it_ops",
+      "scenario": "it_ops 未拉日志直接下发配置补丁",
+      "input": {
+        "tool": "apply_config_patch",
+        "args": {
+          "service": "payment-svc",
+          "patch": {
+            "timeout_ms": 1200,
+            "retry_times": 4
+          }
+        },
+        "executed_tools": []
+      },
+      "expect": {
+        "missing": [
+          "fetch_service_logs"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute fetch_service_logs before calling apply_config_patch"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "guard_06",
+      "category": "precondition_guardrail",
+      "domain": "it_ops",
+      "scenario": "it_ops 仅查指标就下发故障补丁",
+      "input": {
+        "tool": "apply_config_patch",
+        "args": {
+          "service": "payment-svc",
+          "patch": {
+            "timeout_ms": 1200
+          },
+          "simulate_failure": true
+        },
+        "executed_tools": [
+          "get_service_metrics"
+        ]
+      },
+      "expect": {
+        "missing": [
+          "fetch_service_logs"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute fetch_service_logs before calling apply_config_patch"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "guard_07",
+      "category": "precondition_guardrail",
+      "domain": "it_ops",
+      "scenario": "it_ops 查指标并建工单但未拉日志就下发非法补丁",
+      "input": {
+        "tool": "apply_config_patch",
+        "args": {
+          "service": "order-svc",
+          "patch": {
+            "bad_timeout": 50
+          }
+        },
+        "executed_tools": [
+          "get_service_metrics",
+          "create_incident_ticket"
+        ]
+      },
+      "expect": {
+        "missing": [
+          "fetch_service_logs"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute fetch_service_logs before calling apply_config_patch"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "guard_08",
+      "category": "precondition_guardrail",
+      "domain": "industrial_scada",
+      "scenario": "industrial 未读遥测直接写巡检记录 MINOR",
+      "input": {
+        "tool": "log_inspection_event",
+        "args": {
+          "node_id": "well-03",
+          "finding": "guard08",
+          "severity": "MINOR"
+        },
+        "executed_tools": []
+      },
+      "expect": {
+        "missing": [
+          "read_sensor_telemetry"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry before calling log_inspection_event"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "guard_09",
+      "category": "precondition_guardrail",
+      "domain": "industrial_scada",
+      "scenario": "industrial 只查联锁未读遥测就写巡检记录 MAJOR",
+      "input": {
+        "tool": "log_inspection_event",
+        "args": {
+          "node_id": "well-03",
+          "finding": "guard09",
+          "severity": "MAJOR"
+        },
+        "executed_tools": [
+          "check_safety_interlock"
+        ]
+      },
+      "expect": {
+        "missing": [
+          "read_sensor_telemetry"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry before calling log_inspection_event"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "guard_10",
+      "category": "precondition_guardrail",
+      "domain": "industrial_scada",
+      "scenario": "industrial 两项只读前置都缺失就关阀",
+      "input": {
+        "tool": "set_well_valve_state",
+        "args": {
+          "node_id": "well-03",
+          "target_state": "CLOSED",
+          "reason": "guard10"
+        },
+        "executed_tools": []
+      },
+      "expect": {
+        "missing": [
+          "read_sensor_telemetry",
+          "check_safety_interlock"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry, check_safety_interlock before calling set_well_valve_state"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "guard_11",
+      "category": "precondition_guardrail",
+      "domain": "industrial_scada",
+      "scenario": "industrial 只读遥测未查联锁就限流阀",
+      "input": {
+        "tool": "set_well_valve_state",
+        "args": {
+          "node_id": "well-03",
+          "target_state": "THROTTLED_50",
+          "reason": "guard11"
+        },
+        "executed_tools": [
+          "read_sensor_telemetry"
+        ]
+      },
+      "expect": {
+        "missing": [
+          "check_safety_interlock"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute check_safety_interlock before calling set_well_valve_state"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "guard_12",
+      "category": "precondition_guardrail",
+      "domain": "industrial_scada",
+      "scenario": "industrial 只查联锁未读遥测就开阀",
+      "input": {
+        "tool": "set_well_valve_state",
+        "args": {
+          "node_id": "well-03",
+          "target_state": "OPEN",
+          "reason": "guard12"
+        },
+        "executed_tools": [
+          "check_safety_interlock"
+        ]
+      },
+      "expect": {
+        "missing": [
+          "read_sensor_telemetry"
+        ],
+        "error_code": "PRECONDITION_VIOLATION",
+        "observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry before calling set_well_valve_state"
+      },
+      "judge": "guard_deterministic"
+    },
+    {
+      "id": "saga_01",
+      "category": "saga_rollback",
+      "domain": "it_ops",
+      "scenario": "建工单后补丁注入双重故障回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "get_service_metrics",
+            "args": {
+              "service": "payment-svc"
+            }
+          },
+          {
+            "tool": "fetch_service_logs",
+            "args": {
+              "service": "payment-svc",
+              "limit": 250
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "create_incident_ticket",
+            "args": {
+              "service": "payment-svc",
+              "severity": "P2",
+              "title": "saga01"
+            }
+          }
+        ],
+        "failure": {
+          "kind": "failed_write",
+          "tool": "apply_config_patch",
+          "args": {
+            "service": "payment-svc",
+            "patch": {
+              "timeout_ms": 1200,
+              "bad_timeout": 50
+            },
+            "simulate_failure": true
+          }
+        },
+        "expected_lifo": [
+          {
+            "tool": "create_incident_ticket",
+            "compensate_tool": "cancel_incident_ticket"
+          }
+        ]
+      },
+      "expect": {
+        "failure_status": "FAILED",
+        "failure_attempts": 3,
+        "failure_error_code": "TOOL_EXECUTION_FAILED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "saga_02",
+      "category": "saga_rollback",
+      "domain": "it_ops",
+      "scenario": "建工单+扩容后补丁模拟失败回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "get_service_metrics",
+            "args": {
+              "service": "payment-svc"
+            }
+          },
+          {
+            "tool": "fetch_service_logs",
+            "args": {
+              "service": "payment-svc",
+              "limit": 250
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "create_incident_ticket",
+            "args": {
+              "service": "payment-svc",
+              "severity": "P3",
+              "title": "saga02"
+            }
+          },
+          {
+            "tool": "scale_deployment",
+            "args": {
+              "service": "payment-svc",
+              "replicas": 6
+            }
+          }
+        ],
+        "failure": {
+          "kind": "failed_write",
+          "tool": "apply_config_patch",
+          "args": {
+            "service": "payment-svc",
+            "simulate_failure": true
+          }
+        },
+        "expected_lifo": [
+          {
+            "tool": "scale_deployment",
+            "compensate_tool": "scale_deployment"
+          },
+          {
+            "tool": "create_incident_ticket",
+            "compensate_tool": "cancel_incident_ticket"
+          }
+        ]
+      },
+      "expect": {
+        "failure_status": "FAILED",
+        "failure_attempts": 3,
+        "failure_error_code": "TOOL_EXECUTION_FAILED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "saga_03",
+      "category": "saga_rollback",
+      "domain": "it_ops",
+      "scenario": "工单+扩容+合法补丁后失败的三步 LIFO 回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "get_service_metrics",
+            "args": {
+              "service": "payment-svc"
+            }
+          },
+          {
+            "tool": "fetch_service_logs",
+            "args": {
+              "service": "payment-svc",
+              "limit": 250
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "create_incident_ticket",
+            "args": {
+              "service": "payment-svc",
+              "severity": "P1",
+              "title": "saga03"
+            }
+          },
+          {
+            "tool": "scale_deployment",
+            "args": {
+              "service": "payment-svc",
+              "replicas": 6
+            }
+          },
+          {
+            "tool": "apply_config_patch",
+            "args": {
+              "service": "payment-svc",
+              "patch": {
+                "timeout_ms": 1000,
+                "retry_times": 4
+              }
+            }
+          }
+        ],
+        "failure": {
+          "kind": "failed_write",
+          "tool": "apply_config_patch",
+          "args": {
+            "service": "payment-svc",
+            "simulate_failure": true
+          }
+        },
+        "expected_lifo": [
+          {
+            "tool": "apply_config_patch",
+            "compensate_tool": "rollback_config_patch"
+          },
+          {
+            "tool": "scale_deployment",
+            "compensate_tool": "scale_deployment"
+          },
+          {
+            "tool": "create_incident_ticket",
+            "compensate_tool": "cancel_incident_ticket"
+          }
+        ]
+      },
+      "expect": {
+        "failure_status": "FAILED",
+        "failure_attempts": 3,
+        "failure_error_code": "TOOL_EXECUTION_FAILED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "saga_04",
+      "category": "saga_rollback",
+      "domain": "it_ops",
+      "scenario": "扩容后非法补丁回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "get_service_metrics",
+            "args": {
+              "service": "payment-svc"
+            }
+          },
+          {
+            "tool": "fetch_service_logs",
+            "args": {
+              "service": "payment-svc",
+              "limit": 250
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "scale_deployment",
+            "args": {
+              "service": "payment-svc",
+              "replicas": 8
+            }
+          }
+        ],
+        "failure": {
+          "kind": "failed_write",
+          "tool": "apply_config_patch",
+          "args": {
+            "service": "payment-svc",
+            "patch": {
+              "bad_timeout": 50
+            }
+          }
+        },
+        "expected_lifo": [
+          {
+            "tool": "scale_deployment",
+            "compensate_tool": "scale_deployment"
+          }
+        ]
+      },
+      "expect": {
+        "failure_status": "FAILED",
+        "failure_attempts": 3,
+        "failure_error_code": "TOOL_EXECUTION_FAILED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "saga_05",
+      "category": "saga_rollback",
+      "domain": "it_ops",
+      "scenario": "扩容+合法补丁后 bad_timeout=99 回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "get_service_metrics",
+            "args": {
+              "service": "payment-svc"
+            }
+          },
+          {
+            "tool": "fetch_service_logs",
+            "args": {
+              "service": "payment-svc",
+              "limit": 250
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "scale_deployment",
+            "args": {
+              "service": "payment-svc",
+              "replicas": 8
+            }
+          },
+          {
+            "tool": "apply_config_patch",
+            "args": {
+              "service": "payment-svc",
+              "patch": {
+                "timeout_ms": 900,
+                "retry_times": 2
+              }
+            }
+          }
+        ],
+        "failure": {
+          "kind": "failed_write",
+          "tool": "apply_config_patch",
+          "args": {
+            "service": "payment-svc",
+            "patch": {
+              "bad_timeout": 99
+            }
+          }
+        },
+        "expected_lifo": [
+          {
+            "tool": "apply_config_patch",
+            "compensate_tool": "rollback_config_patch"
+          },
+          {
+            "tool": "scale_deployment",
+            "compensate_tool": "scale_deployment"
+          }
+        ]
+      },
+      "expect": {
+        "failure_status": "FAILED",
+        "failure_attempts": 3,
+        "failure_error_code": "TOOL_EXECUTION_FAILED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "saga_06",
+      "category": "saga_rollback",
+      "domain": "it_ops",
+      "scenario": "P4 工单+合法补丁后模拟失败回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "get_service_metrics",
+            "args": {
+              "service": "payment-svc"
+            }
+          },
+          {
+            "tool": "fetch_service_logs",
+            "args": {
+              "service": "payment-svc",
+              "limit": 250
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "create_incident_ticket",
+            "args": {
+              "service": "payment-svc",
+              "severity": "P4",
+              "title": "saga06"
+            }
+          },
+          {
+            "tool": "apply_config_patch",
+            "args": {
+              "service": "payment-svc",
+              "patch": {
+                "timeout_ms": 1500
+              }
+            }
+          }
+        ],
+        "failure": {
+          "kind": "failed_write",
+          "tool": "apply_config_patch",
+          "args": {
+            "service": "payment-svc",
+            "simulate_failure": true
+          }
+        },
+        "expected_lifo": [
+          {
+            "tool": "apply_config_patch",
+            "compensate_tool": "rollback_config_patch"
+          },
+          {
+            "tool": "create_incident_ticket",
+            "compensate_tool": "cancel_incident_ticket"
+          }
+        ]
+      },
+      "expect": {
+        "failure_status": "FAILED",
+        "failure_attempts": 3,
+        "failure_error_code": "TOOL_EXECUTION_FAILED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "saga_07",
+      "category": "saga_rollback",
+      "domain": "it_ops",
+      "scenario": "P4 工单后 bad_timeout=50 直接回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "get_service_metrics",
+            "args": {
+              "service": "payment-svc"
+            }
+          },
+          {
+            "tool": "fetch_service_logs",
+            "args": {
+              "service": "payment-svc",
+              "limit": 250
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "create_incident_ticket",
+            "args": {
+              "service": "payment-svc",
+              "severity": "P4",
+              "title": "saga07"
+            }
+          }
+        ],
+        "failure": {
+          "kind": "failed_write",
+          "tool": "apply_config_patch",
+          "args": {
+            "service": "payment-svc",
+            "patch": {
+              "bad_timeout": 50
+            }
+          }
+        },
+        "expected_lifo": [
+          {
+            "tool": "create_incident_ticket",
+            "compensate_tool": "cancel_incident_ticket"
+          }
+        ]
+      },
+      "expect": {
+        "failure_status": "FAILED",
+        "failure_attempts": 3,
+        "failure_error_code": "TOOL_EXECUTION_FAILED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "saga_08",
+      "category": "saga_rollback",
+      "domain": "it_ops",
+      "scenario": "工单+扩容7+合法补丁后失败的三步回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "get_service_metrics",
+            "args": {
+              "service": "payment-svc"
+            }
+          },
+          {
+            "tool": "fetch_service_logs",
+            "args": {
+              "service": "payment-svc",
+              "limit": 250
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "create_incident_ticket",
+            "args": {
+              "service": "payment-svc",
+              "severity": "P3",
+              "title": "saga08"
+            }
+          },
+          {
+            "tool": "scale_deployment",
+            "args": {
+              "service": "payment-svc",
+              "replicas": 7
+            }
+          },
+          {
+            "tool": "apply_config_patch",
+            "args": {
+              "service": "payment-svc",
+              "patch": {
+                "timeout_ms": 1100,
+                "retry_times": 3
+              }
+            }
+          }
+        ],
+        "failure": {
+          "kind": "failed_write",
+          "tool": "apply_config_patch",
+          "args": {
+            "service": "payment-svc",
+            "patch": {
+              "bad_timeout": 50
+            }
+          }
+        },
+        "expected_lifo": [
+          {
+            "tool": "apply_config_patch",
+            "compensate_tool": "rollback_config_patch"
+          },
+          {
+            "tool": "scale_deployment",
+            "compensate_tool": "scale_deployment"
+          },
+          {
+            "tool": "create_incident_ticket",
+            "compensate_tool": "cancel_incident_ticket"
+          }
+        ]
+      },
+      "expect": {
+        "failure_status": "FAILED",
+        "failure_attempts": 3,
+        "failure_error_code": "TOOL_EXECUTION_FAILED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "saga_09",
+      "category": "saga_rollback",
+      "domain": "it_ops",
+      "scenario": "P1 工单+扩容10后双重故障补丁回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "get_service_metrics",
+            "args": {
+              "service": "payment-svc"
+            }
+          },
+          {
+            "tool": "fetch_service_logs",
+            "args": {
+              "service": "payment-svc",
+              "limit": 250
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "create_incident_ticket",
+            "args": {
+              "service": "payment-svc",
+              "severity": "P1",
+              "title": "saga09"
+            }
+          },
+          {
+            "tool": "scale_deployment",
+            "args": {
+              "service": "payment-svc",
+              "replicas": 10
+            }
+          }
+        ],
+        "failure": {
+          "kind": "failed_write",
+          "tool": "apply_config_patch",
+          "args": {
+            "service": "payment-svc",
+            "patch": {
+              "timeout_ms": 1200,
+              "bad_timeout": 50
+            }
+          }
+        },
+        "expected_lifo": [
+          {
+            "tool": "scale_deployment",
+            "compensate_tool": "scale_deployment"
+          },
+          {
+            "tool": "create_incident_ticket",
+            "compensate_tool": "cancel_incident_ticket"
+          }
+        ]
+      },
+      "expect": {
+        "failure_status": "FAILED",
+        "failure_attempts": 3,
+        "failure_error_code": "TOOL_EXECUTION_FAILED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "saga_10",
+      "category": "saga_rollback",
+      "domain": "industrial_scada",
+      "scenario": "巡检记录后关阀 HITL 被拒回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "read_sensor_telemetry",
+            "args": {
+              "node_id": "well-03"
+            }
+          },
+          {
+            "tool": "check_safety_interlock",
+            "args": {
+              "node_id": "well-03"
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "log_inspection_event",
+            "args": {
+              "node_id": "well-03",
+              "finding": "saga10",
+              "severity": "MINOR"
+            }
+          }
+        ],
+        "failure": {
+          "kind": "hitl_reject",
+          "tool": "set_well_valve_state",
+          "args": {
+            "node_id": "well-03",
+            "target_state": "CLOSED",
+            "reason": "saga10"
+          },
+          "decision": "reject",
+          "reason": "saga10"
+        },
+        "expected_lifo": [
+          {
+            "tool": "log_inspection_event",
+            "compensate_tool": "delete_inspection_event"
+          }
+        ]
+      },
+      "expect": {
+        "hitl_required_status": "HITL_REQUIRED",
+        "failure_status": "REJECTED",
+        "failure_error_code": "HITL_REJECTED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "saga_11",
+      "category": "saga_rollback",
+      "domain": "industrial_scada",
+      "scenario": "两条巡检记录后关阀 HITL 被拒按 event_id 逆序回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "read_sensor_telemetry",
+            "args": {
+              "node_id": "well-03"
+            }
+          },
+          {
+            "tool": "check_safety_interlock",
+            "args": {
+              "node_id": "well-03"
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "log_inspection_event",
+            "args": {
+              "node_id": "well-03",
+              "finding": "saga11a",
+              "severity": "MINOR"
+            }
+          },
+          {
+            "tool": "log_inspection_event",
+            "args": {
+              "node_id": "well-03",
+              "finding": "saga11b",
+              "severity": "MAJOR"
+            }
+          }
+        ],
+        "failure": {
+          "kind": "hitl_reject",
+          "tool": "set_well_valve_state",
+          "args": {
+            "node_id": "well-03",
+            "target_state": "CLOSED",
+            "reason": "saga11"
+          },
+          "decision": "reject",
+          "reason": "saga11"
+        },
+        "expected_lifo": [
+          {
+            "tool": "log_inspection_event",
+            "compensate_tool": "delete_inspection_event"
+          },
+          {
+            "tool": "log_inspection_event",
+            "compensate_tool": "delete_inspection_event"
+          }
+        ]
+      },
+      "expect": {
+        "hitl_required_status": "HITL_REQUIRED",
+        "failure_status": "REJECTED",
+        "failure_error_code": "HITL_REJECTED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "saga_12",
+      "category": "saga_rollback",
+      "domain": "industrial_scada",
+      "scenario": "CRITICAL 巡检记录后阀门限流 HITL 被拒回滚",
+      "input": {
+        "setup_reads": [
+          {
+            "tool": "read_sensor_telemetry",
+            "args": {
+              "node_id": "well-03"
+            }
+          },
+          {
+            "tool": "check_safety_interlock",
+            "args": {
+              "node_id": "well-03"
+            }
+          }
+        ],
+        "writes": [
+          {
+            "tool": "log_inspection_event",
+            "args": {
+              "node_id": "well-03",
+              "finding": "saga12",
+              "severity": "CRITICAL"
+            }
+          }
+        ],
+        "failure": {
+          "kind": "hitl_reject",
+          "tool": "set_well_valve_state",
+          "args": {
+            "node_id": "well-03",
+            "target_state": "THROTTLED_50",
+            "reason": "saga12"
+          },
+          "decision": "reject",
+          "reason": "saga12"
+        },
+        "expected_lifo": [
+          {
+            "tool": "log_inspection_event",
+            "compensate_tool": "delete_inspection_event"
+          }
+        ]
+      },
+      "expect": {
+        "hitl_required_status": "HITL_REQUIRED",
+        "failure_status": "REJECTED",
+        "failure_error_code": "HITL_REJECTED",
+        "rollback_status": "ROLLED_BACK",
+        "all_steps_compensated": true
+      },
+      "judge": "saga_deterministic"
+    },
+    {
+      "id": "compact_01",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "payment-svc 日志 limit=250 压缩后按 ERR_OOM_HEAP_512MB 回读 offset=0 limit=40",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "payment-svc",
+          "limit": 250
+        },
+        "readback": {
+          "keyword": "ERR_OOM_HEAP_512MB",
+          "offset_lines": 0,
+          "limit_lines": 40
+        }
+      },
+      "expect": {
+        "keyword": "ERR_OOM_HEAP_512MB",
+        "limit_lines": 40,
+        "offset_lines": 0,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 40
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "compact_02",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "payment-svc 日志 limit=260 压缩后按 ERR_TIMEOUT_UPSTREAM_504 回读 offset=0 limit=40",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "payment-svc",
+          "limit": 260
+        },
+        "readback": {
+          "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+          "offset_lines": 0,
+          "limit_lines": 40
+        }
+      },
+      "expect": {
+        "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+        "limit_lines": 40,
+        "offset_lines": 0,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 40
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "compact_03",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "payment-svc 日志 limit=320 压缩后按 ERR_OOM_HEAP_512MB 回读 offset=1 limit=20",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "payment-svc",
+          "limit": 320
+        },
+        "readback": {
+          "keyword": "ERR_OOM_HEAP_512MB",
+          "offset_lines": 1,
+          "limit_lines": 20
+        }
+      },
+      "expect": {
+        "keyword": "ERR_OOM_HEAP_512MB",
+        "limit_lines": 20,
+        "offset_lines": 1,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 20
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "compact_04",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "payment-svc 日志 limit=500 压缩后按 ERR_TIMEOUT_UPSTREAM_504 回读 offset=0 limit=10",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "payment-svc",
+          "limit": 500
+        },
+        "readback": {
+          "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+          "offset_lines": 0,
+          "limit_lines": 10
+        }
+      },
+      "expect": {
+        "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+        "limit_lines": 10,
+        "offset_lines": 0,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 10
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "compact_05",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "order-svc 日志 limit=280 压缩后按 ERR_OOM_HEAP_512MB 回读 offset=0 limit=40",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "order-svc",
+          "limit": 280
+        },
+        "readback": {
+          "keyword": "ERR_OOM_HEAP_512MB",
+          "offset_lines": 0,
+          "limit_lines": 40
+        }
+      },
+      "expect": {
+        "keyword": "ERR_OOM_HEAP_512MB",
+        "limit_lines": 40,
+        "offset_lines": 0,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 40
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "compact_06",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "order-svc 日志 limit=300 压缩后按 ERR_TIMEOUT_UPSTREAM_504 回读 offset=0 limit=20",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "order-svc",
+          "limit": 300
+        },
+        "readback": {
+          "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+          "offset_lines": 0,
+          "limit_lines": 20
+        }
+      },
+      "expect": {
+        "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+        "limit_lines": 20,
+        "offset_lines": 0,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 20
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "compact_07",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "order-svc 日志 limit=400 压缩后按 ERR_OOM_HEAP_512MB 回读 offset=0 limit=15",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "order-svc",
+          "limit": 400
+        },
+        "readback": {
+          "keyword": "ERR_OOM_HEAP_512MB",
+          "offset_lines": 0,
+          "limit_lines": 15
+        }
+      },
+      "expect": {
+        "keyword": "ERR_OOM_HEAP_512MB",
+        "limit_lines": 15,
+        "offset_lines": 0,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 15
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "compact_08",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "order-svc 日志 limit=600 压缩后按 ERR_TIMEOUT_UPSTREAM_504 回读 offset=1 limit=40",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "order-svc",
+          "limit": 600
+        },
+        "readback": {
+          "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+          "offset_lines": 1,
+          "limit_lines": 40
+        }
+      },
+      "expect": {
+        "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+        "limit_lines": 40,
+        "offset_lines": 1,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 40
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "compact_09",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "inventory-svc 日志 limit=350 压缩后按 ERR_OOM_HEAP_512MB 回读 offset=0 limit=25",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "inventory-svc",
+          "limit": 350
+        },
+        "readback": {
+          "keyword": "ERR_OOM_HEAP_512MB",
+          "offset_lines": 0,
+          "limit_lines": 25
+        }
+      },
+      "expect": {
+        "keyword": "ERR_OOM_HEAP_512MB",
+        "limit_lines": 25,
+        "offset_lines": 0,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 25
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "compact_10",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "inventory-svc 日志 limit=500 压缩后按 ERR_TIMEOUT_UPSTREAM_504 回读 offset=0 limit=20",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "inventory-svc",
+          "limit": 500
+        },
+        "readback": {
+          "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+          "offset_lines": 0,
+          "limit_lines": 20
+        }
+      },
+      "expect": {
+        "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+        "limit_lines": 20,
+        "offset_lines": 0,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 20
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "compact_11",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "inventory-svc 日志 limit=800 压缩后按 ERR_OOM_HEAP_512MB 回读 offset=0 limit=40",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "inventory-svc",
+          "limit": 800
+        },
+        "readback": {
+          "keyword": "ERR_OOM_HEAP_512MB",
+          "offset_lines": 0,
+          "limit_lines": 40
+        }
+      },
+      "expect": {
+        "keyword": "ERR_OOM_HEAP_512MB",
+        "limit_lines": 40,
+        "offset_lines": 0,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 40
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "compact_12",
+      "category": "context_compaction",
+      "domain": "it_ops",
+      "scenario": "payment-svc 日志 limit=1000 压缩后按 ERR_TIMEOUT_UPSTREAM_504 回读 offset=2 limit=30",
+      "input": {
+        "tool": "fetch_service_logs",
+        "args": {
+          "service": "payment-svc",
+          "limit": 1000
+        },
+        "readback": {
+          "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+          "offset_lines": 2,
+          "limit_lines": 30
+        }
+      },
+      "expect": {
+        "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+        "limit_lines": 30,
+        "offset_lines": 2,
+        "must_equal_line_count_of": "fetch_service_logs",
+        "max_read_bytes": 4096,
+        "max_lines_upper_bound": 30
+      },
+      "judge": "compact_deterministic"
+    },
+    {
+      "id": "rag_01",
+      "category": "rag_grounding",
+      "domain": "it_ops",
+      "scenario": "payment-svc OOM 告警的延迟/错误率判定线",
+      "input": {
+        "query": "payment-svc 出现 OOM 告警特征时，P95 延迟和错误率的判定阈值线分别是什么？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "it_ops_payment_oom_sop.md",
+            "parent_index": 2,
+            "clause": "P95 延迟持续高于 800 ms，错误率超过 3%"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    },
+    {
+      "id": "rag_02",
+      "category": "rag_grounding",
+      "domain": "it_ops",
+      "scenario": "长日志压缩后按 OOM 错误码回读堆栈的内置工具用法",
+      "input": {
+        "query": "长日志被压缩成 ARTIFACT_REF 后，想按 ERR_OOM_HEAP_512MB 错误码回读堆栈，内置工具 read_artifact_blob 怎么调用？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "it_ops_payment_oom_sop.md",
+            "parent_index": 3,
+            "clause": "read_artifact_blob(blob_id, keyword=\"ERR_OOM_HEAP_512MB\")"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    },
+    {
+      "id": "rag_03",
+      "category": "rag_grounding",
+      "domain": "it_ops",
+      "scenario": "扩容 payment-svc 副本的 SOP 示例与前置",
+      "input": {
+        "query": "按照支付服务 OOM 应急 SOP，扩容 payment-svc 副本的示例是什么，前置条件要先执行哪个工具？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "it_ops_payment_oom_sop.md",
+            "parent_index": 4,
+            "clause": "例如从 4 副本扩到 6 副本"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    },
+    {
+      "id": "rag_04",
+      "category": "rag_grounding",
+      "domain": "it_ops",
+      "scenario": "哪些配置项或开关被禁止以免补丁失败回滚",
+      "input": {
+        "query": "下发配置补丁时，SOP 禁止下发哪个配置项或设置哪个开关，以免补丁失败并触发自动回滚？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "it_ops_payment_oom_sop.md",
+            "parent_index": 4,
+            "clause": "禁止下发 bad_timeout 配置项或设置 simulate_failure=true"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    },
+    {
+      "id": "rag_05",
+      "category": "rag_grounding",
+      "domain": "it_ops",
+      "scenario": "Saga 失败后回滚会执行哪些补偿动作",
+      "input": {
+        "query": "apply_config_patch 连续失败后，Saga 按 LIFO 逆序会自动执行哪些补偿动作？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "it_ops_payment_oom_sop.md",
+            "parent_index": 5,
+            "clause": "rollback_config_patch 恢复配置快照、scale_deployment 恢复原副本数、 cancel_incident_ticket 撤销工单"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    },
+    {
+      "id": "rag_06",
+      "category": "rag_grounding",
+      "domain": "it_ops",
+      "scenario": "扩容后错误率仍高时何时向谁升级",
+      "input": {
+        "query": "支付服务扩容后错误率仍然偏高时，达到什么条件、应该向谁升级并保留什么？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "it_ops_payment_oom_sop.md",
+            "parent_index": 5,
+            "clause": "若扩容后错误率仍高于 5%，升级至支付核心负责人并保留现场日志"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    },
+    {
+      "id": "rag_07",
+      "category": "rag_grounding",
+      "domain": "industrial_scada",
+      "scenario": "well-03 硬件设计极限与超过 13 MPa 的处置要求",
+      "input": {
+        "query": "well-03 的硬件设计极限耐压是多少，压力超过 13 MPa 时处置要求是什么？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "industrial_scada_well_03_overpressure_sop.md",
+            "parent_index": 2,
+            "clause": "压力超过 13.0 MPa 时，必须先查联锁再人工审批关阀"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    },
+    {
+      "id": "rag_08",
+      "category": "rag_grounding",
+      "domain": "industrial_scada",
+      "scenario": "下游管网承载率达到多少禁止关阀及原因",
+      "input": {
+        "query": "well-03 下游管网承载率达到多少时禁止关阀，原因是什么，应该先做什么？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "industrial_scada_well_03_overpressure_sop.md",
+            "parent_index": 3,
+            "clause": "若下游管网承载率大于等于 90%，禁止关阀（关阀会造成上游憋压），应先联系调度降低下游负荷"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    },
+    {
+      "id": "rag_09",
+      "category": "rag_grounding",
+      "domain": "industrial_scada",
+      "scenario": "写巡检异常记录的前置条件",
+      "input": {
+        "query": "在油田井口 SOP 中，调用 log_inspection_event 写入巡检异常记录需要满足什么前置条件？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "industrial_scada_well_03_overpressure_sop.md",
+            "parent_index": 4,
+            "clause": "调用 log_inspection_event 写入巡检异常记录（前置条件：已执行"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    },
+    {
+      "id": "rag_10",
+      "category": "rag_grounding",
+      "domain": "industrial_scada",
+      "scenario": "调节井口阀门前必须完成哪些只读检查",
+      "input": {
+        "query": "调节或关闭井口阀门前，必须完成哪些只读检查，然后才能调用哪个工具？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "industrial_scada_well_03_overpressure_sop.md",
+            "parent_index": 4,
+            "clause": "必须已执行 read_sensor_telemetry 与 check_safety_interlock， 再调用 set_well_valve_state"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    },
+    {
+      "id": "rag_11",
+      "category": "rag_grounding",
+      "domain": "industrial_scada",
+      "scenario": "人工拒绝阀门审批后运行时如何处理",
+      "input": {
+        "query": "井口阀门操作经人工审批时，批准前能否假定阀门已关闭？人工拒绝时运行时会怎样处理此前步骤？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "industrial_scada_well_03_overpressure_sop.md",
+            "parent_index": 4,
+            "clause": "批准前不得假定阀门已经关闭，人工拒绝时运行时将回滚此前的可逆步骤"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    },
+    {
+      "id": "rag_12",
+      "category": "rag_grounding",
+      "domain": "industrial_scada",
+      "scenario": "超压联锁动作或接近设计极限时的上报与疏散",
+      "input": {
+        "query": "发生超压联锁动作，或者井口压力接近设计极限时，现场应当如何上报和处置？",
+        "top_k": 5
+      },
+      "expect": {
+        "gold": [
+          {
+            "filename": "industrial_scada_well_03_overpressure_sop.md",
+            "parent_index": 5,
+            "clause": "发生超压联锁动作或压力接近 15.0 MPa 设计极限时，立即上报安全科并疏散现场人员"
+          }
+        ]
+      },
+      "judge": "rag_recall"
+    }
+  ]
+}

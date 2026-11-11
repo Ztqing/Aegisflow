@@ -1,0 +1,34 @@
+$ env COMPOSE_PROJECT_NAME=aegisflow-s6 CONTAINER_PREFIX=aegisflow-s6 VOLUME_PREFIX=aegisflow-s6 POSTGRES_PORT=15432 REDIS_PORT=16379 MCP_IT_OPS_PORT=18101 MCP_INDUSTRIAL_PORT=18102 BACKEND_PORT=18000 WEB_PORT=15173 docker compose -p aegisflow-s6 down -v
+started_utc=2026-12-17T14:23:22Z
+ Container aegisflow-s6-web Stopping 
+ Container aegisflow-s6-backend Stopping 
+ Container aegisflow-s6-backend Stopped 
+ Container aegisflow-s6-backend Removing 
+ Container aegisflow-s6-backend Removed 
+ Container aegisflow-s6-mcp-it-ops Stopping 
+ Container aegisflow-s6-postgres Stopping 
+ Container aegisflow-s6-redis Stopping 
+ Container aegisflow-s6-mcp-industrial Stopping 
+ Container aegisflow-s6-postgres Stopped 
+ Container aegisflow-s6-postgres Removing 
+ Container aegisflow-s6-postgres Removed 
+ Container aegisflow-s6-redis Stopped 
+ Container aegisflow-s6-redis Removing 
+ Container aegisflow-s6-redis Removed 
+ Container aegisflow-s6-mcp-it-ops Stopped 
+ Container aegisflow-s6-mcp-it-ops Removing 
+ Container aegisflow-s6-mcp-it-ops Removed 
+ Container aegisflow-s6-mcp-industrial Stopped 
+ Container aegisflow-s6-mcp-industrial Removing 
+ Container aegisflow-s6-mcp-industrial Removed 
+ Container aegisflow-s6-web Stopped 
+ Container aegisflow-s6-web Removing 
+ Container aegisflow-s6-web Removed 
+ Volume aegisflow-s6_postgres_data Removing 
+ Volume aegisflow-s6_redis_data Removing 
+ Network aegisflow-s6_default Removing 
+ Volume aegisflow-s6_postgres_data Removed 
+ Volume aegisflow-s6_redis_data Removed 
+ Network aegisflow-s6_default Removed 
+exit_code=0
+finished_utc=2026-12-17T14:23:32Z

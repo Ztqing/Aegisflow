@@ -1,0 +1,79 @@
+# Clean final cold-start verification — state & timing (QA, 2026-12-17, re-verified clean on final code after isolated cleanup)
+# final working tree: fixed apps/web/Dockerfile (runtime chmod 0644 server.mjs + a+rX dist); no code/test edits during this check
+# isolated project aegisflow-s6; strict env: aegisflow-s6 / 15432 / 16379 / 18101 / 18102 / 18000 / 15173; default compose path (no offline override)
+checked_at_utc=2026-12-17T14:47:51Z
+
+## Evidence: single default-path up --build -d on final code
+log: gates/21-clean-final-up-build.log
+pre-clean (strict isolated env): docker compose -p aegisflow-s6 down -v -> started 2026-12-17T14:45:56Z, finished 2026-12-17T14:45:56Z, exit 0; containers before up: 0; aegisflow volumes before up: aegisflow_postgres_data aegisflow_redis_data (shared only)
+up --build -d: started 2026-12-17T14:45:56Z -> returned 2026-12-17T14:46:41Z (45s); up_exit_code=0; 4 images (aegisflow-s6-mcp-it-ops, aegisflow-s6-mcp-industrial, aegisflow-s6-backend, aegisflow-s6-web) all 'Built' (cache hits; only warning: buildx plugin not found, falling back to classic builder)
+container started_at (docker inspect): mcp-it-ops 14:45:59.995Z, postgres 14:46:00.058Z, redis 14:46:00.113Z, mcp-industrial 14:46:00.196Z, backend 14:46:05.779Z, web 14:46:41.860Z
+compose output health order: mcp-it-ops / postgres / redis / mcp-industrial Healthy -> backend Started / Waiting / Healthy -> web Started; up_exit_code=0
+backend startup (container logs): Started server process 14:46:06.873Z -> mcp_connected x2 (7+5 tools) 14:46:06.899Z -> checkpointer_ready 14:46:06.923Z -> tiktoken + seed -> seed_completed 14:46:28.134Z -> container_ready / Uvicorn running 14:46:28.142Z -> first successful healthcheck (exit=0) 14:46:41.488Z-14:46:41.638Z (backend started_at->healthy ≈35.9s; up start->backend healthy ≈45.6s; healthcheck attempts at 14:46:16/21/26 returned exit=1 while lifespan still waited for tiktoken download+seed, then recovered healthy without restart; RestartCount=0)
+web startup (health log): started_at 14:46:41.860Z -> first healthcheck exit=0 14:46:46.954Z-14:46:47.030Z (≈5.2s; up start->web healthy ≈51.0s; RestartCount=0)
+ALL SIX CONTAINERS HEALTHY at ≈2026-12-17T14:46:47.0Z (≈51s after up started), in ONE default-path compose up --build -d run; no manual restart/rebuild mid-run
+
+## Containers (docker ps -a filtered to aegisflow-s6, after all healthy)
+aegisflow-s6-backend	Up 2 minutes (healthy)	0.0.0.0:18000->8000/tcp, [::]:18000->8000/tcp
+aegisflow-s6-mcp-industrial	Up 2 minutes (healthy)	0.0.0.0:18102->8102/tcp, [::]:18102->8102/tcp
+aegisflow-s6-mcp-it-ops	Up 2 minutes (healthy)	0.0.0.0:18101->8101/tcp, [::]:18101->8101/tcp
+aegisflow-s6-postgres	Up 2 minutes (healthy)	0.0.0.0:15432->5432/tcp, [::]:15432->5432/tcp
+aegisflow-s6-redis	Up 2 minutes (healthy)	0.0.0.0:16379->6379/tcp, [::]:16379->6379/tcp
+aegisflow-s6-web	Up About a minute (healthy)	0.0.0.0:15173->5173/tcp, [::]:15173->5173/tcp
+
+## Health states (docker inspect; restarts)
+aegisflow-s6-postgres	status=running health=healthy exit=0 restarts=0
+aegisflow-s6-redis	status=running health=healthy exit=0 restarts=0
+aegisflow-s6-mcp-it-ops	status=running health=healthy exit=0 restarts=0
+aegisflow-s6-mcp-industrial	status=running health=healthy exit=0 restarts=0
+aegisflow-s6-backend	status=running health=healthy exit=0 restarts=0
+aegisflow-s6-web	status=running health=healthy exit=0 restarts=0
+
+## GET http://127.0.0.1:18000/api/v1/health
+{"status":"ok","checks":{"database":true,"redis":true,"mcp":{"it_ops":true,"industrial_scada":true},"seed":"ok"},"seed_error":null}
+http=200
+
+## Web static http://127.0.0.1:15173/
+curl_exit=0
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8 | Cache-Control: no-cache
+title=AegisFlow 控制台
+asset=/assets/index-CjZYbPXP.js
+
+## Web proxied /api/v1/health
+{"status":"ok","checks":{"database":true,"redis":true,"mcp":{"it_ops":true,"industrial_scada":true},"seed":"ok"},"seed_error":null}
+http=200
+
+## Web proxied /api/v1/domains
+domains=[('industrial_scada', '矿场与石油监控'), ('it_ops', 'IT 运维排障')]
+
+## Isolated DB (fresh volumes; read-only psql)
+domains=2
+memories=3
+knowledge_documents=2
+knowledge_chunks=14
+sessions=0
+saga_transactions=0
+saga_steps=0
+artifact_blobs=0
+run_traces=0
+eval_runs=0
+
+## public BASE TABLEs (expect 10)
+count=10
+tables=artifact_blobs domains eval_runs knowledge_chunks knowledge_documents memories run_traces saga_steps saga_transactions sessions
+## langgraph BASE TABLEs (expect 4)
+count=4
+tables=checkpoint_blobs checkpoint_migrations checkpoint_writes checkpoints
+
+## Isolated Redis keys
+aegis:ver:industrial_scada
+aegis:ver:it_ops
+
+## Isolated backend loader check (read-only)
+callable= True iscoroutinefunction= False name= run_eval module= evals.runner
+
+## Shared stack untouched snapshot while isolated stack is up (read-only)
+shared_eval_runs=1
+shared_sessions=1
+shared containers: aegisflow-backend Up About an hour (healthy) | aegisflow-mcp-industrial Up 8 minutes (healthy) | aegisflow-mcp-it-ops Up 8 minutes (healthy) | aegisflow-postgres Up 8 hours (healthy) | aegisflow-redis Up 8 hours (healthy)

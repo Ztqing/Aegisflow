@@ -279,9 +279,9 @@ class TestSharedDatabaseSeedReadOnly:
         ]
 
         rows = await pg.fetch(
-            "SELECT entity_key, volatility, content, valid_from, valid_to, superseded_by "
-            "FROM memories WHERE domain_id = 'industrial_scada' AND content = ANY($1::text[]) "
-            "ORDER BY entity_key, valid_from",
+            "SELECT entity_key, volatility, content, valid_from, valid_to, superseded_by, "
+            "ingested_at FROM memories WHERE domain_id = 'industrial_scada' "
+            "AND content = ANY($1::text[]) ORDER BY entity_key, valid_from",
             [WELL_03_OLD_CONTENT, WELL_03_CURRENT_CONTENT, WELL_03_LIMIT_CONTENT],
         )
         assert len(rows) == 3, f"共享库种子记忆应有 3 条匹配，实际 {len(rows)}"
@@ -290,14 +290,29 @@ class TestSharedDatabaseSeedReadOnly:
         old = by_content[WELL_03_OLD_CONTENT]
         current = by_content[WELL_03_CURRENT_CONTENT]
         limit = by_content[WELL_03_LIMIT_CONTENT]
+        # 共享库种子为幂等写入（已存在不刷新）：SPEC 9.3 的相对时间窗必须以种子行自身
+        # 的 ingested_at 为锚做精确核验，不能用 wall-clock now-2d（种子写入超过 2 天后
+        # 会自然过期而误报，与种子/产品行为无关）。
+        anchors = {old["ingested_at"], current["ingested_at"], limit["ingested_at"]}
+        assert len(anchors) == 1, f"三条种子记忆应为同一批写入（ingested_at 一致）：{anchors}"
+        anchor = next(iter(anchors))
+        assert anchor.tzinfo is not None, "ingested_at 应带时区"
+        assert anchor <= now, f"种子 ingested_at {anchor} 不应晚于当前时间 {now}"
+        # 旧阈值 [anchor-14d, anchor-1d)（EVOLVING）；现行阈值 [anchor-1d, NULL)；
+        # 持久设计极限 [anchor-14d, NULL)（PERSISTENT）。
         assert old["entity_key"] == "well_03_pressure_threshold"
         assert old["volatility"] == "EVOLVING" and old["valid_to"] is not None
-        assert old["valid_from"] <= now - timedelta(days=13)
-        assert now - timedelta(days=2) <= old["valid_to"] <= now
+        assert old["valid_from"] == anchor - timedelta(days=14)
+        assert old["valid_to"] == anchor - timedelta(days=1)
+        assert anchor - timedelta(days=1) <= now, "旧版失效点应已经到达（相对种子锚点）"
+        assert current["entity_key"] == "well_03_pressure_threshold"
         assert current["volatility"] == "EVOLVING" and current["valid_to"] is None
-        assert now - timedelta(days=2) <= current["valid_from"] <= now
+        assert current["valid_from"] == anchor - timedelta(days=1)
+        assert old["valid_to"] == current["valid_from"], "旧版失效点应与现行版生效点衔接"
         assert limit["entity_key"] == "well_03_max_design_limit"
         assert limit["volatility"] == "PERSISTENT" and limit["valid_to"] is None
+        assert limit["valid_from"] == anchor - timedelta(days=14)
+        assert old["valid_from"] == limit["valid_from"], "旧版阈值与持久上限应同一回溯起点"
 
         doc_rows = await pg.fetch(
             "SELECT d.domain_id, d.filename, COUNT(c.chunk_id) AS chunks "

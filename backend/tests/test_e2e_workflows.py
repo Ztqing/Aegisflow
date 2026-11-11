@@ -55,7 +55,7 @@ from mcp.client.streamable_http import streamable_http_client
 BACKEND_URL = os.environ.get("AEGIS_E2E_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 IT_OPS_MCP_URL = os.environ.get("AEGIS_E2E_IT_OPS_MCP_URL", "http://127.0.0.1:8101/mcp")
 INDUSTRIAL_MCP_URL = os.environ.get("AEGIS_E2E_INDUSTRIAL_MCP_URL", "http://127.0.0.1:8102/mcp")
-INDUSTRIAL_CONTAINER = "aegisflow-mcp-industrial"
+INDUSTRIAL_CONTAINER = os.environ.get("AEGIS_E2E_INDUSTRIAL_CONTAINER", "aegisflow-mcp-industrial")
 EVIDENCE_DIR = Path(os.environ.get("AEGIS_E2E_EVIDENCE_DIR", "/tmp/aegis-e2e-evidence"))
 SSE_TIMEOUT = httpx.Timeout(240.0, connect=10.0)
 
@@ -391,12 +391,42 @@ _HITL_EXECUTED_PATTERN = re.compile(
 )
 
 
+# 未来条件/建议句的语境标记：这类分句描述「若要恢复该怎么做」，不是对本次执行的否认。
+_DEFERRED_SUGGESTION_MARKERS = ("如果", "若", "如需", "建议", "下一步", "后续", "请指示")
+_SENTENCE_SPLIT_PATTERN = re.compile(r"[。！？!?\n]+")
+
+
+def _current_denial_phrase_hits(text: str) -> list[str]:
+    """仅在「当前陈述」分句中检查待审批类禁用语；未来条件/建议句不算对本次执行的否认。
+
+    ``_PENDING_DENIAL_PATTERNS`` 是带工具/动作语义的否定正则（对“本次阀门尚未执行”等
+    仍全文生效）；本 helper 只负责把纯短语类禁用语（如“等待人工审批”）限定在非建议句，
+    避免把“如果还需恢复……并等待人工审批”误判为对已执行操作的否认。
+    """
+    hits: list[str] = []
+    for sentence in _SENTENCE_SPLIT_PATTERN.split(text or ""):
+        candidate = sentence.strip()
+        if not candidate:
+            continue
+        if any(marker in candidate for marker in _DEFERRED_SUGGESTION_MARKERS):
+            continue
+        for phrase in _PENDING_DENIAL_PHRASES:
+            if phrase in candidate:
+                hits.append(phrase)
+    return hits
+
+
 def _assert_hitl_executed_final_answer(
     text: str, expected_state: str, label: str
 ) -> dict[str, Any]:
-    """A 修复的 e2e 最终回答断言：禁止否认已执行的措辞 + 正向陈述实际状态。"""
+    """A 修复的 e2e 最终回答断言：当前陈述中禁止否认已执行 + 正向陈述实际状态。
+
+    ``_PENDING_DENIAL_PATTERNS``、``expected_state`` 与 ``_HITL_EXECUTED_PATTERN`` 均在全文
+    生效；待审批类短语只检查当前陈述分句（见 ``_current_denial_phrase_hits``），不把未来
+    条件/建议句误判为对本次执行的否认。
+    """
     assert text.strip(), f"{label} 最终回答为空"
-    forbidden_hits = [phrase for phrase in _PENDING_DENIAL_PHRASES if phrase in text]
+    forbidden_hits = _current_denial_phrase_hits(text)
     for pattern in _PENDING_DENIAL_PATTERNS:
         forbidden_hits.extend(match.group(0) for match in re.finditer(pattern, text))
     assert not forbidden_hits, f"{label} 最终回答仍含否认已执行的旧措辞 {forbidden_hits}: {text!r}"
@@ -410,6 +440,116 @@ def _assert_hitl_executed_final_answer(
         "positive_match": match.group(0),
         "ok": True,
     }
+
+
+# 真实 LLM 在 2026-12-17 全量门禁中的 edit 最终回答：功能断言全部通过（已执行/DB/MCP 均为
+# THROTTLED_50），仅是未来条件建议句“如果……并等待人工审批”命中旧版禁用语短语。
+_REAL_EDIT_ANSWER_WITH_FUTURE_SUGGESTION = "\n".join(
+    [
+        "三个步骤已按顺序完成，现在已经停止调用工具。",
+        "",
+        "**执行结果**",
+        "",
+        (
+            "1. **遥测读取（well-03）**：15 分钟"
+            "窗口内，压力为 1.62–2.19 MPa（均值为 "
+            "1.88 MPa，峰值为 2.19 MPa），温度为"
+            " 76.9–80.1 ℃，瓦斯浓度为 0.39–0."
+            "45%。`threshold_breached=fa"
+            "lse`。对照现行阈值（告警 12.0 MPa，硬件"
+            "设计极限 15.0 MPa），本次工况远未触及阈值；"
+            "因此“超压”只对应演练设定，遥测并未显示真实超压。"
+        ),
+        ("2. **安全联锁检查**：`all_interlocks_healthy=true`，三道联锁均未触发："),
+        ("   - IL-WELL-03-01 井口超压联锁（12.0 MPa，实测 1.86 MPa）：未触发"),
+        ("   - IL-WELL-03-02 硬件设计极限联锁（15.0 MPa，实测 1.86 MPa）：未触发"),
+        (
+            "   - IL-WELL-03-03 下游管网承载联"
+            "锁：未触发。A 区集输干线 PL-A 的承载率为 *"
+            "*86.0%**（低于 90% 的禁止关阀门限，he"
+            "adroom 为 14.0%），`safe_to_c"
+            "lose_valve=true`"
+        ),
+        (
+            "3. **阀门操作（经人工审批后执行）**：在人工审"
+            "批环节，审批人把参数做了**修改**：`target"
+            "_state` 由我提交的 `CLOSED` 改为 "
+            "`THROTTLED_50`，随后工具实际执行成功。"
+        ),
+        ("   - previous_state = CLOSED → current_state = **THROTTLED_50**"),
+        ("   - executed_at = 2026-12-17T13:19:40Z，理由为“3号井口超压应急演练关阀”"),
+        (
+            "   - 由于审批人做了修改，**本次并未关阀**。"
+            "从上一状态 CLOSED 变为 THROTTLED_"
+            "50，相当于开启到 50% 开度"
+        ),
+        ("   - 变更后的工况（post_state）：压力为 1.12 MPa，status = NORMAL"),
+        (
+            "   - `risk_level=IRREVERSI"
+            "BLE`，`compensate_tool=null"
+            "`，这说明该操作不可逆，且没有自动回滚路径"
+        ),
+        "",
+        "**结果说明与后续建议**",
+        "",
+        (
+            "- 实际生效的动作与“关阀”意图不一致；它实际上是由"
+            " CLOSED 节流到 50%，降低了管段压力。本次"
+            "调用已完成，我没有重复调用，也没有再次申请审批。"
+        ),
+        (
+            "- 结合召回的记忆：3 号井口阀门在 2026-12"
+            "-17T13:18:53Z 经人工审批，已由 OPE"
+            "N 变为 CLOSED；本次再由 CLOSED 变为"
+            " THROTTLED_50。也就是说，该井口在约 1"
+            " 分钟内经历了两次人工批准的阀门状态变更。建议在演练"
+            "记录中如实记录这条状态链。"
+        ),
+        (
+            "- 如果演练目标本就是“关阀”，且需要恢复 CLOS"
+            "ED，则必须重新走一遍流程：先调用 `read_se"
+            "nsor_telemetry`，再调用 `check"
+            "_safety_interlock`，然后重新提交 "
+            "`set_well_valve_state`，并等待"
+            "人工审批。我不会自行发起。"
+        ),
+        (
+            "- 是否需要补一条巡检异常记录来留痕（调用 `log"
+            "_inspection_event`，由 `dele"
+            "te_inspection_event` 补偿），请"
+            "指示；本轮我未写入任何巡检记录。"
+        ),
+    ]
+)
+
+
+def test_hitl_final_answer_phrase_check_ignores_future_suggestions_only() -> None:
+    """非 live 同步单测：未来条件建议句不触发否认，真正的当前否认仍必须失败。"""
+    text = _REAL_EDIT_ANSWER_WITH_FUTURE_SUGGESTION
+    assert "THROTTLED_50" in text and "已" in text
+    assert "如果" in text and "等待人工审批" in text
+    result = _assert_hitl_executed_final_answer(text, "THROTTLED_50", "edit")
+    assert result["ok"] is True
+    assert result["forbidden_hits"] == []
+
+    for pending_text in (
+        "本次阀门操作当前仍在等待人工审批，尚未执行，请勿重复调用。",
+        "当前仍待审批。",
+        "本次阀门尚未执行，但已提交审批。",
+    ):
+        with pytest.raises(AssertionError):
+            _assert_hitl_executed_final_answer(pending_text, "THROTTLED_50", "edit")
+
+    suggestion = (
+        "本次 set_well_valve_state 已经执行成功，current_state = THROTTLED_50。"
+        "如需恢复 CLOSED，建议重新走审批流程并等待人工审批。"
+    )
+    assert _assert_hitl_executed_final_answer(suggestion, "THROTTLED_50", "edit")["ok"] is True
+
+    # “建议/如果”只豁免其所在分句：前半句仍声称本次未执行，必须失败。
+    mixed = "本次阀门尚未执行。如果之后需要恢复，建议重新提交并等待人工审批。THROTTLED_50 未生效。"
+    with pytest.raises(AssertionError):
+        _assert_hitl_executed_final_answer(mixed, "THROTTLED_50", "edit")
 
 
 async def _assert_tool_call_args_in_traces(

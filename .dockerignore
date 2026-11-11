@@ -1,0 +1,51 @@
+# AegisFlow 根构建上下文忽略清单（apps/web/Dockerfile 使用 context=.）
+# 目标：只保留 pnpm workspace Web 构建所需文件（根 package.json / pnpm-lock.yaml /
+# pnpm-workspace.yaml、apps/web 源码与 server.mjs、packages/agent-sdk 源码）；
+# 排除凭证、版本库、记忆/文档/证据、缓存、依赖与构建产物。
+
+# 版本库与本地配置
+.git
+.gitignore
+.idea
+.vscode
+.DS_Store
+**/.DS_Store
+
+# 凭证与环境文件（绝不进入镜像构建上下文）
+.env
+.env.*
+.agents
+
+# 文档与证据（含 docs/stage6-evidence、GIF 等大文件）
+docs
+
+# 非 Web 构建所需内容（各自有独立构建上下文：./backend、./mcp_servers/*）
+backend
+mcp_servers
+evals
+
+# Python 虚拟环境与缓存
+.venv
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+*.egg-info
+
+# Node 依赖与构建产物（镜像内重新安装/构建）
+node_modules
+**/node_modules
+**/dist
+.pnpm-store
+**/.pnpm-store
+*.tsbuildinfo
+
+# 工具缓存、日志与覆盖率
+.ruff_cache
+**/.ruff_cache
+*.log
+**/*.log
+pnpm-debug.log*
+coverage
+**/coverage

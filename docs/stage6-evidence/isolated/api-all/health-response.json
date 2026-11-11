@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "checks": {
+    "database": true,
+    "redis": true,
+    "mcp": {
+      "it_ops": true,
+      "industrial_scada": true
+    },
+    "seed": "ok"
+  },
+  "seed_error": null
+}

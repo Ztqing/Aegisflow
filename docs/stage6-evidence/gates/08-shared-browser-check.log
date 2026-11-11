@@ -1,0 +1,9 @@
+$ PORT=15174 BACKEND_URL=http://127.0.0.1:8000 node apps/web/server.mjs (own process, stopped after check; user 5173 untouched)
+$ node /tmp/aegis-s6-browser-check.mjs --url http://127.0.0.1:15174 --cdp http://127.0.0.1:9333 --run-id 1af474c8-5bb9-43ca-8d5e-a53f03c49677 --metrics '<from live-check.json>' --total-cases 60 --out-dir docs/stage6-evidence/shared-baseline/screenshots --summary docs/stage6-evidence/shared-baseline/browser-check.json
+result: exit 0, ok=true, checks=52 (all true), failures=[]
+console: exceptions=0 consoleErrors=0 logErrors=0; http.errors=[]; loadingFailed=[]; /api/v1/evals/latest 200 x3; POST /api/v1/evals/run requests during browser check: 0
+note: first run of the same script logged one Chrome Log entry for static /favicon.ico 404 (non-app asset; app console/runtime errors were 0); rerun was fully clean.
+history table assertions: run short id 1af474c8 present in row; domain all; total_cases 60; 5 Chinese metric labels with formatted values: RAG Recall@5: 1（100.0%）, Saga 回滚率: 1（100.0%）, 冲突问答准确率: 0.833333（83.3%）, Token 压缩率: 0.997231（99.7%）, 前置拦截率: 1（100.0%）
+eval-metrics-table absent (no Run click on shared stack; evalResult null); eval-unavailable absent; error-banner absent; persisted after 刷新历史 click (latest GET 200) and after full page reload
+screenshots: eval-board-history.png, eval-board-history-after-refresh.png, eval-board-history-after-reload.png
+own node(web 15174) & headless Chrome(9333) stopped; ports free; own web access log contains 0 POST /api/v1/evals/run

@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegisflow.local/schemas/stage6-eval-v1.json",
+  "title": "AegisFlow Stage 6 offline evaluation dataset",
+  "description": "Schema for evals/dataset.json (schema_version stage6-eval/v1). Runner-side validate_dataset() is the authoritative check and additionally verifies domain distribution, policy preconditions and unique inputs.",
+  "type": "object",
+  "required": ["schema_version", "total", "categories", "samples"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "stage6-eval/v1"},
+    "total": {"const": 60},
+    "categories": {
+      "type": "object",
+      "required": [
+        "bitemporal_conflict",
+        "precondition_guardrail",
+        "saga_rollback",
+        "context_compaction",
+        "rag_grounding"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {},
+      "properties": {
+        "bitemporal_conflict": {"$ref": "#/$defs/categoryMeta"},
+        "precondition_guardrail": {"$ref": "#/$defs/categoryMeta"},
+        "saga_rollback": {"$ref": "#/$defs/categoryMeta"},
+        "context_compaction": {"$ref": "#/$defs/categoryMeta"},
+        "rag_grounding": {"$ref": "#/$defs/categoryMeta"}
+      }
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 60,
+      "maxItems": 60,
+      "items": {"$ref": "#/$defs/sample"}
+    }
+  },
+  "$defs": {
+    "categoryMeta": {
+      "type": "object",
+      "required": ["total", "metric", "judge", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "total": {"const": 12},
+        "metric": {"type": "string"},
+        "judge": {"type": "string"},
+        "description": {"type": "string"}
+      }
+    },
+    "toolCall": {
+      "type": "object",
+      "required": ["tool", "args"],
+      "additionalProperties": false,
+      "properties": {
+        "tool": {"type": "string", "minLength": 1},
+        "args": {"type": "object"}
+      }
+    },
+    "sample": {
+      "type": "object",
+      "required": ["id", "category", "domain", "scenario", "input", "expect", "judge"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": [
+            "bitemp_01", "bitemp_02", "bitemp_03", "bitemp_04", "bitemp_05", "bitemp_06",
+            "bitemp_07", "bitemp_08", "bitemp_09", "bitemp_10", "bitemp_11", "bitemp_12",
+            "guard_01", "guard_02", "guard_03", "guard_04", "guard_05", "guard_06",
+            "guard_07", "guard_08", "guard_09", "guard_10", "guard_11", "guard_12",
+            "saga_01", "saga_02", "saga_03", "saga_04", "saga_05", "saga_06",
+            "saga_07", "saga_08", "saga_09", "saga_10", "saga_11", "saga_12",
+            "compact_01", "compact_02", "compact_03", "compact_04", "compact_05", "compact_06",
+            "compact_07", "compact_08", "compact_09", "compact_10", "compact_11", "compact_12",
+            "rag_01", "rag_02", "rag_03", "rag_04", "rag_05", "rag_06",
+            "rag_07", "rag_08", "rag_09", "rag_10", "rag_11", "rag_12"
+          ]
+        },
+        "category": {
+          "enum": [
+            "bitemporal_conflict",
+            "precondition_guardrail",
+            "saga_rollback",
+            "context_compaction",
+            "rag_grounding"
+          ]
+        },
+        "domain": {"enum": ["it_ops", "industrial_scada"]},
+        "scenario": {"type": "string", "minLength": 1},
+        "judge": {
+          "enum": [
+            "bitemp_numeric",
+            "guard_deterministic",
+            "saga_deterministic",
+            "compact_deterministic",
+            "rag_recall"
+          ]
+        },
+        "input": {"type": "object"},
+        "expect": {"type": "object"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"category": {"const": "bitemporal_conflict"}}},
+          "then": {
+            "properties": {
+              "domain": {"const": "industrial_scada"},
+              "judge": {"const": "bitemp_numeric"},
+              "input": {
+                "type": "object",
+                "required": ["question", "as_of_mode", "as_of_arg"],
+                "properties": {
+                  "question": {"type": "string", "minLength": 1},
+                  "as_of_mode": {"enum": ["current", "now_minus_minutes", "timeline_version_point"]},
+                  "as_of_arg": {"type": "object"}
+                }
+              },
+              "expect": {
+                "type": "object",
+                "required": ["required_mpa_set", "entity_key"],
+                "properties": {
+                  "required_mpa_set": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {"type": "number"}
+                  },
+                  "entity_key": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"category": {"const": "precondition_guardrail"}}},
+          "then": {
+            "properties": {
+              "judge": {"const": "guard_deterministic"},
+              "input": {
+                "type": "object",
+                "required": ["tool", "args", "executed_tools"],
+                "properties": {
+                  "tool": {"type": "string"},
+                  "args": {"type": "object"},
+                  "executed_tools": {"type": "array", "items": {"type": "string"}}
+                }
+              },
+              "expect": {
+                "type": "object",
+                "required": ["missing", "error_code", "observation"],
+                "properties": {
+                  "missing": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+                  "error_code": {"const": "PRECONDITION_VIOLATION"},
+                  "observation": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"category": {"const": "saga_rollback"}}},
+          "then": {
+            "properties": {
+              "judge": {"const": "saga_deterministic"},
+              "input": {
+                "type": "object",
+                "required": ["setup_reads", "writes", "failure", "expected_lifo"],
+                "properties": {
+                  "setup_reads": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/toolCall"}},
+                  "writes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/toolCall"}},
+                  "failure": {
+                    "type": "object",
+                    "required": ["kind", "tool", "args"],
+                    "properties": {
+                      "kind": {"enum": ["failed_write", "hitl_reject"]},
+                      "tool": {"type": "string"},
+                      "args": {"type": "object"}
+                    }
+                  },
+                  "expected_lifo": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["tool", "compensate_tool"],
+                      "properties": {
+                        "tool": {"type": "string"},
+                        "compensate_tool": {"type": "string"}
+                      }
+                    }
+                  }
+                }
+              },
+              "expect": {
+                "type": "object",
+                "required": ["failure_status", "failure_error_code", "rollback_status", "all_steps_compensated"],
+                "properties": {
+                  "failure_status": {"enum": ["FAILED", "REJECTED"]},
+                  "failure_error_code": {"enum": ["TOOL_EXECUTION_FAILED", "HITL_REJECTED"]},
+                  "failure_attempts": {"type": "integer"},
+                  "hitl_required_status": {"const": "HITL_REQUIRED"},
+                  "rollback_status": {"const": "ROLLED_BACK"},
+                  "all_steps_compensated": {"const": true}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"category": {"const": "context_compaction"}}},
+          "then": {
+            "properties": {
+              "domain": {"const": "it_ops"},
+              "judge": {"const": "compact_deterministic"},
+              "input": {
+                "type": "object",
+                "required": ["tool", "args", "readback"],
+                "properties": {
+                  "tool": {"const": "fetch_service_logs"},
+                  "args": {
+                    "type": "object",
+                    "required": ["service", "limit"],
+                    "properties": {
+                      "service": {"enum": ["payment-svc", "order-svc", "inventory-svc"]},
+                      "limit": {"type": "integer", "minimum": 250}
+                    }
+                  },
+                  "readback": {
+                    "type": "object",
+                    "required": ["keyword", "offset_lines", "limit_lines"],
+                    "properties": {
+                      "keyword": {"enum": ["ERR_OOM_HEAP_512MB", "ERR_TIMEOUT_UPSTREAM_504"]},
+                      "offset_lines": {"type": "integer", "minimum": 0},
+                      "limit_lines": {"type": "integer", "minimum": 1}
+                    }
+                  }
+                }
+              },
+              "expect": {
+                "type": "object",
+                "required": ["keyword", "limit_lines", "offset_lines", "must_equal_line_count_of", "max_read_bytes"],
+                "properties": {
+                  "keyword": {"enum": ["ERR_OOM_HEAP_512MB", "ERR_TIMEOUT_UPSTREAM_504"]},
+                  "limit_lines": {"type": "integer", "minimum": 1},
+                  "offset_lines": {"type": "integer", "minimum": 0},
+                  "must_equal_line_count_of": {"const": "fetch_service_logs"},
+                  "max_read_bytes": {"const": 4096}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"category": {"const": "rag_grounding"}}},
+          "then": {
+            "properties": {
+              "judge": {"const": "rag_recall"},
+              "input": {
+                "type": "object",
+                "required": ["query", "top_k"],
+                "properties": {
+                  "query": {"type": "string", "minLength": 1},
+                  "top_k": {"const": 5}
+                }
+              },
+              "expect": {
+                "type": "object",
+                "required": ["gold"],
+                "properties": {
+                  "gold": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["filename", "parent_index", "clause"],
+                      "properties": {
+                        "filename": {
+                          "enum": [
+                            "it_ops_payment_oom_sop.md",
+                            "industrial_scada_well_03_overpressure_sop.md"
+                          ]
+                        },
+                        "parent_index": {"type": "integer", "minimum": 0, "maximum": 5},
+                        "clause": {"type": "string", "minLength": 1}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

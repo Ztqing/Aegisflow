@@ -1,0 +1,63 @@
+{
+  "schema_version": "stage6-isolated-browser-functional-recheck/v1",
+  "ok": true,
+  "note": "Read-only recheck after initial functional script reported 2 failures caused by QA script detection bugs, not product behavior: (1) send-button is disabled when input is empty, so waiting for sendDisabled===false never completes; (2) threadId is 32-char hex without dashes (not UUID with dashes), so header code lookup missed it. Also POST body vs latest metrics compared with JSON.stringify failed only due to object key order. The real eval run & real chat had completed: header badge 已完成, stop button gone, 3 tool cards, 8 trace nodes, saga tx committed. No additional eval/chat re-run was triggered for this recheck.",
+  "dom": {
+    "threadId": "81612499b2b5485b9260a45475265af4",
+    "sendPresent": true,
+    "sendDisabled": true,
+    "stopPresent": false,
+    "errorBanner": null,
+    "headerHasCompleted": true,
+    "headerText": "AegisFlow 控制台 场景切换 IT 运维排障 矿场与石油监控 新建会话 已完成 81612499b2b5 轨迹与回滚 双时态记忆 上下文与评测 知识库上传",
+    "toolCards": 3,
+    "traceNodes": 8,
+    "sagaStack": true,
+    "sagaHasCommitted": true,
+    "mainHasPayment": true,
+    "activeTab": "tab-trace"
+  },
+  "checks": {
+    "chat_thread_created_real": true,
+    "chat_stream_completed_ui": true,
+    "chat_has_tool_cards_and_trace_nodes": true,
+    "chat_no_error_banner": true,
+    "chat_trace_api_200": true,
+    "run_post_body_matches_new_run_deep": true
+  },
+  "new_run": {
+    "run_id": "f7cabf98-274e-479e-9d85-38c41edf0d5d",
+    "domain_id": "it_ops",
+    "total_cases": 34,
+    "metrics": {
+      "rag_recall_at_5": 1,
+      "saga_rollback_rate": 1,
+      "token_compression_rate": 0.997231,
+      "precondition_block_rate": 1
+    }
+  },
+  "post_response": {
+    "status": 200,
+    "body": {
+      "run_id": "f7cabf98-274e-479e-9d85-38c41edf0d5d",
+      "metrics": {
+        "precondition_block_rate": 1,
+        "saga_rollback_rate": 1,
+        "token_compression_rate": 0.997231,
+        "rag_recall_at_5": 1
+      }
+    }
+  },
+  "latest_runs_count": 5,
+  "trace_summary": {
+    "http_status": 200,
+    "top_keys": [
+      "traces",
+      "saga_tx",
+      "saga_steps",
+      "blobs"
+    ],
+    "nodes": null
+  },
+  "checked_at": "2026-12-17T14:15:57.490Z"
+}

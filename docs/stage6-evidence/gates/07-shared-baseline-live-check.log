@@ -1,0 +1,5 @@
+$ cd <repo> && backend/.venv/bin/python evals/live_check.py --mode shared --base-url http://127.0.0.1:8000 --domain all --trigger-api --out docs/stage6-evidence/shared-baseline/live-check.json
+started_utc=2026-12-17T13:40:00Z
+exit_code=0
+finished_utc=2026-12-17T13:44:19Z
+{"ok": true, "run_id": "1af474c8-5bb9-43ca-8d5e-a53f03c49677", "failed_checks": [], "duration_ms": 259083}

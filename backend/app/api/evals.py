@@ -13,6 +13,7 @@ import importlib
 import importlib.util
 import inspect
 import json
+import sys
 from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
@@ -63,7 +64,14 @@ def _load_eval_runner() -> Callable[[str], Any] | None:
         if spec is None or spec.loader is None:
             return None
         module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
+        # 先注册 sys.modules 再执行：模块内 dataclass / pydantic 在 exec 期需要按
+        # __module__ 找到本模块；exec 失败时清理，避免留下半成品条目
+        sys.modules[spec.name] = module
+        try:
+            spec.loader.exec_module(module)
+        except Exception:
+            sys.modules.pop(spec.name, None)
+            raise
     if module is None:
         return None
     for attr in ("run_eval", "run_evaluation", "run"):
@@ -122,6 +130,17 @@ async def evals_run(payload: EvalRunRequest, request: Request) -> Any:
             {"stage": "Stage 6", "domain_id": payload.domain_id},
         )
     except Exception as exc:
+        # 单飞占用：按异常类名或 code 识别，避免 backend 反向依赖 evals 包
+        if (
+            type(exc).__name__ == "EvalRunBusyError"
+            or getattr(exc, "code", "") == "EVAL_RUNNER_BUSY"
+        ):
+            return error_response(
+                "EVAL_RUNNER_BUSY",
+                "evaluation already running",
+                {"stage": "Stage 6", "domain_id": payload.domain_id},
+                status_code=409,
+            )
         raise AegisError(
             "EVAL_RUNNER_FAILED",
             f"evaluation runner failed: {type(exc).__name__}",

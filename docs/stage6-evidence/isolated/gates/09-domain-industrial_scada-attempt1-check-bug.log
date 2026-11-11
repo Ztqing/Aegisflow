@@ -1,0 +1,6 @@
+$ env <isolated env> backend/.venv/bin/python evals/live_check.py --mode isolated --base-url http://127.0.0.1:18000 --domain industrial_scada --trigger-api --out docs/stage6-evidence/isolated/domain-scope/industrial_scada/live-check.json
+started_utc=2026-12-17T14:00:22Z
+exit_code=1
+finished_utc=2026-12-17T14:01:44Z
+-- stderr --
+{"ok": false, "run_id": "03203bc9-29b1-487a-80d3-92d054c0d8e1", "failed_checks": ["readback_and_compression_supporting"], "duration_ms": 81832}

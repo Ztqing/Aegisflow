@@ -4,6 +4,8 @@ trace / 错误体与限流。全部走进程内真实 FastAPI app + 真实 PG/Re
 
 from __future__ import annotations
 
+import asyncio
+import inspect
 import json
 import uuid
 from datetime import UTC, datetime, timedelta
@@ -22,6 +24,7 @@ from stage3_support import (  # noqa: F401
     wait_tasks,
 )
 
+from app.api import evals as evals_api
 from app.config import settings as app_settings
 from app.core.ports import vector_literal
 
@@ -345,7 +348,11 @@ class TestKnowledge:
 
 
 class TestEvals:
-    async def test_latest_evals_and_run_unavailable_boundary(
+    @staticmethod
+    def _use_runner(monkeypatch: pytest.MonkeyPatch, runner: Any) -> None:
+        monkeypatch.setattr(evals_api, "_load_eval_runner", lambda: runner)
+
+    async def test_latest_evals_contract_and_real_runner_loadable(
         self, stage3_harness: Stage3Harness, pg: Any
     ) -> None:
         h = stage3_harness
@@ -376,12 +383,188 @@ class TestEvals:
         finally:
             await pg.execute("DELETE FROM eval_runs WHERE run_id = $1", run_id)
 
-        run_resp = await h.client.post("/api/v1/evals/run", json={"domain_id": "all"})
-        body = await assert_http_error(run_resp, 503, "EVAL_RUNNER_UNAVAILABLE")
-        assert body["detail"].get("stage") == "Stage 6"
+        # Stage 6 runner 已落地：真实 loader 必须返回同步 callable（而非协程函数）
+        runner = evals_api._load_eval_runner()
+        assert callable(runner), "Stage 6 runner 已存在，_load_eval_runner() 不应返回 None"
+        assert not inspect.iscoroutinefunction(runner)
+        assert getattr(runner, "__name__", "") in {"run_eval", "run_evaluation", "run"}
 
         bad_resp = await h.client.post("/api/v1/evals/run", json={"domain_id": "nope"})
         await assert_http_error(bad_resp, 422, "INVALID_ARGUMENTS")
+
+    async def test_run_with_sync_stub_returns_200_strict_contract(
+        self, stage3_harness: Stage3Harness, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        h = stage3_harness
+        run_id = str(uuid.uuid4())
+        received: list[str] = []
+        metrics = {"rag_recall_at_5": 0.83, "token_compression_rate": 0.42}
+
+        def sync_stub(domain_id: str) -> dict[str, Any]:
+            received.append(domain_id)
+            return {
+                "run_id": run_id,
+                "metrics": metrics,
+                "domain_id": domain_id,
+                "details": {"must_not_leak": True},
+            }
+
+        self._use_runner(monkeypatch, sync_stub)
+        resp = await h.client.post("/api/v1/evals/run", json={"domain_id": "it_ops"})
+        assert resp.status_code == 200, resp.text
+        body = resp.json()
+        assert set(body.keys()) == {"run_id", "metrics"}
+        assert body == {"run_id": run_id, "metrics": metrics}
+        assert received == ["it_ops"]
+
+        default_resp = await h.client.post("/api/v1/evals/run", json={})
+        assert default_resp.status_code == 200, default_resp.text
+        assert set(default_resp.json().keys()) == {"run_id", "metrics"}
+        assert received == ["it_ops", "all"]
+
+    async def test_run_with_async_stub_returns_200(
+        self, stage3_harness: Stage3Harness, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        h = stage3_harness
+        run_id = str(uuid.uuid4())
+        received: list[str] = []
+
+        async def async_stub(domain_id: str) -> dict[str, Any]:
+            await asyncio.sleep(0)
+            received.append(domain_id)
+            return {"run_id": run_id, "metrics": {"saga_rollback_rate": 1.0}}
+
+        self._use_runner(monkeypatch, async_stub)
+        resp = await h.client.post("/api/v1/evals/run", json={"domain_id": "industrial_scada"})
+        assert resp.status_code == 200, resp.text
+        assert resp.json() == {"run_id": run_id, "metrics": {"saga_rollback_rate": 1.0}}
+        assert received == ["industrial_scada"]
+
+    async def test_run_runner_runtime_error_returns_502_without_metrics(
+        self, stage3_harness: Stage3Harness, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        h = stage3_harness
+
+        def boom(domain_id: str) -> dict[str, Any]:
+            raise RuntimeError("runner crashed")
+
+        self._use_runner(monkeypatch, boom)
+        resp = await h.client.post("/api/v1/evals/run", json={"domain_id": "it_ops"})
+        body = await assert_http_error(resp, 502, "EVAL_RUNNER_FAILED")
+        assert body["detail"].get("stage") == "Stage 6"
+        assert body["detail"].get("domain_id") == "it_ops"
+        assert "metrics" not in body
+        assert "metrics" not in body["detail"]
+        assert "run_id" not in body
+
+        async def async_boom(domain_id: str) -> dict[str, Any]:
+            raise RuntimeError("async runner crashed")
+
+        self._use_runner(monkeypatch, async_boom)
+        resp2 = await h.client.post("/api/v1/evals/run", json={"domain_id": "all"})
+        body2 = await assert_http_error(resp2, 502, "EVAL_RUNNER_FAILED")
+        assert body2["detail"].get("stage") == "Stage 6"
+        assert "metrics" not in body2
+        assert "metrics" not in body2["detail"]
+
+    async def test_run_runner_busy_returns_409(
+        self, stage3_harness: Stage3Harness, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        h = stage3_harness
+
+        class EvalRunBusyError(RuntimeError):
+            code = "EVAL_RUNNER_BUSY"
+
+        def busy(domain_id: str) -> dict[str, Any]:
+            raise EvalRunBusyError("evaluation already running")
+
+        self._use_runner(monkeypatch, busy)
+        resp = await h.client.post("/api/v1/evals/run", json={"domain_id": "all"})
+        body = await assert_http_error(resp, 409, "EVAL_RUNNER_BUSY")
+        assert body["detail"].get("stage") == "Stage 6"
+        assert body["detail"].get("domain_id") == "all"
+        assert "metrics" not in body
+        assert "metrics" not in body["detail"]
+
+    async def test_run_unexpected_runner_result_returns_502(
+        self, stage3_harness: Stage3Harness, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        h = stage3_harness
+        for bad_result in (None, {}, {"run_id": "only-id"}, {"metrics": {}}, ["not", "mapping"]):
+            self._use_runner(monkeypatch, lambda domain_id, value=bad_result: value)
+            resp = await h.client.post("/api/v1/evals/run", json={"domain_id": "all"})
+            body = await assert_http_error(resp, 502, "EVAL_RUNNER_FAILED")
+            assert "metrics" not in body
+            assert "metrics" not in body["detail"]
+
+    async def test_run_loader_none_returns_503(
+        self, stage3_harness: Stage3Harness, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        h = stage3_harness
+        self._use_runner(monkeypatch, None)
+        resp = await h.client.post("/api/v1/evals/run", json={"domain_id": "it_ops"})
+        body = await assert_http_error(resp, 503, "EVAL_RUNNER_UNAVAILABLE")
+        assert body["detail"].get("stage") == "Stage 6"
+        assert body["detail"].get("domain_id") == "it_ops"
+        assert "metrics" not in body
+        assert "metrics" not in body["detail"]
+
+    async def test_run_not_implemented_returns_503(
+        self, stage3_harness: Stage3Harness, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        h = stage3_harness
+
+        def not_implemented(domain_id: str) -> dict[str, Any]:
+            raise NotImplementedError("Stage 6 runner not implemented")
+
+        self._use_runner(monkeypatch, not_implemented)
+        resp = await h.client.post("/api/v1/evals/run", json={"domain_id": "all"})
+        body = await assert_http_error(resp, 503, "EVAL_RUNNER_UNAVAILABLE")
+        assert body["detail"].get("stage") == "Stage 6"
+        assert "metrics" not in body
+        assert "metrics" not in body["detail"]
+
+        async def async_not_implemented(domain_id: str) -> dict[str, Any]:
+            raise NotImplementedError("async runner not implemented")
+
+        self._use_runner(monkeypatch, async_not_implemented)
+        resp2 = await h.client.post("/api/v1/evals/run", json={"domain_id": "it_ops"})
+        body2 = await assert_http_error(resp2, 503, "EVAL_RUNNER_UNAVAILABLE")
+        assert body2["detail"].get("stage") == "Stage 6"
+        assert "metrics" not in body2
+        assert "metrics" not in body2["detail"]
+
+    async def test_run_loader_exception_returns_503(
+        self, stage3_harness: Stage3Harness, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        h = stage3_harness
+
+        def broken_loader() -> Any:
+            raise ImportError("broken runner module")
+
+        monkeypatch.setattr(evals_api, "_load_eval_runner", broken_loader)
+        resp = await h.client.post("/api/v1/evals/run", json={"domain_id": "all"})
+        body = await assert_http_error(resp, 503, "EVAL_RUNNER_UNAVAILABLE")
+        assert body["detail"].get("stage") == "Stage 6"
+        assert "ImportError" in body["message"]
+        assert "metrics" not in body
+        assert "metrics" not in body["detail"]
+
+    async def test_invalid_domain_returns_422_without_invoking_runner(
+        self, stage3_harness: Stage3Harness, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        h = stage3_harness
+        invoked: list[str] = []
+
+        def stub(domain_id: str) -> dict[str, Any]:
+            invoked.append(domain_id)
+            return {"run_id": str(uuid.uuid4()), "metrics": {}}
+
+        self._use_runner(monkeypatch, stub)
+        for bad_domain in ("nope", "", "ALL", "it-ops"):
+            resp = await h.client.post("/api/v1/evals/run", json={"domain_id": bad_domain})
+            await assert_http_error(resp, 422, "INVALID_ARGUMENTS")
+        assert invoked == []
 
 
 class TestErrorsHealthAndRateLimit:

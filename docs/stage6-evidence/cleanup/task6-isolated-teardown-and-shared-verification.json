@@ -1,0 +1,166 @@
+{
+  "schema_version": "stage6-task6-cleanup-and-shared-verification/v1",
+  "task": "task-6",
+  "finished_at_utc": "2026-12-17T14:23:49Z",
+  "isolated": {
+    "project": "aegisflow-s6",
+    "strict_env": {
+      "COMPOSE_PROJECT_NAME": "aegisflow-s6",
+      "CONTAINER_PREFIX": "aegisflow-s6",
+      "VOLUME_PREFIX": "aegisflow-s6",
+      "POSTGRES_PORT": 15432,
+      "REDIS_PORT": 16379,
+      "MCP_IT_OPS_PORT": 18101,
+      "MCP_INDUSTRIAL_PORT": 18102,
+      "BACKEND_PORT": 18000,
+      "WEB_PORT": 15173
+    },
+    "teardown_command": "docker compose -p aegisflow-s6 down -v (with the strict env above)",
+    "teardown_log": "isolated/gates/17-isolated-down-v.log",
+    "teardown_exit_code": 0,
+    "removed": {
+      "containers": [
+        "aegisflow-s6-backend",
+        "aegisflow-s6-web",
+        "aegisflow-s6-postgres",
+        "aegisflow-s6-redis",
+        "aegisflow-s6-mcp-it-ops",
+        "aegisflow-s6-mcp-industrial"
+      ],
+      "volumes": [
+        "aegisflow-s6_postgres_data",
+        "aegisflow-s6_redis_data"
+      ],
+      "networks": [
+        "aegisflow-s6_default"
+      ]
+    },
+    "retained_images_not_removed_by_down_v": [
+      "aegisflow-s6-backend:latest",
+      "aegisflow-s6-web:latest",
+      "aegisflow-s6-mcp-industrial:latest",
+      "aegisflow-s6-mcp-it-ops:latest",
+      "aegisflow-s6-web-preflight:latest (pre-existing from lead preflight, not created by this task)"
+    ],
+    "after_teardown": {
+      "s6_containers_remaining": 0,
+      "docker_volumes_aegisflow": [
+        "aegisflow_postgres_data",
+        "aegisflow_redis_data"
+      ],
+      "docker_networks_aegisflow": [
+        "aegisflow_default"
+      ],
+      "isolated_ports_all_free": [
+        15432,
+        16379,
+        18101,
+        18102,
+        18000,
+        15173,
+        9333
+      ]
+    },
+    "isolated_db_before_destroy": {
+      "eval_runs": 5,
+      "run_ids": [
+        "01e40fd7-b81b-470b-8b9c-20374a4bba86",
+        "4f7d377b-3eb0-4bc8-8a58-82588be37139",
+        "b91e8674-af85-4a23-9760-679b1ab43a8f",
+        "03203bc9-29b1-487a-80d3-92d054c0d8e1",
+        "f7cabf98-274e-479e-9d85-38c41edf0d5d"
+      ],
+      "ui_chat_sessions": 2,
+      "ui_chat_thread_ids": [
+        "81612499b2b5485b9260a45475265af4",
+        "d2652ff86cc14562ac16de6c791a890c"
+      ],
+      "note": "all destroyed with isolated volumes; not present in shared stack"
+    },
+    "own_temp_processes": {
+      "headless_chrome_cdp_9333": "stopped; port 9333 free",
+      "node_web_15174_15173": "none started by QA for task-6 (used real docker web container at 15173); no own node server left"
+    },
+    "evidence": [
+      "isolated/eval-runs-manifest.json",
+      "isolated/gates/16-isolated-final-state-before-teardown.txt",
+      "isolated/gates/17-isolated-down-v.log",
+      "isolated/gates/19-shared-final-after-isolated-teardown.txt",
+      "isolated/notes-and-anomalies.md"
+    ]
+  },
+  "shared": {
+    "project": "aegisflow",
+    "baseline_preserved": true,
+    "containers_healthy": {
+      "aegisflow-backend": "healthy",
+      "aegisflow-mcp-it-ops": "healthy",
+      "aegisflow-mcp-industrial": "healthy",
+      "aegisflow-postgres": "healthy",
+      "aegisflow-redis": "healthy"
+    },
+    "health_http": 200,
+    "health": {
+      "status": "ok",
+      "database": true,
+      "redis": true,
+      "mcp": {
+        "it_ops": true,
+        "industrial_scada": true
+      },
+      "seed": "ok"
+    },
+    "eval_runs_count": 1,
+    "eval_runs": [
+      {
+        "run_id": "1af474c8-5bb9-43ca-8d5e-a53f03c49677",
+        "domain_id": "all",
+        "total_cases": 60,
+        "created_at": "2026-12-17T13:44:19.747241+00:00",
+        "metrics": {
+          "rag_recall_at_5": 1.0,
+          "saga_rollback_rate": 1.0,
+          "conflict_qa_accuracy": 0.833333,
+          "token_compression_rate": 0.997231,
+          "precondition_block_rate": 1.0
+        }
+      }
+    ],
+    "sessions_count": 1,
+    "user_session": "9324417c95c84a13b6a15370c2cf5de9|it_ops|我应该怎么使用这个系统|COMPLETED",
+    "seed_counts": {
+      "domains": 2,
+      "memories": 3,
+      "knowledge_documents": 2,
+      "knowledge_chunks": 14
+    },
+    "other_counts": {
+      "saga_transactions": 2,
+      "saga_steps": 0,
+      "artifact_blobs": 2,
+      "run_traces": 37,
+      "evals6_rows": 0
+    },
+    "redis_keys": [
+      "aegis:ver:industrial_scada",
+      "aegis:ver:it_ops"
+    ],
+    "mcp_snapshot": {
+      "it_ops": {
+        "service": "payment-svc",
+        "replicas": 4,
+        "status": "DEGRADED"
+      },
+      "industrial_scada": {
+        "node_id": "well-03",
+        "valve_state": "OPEN",
+        "status": "ALARM",
+        "alarm_threshold_mpa": 12.0,
+        "pressure_avg_mpa": 12.46,
+        "pressure_max_mpa": 12.73
+      }
+    },
+    "verification_log": "isolated/gates/19-shared-final-after-isolated-teardown.txt"
+  },
+  "no_commit_tag_push": true
+}

@@ -1,0 +1,21 @@
+$ cd backend && .venv/bin/ruff check ../evals/live_check.py && .venv/bin/ruff format --check ../evals/live_check.py tests/test_e2e_workflows.py
+All checks passed!
+ruff_check_live_check_exit=0
+2 files already formatted
+ruff_format_check_exit=0
+All checks passed!
+ruff_check_e2e_exit=0
+py_compile_exit=0
+
+$ shasum -a 256 docs/assets/demo-30s.gif; stat -f '%z bytes' docs/assets/demo-30s.gif
+5457fb645b0afd8bf7d37bd2ff122543ea6eab57686fb214961ecdb5e60e01f7  docs/assets/demo-30s.gif
+1767591 bytes
+
+$ ffprobe ...
+width=1280
+height=800
+avg_frame_rate=10/1
+nb_frames=300
+format_name=gif
+duration=30.000000
+size=1767591

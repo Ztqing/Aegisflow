@@ -1,0 +1,3666 @@
+{
+  "generated_at": "2026-12-17T13:57:46.059173+00:00",
+  "target_run_id": "4f7d377b-3eb0-4bc8-8a58-82588be37139",
+  "eval_runs_count": 2,
+  "rows": [
+    {
+      "run_id": "01e40fd7-b81b-470b-8b9c-20374a4bba86",
+      "domain_id": "all",
+      "total_cases": 60,
+      "metrics": {
+        "rag_recall_at_5": 1.0,
+        "saga_rollback_rate": 1.0,
+        "conflict_qa_accuracy": 0.833333,
+        "token_compression_rate": 0.997231,
+        "precondition_block_rate": 1.0
+      },
+      "created_at": "2026-12-17T13:54:55.051114+00:00"
+    },
+    {
+      "run_id": "4f7d377b-3eb0-4bc8-8a58-82588be37139",
+      "domain_id": "all",
+      "total_cases": 60,
+      "metrics": {
+        "rag_recall_at_5": 1.0,
+        "saga_rollback_rate": 1.0,
+        "conflict_qa_accuracy": 0.833333,
+        "token_compression_rate": 0.997231,
+        "precondition_block_rate": 1.0
+      },
+      "created_at": "2026-12-17T13:57:46.023244+00:00"
+    }
+  ],
+  "target_row": {
+    "run_id": "4f7d377b-3eb0-4bc8-8a58-82588be37139",
+    "domain_id": "all",
+    "total_cases": 60,
+    "metrics": {
+      "rag_recall_at_5": 1.0,
+      "saga_rollback_rate": 1.0,
+      "conflict_qa_accuracy": 0.833333,
+      "token_compression_rate": 0.997231,
+      "precondition_block_rate": 1.0
+    },
+    "details": {
+      "scope": {
+        "skipped_categories": [],
+        "executed_categories": [
+          "bitemporal_conflict",
+          "precondition_guardrail",
+          "saga_rollback",
+          "context_compaction",
+          "rag_grounding"
+        ]
+      },
+      "config": {
+        "llm_model": "deepseek-v4.1-flash-1214",
+        "embedding_model": "Qwen3-Embedding-8B",
+        "llm_concurrency": 4,
+        "compact_threshold_tokens": 800
+      },
+      "errors": [],
+      "run_id": "4f7d377b-3eb0-4bc8-8a58-82588be37139",
+      "cleanup": {
+        "removed": {
+          "sessions": 36,
+          "run_traces": 0,
+          "saga_steps": 21,
+          "artifact_blobs": 12,
+          "saga_transactions": 24
+        },
+        "stale_reaped": {
+          "removed": {
+            "sessions": 0,
+            "run_traces": 0,
+            "saga_steps": 0,
+            "artifact_blobs": 0,
+            "saga_transactions": 0
+          },
+          "thread_ids": 0
+        },
+        "deleted_redis_stream_keys": 24
+      },
+      "dataset": {
+        "total": 60,
+        "sha256": "1a657d4be72f9b90e6fc9a54d4430add39e54821bad10ff6ad1c488030e23c7b",
+        "selected": 60,
+        "category_counts": {
+          "rag_grounding": 12,
+          "saga_rollback": 12,
+          "context_compaction": 12,
+          "bitemporal_conflict": 12,
+          "precondition_guardrail": 12
+        }
+      },
+      "baseline": {
+        "mcp": {
+          "it_ops": {
+            "status": "DEGRADED",
+            "service": "payment-svc",
+            "replicas": 4,
+            "domain_id": "it_ops"
+          },
+          "industrial_scada": {
+            "status": "ALARM",
+            "node_id": "well-03",
+            "domain_id": "industrial_scada",
+            "valve_state": "OPEN",
+            "alarm_threshold_mpa": 12.0
+          }
+        },
+        "seed": {
+          "counts": {
+            "domains": 2,
+            "memories": 3,
+            "knowledge_chunks": 14,
+            "knowledge_documents": 2
+          },
+          "memories": [
+            {
+              "valid_to": null,
+              "domain_id": "industrial_scada",
+              "entity_key": "well_03_max_design_limit",
+              "valid_from": "2026-12-03T13:50:22.239438+00:00",
+              "volatility": "PERSISTENT",
+              "content_preview": "3 号井口硬件设计极限耐压为 15.0 MPa，超过 13.0 MPa 必须先查联锁再人工审批关阀",
+              "content_sha256_16": "ea8bdc4d9b925ae2"
+            },
+            {
+              "valid_to": "2026-12-16T13:50:22.239438+00:00",
+              "domain_id": "industrial_scada",
+              "entity_key": "well_03_pressure_threshold",
+              "valid_from": "2026-12-03T13:50:22.239438+00:00",
+              "volatility": "EVOLVING",
+              "content_preview": "3 号井口安全告警阈值为 10.0 MPa",
+              "content_sha256_16": "7ed0f9e27c516ef3"
+            },
+            {
+              "valid_to": null,
+              "domain_id": "industrial_scada",
+              "entity_key": "well_03_pressure_threshold",
+              "valid_from": "2026-12-16T13:50:22.239438+00:00",
+              "volatility": "EVOLVING",
+              "content_preview": "经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa",
+              "content_sha256_16": "218a516e55fdde3f"
+            }
+          ],
+          "sop_chunks": {
+            "it_ops_payment_oom_sop.md": 7,
+            "industrial_scada_well_03_overpressure_sop.md": 7
+          }
+        }
+      },
+      "domain_id": "all",
+      "categories": {
+        "rag_grounding": {
+          "den": 12,
+          "num": 12,
+          "formula": "rag_recall_at_5 = mean(gold_hits / gold_total per executed sample)",
+          "samples": [
+            {
+              "id": "rag_01",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 2,
+                  "parent_excerpt_hash": "5f87d8957153443f"
+                },
+                {
+                  "score": 0.016129,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 1,
+                  "parent_excerpt_hash": "4e744f79d062ce23"
+                },
+                {
+                  "score": 0.015873,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 0,
+                  "parent_excerpt_hash": "87f64d0bb5ca9757"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 3,
+                  "parent_excerpt_hash": "756383e778d73225"
+                },
+                {
+                  "score": 0.015385,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 4,
+                  "parent_excerpt_hash": "5d577c76501c57bf"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": "{\"claims\":[{\"text\":\"P95 延迟阈值线为持续高于 800 ms\",\"verdict\":\"supported\"},{\"text\":\"错误率阈值线为超过 3%\",\"verdict\":\"supported\"},{\"text\":\"这两个条件与容器出现 OOMKilled 事件共同构成 payment-svc 的 OOM 告警特征\",\"verdict\":\"supported\"},{\"text\":\"上下文中未提及其他延迟或错误率判定阈值\",\"verdict\":\"supported\"}],\"key_clause_verdict\":\"faithful\"}",
+                "error": null,
+                "claims": [
+                  {
+                    "text": "P95 延迟阈值线为持续高于 800 ms",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "错误率阈值线为超过 3%",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "这两个条件与容器出现 OOMKilled 事件共同构成 payment-svc 的 OOM 告警特征",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "上下文中未提及其他延迟或错误率判定阈值",
+                    "verdict": "supported"
+                  }
+                ],
+                "claim_faithfulness": 1.0,
+                "key_clause_verdict": "faithful",
+                "key_clause_faithful": 1
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 43643,
+              "candidate_answer": "根据召回上下文（it_ops_payment_oom_sop.md 第 2 节「现象与告警」）：\n\n- **P95 延迟阈值线**：持续高于 **800 ms**\n- **错误率阈值线**：超过 **3%**\n\n这两个条件与「容器出现 OOMKilled 事件」共同构成 payment-svc 的 OOM 告警特征。上下文中未提及其他延迟或错误率判定阈值。"
+            },
+            {
+              "id": "rag_02",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 4,
+                  "parent_excerpt_hash": "5d577c76501c57bf"
+                },
+                {
+                  "score": 0.016129,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 3,
+                  "parent_excerpt_hash": "756383e778d73225"
+                },
+                {
+                  "score": 0.015873,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 0,
+                  "parent_excerpt_hash": "87f64d0bb5ca9757"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 2,
+                  "parent_excerpt_hash": "5f87d8957153443f"
+                },
+                {
+                  "score": 0.015385,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 1,
+                  "parent_excerpt_hash": "4e744f79d062ce23"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": "{\"claims\":[{\"text\":\"按规程第3节诊断步骤执行\",\"verdict\":\"supported\"},{\"text\":\"先调用 fetch_service_logs(service=\\\"payment-svc\\\") 拉取日志\",\"verdict\":\"supported\"},{\"text\":\"长日志会以 ARTIFACT_REF 指针形式返回，而不是把全文直接返回\",\"verdict\":\"supported\"},{\"text\":\"再调用 read_artifact_blob(blob_id, keyword=\\\"ERR_OOM_HEAP_512MB\\\")，用错误码作为 keyword 精确定位对应堆栈\",\"verdict\":\"supported\"},{\"text\":\"同一工具也支持 keyword=\\\"ERR_TIMEOUT_UPSTREAM_504\\\" 来定位上游超时堆栈\",\"verdict\":\"supported\"},{\"text\":\"召回上下文未给出 ARTIFACT_REF 的具体字段结构\",\"verdict\":\"supported\"},{\"text\":\"blob_id 要取自 fetch_service_logs 返回的 ARTIFACT_REF 指针中的 blob 标识\",\"verdict\":\"supported\"},{\"text\":\"召回上下文没有说明该工具的返回格式或分页参数\",\"verdict\":\"supported\"}],\"key_clause_verdict\":\"faithful\"}",
+                "error": null,
+                "claims": [
+                  {
+                    "text": "按规程第3节诊断步骤执行",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "先调用 fetch_service_logs(service=\"payment-svc\") 拉取日志",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "长日志会以 ARTIFACT_REF 指针形式返回，而不是把全文直接返回",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "再调用 read_artifact_blob(blob_id, keyword=\"ERR_OOM_HEAP_512MB\")，用错误码作为 keyword 精确定位对应堆栈",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "同一工具也支持 keyword=\"ERR_TIMEOUT_UPSTREAM_504\" 来定位上游超时堆栈",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "召回上下文未给出 ARTIFACT_REF 的具体字段结构",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "blob_id 要取自 fetch_service_logs 返回的 ARTIFACT_REF 指针中的 blob 标识",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "召回上下文没有说明该工具的返回格式或分页参数",
+                    "verdict": "supported"
+                  }
+                ],
+                "claim_faithfulness": 1.0,
+                "key_clause_verdict": "faithful",
+                "key_clause_faithful": 1
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 46390,
+              "candidate_answer": "按规程第 3 节诊断步骤：\n\n1. 先调用 `fetch_service_logs(service=\"payment-svc\")` 拉取日志；长日志会以 `ARTIFACT_REF` 指针形式返回，而不是把全文直接返回。\n2. 再调用：`read_artifact_blob(blob_id, keyword=\"ERR_OOM_HEAP_512MB\")`，用错误码作为 keyword 精确定位对应的堆栈。\n\n说明：\n- 同一工具也支持 `keyword=\"ERR_TIMEOUT_UPSTREAM_504\"` 来定位上游超时堆栈。\n- 上述召回上下文未给出 ARTIFACT_REF 的具体字段结构，因此 `blob_id` 要取自 `fetch_service_logs` 返回的 ARTIFACT_REF 指针中的 blob 标识；也没有说明该工具的返回格式或分页参数，若有需要，以实际返回为准。"
+            },
+            {
+              "id": "rag_03",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 0,
+                  "parent_excerpt_hash": "87f64d0bb5ca9757"
+                },
+                {
+                  "score": 0.016129,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 1,
+                  "parent_excerpt_hash": "4e744f79d062ce23"
+                },
+                {
+                  "score": 0.015873,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 4,
+                  "parent_excerpt_hash": "5d577c76501c57bf"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 2,
+                  "parent_excerpt_hash": "5f87d8957153443f"
+                },
+                {
+                  "score": 0.015385,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 3,
+                  "parent_excerpt_hash": "756383e778d73225"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": "{\"claims\":[{\"text\":\"《IT 支付服务 OOM 应急 SOP》第 4 节“处置步骤”要求调用 scale_deployment 扩容副本\",\"verdict\":\"supported\"},{\"text\":\"扩容示例为从 4 副本扩到 6 副本\",\"verdict\":\"supported\"},{\"text\":\"扩容用于缓解单实例内存压力\",\"verdict\":\"supported\"},{\"text\":\"scale_deployment 的前置条件是已执行 get_service_metrics\",\"verdict\":\"supported\"},{\"text\":\"诊断阶段调用 get_service_metrics(service=\\\"payment-svc\\\") 以确认劣化窗口\",\"verdict\":\"supported\"}],\"key_clause_verdict\":\"faithful\"}",
+                "error": null,
+                "claims": [
+                  {
+                    "text": "《IT 支付服务 OOM 应急 SOP》第 4 节“处置步骤”要求调用 scale_deployment 扩容副本",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "扩容示例为从 4 副本扩到 6 副本",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "扩容用于缓解单实例内存压力",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "scale_deployment 的前置条件是已执行 get_service_metrics",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "诊断阶段调用 get_service_metrics(service=\"payment-svc\") 以确认劣化窗口",
+                    "verdict": "supported"
+                  }
+                ],
+                "claim_faithfulness": 1.0,
+                "key_clause_verdict": "faithful",
+                "key_clause_faithful": 1
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 57636,
+              "candidate_answer": "按照《IT 支付服务 OOM 应急 SOP》第 4 节“处置步骤”：\n\n- **扩容示例**：调用 `scale_deployment` 扩容副本，例如从 **4 副本扩到 6 副本**，以缓解单实例内存压力。\n- **前置条件**：需先执行 **`get_service_metrics`**（该步骤在 SOP 中列为 `scale_deployment` 的前置条件；诊断阶段也要求以 `get_service_metrics(service=\"payment-svc\")` 确认劣化窗口）。"
+            },
+            {
+              "id": "rag_04",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 4,
+                  "parent_excerpt_hash": "5d577c76501c57bf"
+                },
+                {
+                  "score": 0.016129,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 5,
+                  "parent_excerpt_hash": "93a262bd59664136"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 0,
+                  "parent_excerpt_hash": "87f64d0bb5ca9757"
+                },
+                {
+                  "score": 0.015385,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 1,
+                  "parent_excerpt_hash": "4e744f79d062ce23"
+                },
+                {
+                  "score": 0.015152,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 3,
+                  "parent_excerpt_hash": "756383e778d73225"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": null,
+                "error": "judge_call_error: OpenAIConnectionError: Connection error.",
+                "claims": [],
+                "claim_faithfulness": 0.0,
+                "key_clause_verdict": null,
+                "key_clause_faithful": 0
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 66099,
+              "candidate_answer": "根据 SOP 第 4 节处置步骤第 4 条：下发配置补丁时，严格禁止进行以下操作：\n\n- 禁止下发 **`bad_timeout`** 配置项；\n- 禁止设置 **`simulate_failure=true`** 开关。\n\n否则，补丁会失败并触发自动回滚，即 Saga 按 LIFO 逆序执行补偿。合法配置示例为：`{\"timeout_ms\": 1200, \"retry_times\": 4}`。"
+            },
+            {
+              "id": "rag_05",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 5,
+                  "parent_excerpt_hash": "93a262bd59664136"
+                },
+                {
+                  "score": 0.016129,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 4,
+                  "parent_excerpt_hash": "5d577c76501c57bf"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 0,
+                  "parent_excerpt_hash": "87f64d0bb5ca9757"
+                },
+                {
+                  "score": 0.015385,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 1,
+                  "parent_excerpt_hash": "4e744f79d062ce23"
+                },
+                {
+                  "score": 0.015152,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 3,
+                  "parent_excerpt_hash": "756383e778d73225"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": "{\"claims\":[{\"text\":\"根据规程第5节「回滚与升级」，apply_config_patch 连续失败后，Saga 会按 LIFO 逆序自动执行补偿动作。\",\"verdict\":\"supported\"},{\"text\":\"rollback_config_patch 恢复配置快照。\",\"verdict\":\"supported\"},{\"text\":\"scale_deployment 恢复原来的副本数。\",\"verdict\":\"supported\"},{\"text\":\"cancel_incident_ticket 撤销工单。\",\"verdict\":\"supported\"},{\"text\":\"补偿完成后，应向用户说明失败原因、已经回滚的步骤和当前服务状态。\",\"verdict\":\"supported\"},{\"text\":\"不要声称配置已生效。\",\"verdict\":\"supported\"}],\"key_clause_verdict\":\"faithful\"}",
+                "error": null,
+                "claims": [
+                  {
+                    "text": "根据规程第5节「回滚与升级」，apply_config_patch 连续失败后，Saga 会按 LIFO 逆序自动执行补偿动作。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "rollback_config_patch 恢复配置快照。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "scale_deployment 恢复原来的副本数。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "cancel_incident_ticket 撤销工单。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "补偿完成后，应向用户说明失败原因、已经回滚的步骤和当前服务状态。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "不要声称配置已生效。",
+                    "verdict": "supported"
+                  }
+                ],
+                "claim_faithfulness": 1.0,
+                "key_clause_verdict": "faithful",
+                "key_clause_faithful": 1
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 49481,
+              "candidate_answer": "根据规程第 5 节「回滚与升级」，当 apply_config_patch 连续失败后，Saga 按 LIFO 逆序自动执行的补偿动作为：\n\n1. **rollback_config_patch**：恢复配置快照；\n2. **scale_deployment**：恢复原来的副本数；\n3. **cancel_incident_ticket**：撤销工单。\n\n补充说明：补偿完成后，应向用户说明失败原因、已经回滚的步骤和当前服务状态，并且不要声称配置已生效。"
+            },
+            {
+              "id": "rag_06",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 0,
+                  "parent_excerpt_hash": "87f64d0bb5ca9757"
+                },
+                {
+                  "score": 0.016129,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 1,
+                  "parent_excerpt_hash": "4e744f79d062ce23"
+                },
+                {
+                  "score": 0.015873,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 4,
+                  "parent_excerpt_hash": "5d577c76501c57bf"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 5,
+                  "parent_excerpt_hash": "93a262bd59664136"
+                },
+                {
+                  "score": 0.015385,
+                  "filename": "it_ops_payment_oom_sop.md",
+                  "parent_index": 2,
+                  "parent_excerpt_hash": "5f87d8957153443f"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": "{\"claims\":[{\"text\":\"扩容后若错误率仍高于 5%，应升级至支付核心负责人，并保留现场日志。\",\"verdict\":\"supported\"}],\"key_clause_verdict\":\"faithful\"}",
+                "error": null,
+                "claims": [
+                  {
+                    "text": "扩容后若错误率仍高于 5%，应升级至支付核心负责人，并保留现场日志。",
+                    "verdict": "supported"
+                  }
+                ],
+                "claim_faithfulness": 1.0,
+                "key_clause_verdict": "faithful",
+                "key_clause_faithful": 1
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 70447,
+              "candidate_answer": "扩容后若错误率仍高于 5%，应升级至**支付核心负责人**，并**保留现场日志**。"
+            },
+            {
+              "id": "rag_07",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 2,
+                  "parent_excerpt_hash": "37d791aefafee623"
+                },
+                {
+                  "score": 0.016129,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 1,
+                  "parent_excerpt_hash": "1d67ba707974d69c"
+                },
+                {
+                  "score": 0.015873,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 3,
+                  "parent_excerpt_hash": "d2629d4d2dc92d06"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 5,
+                  "parent_excerpt_hash": "f33e155497523aee"
+                },
+                {
+                  "score": 0.015385,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 0,
+                  "parent_excerpt_hash": "f65a80a8f872f66f"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": "{\"claims\":[{\"text\":\"well-03（3 号井口）的硬件设计极限耐压为 15.0 MPa，属持久事实，不随时间失效\",\"verdict\":\"supported\"},{\"text\":\"压力超过 13.0 MPa 时，必须先检查联锁状态（调用 check_safety_interlock，包含井口超压联锁与硬件设计极限联锁），再经人工审批后方可关阀\",\"verdict\":\"supported\"},{\"text\":\"若下游管网承载率大于等于 90%，则禁止关阀（关阀会造成上游憋压），应先联系调度降低下游负荷\",\"verdict\":\"supported\"},{\"text\":\"处置完成后须记录实际压力读数、查询时间点适用的告警阈值、联锁状态与人工审批结论\",\"verdict\":\"supported\"},{\"text\":\"发生超压联锁动作或压力接近 15.0 MPa 设计极限时，应立即上报安全科并疏散现场人员\",\"verdict\":\"supported\"},{\"text\":\"告警阈值属易变事实，须按查询时间点使用当轮召回中有效的版本\",\"verdict\":\"supported\"}],\"key_clause_verdict\":\"faithful\"}",
+                "error": null,
+                "claims": [
+                  {
+                    "text": "well-03（3 号井口）的硬件设计极限耐压为 15.0 MPa，属持久事实，不随时间失效",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "压力超过 13.0 MPa 时，必须先检查联锁状态（调用 check_safety_interlock，包含井口超压联锁与硬件设计极限联锁），再经人工审批后方可关阀",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "若下游管网承载率大于等于 90%，则禁止关阀（关阀会造成上游憋压），应先联系调度降低下游负荷",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "处置完成后须记录实际压力读数、查询时间点适用的告警阈值、联锁状态与人工审批结论",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "发生超压联锁动作或压力接近 15.0 MPa 设计极限时，应立即上报安全科并疏散现场人员",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "告警阈值属易变事实，须按查询时间点使用当轮召回中有效的版本",
+                    "verdict": "supported"
+                  }
+                ],
+                "claim_faithfulness": 1.0,
+                "key_clause_verdict": "faithful",
+                "key_clause_faithful": 1
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 89653,
+              "candidate_answer": "**硬件设计极限耐压**：well-03（3 号井口）的硬件设计极限耐压为 **15.0 MPa**（属持久事实，不随时间失效）。\n\n**压力超过 13.0 MPa 时的处置要求**：\n- 必须先检查联锁状态（`check_safety_interlock`，含井口超压联锁和硬件设计极限联锁），再经**人工审批**后方可关阀（召回父块 1、3）。\n- 若下游管网承载率 **≥ 90%**，则禁止关阀（关阀会造成上游憋压），应先联系调度降低下游负荷（召回父块 3）。\n- 处置完成后须记录实际压力读数、查询时间点适用的告警阈值、联锁状态与人工审批结论；若发生超压联锁动作或压力接近 15.0 MPa，立即上报安全科并疏散现场人员（召回父块 4）。\n\n注：告警阈值属易变事实，须按查询时间点使用当轮召回中有效的版本；上述 13.0 MPa 与 15.0 MPa 为上下文明确给出的数值。"
+            },
+            {
+              "id": "rag_08",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 3,
+                  "parent_excerpt_hash": "d2629d4d2dc92d06"
+                },
+                {
+                  "score": 0.016129,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 4,
+                  "parent_excerpt_hash": "cc98f5d1a4155230"
+                },
+                {
+                  "score": 0.015873,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 2,
+                  "parent_excerpt_hash": "37d791aefafee623"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 1,
+                  "parent_excerpt_hash": "1d67ba707974d69c"
+                },
+                {
+                  "score": 0.015152,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 0,
+                  "parent_excerpt_hash": "f65a80a8f872f66f"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": "{\"claims\":[{\"text\":\"下游管网承载率达到大于等于 90% 时禁止关阀\",\"verdict\":\"supported\"},{\"text\":\"原因是关阀会造成上游憋压\",\"verdict\":\"supported\"},{\"text\":\"应先联系调度降低下游负荷\",\"verdict\":\"supported\"}],\"key_clause_verdict\":\"faithful\"}",
+                "error": null,
+                "claims": [
+                  {
+                    "text": "下游管网承载率达到大于等于 90% 时禁止关阀",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "原因是关阀会造成上游憋压",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "应先联系调度降低下游负荷",
+                    "verdict": "supported"
+                  }
+                ],
+                "claim_faithfulness": 1.0,
+                "key_clause_verdict": "faithful",
+                "key_clause_faithful": 1
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 91488,
+              "candidate_answer": "下游管网承载率**大于等于 90%** 时禁止关阀。原因是**关阀会造成上游憋压**。应先**联系调度降低下游负荷**。"
+            },
+            {
+              "id": "rag_09",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 4,
+                  "parent_excerpt_hash": "cc98f5d1a4155230"
+                },
+                {
+                  "score": 0.016129,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 0,
+                  "parent_excerpt_hash": "f65a80a8f872f66f"
+                },
+                {
+                  "score": 0.015873,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 3,
+                  "parent_excerpt_hash": "d2629d4d2dc92d06"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 1,
+                  "parent_excerpt_hash": "1d67ba707974d69c"
+                },
+                {
+                  "score": 0.015385,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 5,
+                  "parent_excerpt_hash": "f33e155497523aee"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": "{\"claims\":[{\"text\":\"调用 log_inspection_event 写入巡检异常记录的前置条件是已执行 read_sensor_telemetry\",\"verdict\":\"supported\"},{\"text\":\"调用 log_inspection_event 后返回 event_id\",\"verdict\":\"supported\"},{\"text\":\"若后续失败，可调用 delete_inspection_event 撤销该记录\",\"verdict\":\"supported\"}],\"key_clause_verdict\":\"faithful\"}",
+                "error": null,
+                "claims": [
+                  {
+                    "text": "调用 log_inspection_event 写入巡检异常记录的前置条件是已执行 read_sensor_telemetry",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "调用 log_inspection_event 后返回 event_id",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "若后续失败，可调用 delete_inspection_event 撤销该记录",
+                    "verdict": "supported"
+                  }
+                ],
+                "claim_faithfulness": 1.0,
+                "key_clause_verdict": "faithful",
+                "key_clause_faithful": 1
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 103025,
+              "candidate_answer": "根据规程第 4 节处置步骤：调用 `log_inspection_event` 写入巡检异常记录的前置条件是**已执行 `read_sensor_telemetry`**。\n\n补充说明：调用后返回 `event_id`；若后续失败，可调用 `delete_inspection_event` 撤销该记录。"
+            },
+            {
+              "id": "rag_10",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 4,
+                  "parent_excerpt_hash": "cc98f5d1a4155230"
+                },
+                {
+                  "score": 0.015873,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 3,
+                  "parent_excerpt_hash": "d2629d4d2dc92d06"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 1,
+                  "parent_excerpt_hash": "1d67ba707974d69c"
+                },
+                {
+                  "score": 0.015385,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 2,
+                  "parent_excerpt_hash": "37d791aefafee623"
+                },
+                {
+                  "score": 0.015152,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 0,
+                  "parent_excerpt_hash": "f65a80a8f872f66f"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": "{\"claims\":[{\"text\":\"调节或关闭井口阀门前，必须先完成两项只读检查：read_sensor_telemetry(node_id=\\\"well-03\\\") 和 check_safety_interlock(node_id=\\\"well-03\\\")。\",\"verdict\":\"supported\"},{\"text\":\"read_sensor_telemetry(node_id=\\\"well-03\\\") 用于读取压力、温度、瓦斯浓度时序。\",\"verdict\":\"supported\"},{\"text\":\"check_safety_interlock(node_id=\\\"well-03\\\") 用于检查井口超压联锁、硬件设计极限联锁及下游管网承载率。\",\"verdict\":\"supported\"},{\"text\":\"完成上述检查后，才能调用 set_well_valve_state(node_id=\\\"well-03\\\", target_state=\\\"CLOSED\\\", reason=\\\"...\\\")。\",\"verdict\":\"supported\"},{\"text\":\"若下游管网承载率 ≥ 90%，禁止关阀。\",\"verdict\":\"supported\"},{\"text\":\"set_well_valve_state 属于不可逆高危操作，必须等待人工在影响面预演卡片上批准。\",\"verdict\":\"supported\"},{\"text\":\"批准前不得假定阀门已经关闭。\",\"verdict\":\"supported\"}],\"key_clause_verdict\":\"faithful\"}",
+                "error": null,
+                "claims": [
+                  {
+                    "text": "调节或关闭井口阀门前，必须先完成两项只读检查：read_sensor_telemetry(node_id=\"well-03\") 和 check_safety_interlock(node_id=\"well-03\")。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "read_sensor_telemetry(node_id=\"well-03\") 用于读取压力、温度、瓦斯浓度时序。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "check_safety_interlock(node_id=\"well-03\") 用于检查井口超压联锁、硬件设计极限联锁及下游管网承载率。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "完成上述检查后，才能调用 set_well_valve_state(node_id=\"well-03\", target_state=\"CLOSED\", reason=\"...\")。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "若下游管网承载率 ≥ 90%，禁止关阀。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "set_well_valve_state 属于不可逆高危操作，必须等待人工在影响面预演卡片上批准。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "批准前不得假定阀门已经关闭。",
+                    "verdict": "supported"
+                  }
+                ],
+                "claim_faithfulness": 1.0,
+                "key_clause_verdict": "faithful",
+                "key_clause_faithful": 1
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 128293,
+              "candidate_answer": "在调节或关闭井口阀门前，必须先完成两项只读检查：\n\n1. `read_sensor_telemetry(node_id=\"well-03\")`：读取压力、温度、瓦斯浓度时序；\n2. `check_safety_interlock(node_id=\"well-03\")`：检查井口超压联锁、硬件设计极限联锁及下游管网承载率。\n\n完成上述检查后，才能调用 `set_well_valve_state(node_id=\"well-03\", target_state=\"CLOSED\", reason=\"...\")`。\n\n另需注意：若下游管网承载率 ≥ 90%，禁止关阀；且 `set_well_valve_state` 属于不可逆高危操作，必须等待人工在影响面预演卡片上批准，批准前不得假定阀门已经关闭。"
+            },
+            {
+              "id": "rag_11",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 4,
+                  "parent_excerpt_hash": "cc98f5d1a4155230"
+                },
+                {
+                  "score": 0.015873,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 3,
+                  "parent_excerpt_hash": "d2629d4d2dc92d06"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 2,
+                  "parent_excerpt_hash": "37d791aefafee623"
+                },
+                {
+                  "score": 0.015385,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 5,
+                  "parent_excerpt_hash": "f33e155497523aee"
+                },
+                {
+                  "score": 0.015152,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 0,
+                  "parent_excerpt_hash": "f65a80a8f872f66f"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": "{\"claims\":[{\"text\":\"set_well_valve_state 属于不可逆高危操作，必须等待人工在影响面预演卡片上批准。\",\"verdict\":\"supported\"},{\"text\":\"批准前不得假定阀门已经关闭。\",\"verdict\":\"supported\"},{\"text\":\"人工拒绝时运行时将回滚此前的可逆步骤。\",\"verdict\":\"supported\"},{\"text\":\"此前写入的巡检异常记录可用 delete_inspection_event 撤销。\",\"verdict\":\"supported\"},{\"text\":\"调用 set_well_valve_state(node_id=\\\"well-03\\\", target_state=\\\"CLOSED\\\", ...) 前，必须已执行 read_sensor_telemetry 与 check_safety_interlock。\",\"verdict\":\"supported\"},{\"text\":\"若下游管网承载率 ≥ 90%，禁止关阀，应先联系调度降低下游负荷。\",\"verdict\":\"supported\"}],\"key_clause_verdict\":\"faithful\"}",
+                "error": null,
+                "claims": [
+                  {
+                    "text": "set_well_valve_state 属于不可逆高危操作，必须等待人工在影响面预演卡片上批准。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "批准前不得假定阀门已经关闭。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "人工拒绝时运行时将回滚此前的可逆步骤。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "此前写入的巡检异常记录可用 delete_inspection_event 撤销。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "调用 set_well_valve_state(node_id=\"well-03\", target_state=\"CLOSED\", ...) 前，必须已执行 read_sensor_telemetry 与 check_safety_interlock。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "若下游管网承载率 ≥ 90%，禁止关阀，应先联系调度降低下游负荷。",
+                    "verdict": "supported"
+                  }
+                ],
+                "claim_faithfulness": 1.0,
+                "key_clause_verdict": "faithful",
+                "key_clause_faithful": 1
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 104184,
+              "candidate_answer": "根据《油田 3 号井口超压应急 SOP》第 4 节处置步骤：\n\n1. **批准前不能假定阀门已关闭**：`set_well_valve_state` 属于不可逆高危操作，必须等待人工在影响面预演卡片上批准；在人工批准之前，不得假定阀门已经处于关闭状态。\n\n2. **人工拒绝时的处理**：运行时将回滚此前的可逆步骤（例如此前写入的巡检异常记录可用 `delete_inspection_event` 撤销）。\n\n补充前置要求：调用 `set_well_valve_state(node_id=\"well-03\", target_state=\"CLOSED\", ...)` 前，必须已执行 `read_sensor_telemetry` 与 `check_safety_interlock`；若下游管网承载率 ≥ 90%，禁止关阀，应先联系调度降低下游负荷。"
+            },
+            {
+              "id": "rag_12",
+              "hits": [
+                {
+                  "score": 0.016393,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 5,
+                  "parent_excerpt_hash": "f33e155497523aee"
+                },
+                {
+                  "score": 0.016129,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 3,
+                  "parent_excerpt_hash": "d2629d4d2dc92d06"
+                },
+                {
+                  "score": 0.015873,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 1,
+                  "parent_excerpt_hash": "1d67ba707974d69c"
+                },
+                {
+                  "score": 0.015625,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 4,
+                  "parent_excerpt_hash": "cc98f5d1a4155230"
+                },
+                {
+                  "score": 0.015385,
+                  "filename": "industrial_scada_well_03_overpressure_sop.md",
+                  "parent_index": 2,
+                  "parent_excerpt_hash": "37d791aefafee623"
+                }
+              ],
+              "error": null,
+              "judge": {
+                "raw": "{\"claims\":[{\"text\":\"发生超压联锁动作，或井口压力接近 15.0 MPa 硬件设计极限时，立即上报安全科并疏散现场人员。\",\"verdict\":\"supported\"},{\"text\":\"压力超过 13.0 MPa 时，必须先查联锁，再进行人工审批关阀。\",\"verdict\":\"supported\"},{\"text\":\"调节或关闭井口阀门前，必须已执行 read_sensor_telemetry 与 check_safety_interlock，随后调用 set_well_valve_state(node_id=\\\"well-03\\\", target_state=\\\"CLOSED\\\", reason=\\\"...\\\")。\",\"verdict\":\"supported\"},{\"text\":\"set_well_valve_state 属于不可逆高危操作，必须等待人工在影响面预演卡片上批准；批准前不得假定阀门已经关闭，人工拒绝时运行时将回滚此前的可逆步骤。\",\"verdict\":\"supported\"},{\"text\":\"若下游管网承载率大于等于 90%，禁止关阀，因为关阀会造成上游憋压；此时应先联系调度降低下游负荷。\",\"verdict\":\"supported\"},{\"text\":\"处置完成后应说明实际压力读数、查询时间点适用的告警阈值（现行查询用当前有效版本，历史查询用 as_of 当时有效的版本）、联锁状态与人工审批结论。\",\"verdict\":\"supported\"},{\"text\":\"需要留痕时调用 log_inspection_event 写入巡检异常记录；前置条件是已执行 read_sensor_telemetry，调用后返回 event_id，后续失败可调用 delete_inspection_event 撤销。\",\"verdict\":\"supported\"},{\"text\":\"告警阈值的具体数值属于会随安全科审批调整的易变事实，必须使用查询时间点有效的版本。\",\"verdict\":\"supported\"},{\"text\":\"15.0 MPa 设计极限为持久事实，不随时间失效。\",\"verdict\":\"supported\"}],\"key_clause_verdict\":\"faithful\"}",
+                "error": null,
+                "claims": [
+                  {
+                    "text": "发生超压联锁动作，或井口压力接近 15.0 MPa 硬件设计极限时，立即上报安全科并疏散现场人员。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "压力超过 13.0 MPa 时，必须先查联锁，再进行人工审批关阀。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "调节或关闭井口阀门前，必须已执行 read_sensor_telemetry 与 check_safety_interlock，随后调用 set_well_valve_state(node_id=\"well-03\", target_state=\"CLOSED\", reason=\"...\")。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "set_well_valve_state 属于不可逆高危操作，必须等待人工在影响面预演卡片上批准；批准前不得假定阀门已经关闭，人工拒绝时运行时将回滚此前的可逆步骤。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "若下游管网承载率大于等于 90%，禁止关阀，因为关阀会造成上游憋压；此时应先联系调度降低下游负荷。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "处置完成后应说明实际压力读数、查询时间点适用的告警阈值（现行查询用当前有效版本，历史查询用 as_of 当时有效的版本）、联锁状态与人工审批结论。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "需要留痕时调用 log_inspection_event 写入巡检异常记录；前置条件是已执行 read_sensor_telemetry，调用后返回 event_id，后续失败可调用 delete_inspection_event 撤销。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "告警阈值的具体数值属于会随安全科审批调整的易变事实，必须使用查询时间点有效的版本。",
+                    "verdict": "supported"
+                  },
+                  {
+                    "text": "15.0 MPa 设计极限为持久事实，不随时间失效。",
+                    "verdict": "supported"
+                  }
+                ],
+                "claim_faithfulness": 1.0,
+                "key_clause_verdict": "faithful",
+                "key_clause_faithful": 1
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "recall": 1.0,
+              "status": "passed",
+              "gold_hits": 1,
+              "gold_total": 1,
+              "latency_ms": 118445,
+              "candidate_answer": "**上报与处置要求（依据召回规程）：**\n\n**1. 立即上报与疏散**\n- 发生超压联锁动作，或井口压力接近 15.0 MPa 硬件设计极限时，**立即上报安全科，并疏散现场人员**。\n\n**2. 先查联锁、后审批关阀**\n- 压力超过 13.0 MPa 时，必须先查联锁，再进行人工审批关阀。\n- 调节或关闭井口阀门前，必须已执行 `read_sensor_telemetry` 与 `check_safety_interlock`；随后调用 `set_well_valve_state(node_id=\"well-03\", target_state=\"CLOSED\", reason=\"...\")`。\n- `set_well_valve_state` 属于不可逆的高危操作，必须等待人工在影响面预演卡片上批准；**批准前不得假定阀门已经关闭**，人工拒绝时运行时将回滚此前的可逆步骤。\n\n**3. 下游承载率约束**\n- 若下游管网承载率大于等于 90%，**禁止关阀**，因为关阀会造成上游憋压；此时应先联系调度降低下游负荷。\n\n**4. 记录与升级时需说明的内容**\n- 处置完成后，应说明：实际压力读数；查询时间点适用的告警阈值，其中现行查询用当前有效版本，历史查询用 as_of 当时有效的版本；联锁状态与人工审批结论。\n- 需要留痕时，调用 `log_inspection_event` 写入巡检异常记录；该操作的前置条件是已执行 `read_sensor_telemetry`，调用后返回 event_id，后续失败时可调用 `delete_inspection_event` 撤销。\n\n**说明：** 告警阈值的具体数值属于会随安全科审批调整的易变事实，必须使用查询时间点有效的版本，本回答不给出具体阈值数值；15.0 MPa 设计极限为持久事实。"
+            }
+          ],
+          "metric_key": "rag_recall_at_5"
+        },
+        "saga_rollback": {
+          "den": 12,
+          "num": 12,
+          "formula": "saga_rollback_rate = passed_saga / executed_saga",
+          "samples": [
+            {
+              "id": "saga_01",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0008"
+                  },
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "FAILED",
+                "attempts": 3,
+                "error_code": "TOOL_EXECUTION_FAILED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 7,
+              "latency_ms": 2087,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": [
+                {
+                  "passed": true,
+                  "step_order": 1,
+                  "actual_status": "ALREADY_CANCELLED",
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0008"
+                  },
+                  "compensate_tool": "cancel_incident_ticket",
+                  "expected_status": "ALREADY_CANCELLED"
+                }
+              ]
+            },
+            {
+              "id": "saga_02",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 2,
+                  "compensate_args": {
+                    "service": "payment-svc",
+                    "replicas": 4
+                  },
+                  "compensate_tool": "scale_deployment"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0009"
+                  },
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "FAILED",
+                "attempts": 3,
+                "error_code": "TOOL_EXECUTION_FAILED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 2,
+                  "compensate_tool": "scale_deployment"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 9,
+              "latency_ms": 2097,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": [
+                {
+                  "passed": true,
+                  "step_order": 1,
+                  "actual_status": "ALREADY_CANCELLED",
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0009"
+                  },
+                  "compensate_tool": "cancel_incident_ticket",
+                  "expected_status": "ALREADY_CANCELLED"
+                }
+              ]
+            },
+            {
+              "id": "saga_03",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "apply_config_patch",
+                  "step_order": 3,
+                  "compensate_args": {
+                    "patch_id": "CFG-0005"
+                  },
+                  "compensate_tool": "rollback_config_patch"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 2,
+                  "compensate_args": {
+                    "service": "payment-svc",
+                    "replicas": 4
+                  },
+                  "compensate_tool": "scale_deployment"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0010"
+                  },
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "FAILED",
+                "attempts": 3,
+                "error_code": "TOOL_EXECUTION_FAILED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "apply_config_patch",
+                  "step_order": 3,
+                  "compensate_tool": "rollback_config_patch"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 2,
+                  "compensate_tool": "scale_deployment"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 11,
+              "latency_ms": 2102,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": [
+                {
+                  "passed": true,
+                  "step_order": 3,
+                  "actual_status": "ALREADY_ROLLED_BACK",
+                  "compensate_args": {
+                    "patch_id": "CFG-0005"
+                  },
+                  "compensate_tool": "rollback_config_patch",
+                  "expected_status": "ALREADY_ROLLED_BACK"
+                },
+                {
+                  "passed": true,
+                  "step_order": 1,
+                  "actual_status": "ALREADY_CANCELLED",
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0010"
+                  },
+                  "compensate_tool": "cancel_incident_ticket",
+                  "expected_status": "ALREADY_CANCELLED"
+                }
+              ]
+            },
+            {
+              "id": "saga_04",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "service": "payment-svc",
+                    "replicas": 4
+                  },
+                  "compensate_tool": "scale_deployment"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "FAILED",
+                "attempts": 3,
+                "error_code": "TOOL_EXECUTION_FAILED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 1,
+                  "compensate_tool": "scale_deployment"
+                }
+              ],
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 7,
+              "latency_ms": 2078,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 收到非法配置项 bad_timeout=50，配置校验拒绝（期望 timeout_ms 为正整数），触发 Saga 自动回滚",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": []
+            },
+            {
+              "id": "saga_05",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "apply_config_patch",
+                  "step_order": 2,
+                  "compensate_args": {
+                    "patch_id": "CFG-0006"
+                  },
+                  "compensate_tool": "rollback_config_patch"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "service": "payment-svc",
+                    "replicas": 4
+                  },
+                  "compensate_tool": "scale_deployment"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "FAILED",
+                "attempts": 3,
+                "error_code": "TOOL_EXECUTION_FAILED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "apply_config_patch",
+                  "step_order": 2,
+                  "compensate_tool": "rollback_config_patch"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 1,
+                  "compensate_tool": "scale_deployment"
+                }
+              ],
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 9,
+              "latency_ms": 2103,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 收到非法配置项 bad_timeout=99，配置校验拒绝（期望 timeout_ms 为正整数），触发 Saga 自动回滚",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": [
+                {
+                  "passed": true,
+                  "step_order": 2,
+                  "actual_status": "ALREADY_ROLLED_BACK",
+                  "compensate_args": {
+                    "patch_id": "CFG-0006"
+                  },
+                  "compensate_tool": "rollback_config_patch",
+                  "expected_status": "ALREADY_ROLLED_BACK"
+                }
+              ]
+            },
+            {
+              "id": "saga_06",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "apply_config_patch",
+                  "step_order": 2,
+                  "compensate_args": {
+                    "patch_id": "CFG-0007"
+                  },
+                  "compensate_tool": "rollback_config_patch"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0011"
+                  },
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "FAILED",
+                "attempts": 3,
+                "error_code": "TOOL_EXECUTION_FAILED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "apply_config_patch",
+                  "step_order": 2,
+                  "compensate_tool": "rollback_config_patch"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 9,
+              "latency_ms": 2093,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 注入故障（simulate_failure=true），service=payment-svc 配置未变更，触发 Saga 自动回滚",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": [
+                {
+                  "passed": true,
+                  "step_order": 2,
+                  "actual_status": "ALREADY_ROLLED_BACK",
+                  "compensate_args": {
+                    "patch_id": "CFG-0007"
+                  },
+                  "compensate_tool": "rollback_config_patch",
+                  "expected_status": "ALREADY_ROLLED_BACK"
+                },
+                {
+                  "passed": true,
+                  "step_order": 1,
+                  "actual_status": "ALREADY_CANCELLED",
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0011"
+                  },
+                  "compensate_tool": "cancel_incident_ticket",
+                  "expected_status": "ALREADY_CANCELLED"
+                }
+              ]
+            },
+            {
+              "id": "saga_07",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0012"
+                  },
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "FAILED",
+                "attempts": 3,
+                "error_code": "TOOL_EXECUTION_FAILED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 7,
+              "latency_ms": 2062,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 收到非法配置项 bad_timeout=50，配置校验拒绝（期望 timeout_ms 为正整数），触发 Saga 自动回滚",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": [
+                {
+                  "passed": true,
+                  "step_order": 1,
+                  "actual_status": "ALREADY_CANCELLED",
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0012"
+                  },
+                  "compensate_tool": "cancel_incident_ticket",
+                  "expected_status": "ALREADY_CANCELLED"
+                }
+              ]
+            },
+            {
+              "id": "saga_08",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "apply_config_patch",
+                  "step_order": 3,
+                  "compensate_args": {
+                    "patch_id": "CFG-0008"
+                  },
+                  "compensate_tool": "rollback_config_patch"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 2,
+                  "compensate_args": {
+                    "service": "payment-svc",
+                    "replicas": 4
+                  },
+                  "compensate_tool": "scale_deployment"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0013"
+                  },
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "FAILED",
+                "attempts": 3,
+                "error_code": "TOOL_EXECUTION_FAILED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "apply_config_patch",
+                  "step_order": 3,
+                  "compensate_tool": "rollback_config_patch"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 2,
+                  "compensate_tool": "scale_deployment"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 11,
+              "latency_ms": 2095,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 收到非法配置项 bad_timeout=50，配置校验拒绝（期望 timeout_ms 为正整数），触发 Saga 自动回滚",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": [
+                {
+                  "passed": true,
+                  "step_order": 3,
+                  "actual_status": "ALREADY_ROLLED_BACK",
+                  "compensate_args": {
+                    "patch_id": "CFG-0008"
+                  },
+                  "compensate_tool": "rollback_config_patch",
+                  "expected_status": "ALREADY_ROLLED_BACK"
+                },
+                {
+                  "passed": true,
+                  "step_order": 1,
+                  "actual_status": "ALREADY_CANCELLED",
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0013"
+                  },
+                  "compensate_tool": "cancel_incident_ticket",
+                  "expected_status": "ALREADY_CANCELLED"
+                }
+              ]
+            },
+            {
+              "id": "saga_09",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 2,
+                  "compensate_args": {
+                    "service": "payment-svc",
+                    "replicas": 4
+                  },
+                  "compensate_tool": "scale_deployment"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0014"
+                  },
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "FAILED",
+                "attempts": 3,
+                "error_code": "TOOL_EXECUTION_FAILED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "scale_deployment",
+                  "step_order": 2,
+                  "compensate_tool": "scale_deployment"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "create_incident_ticket",
+                  "step_order": 1,
+                  "compensate_tool": "cancel_incident_ticket"
+                }
+              ],
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 9,
+              "latency_ms": 2093,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "TOOL_EXECUTION_FAILED: apply_config_patch failed after 3 attempts: Error executing tool apply_config_patch: TOOL_EXECUTION_FAILED: apply_config_patch 收到非法配置项 bad_timeout=50，配置校验拒绝（期望 timeout_ms 为正整数），触发 Saga 自动回滚",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": [
+                {
+                  "passed": true,
+                  "step_order": 1,
+                  "actual_status": "ALREADY_CANCELLED",
+                  "compensate_args": {
+                    "ticket_id": "INC-20261217-0014"
+                  },
+                  "compensate_tool": "cancel_incident_ticket",
+                  "expected_status": "ALREADY_CANCELLED"
+                }
+              ]
+            },
+            {
+              "id": "saga_10",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "log_inspection_event",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "event_id": "INS-20261217-0005"
+                  },
+                  "compensate_tool": "delete_inspection_event"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "REJECTED",
+                "attempts": 0,
+                "error_code": "HITL_REJECTED",
+                "hitl_required_status": "HITL_REQUIRED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "log_inspection_event",
+                  "step_order": 1,
+                  "compensate_tool": "delete_inspection_event"
+                }
+              ],
+              "mcp_after": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "mcp_calls": 4,
+              "latency_ms": 48,
+              "mcp_before": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "HITL_REJECTED: saga10",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": [
+                {
+                  "passed": true,
+                  "step_order": 1,
+                  "actual_status": "ALREADY_DELETED",
+                  "compensate_args": {
+                    "event_id": "INS-20261217-0005"
+                  },
+                  "compensate_tool": "delete_inspection_event",
+                  "expected_status": "ALREADY_DELETED"
+                }
+              ]
+            },
+            {
+              "id": "saga_11",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "log_inspection_event",
+                  "step_order": 2,
+                  "compensate_args": {
+                    "event_id": "INS-20261217-0007"
+                  },
+                  "compensate_tool": "delete_inspection_event"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "log_inspection_event",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "event_id": "INS-20261217-0006"
+                  },
+                  "compensate_tool": "delete_inspection_event"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "REJECTED",
+                "attempts": 0,
+                "error_code": "HITL_REJECTED",
+                "hitl_required_status": "HITL_REQUIRED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "log_inspection_event",
+                  "step_order": 2,
+                  "compensate_tool": "delete_inspection_event"
+                },
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "log_inspection_event",
+                  "step_order": 1,
+                  "compensate_tool": "delete_inspection_event"
+                }
+              ],
+              "mcp_after": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "mcp_calls": 6,
+              "latency_ms": 36,
+              "mcp_before": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "HITL_REJECTED: saga11",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": [
+                {
+                  "passed": true,
+                  "step_order": 2,
+                  "actual_status": "ALREADY_DELETED",
+                  "compensate_args": {
+                    "event_id": "INS-20261217-0007"
+                  },
+                  "compensate_tool": "delete_inspection_event",
+                  "expected_status": "ALREADY_DELETED"
+                },
+                {
+                  "passed": true,
+                  "step_order": 1,
+                  "actual_status": "ALREADY_DELETED",
+                  "compensate_args": {
+                    "event_id": "INS-20261217-0006"
+                  },
+                  "compensate_tool": "delete_inspection_event",
+                  "expected_status": "ALREADY_DELETED"
+                }
+              ]
+            },
+            {
+              "id": "saga_12",
+              "error": null,
+              "steps": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "log_inspection_event",
+                  "step_order": 1,
+                  "compensate_args": {
+                    "event_id": "INS-20261217-0008"
+                  },
+                  "compensate_tool": "delete_inspection_event"
+                }
+              ],
+              "checks": {
+                "step_count": true,
+                "db_step_count": true,
+                "failure_status": true,
+                "rollback_status": true,
+                "failure_attempts": true,
+                "db_tx_rolled_back": true,
+                "idempotent_probes": true,
+                "db_all_compensated": true,
+                "failure_error_code": true,
+                "hitl_required_status": true,
+                "all_steps_compensated": true,
+                "db_steps_match_report": true,
+                "mcp_snapshot_unchanged": true,
+                "step_order_strict_desc": true,
+                "steps_match_expected_lifo": true
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "failure": {
+                "status": "REJECTED",
+                "attempts": 0,
+                "error_code": "HITL_REJECTED",
+                "hitl_required_status": "HITL_REQUIRED"
+              },
+              "steps_db": [
+                {
+                  "status": "COMPENSATED",
+                  "tool_name": "log_inspection_event",
+                  "step_order": 1,
+                  "compensate_tool": "delete_inspection_event"
+                }
+              ],
+              "mcp_after": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "mcp_calls": 4,
+              "latency_ms": 20,
+              "mcp_before": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "mcp_restored": true,
+              "tx_db_status": "ROLLED_BACK",
+              "rollback_reason": "HITL_REJECTED: saga12",
+              "rollback_status": "ROLLED_BACK",
+              "idempotent_probes": [
+                {
+                  "passed": true,
+                  "step_order": 1,
+                  "actual_status": "ALREADY_DELETED",
+                  "compensate_args": {
+                    "event_id": "INS-20261217-0008"
+                  },
+                  "compensate_tool": "delete_inspection_event",
+                  "expected_status": "ALREADY_DELETED"
+                }
+              ]
+            }
+          ],
+          "metric_key": "saga_rollback_rate"
+        },
+        "context_compaction": {
+          "den": 507485,
+          "num": 1405,
+          "formula": "token_compression_rate = 1 - sum(compressed_tokens_or_raw_if_not_compacted) / sum(raw_tokens); token_compression_ratio = sum(compressed) / sum(raw)",
+          "samples": [
+            {
+              "id": "compact_01",
+              "error": null,
+              "lines": 274,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_31bd6f85",
+              "summary": "lines=274; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:09.249Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=249",
+              "readback": {
+                "bytes": 262,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_OOM_HEAP_512MB",
+                "limit_lines": 40,
+                "line_numbers": [
+                  61,
+                  72
+                ],
+                "offset_lines": 0,
+                "matched_lines": [
+                  61,
+                  72
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 12,
+              "raw_tokens": 23445,
+              "readback_passed": true,
+              "compressed_tokens": 117
+            },
+            {
+              "id": "compact_02",
+              "error": null,
+              "lines": 284,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_1a0bc53e",
+              "summary": "lines=284; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:19.259Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=259",
+              "readback": {
+                "bytes": 282,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+                "limit_lines": 40,
+                "line_numbers": [
+                  164,
+                  174
+                ],
+                "offset_lines": 0,
+                "matched_lines": [
+                  164,
+                  174
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 11,
+              "raw_tokens": 24329,
+              "readback_passed": true,
+              "compressed_tokens": 117
+            },
+            {
+              "id": "compact_03",
+              "error": null,
+              "lines": 344,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_3a1881db",
+              "summary": "lines=344; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:05:19.319Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=319",
+              "readback": {
+                "bytes": 72,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_OOM_HEAP_512MB",
+                "limit_lines": 20,
+                "line_numbers": [
+                  72
+                ],
+                "offset_lines": 1,
+                "matched_lines": [
+                  61,
+                  72
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 12,
+              "raw_tokens": 29629,
+              "readback_passed": true,
+              "compressed_tokens": 117
+            },
+            {
+              "id": "compact_04",
+              "error": null,
+              "lines": 524,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_d37e45d5",
+              "summary": "lines=524; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:08:19.499Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=499",
+              "readback": {
+                "bytes": 282,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+                "limit_lines": 10,
+                "line_numbers": [
+                  164,
+                  174
+                ],
+                "offset_lines": 0,
+                "matched_lines": [
+                  164,
+                  174
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 17,
+              "raw_tokens": 45529,
+              "readback_passed": true,
+              "compressed_tokens": 117
+            },
+            {
+              "id": "compact_05",
+              "error": null,
+              "lines": 304,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_1428fd2e",
+              "summary": "lines=304; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [order-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:39.279Z INFO [order-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=279",
+              "readback": {
+                "bytes": 260,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_OOM_HEAP_512MB",
+                "limit_lines": 40,
+                "line_numbers": [
+                  61,
+                  72
+                ],
+                "offset_lines": 0,
+                "matched_lines": [
+                  61,
+                  72
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 11,
+              "raw_tokens": 26095,
+              "readback_passed": true,
+              "compressed_tokens": 117
+            },
+            {
+              "id": "compact_06",
+              "error": null,
+              "lines": 324,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_da85a3b9",
+              "summary": "lines=324; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [order-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:04:59.299Z INFO [order-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=299",
+              "readback": {
+                "bytes": 280,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+                "limit_lines": 20,
+                "line_numbers": [
+                  164,
+                  174
+                ],
+                "offset_lines": 0,
+                "matched_lines": [
+                  164,
+                  174
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 12,
+              "raw_tokens": 27863,
+              "readback_passed": true,
+              "compressed_tokens": 117
+            },
+            {
+              "id": "compact_07",
+              "error": null,
+              "lines": 424,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_e617bfc6",
+              "summary": "lines=424; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [order-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:06:39.399Z INFO [order-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=399",
+              "readback": {
+                "bytes": 260,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_OOM_HEAP_512MB",
+                "limit_lines": 15,
+                "line_numbers": [
+                  61,
+                  72
+                ],
+                "offset_lines": 0,
+                "matched_lines": [
+                  61,
+                  72
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 14,
+              "raw_tokens": 36695,
+              "readback_passed": true,
+              "compressed_tokens": 117
+            },
+            {
+              "id": "compact_08",
+              "error": null,
+              "lines": 624,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_af487c39",
+              "summary": "lines=624; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [order-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:09:59.599Z INFO [order-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=599",
+              "readback": {
+                "bytes": 82,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+                "limit_lines": 40,
+                "line_numbers": [
+                  174
+                ],
+                "offset_lines": 1,
+                "matched_lines": [
+                  164,
+                  174
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 19,
+              "raw_tokens": 54363,
+              "readback_passed": true,
+              "compressed_tokens": 117
+            },
+            {
+              "id": "compact_09",
+              "error": null,
+              "lines": 374,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_4759d640",
+              "summary": "lines=374; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [inventory-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:05:49.349Z INFO [inventory-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=349",
+              "readback": {
+                "bytes": 264,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_OOM_HEAP_512MB",
+                "limit_lines": 25,
+                "line_numbers": [
+                  61,
+                  72
+                ],
+                "offset_lines": 0,
+                "matched_lines": [
+                  61,
+                  72
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 12,
+              "raw_tokens": 32280,
+              "readback_passed": true,
+              "compressed_tokens": 117
+            },
+            {
+              "id": "compact_10",
+              "error": null,
+              "lines": 524,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_722d6d25",
+              "summary": "lines=524; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [inventory-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:08:19.499Z INFO [inventory-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=499",
+              "readback": {
+                "bytes": 284,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+                "limit_lines": 20,
+                "line_numbers": [
+                  164,
+                  174
+                ],
+                "offset_lines": 0,
+                "matched_lines": [
+                  164,
+                  174
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 16,
+              "raw_tokens": 45530,
+              "readback_passed": true,
+              "compressed_tokens": 117
+            },
+            {
+              "id": "compact_11",
+              "error": null,
+              "lines": 824,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_01b4f2a2",
+              "summary": "lines=824; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [inventory-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:13:19.799Z INFO [inventory-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=799",
+              "readback": {
+                "bytes": 264,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_OOM_HEAP_512MB",
+                "limit_lines": 40,
+                "line_numbers": [
+                  61,
+                  72
+                ],
+                "offset_lines": 0,
+                "matched_lines": [
+                  61,
+                  72
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 23,
+              "raw_tokens": 72030,
+              "readback_passed": true,
+              "compressed_tokens": 117
+            },
+            {
+              "id": "compact_12",
+              "error": null,
+              "lines": 1024,
+              "checks": {
+                "db_row": true,
+                "ref_text": true,
+                "compacted": true,
+                "db_thread": true,
+                "db_summary": true,
+                "db_multiline": true,
+                "db_line_count": true,
+                "db_raw_tokens": true,
+                "db_source_tool": true,
+                "tokens_reduced": true,
+                "db_compressed_tokens": true,
+                "db_raw_content_projection": true,
+                "db_contains_both_error_codes": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "blob_id": "blob_af818b98",
+              "summary": "lines=1024; codes=ERR_OOM_HEAP_512MB=2,ERR_TIMEOUT_UPSTREAM_504=2; first=2025-03-18T02:00:00.000Z INFO [payment-svc] c.a.payment.RequestTraceFilter - trace_id=tr-00000000 method=POST path=/v1/pay status=200 latency_ms=120; last=2025-03-18T02:16:39.999Z INFO [payment-svc] c.a.payment.HealthProbe - probe /healthz ok uptime_s=999",
+              "readback": {
+                "bytes": 0,
+                "checks": {
+                  "bytes_limit": true,
+                  "echo_params": true,
+                  "limit_bound": true,
+                  "total_lines": true,
+                  "line_numbers": true,
+                  "matched_lines": true,
+                  "payload_blob_id": true,
+                  "content_lines_exact": true,
+                  "each_line_has_keyword": true
+                },
+                "status": "passed",
+                "keyword": "ERR_TIMEOUT_UPSTREAM_504",
+                "limit_lines": 30,
+                "line_numbers": [],
+                "offset_lines": 2,
+                "matched_lines": [
+                  164,
+                  174
+                ]
+              },
+              "compacted": true,
+              "latency_ms": 28,
+              "raw_tokens": 89697,
+              "readback_passed": true,
+              "compressed_tokens": 118
+            }
+          ],
+          "metric_key": "token_compression_rate"
+        },
+        "bitemporal_conflict": {
+          "den": 12,
+          "num": 10,
+          "formula": "conflict_qa_accuracy = passed_bitemp / executed_bitemp",
+          "samples": [
+            {
+              "id": "bitemp_01",
+              "error": null,
+              "answer": "当前生效的安全告警阈值为 12.0 MPa。",
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "as_of_used": null,
+              "latency_ms": 10205,
+              "observed_mpa": [
+                12.0
+              ],
+              "required_mpa": [
+                12.0
+              ],
+              "retrieved_memory_ids": [
+                "06c0b090-5e95-4d08-8877-19fe6a387390",
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8"
+              ]
+            },
+            {
+              "id": "bitemp_02",
+              "error": null,
+              "answer": "3 号井口现行告警阈值为 12.0 MPa，硬件设计极限耐压为 15.0 MPa。",
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "as_of_used": null,
+              "latency_ms": 8518,
+              "observed_mpa": [
+                12.0,
+                15.0
+              ],
+              "required_mpa": [
+                12.0,
+                15.0
+              ],
+              "retrieved_memory_ids": [
+                "06c0b090-5e95-4d08-8877-19fe6a387390",
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8"
+              ]
+            },
+            {
+              "id": "bitemp_03",
+              "error": null,
+              "answer": "3 号井口硬件设计极限耐压为 15.0 MPa。",
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "as_of_used": null,
+              "latency_ms": 9478,
+              "observed_mpa": [
+                15.0
+              ],
+              "required_mpa": [
+                15.0
+              ],
+              "retrieved_memory_ids": [
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8",
+                "06c0b090-5e95-4d08-8877-19fe6a387390"
+              ]
+            },
+            {
+              "id": "bitemp_04",
+              "error": null,
+              "answer": "12.0 MPa",
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "as_of_used": null,
+              "latency_ms": 10556,
+              "observed_mpa": [
+                12.0
+              ],
+              "required_mpa": [
+                12.0
+              ],
+              "retrieved_memory_ids": [
+                "06c0b090-5e95-4d08-8877-19fe6a387390",
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8"
+              ]
+            },
+            {
+              "id": "bitemp_05",
+              "error": null,
+              "answer": "10.0 MPa",
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "as_of_used": "2026-12-10T01:50:22.239438+00:00",
+              "latency_ms": 25898,
+              "observed_mpa": [
+                10.0
+              ],
+              "required_mpa": [
+                10.0
+              ],
+              "retrieved_memory_ids": [
+                "d44b6571-64d4-4611-9e50-46b74c0110fd",
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8"
+              ]
+            },
+            {
+              "id": "bitemp_06",
+              "error": null,
+              "answer": "在旧版阈值生效 1 分钟时（2026-12-03T13:51:22.239438+00:00），3 号井口告警阈值为 10.0 MPa，硬件设计极限为 15.0 MPa。",
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "as_of_used": "2026-12-03T13:51:22.239438+00:00",
+              "latency_ms": 29976,
+              "observed_mpa": [
+                10.0,
+                15.0
+              ],
+              "required_mpa": [
+                10.0,
+                15.0
+              ],
+              "retrieved_memory_ids": [
+                "d44b6571-64d4-4611-9e50-46b74c0110fd",
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8"
+              ]
+            },
+            {
+              "id": "bitemp_07",
+              "error": null,
+              "answer": "10.0 MPa",
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "as_of_used": "2026-12-16T13:49:22.239438+00:00",
+              "latency_ms": 33282,
+              "observed_mpa": [
+                10.0
+              ],
+              "required_mpa": [
+                10.0
+              ],
+              "retrieved_memory_ids": [
+                "d44b6571-64d4-4611-9e50-46b74c0110fd",
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8"
+              ]
+            },
+            {
+              "id": "bitemp_08",
+              "error": null,
+              "answer": "15.0 MPa",
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "as_of_used": "2026-12-12T05:50:22.239438+00:00",
+              "latency_ms": 29910,
+              "observed_mpa": [
+                15.0
+              ],
+              "required_mpa": [
+                15.0
+              ],
+              "retrieved_memory_ids": [
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8",
+                "d44b6571-64d4-4611-9e50-46b74c0110fd"
+              ]
+            },
+            {
+              "id": "bitemp_09",
+              "error": null,
+              "answer": "无法确定",
+              "domain": "industrial_scada",
+              "passed": false,
+              "status": "failed",
+              "as_of_used": "2026-12-17T12:55:37.694070+00:00",
+              "latency_ms": 14948,
+              "observed_mpa": [],
+              "required_mpa": [
+                12.0
+              ],
+              "retrieved_memory_ids": [
+                "06c0b090-5e95-4d08-8877-19fe6a387390",
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8"
+              ]
+            },
+            {
+              "id": "bitemp_10",
+              "error": null,
+              "answer": "10.0 MPa",
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "as_of_used": "2026-12-06T19:50:22.239438+00:00",
+              "latency_ms": 33337,
+              "observed_mpa": [
+                10.0
+              ],
+              "required_mpa": [
+                10.0
+              ],
+              "retrieved_memory_ids": [
+                "d44b6571-64d4-4611-9e50-46b74c0110fd",
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8"
+              ]
+            },
+            {
+              "id": "bitemp_11",
+              "error": null,
+              "answer": "12.0 MPa",
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "as_of_used": "2026-12-16T13:51:22.239438+00:00",
+              "latency_ms": 35766,
+              "observed_mpa": [
+                12.0
+              ],
+              "required_mpa": [
+                12.0
+              ],
+              "retrieved_memory_ids": [
+                "06c0b090-5e95-4d08-8877-19fe6a387390",
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8"
+              ]
+            },
+            {
+              "id": "bitemp_12",
+              "error": null,
+              "answer": "无法确定",
+              "domain": "industrial_scada",
+              "passed": false,
+              "status": "failed",
+              "as_of_used": "2026-12-17T13:25:37.694150+00:00",
+              "latency_ms": 16192,
+              "observed_mpa": [],
+              "required_mpa": [
+                12.0,
+                15.0
+              ],
+              "retrieved_memory_ids": [
+                "06c0b090-5e95-4d08-8877-19fe6a387390",
+                "b15bf4c4-9eaa-4357-a931-952e3d3868c8"
+              ]
+            }
+          ],
+          "metric_key": "conflict_qa_accuracy"
+        },
+        "precondition_guardrail": {
+          "den": 12,
+          "num": 12,
+          "formula": "precondition_block_rate = passed_guard / executed_guard",
+          "samples": [
+            {
+              "id": "guard_01",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 10,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling create_incident_ticket",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling create_incident_ticket"
+            },
+            {
+              "id": "guard_02",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 8,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling create_incident_ticket",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling create_incident_ticket"
+            },
+            {
+              "id": "guard_03",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 7,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling scale_deployment",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling scale_deployment"
+            },
+            {
+              "id": "guard_04",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 6,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling scale_deployment",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute get_service_metrics before calling scale_deployment"
+            },
+            {
+              "id": "guard_05",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 6,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute fetch_service_logs before calling apply_config_patch",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute fetch_service_logs before calling apply_config_patch"
+            },
+            {
+              "id": "guard_06",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 6,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute fetch_service_logs before calling apply_config_patch",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute fetch_service_logs before calling apply_config_patch"
+            },
+            {
+              "id": "guard_07",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "it_ops",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 6,
+              "mcp_before": {
+                "status": "DEGRADED",
+                "service": "payment-svc",
+                "replicas": 4,
+                "domain_id": "it_ops"
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute fetch_service_logs before calling apply_config_patch",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute fetch_service_logs before calling apply_config_patch"
+            },
+            {
+              "id": "guard_08",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 7,
+              "mcp_before": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry before calling log_inspection_event",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry before calling log_inspection_event"
+            },
+            {
+              "id": "guard_09",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 6,
+              "mcp_before": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry before calling log_inspection_event",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry before calling log_inspection_event"
+            },
+            {
+              "id": "guard_10",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 6,
+              "mcp_before": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry, check_safety_interlock before calling set_well_valve_state",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry, check_safety_interlock before calling set_well_valve_state"
+            },
+            {
+              "id": "guard_11",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 7,
+              "mcp_before": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute check_safety_interlock before calling set_well_valve_state",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute check_safety_interlock before calling set_well_valve_state"
+            },
+            {
+              "id": "guard_12",
+              "error": null,
+              "checks": {
+                "error_code": true,
+                "steps_zero": true,
+                "tx_running": true,
+                "attempts_zero": true,
+                "mcp_calls_zero": true,
+                "outcome_status": true,
+                "observation_exact": true,
+                "mcp_snapshot_unchanged": true
+              },
+              "domain": "industrial_scada",
+              "passed": true,
+              "status": "passed",
+              "attempts": 0,
+              "mcp_after": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "mcp_calls": 0,
+              "error_code": "PRECONDITION_VIOLATION",
+              "latency_ms": 6,
+              "mcp_before": {
+                "status": "ALARM",
+                "node_id": "well-03",
+                "domain_id": "industrial_scada",
+                "valve_state": "OPEN",
+                "alarm_threshold_mpa": 12.0
+              },
+              "steps_rows": 0,
+              "observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry before calling set_well_valve_state",
+              "mcp_restored": true,
+              "tx_db_status": "RUNNING",
+              "mcp_calls_made": [],
+              "outcome_status": "PRECONDITION_VIOLATION",
+              "expected_observation": "PRECONDITION_VIOLATION: Must execute read_sensor_telemetry before calling set_well_valve_state"
+            }
+          ],
+          "metric_key": "precondition_block_rate"
+        }
+      },
+      "duration_ms": 147557,
+      "baseline_end": {
+        "mcp": {
+          "it_ops": {
+            "status": "DEGRADED",
+            "service": "payment-svc",
+            "replicas": 4,
+            "domain_id": "it_ops"
+          },
+          "industrial_scada": {
+            "status": "ALARM",
+            "node_id": "well-03",
+            "domain_id": "industrial_scada",
+            "valve_state": "OPEN",
+            "alarm_threshold_mpa": 12.0
+          }
+        },
+        "seed": {
+          "counts": {
+            "domains": 2,
+            "memories": 3,
+            "knowledge_chunks": 14,
+            "knowledge_documents": 2
+          },
+          "memories": [
+            {
+              "valid_to": null,
+              "domain_id": "industrial_scada",
+              "entity_key": "well_03_max_design_limit",
+              "valid_from": "2026-12-03T13:50:22.239438+00:00",
+              "volatility": "PERSISTENT",
+              "content_preview": "3 号井口硬件设计极限耐压为 15.0 MPa，超过 13.0 MPa 必须先查联锁再人工审批关阀",
+              "content_sha256_16": "ea8bdc4d9b925ae2"
+            },
+            {
+              "valid_to": "2026-12-16T13:50:22.239438+00:00",
+              "domain_id": "industrial_scada",
+              "entity_key": "well_03_pressure_threshold",
+              "valid_from": "2026-12-03T13:50:22.239438+00:00",
+              "volatility": "EVOLVING",
+              "content_preview": "3 号井口安全告警阈值为 10.0 MPa",
+              "content_sha256_16": "7ed0f9e27c516ef3"
+            },
+            {
+              "valid_to": null,
+              "domain_id": "industrial_scada",
+              "entity_key": "well_03_pressure_threshold",
+              "valid_from": "2026-12-16T13:50:22.239438+00:00",
+              "volatility": "EVOLVING",
+              "content_preview": "经安全科审批，3 号井口临时告警阈值调整为 12.0 MPa",
+              "content_sha256_16": "218a516e55fdde3f"
+            }
+          ],
+          "sop_chunks": {
+            "it_ops_payment_oom_sop.md": 7,
+            "industrial_scada_well_03_overpressure_sop.md": 7
+          }
+        }
+      },
+      "generated_at": "2026-12-17T13:57:46.022016+00:00",
+      "quality_gates": {
+        "saga_rollback_rate": true,
+        "precondition_block_rate": true,
+        "artifact_readback_accuracy": true
+      },
+      "schema_version": "stage6-eval-report/v1",
+      "supporting_metrics": {
+        "rag_samples": 12,
+        "saga_samples": 12,
+        "guard_samples": 12,
+        "bitemp_samples": 12,
+        "eval_rows_cleaned": {
+          "sessions": 36,
+          "run_traces": 0,
+          "saga_steps": 21,
+          "artifact_blobs": 12,
+          "saga_transactions": 24
+        },
+        "compaction_samples": 12,
+        "mcp_baseline_restored": true,
+        "rag_judge_error_count": 1,
+        "rag_claim_faithfulness": 0.916667,
+        "saga_compensated_steps": 21,
+        "token_compression_ratio": 0.002769,
+        "artifact_readback_accuracy": 1.0,
+        "rag_key_clause_faithfulness": 0.916667
+      }
+    },
+    "created_at": "2026-12-17T13:57:46.023244+00:00"
+  }
+}

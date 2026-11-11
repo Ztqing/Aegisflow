@@ -1,0 +1,6 @@
+$ # script-bug fix revalidation (NO new POST): live_check --mode isolated --domain industrial_scada --run-id 03203bc9-29b1-487a-80d3-92d054c0d8e1 --out docs/stage6-evidence/isolated/domain-scope/industrial_scada/live-check.json
+started_utc=2026-12-17T14:02:58Z
+exit_code=0
+finished_utc=2026-12-17T14:02:58Z
+-- stderr --
+{"ok": true, "run_id": "03203bc9-29b1-487a-80d3-92d054c0d8e1", "failed_checks": [], "duration_ms": 243}

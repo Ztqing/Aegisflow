@@ -1,25 +1,25 @@
-# AegisFlow 容器编排（SPEC 4.2 容器端口映射）
+# AegisFlow 容器编排（SPEC 4.2 容器端口映射；Stage 6 默认启动全栈）
 #
-# 关键设计（Stage 1 可裸 `docker compose up -d` 成功）：
-#   * backend / web 分别落在 compose profiles `backend` / `web` 之下。
-#     原因：backend 依赖 backend/app/main.py（Stage 3 落地）、web 依赖 apps/web（Stage 4 落地），
-#     若默认启用于 Stage 1 只会得到两个崩溃容器。服务定义（端口 / depends_on / 环境变量）
-#     仍按 SPEC 4.2 表完整写出，待 Stage 3、Stage 4 用 `--profile backend` / `--profile web` 启用。
-#   * 所有凭据与端点均写成 ${VAR:-默认值} 形式：没有 .env 文件也能起，有 .env 则自动覆盖。
+# 关键设计：
+#   * 默认 `docker compose up -d` 启动全栈 6 个服务：postgres / redis / mcp-it-ops /
+#     mcp-industrial / backend / web（backend、web 不再受 profiles 门控）。
+#   * project name、容器名前缀、卷名前缀、宿主端口与基础镜像名均可通过环境变量覆盖，
+#     `${VAR:-默认值}` 的默认值与历史版本逐字一致；没有 .env 也能起，有 .env 则自动覆盖。
+#   * backend 通过只读挂载 `./evals:/app/evals:ro` 与 `PYTHONPATH=/app` 运行 Stage 6 离线评测；
+#     web 使用默认构建路径 `apps/web/Dockerfile`（context 为仓库根，由根 `.dockerignore` 裁剪）。
 #
 # 常用命令：
-#   docker compose up -d                          # Stage 1：postgres + redis + 两套 MCP
-#   docker compose --profile backend up -d        # Stage 3 起启用后端
-#   docker compose --profile backend --profile web up -d   # Stage 4 起启用全栈
-name: aegisflow
+#   docker compose up -d                 # 启动全栈（默认参数即历史默认容器名/端口/卷名）
+#   docker compose up --build -d         # 重新构建并启动全栈
+name: ${COMPOSE_PROJECT_NAME:-aegisflow}
 
 services:
   # ---------------------------------------------------------------- 主数据库 + 向量库
   # ADR-001：单一 pgvector 实例同时承担关系业务表、LangGraph Checkpointer、
   # 双时态记忆（HNSW + GIN）、父子 RAG 切片与 Saga 事务日志。
   postgres:
-    image: pgvector/pgvector:pg16
-    container_name: aegisflow-postgres
+    image: ${POSTGRES_IMAGE:-pgvector/pgvector:pg16}
+    container_name: ${CONTAINER_PREFIX:-aegisflow}-postgres
     environment:
       POSTGRES_USER: "${POSTGRES_USER:-aegis}"
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-aegis_pass}"
@@ -27,7 +27,7 @@ services:
       # 统一时区，避免 TIMESTAMPTZ 在容器内按本地时区渲染造成排障误读
       TZ: "${TZ:-UTC}"
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       # 命名卷持久化：容器重建不丢数据；`docker compose down -v` 才会清空
       - postgres_data:/var/lib/postgresql/data
@@ -43,13 +43,13 @@ services:
 
   # ---------------------------------------------------------------- 缓存 / 锁 / 限流 / SSE
   redis:
-    image: redis:7-alpine
-    container_name: aegisflow-redis
+    image: ${REDIS_IMAGE:-redis:7-alpine}
+    container_name: ${CONTAINER_PREFIX:-aegisflow}-redis
     # appendonly yes：SSE 事件缓冲（aegis:stream:*）与 Saga 锁在重启后仍可续接，
     # 与 ADR-001「单机一键可复现」不冲突（AOF 只作恢复手段，真源仍是 PostgreSQL）
     command: ["redis-server", "--appendonly", "yes"]
     ports:
-      - "6379:6379"
+      - "${REDIS_PORT:-6379}:6379"
     volumes:
       - redis_data:/data
     healthcheck:
@@ -63,9 +63,9 @@ services:
   mcp-it-ops:
     build:
       context: ./mcp_servers/it_ops_server
-    container_name: aegisflow-mcp-it-ops
+    container_name: ${CONTAINER_PREFIX:-aegisflow}-mcp-it-ops
     ports:
-      - "8101:8101"
+      - "${MCP_IT_OPS_PORT:-8101}:8101"
     healthcheck:
       # 用 TCP 探测而非 HTTP GET：streamable HTTP 端点（/mcp）对裸 GET 会返回错误码，
       # 用 HTTP 探活会把"服务健康"误判为 unhealthy。
@@ -79,9 +79,9 @@ services:
   mcp-industrial:
     build:
       context: ./mcp_servers/industrial_scada_server
-    container_name: aegisflow-mcp-industrial
+    container_name: ${CONTAINER_PREFIX:-aegisflow}-mcp-industrial
     ports:
-      - "8102:8102"
+      - "${MCP_INDUSTRIAL_PORT:-8102}:8102"
     healthcheck:
       # 同上：streamable HTTP 端点对裸 GET 不返回 200，故用 TCP 连接探测
       test: ["CMD", "python", "-c", "import socket;socket.create_connection(('127.0.0.1',8102),3)"]
@@ -90,24 +90,23 @@ services:
       retries: 6
       start_period: 10s
 
-  # ---------------------------------------------------------------- 后端（Stage 3 启用）
-  # profiles 门控：backend 由 `--profile backend` 显式启用，裸 `docker compose up -d`
-  # 仍只启动 4 个基础设施容器（保持 Stage 1 行为）。
-  # 启用：docker compose --profile backend up -d
+  # ---------------------------------------------------------------- 后端（默认启用）
   backend:
-    profiles: ["backend"]
     build:
       context: ./backend
-    container_name: aegisflow-backend
+    container_name: ${CONTAINER_PREFIX:-aegisflow}-backend
     ports:
-      - "8000:8000"
+      - "${BACKEND_PORT:-8000}:8000"
     volumes:
       # 开发态热重载：宿主目录直接挂进容器（生产部署应改为镜像内代码 + 只读挂载）
       - ./backend:/app
+      # Stage 6 离线评测集与 runner：只读挂载，容器内 /app/evals/runner.py 可被 API 加载
+      - ./evals:/app/evals:ro
     environment:
       # 逐项映射 .env.example 的 14 个变量，全部带默认值。
       # 注意：若通过 .env 覆盖了 POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB，
       # 需同时覆盖 DATABASE_URL 与 CHECKPOINTER_DB_URI（二者是完整 URI，不做二次拼接）。
+      PYTHONPATH: "/app"
       OPENAI_API_KEY: "${OPENAI_API_KEY:-sk-your-key}"
       OPENAI_BASE_URL: "${OPENAI_BASE_URL:-https://api.openai.com/v1}"
       LLM_MODEL: "${LLM_MODEL:-gpt-4o-mini}"
@@ -139,27 +138,40 @@ services:
       retries: 10
       start_period: 20s
 
-  # ---------------------------------------------------------------- Web 控制台（Stage 4 启用）
-  # profiles 门控：apps/web 由 Stage 4 落地，Stage 1 裸 up 不启动本服务。
-  # 启用：docker compose --profile web up -d
+  # ---------------------------------------------------------------- Web 控制台（默认启用）
   web:
-    profiles: ["web"]
     build:
-      context: ./apps/web
-    container_name: aegisflow-web
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: ${CONTAINER_PREFIX:-aegisflow}-web
     ports:
-      - "5173:5173"
+      - "${WEB_PORT:-5173}:5173"
     environment:
-      # SPEC 4.2：Vite dev server 将 /api 反向代理至 http://backend:8000
+      # 运行时由 apps/web/server.mjs 提供静态托管 + /api 流式反向代理
+      PORT: "5173"
+      BACKEND_URL: "http://backend:8000"
+      # 保留 Vite dev server 约定（宿主 pnpm dev 时使用；运行时服务读取 BACKEND_URL）
       VITE_API_PROXY_TARGET: "http://backend:8000"
       VITE_API_BASE_URL: "/api/v1"
     depends_on:
       backend:
-        # backend 未定义 healthcheck，故只能等其启动（service_started）
-        condition: service_started
+        condition: service_healthy
+    healthcheck:
+      # node:24 内置 fetch：根路径返回 index.html 即健康
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:5173/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
 volumes:
   postgres_data:
-    name: aegisflow_postgres_data
+    name: ${VOLUME_PREFIX:-aegisflow}_postgres_data
   redis_data:
-    name: aegisflow_redis_data
+    name: ${VOLUME_PREFIX:-aegisflow}_redis_data

@@ -1,0 +1,21 @@
+# final full pytest gate on final working tree (2026-12-17, after all QA test changes incl. test_stage6_evals.py subprocess precondition fix; no code/test edits by this run)
+$ cd backend && .venv/bin/pytest tests -q
+started_utc=2026-12-17T14:32:18Z
+/Users/zhutongqing/Workspace/Agents/Aegisflow/backend/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [ 20%]
+........................................................................ [ 40%]
+........................................................................ [ 61%]
+........................................................................ [ 81%]
+................................................................         [100%]
+=============================== warnings summary ===============================
+tests/test_stage1_infra.py: 10 warnings
+  /Users/zhutongqing/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/contextlib.py:105: DeprecationWarning: Use `streamable_http_client` instead.
+    self.gen = func(*args, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+352 passed, 10 warnings in 406.48s (0:06:46)
+exit_code=0
+finished_utc=2026-12-17T14:39:06Z

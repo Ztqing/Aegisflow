@@ -1,0 +1,48 @@
+# Shared stack verification after isolated teardown (QA task-6)
+at_utc=2026-12-17T14:23:49Z
+
+## shared containers (must be the only aegisflow containers; all healthy)
+aegisflow-backend	Up 48 minutes (healthy)	0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+aegisflow-mcp-industrial	Up 49 minutes (healthy)	0.0.0.0:8102->8102/tcp, [::]:8102->8102/tcp
+aegisflow-mcp-it-ops	Up 49 minutes (healthy)	0.0.0.0:8101->8101/tcp, [::]:8101->8101/tcp
+aegisflow-postgres	Up 8 hours (healthy)	0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+aegisflow-redis	Up 8 hours (healthy)	0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+s6 containers remaining: 0
+volumes: aegisflow_postgres_data aegisflow_redis_data 
+
+## shared GET /api/v1/health
+{"status":"ok","checks":{"database":true,"redis":true,"mcp":{"it_ops":true,"industrial_scada":true},"seed":"ok"},"seed_error":null}
+
+## shared DB read-only invariants
+eval_runs=1
+sessions=1
+domains=2
+memories=3
+knowledge_documents=2
+knowledge_chunks=14
+saga_transactions=2
+saga_steps=0
+artifact_blobs=2
+run_traces=37
+evals6_rows=0
+
+## shared eval_runs row (must be exactly baseline 1af474c8…)
+1af474c8-5bb9-43ca-8d5e-a53f03c49677|all|60|2026-12-17 13:44:19.747241+00|{"rag_recall_at_5": 1.0, "saga_rollback_rate": 1.0, "conflict_qa_accuracy": 0.833333, "token_compression_rate": 0.997231, "precondition_block_rate": 1.0}
+
+## shared sessions
+9324417c95c84a13b6a15370c2cf5de9|it_ops|我应该怎么使用这个系统|COMPLETED
+
+## shared Redis keys
+aegis:ver:industrial_scada
+aegis:ver:it_ops
+
+## shared MCP snapshot (read-only helper)
+{"it_ops": {"service": "payment-svc", "replicas": 4, "status": "DEGRADED"}, "industrial_scada": {"node_id": "well-03", "valve_state": "OPEN", "status": "ALARM", "alarm_threshold_mpa": 12.0, "pressure_avg_mpa": 12.46, "pressure_max_mpa": 12.73}}
+
+## shared GET /api/v1/evals/latest summary
+runs=1
+run_id=1af474c8-5bb9-43ca-8d5e-a53f03c49677
+domain_id=all total_cases=60 created_at=2026-12-17T13:44:19.747241+00:00
+metrics={"rag_recall_at_5": 1.0, "saga_rollback_rate": 1.0, "conflict_qa_accuracy": 0.833333, "token_compression_rate": 0.997231, "precondition_block_rate": 1.0}
+quality_gates={"saga_rollback_rate": true, "precondition_block_rate": true, "artifact_readback_accuracy": true}
+supporting={"rag_samples": 12, "saga_samples": 12, "guard_samples": 12, "bitemp_samples": 12, "eval_rows_cleaned": {"sessions": 36, "run_traces": 0, "saga_steps": 21, "artifact_blobs": 12, "saga_transactions": 24}, "compaction_samples": 12, "mcp_baseline_restored": true, "rag_judge_error_count": 0, "rag_claim_faithfulness": 0.989583, "saga_compensated_steps": 21, "token_compression_ratio": 0.002769, "artifact_readback_accuracy": 1.0, "rag_key_clause_faithfulness": 1.0}

@@ -1,0 +1,27 @@
+{
+  "raw_frames": 262,
+  "raw_duration_ms": 30001,
+  "raw_fps": 8.73,
+  "out_fps": 10.0,
+  "out_frames": 300,
+  "distinct_raw_frames_used": 246,
+  "out_duration_s": 30.0,
+  "width_vf": 1280,
+  "colors": 128,
+  "size_bytes": 1767591,
+  "size_mb": 1.686,
+  "ffprobe": {
+    "streams": [
+      {
+        "width": 1280,
+        "height": 800,
+        "avg_frame_rate": "10/1",
+        "nb_frames": "300"
+      }
+    ],
+    "format": {
+      "format_name": "gif",
+      "duration": "30.000000"
+    }
+  }
+}

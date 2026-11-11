@@ -1,0 +1,448 @@
+{
+  "schema_version": "stage6-isolated-eval-runs-manifest/v1",
+  "isolated_project": "aegisflow-s6",
+  "stack_destroyed_after_task": true,
+  "note": "All 5 eval_runs rows below were real evaluations executed inside the fresh isolated stack (volumes destroyed at end of task-6). Row order is chronological; latest ordering is DESC. eval_runs after browser = 5.",
+  "eval_runs_count": 5,
+  "runs": [
+    {
+      "run_id": "01e40fd7-b81b-470b-8b9c-20374a4bba86",
+      "source": "host CLI: evals/runner.py --domain all --output isolated/cli-report.json",
+      "domain_id": "all",
+      "total_cases": 60,
+      "metrics": {
+        "conflict_qa_accuracy": 0.833333,
+        "precondition_block_rate": 1.0,
+        "rag_recall_at_5": 1.0,
+        "saga_rollback_rate": 1.0,
+        "token_compression_rate": 0.997231
+      },
+      "duration_ms": 178923,
+      "created_at": "2026-12-17T13:54:55.049312+00:00",
+      "quality_gates": {
+        "artifact_readback_accuracy": true,
+        "precondition_block_rate": true,
+        "saga_rollback_rate": true
+      },
+      "supporting_metrics": {
+        "artifact_readback_accuracy": 1.0,
+        "bitemp_samples": 12,
+        "compaction_samples": 12,
+        "eval_rows_cleaned": {
+          "artifact_blobs": 12,
+          "run_traces": 0,
+          "saga_steps": 21,
+          "saga_transactions": 24,
+          "sessions": 36
+        },
+        "guard_samples": 12,
+        "mcp_baseline_restored": true,
+        "rag_claim_faithfulness": 1.0,
+        "rag_judge_error_count": 0,
+        "rag_key_clause_faithfulness": 1.0,
+        "rag_samples": 12,
+        "saga_compensated_steps": 21,
+        "saga_samples": 12,
+        "token_compression_ratio": 0.002769
+      },
+      "cleanup": {
+        "deleted_redis_stream_keys": 24,
+        "removed": {
+          "artifact_blobs": 12,
+          "run_traces": 0,
+          "saga_steps": 21,
+          "saga_transactions": 24,
+          "sessions": 36
+        },
+        "stale_reaped": {
+          "removed": {
+            "artifact_blobs": 0,
+            "run_traces": 0,
+            "saga_steps": 0,
+            "saga_transactions": 0,
+            "sessions": 0
+          },
+          "thread_ids": 0
+        }
+      },
+      "errors": [],
+      "scope": {
+        "executed_categories": [
+          "bitemporal_conflict",
+          "precondition_guardrail",
+          "saga_rollback",
+          "context_compaction",
+          "rag_grounding"
+        ],
+        "skipped_categories": []
+      },
+      "evidence": "isolated/cli-report.json + gates/04-cli-all.log + gates/04-cli-all.stdout.log"
+    },
+    {
+      "run_id": "4f7d377b-3eb0-4bc8-8a58-82588be37139",
+      "source": "API POST /api/v1/evals/run {\"domain_id\":\"all\"} via live_check --mode isolated --trigger-api",
+      "domain_id": "all",
+      "total_cases": 60,
+      "metrics": {
+        "rag_recall_at_5": 1.0,
+        "saga_rollback_rate": 1.0,
+        "conflict_qa_accuracy": 0.833333,
+        "token_compression_rate": 0.997231,
+        "precondition_block_rate": 1.0
+      },
+      "duration_ms": 147890,
+      "quality_gates": {
+        "saga_rollback_rate": true,
+        "precondition_block_rate": true,
+        "artifact_readback_accuracy": true
+      },
+      "supporting_metrics": {
+        "rag_samples": 12,
+        "saga_samples": 12,
+        "guard_samples": 12,
+        "bitemp_samples": 12,
+        "eval_rows_cleaned": {
+          "sessions": 36,
+          "run_traces": 0,
+          "saga_steps": 21,
+          "artifact_blobs": 12,
+          "saga_transactions": 24
+        },
+        "compaction_samples": 12,
+        "mcp_baseline_restored": true,
+        "rag_judge_error_count": 1,
+        "rag_claim_faithfulness": 0.916667,
+        "saga_compensated_steps": 21,
+        "token_compression_ratio": 0.002769,
+        "artifact_readback_accuracy": 1.0,
+        "rag_key_clause_faithfulness": 0.916667
+      },
+      "cleanup": {
+        "removed": {
+          "sessions": 36,
+          "run_traces": 0,
+          "saga_steps": 21,
+          "artifact_blobs": 12,
+          "saga_transactions": 24
+        },
+        "stale_reaped": {
+          "removed": {
+            "sessions": 0,
+            "run_traces": 0,
+            "saga_steps": 0,
+            "artifact_blobs": 0,
+            "saga_transactions": 0
+          },
+          "thread_ids": 0
+        },
+        "deleted_redis_stream_keys": 24
+      },
+      "errors": [],
+      "scope": {
+        "skipped_categories": [],
+        "executed_categories": [
+          "bitemporal_conflict",
+          "precondition_guardrail",
+          "saga_rollback",
+          "context_compaction",
+          "rag_grounding"
+        ]
+      },
+      "live_check_ok": true,
+      "live_check_checks": 50,
+      "evidence": "isolated/api-all/live-check.json (+ api-run-response.json, api-latest-response.json, eval-runs-rows.json, cleanup-manifest.json, before/after snapshots)"
+    },
+    {
+      "run_id": "b91e8674-af85-4a23-9760-679b1ab43a8f",
+      "source": "API POST /api/v1/evals/run {\"domain_id\":\"it_ops\"} via live_check --mode isolated --trigger-api",
+      "domain_id": "it_ops",
+      "total_cases": 34,
+      "metrics": {
+        "rag_recall_at_5": 1.0,
+        "saga_rollback_rate": 1.0,
+        "token_compression_rate": 0.997231,
+        "precondition_block_rate": 1.0
+      },
+      "duration_ms": 82121,
+      "quality_gates": {
+        "saga_rollback_rate": true,
+        "precondition_block_rate": true,
+        "artifact_readback_accuracy": true
+      },
+      "supporting_metrics": {
+        "rag_samples": 6,
+        "saga_samples": 9,
+        "guard_samples": 7,
+        "bitemp_samples": 0,
+        "eval_rows_cleaned": {
+          "sessions": 28,
+          "run_traces": 0,
+          "saga_steps": 17,
+          "artifact_blobs": 12,
+          "saga_transactions": 16
+        },
+        "compaction_samples": 12,
+        "mcp_baseline_restored": true,
+        "rag_judge_error_count": 0,
+        "rag_claim_faithfulness": 1.0,
+        "saga_compensated_steps": 17,
+        "token_compression_ratio": 0.002769,
+        "artifact_readback_accuracy": 1.0,
+        "rag_key_clause_faithfulness": 1.0
+      },
+      "cleanup": {
+        "removed": {
+          "sessions": 28,
+          "run_traces": 0,
+          "saga_steps": 17,
+          "artifact_blobs": 12,
+          "saga_transactions": 16
+        },
+        "stale_reaped": {
+          "removed": {
+            "sessions": 0,
+            "run_traces": 0,
+            "saga_steps": 0,
+            "artifact_blobs": 0,
+            "saga_transactions": 0
+          },
+          "thread_ids": 0
+        },
+        "deleted_redis_stream_keys": 21
+      },
+      "errors": [],
+      "scope": {
+        "skipped_categories": [
+          {
+            "reason": "no samples for domain",
+            "category": "bitemporal_conflict",
+            "selected": 0,
+            "expected_total": 12
+          }
+        ],
+        "executed_categories": [
+          "precondition_guardrail",
+          "saga_rollback",
+          "context_compaction",
+          "rag_grounding"
+        ]
+      },
+      "live_check_ok": true,
+      "live_check_checks": 50,
+      "evidence": "isolated/domain-scope/it_ops/live-check.json (+ companions)"
+    },
+    {
+      "run_id": "03203bc9-29b1-487a-80d3-92d054c0d8e1",
+      "source": "API POST /api/v1/evals/run {\"domain_id\":\"industrial_scada\"} via live_check --mode isolated --trigger-api; first live_check run flagged readback_and_compression_supporting due to QA script expecting supporting.token_compression_ratio key to be absent while runner truthfully emits key=null; QA fixed its own script (accept null & require metric key absent) and revalidated the SAME existing run read-only with --run-id (triggered_api=false), no second POST",
+      "domain_id": "industrial_scada",
+      "total_cases": 26,
+      "metrics": {
+        "rag_recall_at_5": 1.0,
+        "saga_rollback_rate": 1.0,
+        "conflict_qa_accuracy": 0.75,
+        "precondition_block_rate": 1.0
+      },
+      "duration_ms": 243,
+      "quality_gates": {
+        "saga_rollback_rate": true,
+        "precondition_block_rate": true,
+        "artifact_readback_accuracy": null
+      },
+      "supporting_metrics": {
+        "rag_samples": 6,
+        "saga_samples": 3,
+        "guard_samples": 5,
+        "bitemp_samples": 12,
+        "eval_rows_cleaned": {
+          "sessions": 8,
+          "run_traces": 0,
+          "saga_steps": 4,
+          "artifact_blobs": 0,
+          "saga_transactions": 8
+        },
+        "compaction_samples": 0,
+        "mcp_baseline_restored": true,
+        "rag_judge_error_count": 0,
+        "rag_claim_faithfulness": 0.97619,
+        "saga_compensated_steps": 4,
+        "token_compression_ratio": null,
+        "artifact_readback_accuracy": null,
+        "rag_key_clause_faithfulness": 1.0
+      },
+      "cleanup": {
+        "removed": {
+          "sessions": 8,
+          "run_traces": 0,
+          "saga_steps": 4,
+          "artifact_blobs": 0,
+          "saga_transactions": 8
+        },
+        "stale_reaped": {
+          "removed": {
+            "sessions": 0,
+            "run_traces": 0,
+            "saga_steps": 0,
+            "artifact_blobs": 0,
+            "saga_transactions": 0
+          },
+          "thread_ids": 0
+        },
+        "deleted_redis_stream_keys": 3
+      },
+      "errors": [],
+      "scope": {
+        "skipped_categories": [
+          {
+            "reason": "no samples for domain",
+            "category": "context_compaction",
+            "selected": 0,
+            "expected_total": 12
+          }
+        ],
+        "executed_categories": [
+          "bitemporal_conflict",
+          "precondition_guardrail",
+          "saga_rollback",
+          "rag_grounding"
+        ]
+      },
+      "live_check_ok": true,
+      "live_check_checks": 46,
+      "evidence": "isolated/domain-scope/industrial_scada/live-check.json (+ companions) & industrial_scada-attempt1-check-bug/ & gates/09-domain-industrial_scada.log, 09b-...log"
+    },
+    {
+      "run_id": "f7cabf98-274e-479e-9d85-38c41edf0d5d",
+      "source": "Real browser UI: clicked 运行离线评测 with eval domain select = it_ops on http://127.0.0.1:15173/api/v1/evals/run (proxied to isolated backend)",
+      "domain_id": "it_ops",
+      "total_cases": 34,
+      "metrics": {
+        "precondition_block_rate": 1,
+        "saga_rollback_rate": 1,
+        "token_compression_rate": 0.997231,
+        "rag_recall_at_5": 1
+      },
+      "created_at": "2026-12-17T14:11:22.749056+00:00",
+      "duration_ms": 107436,
+      "post_response": {
+        "status": 200,
+        "body": {
+          "run_id": "f7cabf98-274e-479e-9d85-38c41edf0d5d",
+          "metrics": {
+            "precondition_block_rate": 1,
+            "saga_rollback_rate": 1,
+            "token_compression_rate": 0.997231,
+            "rag_recall_at_5": 1
+          }
+        }
+      },
+      "result_table_rows": [
+        [
+          "前置拦截率",
+          "precondition_block_rate",
+          "1（100.0%）"
+        ],
+        [
+          "Saga 回滚率",
+          "saga_rollback_rate",
+          "1（100.0%）"
+        ],
+        [
+          "Token 压缩率",
+          "token_compression_rate",
+          "0.997231（99.7%）"
+        ],
+        [
+          "RAG Recall@5",
+          "rag_recall_at_5",
+          "1（100.0%）"
+        ]
+      ],
+      "evidence": "isolated/browser-check-functional.json (+ recheck), browser-run-post-response.json, api-latest-after-browser-run.json, api-latest-final.json, screenshots/isolated-eval-running.png, isolated-eval-result.png"
+    }
+  ],
+  "latest_api_order": [
+    {
+      "run_id": "f7cabf98-274e-479e-9d85-38c41edf0d5d",
+      "domain_id": "it_ops",
+      "total_cases": 34,
+      "metrics": {
+        "rag_recall_at_5": 1,
+        "saga_rollback_rate": 1,
+        "token_compression_rate": 0.997231,
+        "precondition_block_rate": 1
+      }
+    },
+    {
+      "run_id": "03203bc9-29b1-487a-80d3-92d054c0d8e1",
+      "domain_id": "industrial_scada",
+      "total_cases": 26,
+      "metrics": {
+        "rag_recall_at_5": 1,
+        "saga_rollback_rate": 1,
+        "conflict_qa_accuracy": 0.75,
+        "precondition_block_rate": 1
+      }
+    },
+    {
+      "run_id": "b91e8674-af85-4a23-9760-679b1ab43a8f",
+      "domain_id": "it_ops",
+      "total_cases": 34,
+      "metrics": {
+        "rag_recall_at_5": 1,
+        "saga_rollback_rate": 1,
+        "token_compression_rate": 0.997231,
+        "precondition_block_rate": 1
+      }
+    },
+    {
+      "run_id": "4f7d377b-3eb0-4bc8-8a58-82588be37139",
+      "domain_id": "all",
+      "total_cases": 60,
+      "metrics": {
+        "rag_recall_at_5": 1,
+        "saga_rollback_rate": 1,
+        "conflict_qa_accuracy": 0.833333,
+        "token_compression_rate": 0.997231,
+        "precondition_block_rate": 1
+      }
+    },
+    {
+      "run_id": "01e40fd7-b81b-470b-8b9c-20374a4bba86",
+      "domain_id": "all",
+      "total_cases": 60,
+      "metrics": {
+        "rag_recall_at_5": 1,
+        "saga_rollback_rate": 1,
+        "conflict_qa_accuracy": 0.833333,
+        "token_compression_rate": 0.997231,
+        "precondition_block_rate": 1
+      }
+    }
+  ],
+  "browser_ui_validation": {
+    "functional_checks_total": 71,
+    "functional_initial_false_checks_due_to_qa_script_detection_bugs": [
+      "chat_completed_real_llm",
+      "run_post_body_matches_new_run"
+    ],
+    "functional_recheck": "browser-check-functional-recheck.json (ok=true, 6/6 corrected checks) & browser-check-functional-initial-script-detection-bugs.json (raw original)",
+    "persist_checks_total": 23,
+    "persist_ok": true,
+    "gif_capture": "isolated/gates/12-gif-capture-final.log & isolated/gif-capture-meta-final.json"
+  },
+  "isolated_runtime_rows_created_by_ui_chat_not_evals": {
+    "sessions": 2,
+    "thread_ids": [
+      "81612499b2b5485b9260a45475265af4",
+      "d2652ff86cc14562ac16de6c791a890c"
+    ],
+    "saga_transactions": 2,
+    "artifact_blobs": 2,
+    "run_traces": 46,
+    "redis_stream_keys": [
+      "aegis:stream:81612499b2b5485b9260a45475265af4",
+      "aegis:stream:d2652ff86cc14562ac16de6c791a890c"
+    ],
+    "note": "Real UI chat runs used to produce real trace/Saga content for browser validation & GIF; they live only in the isolated volumes which were destroyed by down -v."
+  }
+}

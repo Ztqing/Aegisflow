@@ -45,6 +45,8 @@ _STATUS_BY_CODE: dict[str, int] = {
     "THREAD_INTERRUPTED": 409,
     "THREAD_NOT_INTERRUPTED": 409,
     "EVAL_RUNNER_UNAVAILABLE": 503,
+    "EVAL_RUNNER_BUSY": 409,
+    "EVAL_RUNNER_FAILED": 502,
     "NOT_FOUND": 404,
     "METHOD_NOT_ALLOWED": 405,
     "INTERNAL_ERROR": 500,
@@ -98,9 +100,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
 
     @app.exception_handler(StarletteHTTPException)
-    async def _handle_http_exception(
-        request: Request, exc: StarletteHTTPException
-    ) -> JSONResponse:
+    async def _handle_http_exception(request: Request, exc: StarletteHTTPException) -> JSONResponse:
         code = {404: "NOT_FOUND", 405: "METHOD_NOT_ALLOWED"}.get(
             exc.status_code, f"HTTP_{exc.status_code}"
         )
@@ -126,6 +126,4 @@ def register_exception_handlers(app: FastAPI) -> None:
             },
             exc_info=exc,
         )
-        return error_response(
-            "INTERNAL_ERROR", "internal server error", status_code=500
-        )
+        return error_response("INTERNAL_ERROR", "internal server error", status_code=500)
