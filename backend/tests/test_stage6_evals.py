@@ -1,6 +1,6 @@
 """Stage 6 离线评测单元测试（纯内存 / 纯函数，零数据库、零网络、零 LLM 调用）。
 
-覆盖 ``docs/STAGE6_DESIGN.md`` §7.1：数据集契约（60 条 / 5 类×12 / 域分布 / 锚点 /
+覆盖 ``docs/contracts/SPEC.md §1.11：数据集契约（60 条 / 5 类×12 / 域分布 / 锚点 /
 前置链）、判定器与指标聚合纯函数、域过滤、as_of 解析、报告关键 schema 常量与
 API 错误码 / 装载契约。真实共享栈基线与域过滤由 ``evals/live_check.py`` 在 task-5
 显式执行；本文件被默认 pytest 收集、秒级运行、零 skip。
@@ -69,7 +69,7 @@ SOP_BY_DOMAIN = {
     "it_ops": "it_ops_payment_oom_sop.md",
     "industrial_scada": "industrial_scada_well_03_overpressure_sop.md",
 }
-# 独立于 runner 的策略快照（源自 SPEC 9.1 / 9.2）：只读前置、可逆写补偿工具
+# 独立于 runner 的策略快照（源自 SPEC §1.9.1、SPEC §1.9.2）：只读前置、可逆写补偿工具
 PRECONDITIONS: dict[str, dict[str, list[str]]] = {
     "it_ops": {
         "get_service_metrics": [],

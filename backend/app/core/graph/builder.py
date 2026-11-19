@@ -1,4 +1,4 @@
-"""LangGraph 状态机编排（SPEC 7.2）：节点、条件边、HITL interrupt 与 Saga 回滚。
+"""LangGraph 状态机编排（SPEC §1.7.2）：节点、条件边、HITL interrupt 与 Saga 回滚。
 
 拓扑::
 

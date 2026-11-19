@@ -1,4 +1,4 @@
-"""Stage 3 图编排 / SSE 契约 / 持久化 / 轨迹测试（SPEC 7 / 8.2 / 12）。
+"""Stage 3 图编排 / SSE 契约 / 持久化 / 轨迹测试（SPEC §1.7、API_SSE §3、SPEC §1.12）。
 
 只使用真实 PostgreSQL、Redis、两套 MCP Server 与真实 AsyncPostgresSaver；
 LLM 与 Embedding 用确定性剧本替身（``ScriptedLLM`` / ``FakeEmbedder``）。

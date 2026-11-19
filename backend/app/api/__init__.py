@@ -1,1 +1,1 @@
-"""FastAPI 路由包（SPEC 8.1）。"""
+"""FastAPI 路由包（API_SSE §2）。"""

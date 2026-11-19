@@ -1,213 +1,0 @@
-$ env COMPOSE_PROJECT_NAME=aegisflow-s6 CONTAINER_PREFIX=aegisflow-s6 VOLUME_PREFIX=aegisflow-s6 POSTGRES_PORT=15432 REDIS_PORT=16379 MCP_IT_OPS_PORT=18101 MCP_INDUSTRIAL_PORT=18102 BACKEND_PORT=18000 WEB_PORT=15173 docker compose -p aegisflow-s6 up --build -d
-started_utc=2026-12-17T13:49:23Z
-time="2026-12-17T21:49:23+08:00" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
- Image aegisflow-s6-mcp-it-ops Building 
- Image aegisflow-s6-mcp-industrial Building 
- Image aegisflow-s6-mcp-industrial Building 
- Image aegisflow-s6-mcp-it-ops Building 
-Sending build context to Docker daemon   23.8kB
-Sending build context to Docker daemon  19.57kB
-Step 1/9 : FROM python:3.11-slim
-Step 1/9 : FROM python:3.11-slim
- ---> 7032841967d0
-Step 2/9 : ENV PYTHONUNBUFFERED=1     PYTHONDONTWRITEBYTECODE=1     PIP_DISABLE_PIP_VERSION_CHECK=1     PIP_NO_CACHE_DIR=1
- ---> 7032841967d0
-Step 2/9 : ENV PYTHONUNBUFFERED=1     PYTHONDONTWRITEBYTECODE=1     PIP_DISABLE_PIP_VERSION_CHECK=1     PIP_NO_CACHE_DIR=1
- ---> Using cache
- ---> d609e180d8c0
-Step 3/9 : WORKDIR /app
- ---> Using cache
- ---> d609e180d8c0
-Step 3/9 : WORKDIR /app
- ---> Using cache
- ---> 35714a1c1643
-Step 4/9 : RUN pip install --no-cache-dir "mcp>=1.2,<2" "uvicorn[standard]"
- ---> Using cache
- ---> 35714a1c1643
-Step 4/9 : RUN pip install --no-cache-dir "mcp>=1.2,<2" "uvicorn[standard]"
- ---> Using cache
- ---> db87cf52e789
-Step 5/9 : COPY server.py ./server.py
- ---> Using cache
- ---> db87cf52e789
-Step 5/9 : COPY server.py ./server.py
- ---> Using cache
- ---> eb57af00b99b
-Step 6/9 : EXPOSE 8102
- ---> Using cache
- ---> b3d8361234c2
-Step 7/9 : HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=6     CMD python -c "import socket;socket.create_connection(('127.0.0.1',8102),3)"
- ---> Using cache
- ---> cccf81413a06
-Step 8/9 : CMD ["python", "server.py"]
- ---> Using cache
- ---> 312eacef117d
-Step 9/9 : LABEL com.docker.compose.image.builder=classic
- ---> Using cache
- ---> 4dd5eedb562a
-Successfully built 4dd5eedb562a
-Successfully tagged aegisflow-s6-mcp-industrial:latest
- Image aegisflow-s6-mcp-industrial Built 
- Image aegisflow-s6-mcp-industrial Built 
- ---> 253f5c4cd6b5
-Step 6/9 : EXPOSE 8101
- ---> Running in a4041ba4d693
- ---> Removed intermediate container a4041ba4d693
- ---> 4b6beab77feb
-Step 7/9 : HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=6     CMD python -c "import socket;socket.create_connection(('127.0.0.1',8101),3)"
- ---> Running in 45fb839a1341
- ---> Removed intermediate container 45fb839a1341
- ---> d0d119093705
-Step 8/9 : CMD ["python", "server.py"]
- ---> Running in 05cb15c37830
- ---> Removed intermediate container 05cb15c37830
- ---> 3b0e7cf3ada4
-Step 9/9 : LABEL com.docker.compose.image.builder=classic
- ---> Running in a5945745e90b
- ---> Removed intermediate container a5945745e90b
- ---> 026f33a54c86
-Successfully built 026f33a54c86
-Successfully tagged aegisflow-s6-mcp-it-ops:latest
- Image aegisflow-s6-mcp-it-ops Built 
- Image aegisflow-s6-mcp-it-ops Built 
- Image aegisflow-s6-backend Building 
- Image aegisflow-s6-backend Building 
-Sending build context to Docker daemon  524.5kBSending build context to Docker daemon   4.72MBSending build context to Docker daemon  8.392MBSending build context to Docker daemon  11.54MBSending build context to Docker daemon  13.64MBSending build context to Docker daemon  17.31MBSending build context to Docker daemon  18.88MBSending build context to Docker daemon  20.45MBSending build context to Docker daemon  22.03MBSending build context to Docker daemon   23.6MBSending build context to Docker daemon  25.17MBSending build context to Docker daemon   25.7MBSending build context to Docker daemon  27.27MBSending build context to Docker daemon   27.8MBSending build context to Docker daemon  28.32MBSending build context to Docker daemon  29.89MBSending build context to Docker daemon  34.15MBSending build context to Docker daemon   35.2MBSending build context to Docker daemon  38.35MBSending build context to Docker daemon  39.92MBSending build context to Docker daemon  42.02MBSending build context to Docker daemon  44.64MBSending build context to Docker daemon  47.26MBSending build context to Docker daemon  49.89MBSending build context to Docker daemon  52.51MBSending build context to Docker daemon  53.96MB
-Step 1/9 : FROM python:3.11-slim
- ---> 7032841967d0
-Step 2/9 : ENV PYTHONUNBUFFERED=1     PYTHONDONTWRITEBYTECODE=1     PIP_DISABLE_PIP_VERSION_CHECK=1     PIP_NO_CACHE_DIR=1
- ---> Using cache
- ---> d609e180d8c0
-Step 3/9 : WORKDIR /app
- ---> Using cache
- ---> 35714a1c1643
-Step 4/9 : COPY pyproject.toml ./
- ---> Using cache
- ---> 39a527494a68
-Step 5/9 : COPY app ./app
- ---> Using cache
- ---> 32b24e74e63f
-Step 6/9 : RUN pip install --no-cache-dir "psycopg[binary]>=3.2" .
- ---> Using cache
- ---> 89b7af3fdbbe
-Step 7/9 : EXPOSE 8000
- ---> Using cache
- ---> ea8de9f2511a
-Step 8/9 : CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
- ---> Using cache
- ---> 0dc13cbbc07c
-Step 9/9 : LABEL com.docker.compose.image.builder=classic
- ---> Using cache
- ---> 3d808218106b
-Successfully built 3d808218106b
-Successfully tagged aegisflow-s6-backend:latest
- Image aegisflow-s6-backend Built 
- Image aegisflow-s6-backend Built 
- Image aegisflow-s6-web Building 
- Image aegisflow-s6-web Building 
-Sending build context to Docker daemon  118.1kB
-Step 1/20 : FROM node:24-bookworm-slim AS build
- ---> dc26ae92c9fb
-Step 2/20 : WORKDIR /app
- ---> Using cache
- ---> 49bd058a8aaa
-Step 3/20 : ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
- ---> Using cache
- ---> 0df86ceded5d
-Step 4/20 : RUN corepack enable && corepack prepare pnpm@9.15.4 --activate
- ---> Using cache
- ---> dd4111003606
-Step 5/20 : COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
- ---> Using cache
- ---> d2569a92645e
-Step 6/20 : COPY apps/web/package.json ./apps/web/package.json
- ---> Using cache
- ---> 0ad9e738e571
-Step 7/20 : COPY packages/agent-sdk/package.json ./packages/agent-sdk/package.json
- ---> Using cache
- ---> febd1b1de41e
-Step 8/20 : RUN pnpm install --frozen-lockfile
- ---> Using cache
- ---> 582bf0d7b183
-Step 9/20 : COPY apps/web ./apps/web
- ---> Using cache
- ---> ed9803b155ba
-Step 10/20 : COPY packages/agent-sdk ./packages/agent-sdk
- ---> Using cache
- ---> 711312d1b383
-Step 11/20 : RUN pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/web build
- ---> Using cache
- ---> a6d036f177b3
-Step 12/20 : FROM node:24-bookworm-slim AS runtime
- ---> dc26ae92c9fb
-Step 13/20 : WORKDIR /app
- ---> Using cache
- ---> 49bd058a8aaa
-Step 14/20 : ENV NODE_ENV=production     PORT=5173     BACKEND_URL=http://backend:8000
- ---> Using cache
- ---> b641a155ef0d
-Step 15/20 : COPY --from=build /app/apps/web/dist ./dist
- ---> Using cache
- ---> ed9e4ba99526
-Step 16/20 : COPY apps/web/server.mjs ./server.mjs
- ---> Using cache
- ---> b229b024df60
-Step 17/20 : USER node
- ---> Using cache
- ---> 0ca78e51bbfe
-Step 18/20 : EXPOSE 5173
- ---> Using cache
- ---> 9514b7fd5eb3
-Step 19/20 : CMD ["node", "/app/server.mjs"]
- ---> Using cache
- ---> 4eaa30451690
-Step 20/20 : LABEL com.docker.compose.image.builder=classic
- ---> Running in a0b349bc5bcd
- ---> Removed intermediate container a0b349bc5bcd
- ---> ab52f15ea25a
-Successfully built ab52f15ea25a
-Successfully tagged aegisflow-s6-web:latest
- Image aegisflow-s6-web Built 
- Image aegisflow-s6-web Built 
- Volume aegisflow-s6_redis_data Creating 
- Volume aegisflow-s6_postgres_data Creating 
- Network aegisflow-s6_default Creating 
- Volume aegisflow-s6_redis_data Created 
- Volume aegisflow-s6_postgres_data Created 
- Network aegisflow-s6_default Created 
- Container aegisflow-s6-postgres Creating 
- Container aegisflow-s6-redis Creating 
- Container aegisflow-s6-mcp-industrial Creating 
- Container aegisflow-s6-mcp-it-ops Creating 
- Container aegisflow-s6-mcp-industrial Created 
- Container aegisflow-s6-mcp-it-ops Created 
- Container aegisflow-s6-redis Created 
- Container aegisflow-s6-postgres Created 
- Container aegisflow-s6-backend Creating 
- Container aegisflow-s6-backend Created 
- Container aegisflow-s6-web Creating 
- Container aegisflow-s6-web Created 
- Container aegisflow-s6-mcp-industrial Starting 
- Container aegisflow-s6-postgres Starting 
- Container aegisflow-s6-mcp-it-ops Starting 
- Container aegisflow-s6-redis Starting 
- Container aegisflow-s6-mcp-industrial Started 
- Container aegisflow-s6-mcp-industrial Waiting 
- Container aegisflow-s6-postgres Started 
- Container aegisflow-s6-postgres Waiting 
- Container aegisflow-s6-mcp-it-ops Started 
- Container aegisflow-s6-mcp-it-ops Waiting 
- Container aegisflow-s6-redis Started 
- Container aegisflow-s6-redis Waiting 
- Container aegisflow-s6-mcp-industrial Healthy 
- Container aegisflow-s6-postgres Healthy 
- Container aegisflow-s6-mcp-it-ops Healthy 
- Container aegisflow-s6-redis Healthy 
- Container aegisflow-s6-backend Starting 
- Container aegisflow-s6-backend Started 
- Container aegisflow-s6-backend Waiting 
- Container aegisflow-s6-backend Healthy 
- Container aegisflow-s6-web Starting 
- Container aegisflow-s6-web Started 
-exit_code=0
-finished_utc=2026-12-17T13:50:41Z

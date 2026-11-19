@@ -1,4 +1,4 @@
-"""Stage 3 REST API 测试（SPEC 8.1）：domains / memories / knowledge / evals /
+"""Stage 3 REST API 测试（API_SSE §2）：domains / memories / knowledge / evals /
 trace / 错误体与限流。全部走进程内真实 FastAPI app + 真实 PG/Redis。
 """
 

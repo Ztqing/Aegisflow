@@ -1,4 +1,4 @@
-"""Stage 3 种子数据测试（SPEC 9.3）：临时真实 PostgreSQL 库验证首次写入与幂等重跑，
+"""Stage 3 种子数据测试（SPEC §1.9.3）：临时真实 PostgreSQL 库验证首次写入与幂等重跑，
 以及对共享库既有种子数据的只读核验（绝不删除/覆盖共享种子）。
 """
 
@@ -290,7 +290,7 @@ class TestSharedDatabaseSeedReadOnly:
         old = by_content[WELL_03_OLD_CONTENT]
         current = by_content[WELL_03_CURRENT_CONTENT]
         limit = by_content[WELL_03_LIMIT_CONTENT]
-        # 共享库种子为幂等写入（已存在不刷新）：SPEC 9.3 的相对时间窗必须以种子行自身
+        # 共享库种子为幂等写入（已存在不刷新）：SPEC §1.9.3 的相对时间窗必须以种子行自身
         # 的 ingested_at 为锚做精确核验，不能用 wall-clock now-2d（种子写入超过 2 天后
         # 会自然过期而误报，与种子/产品行为无关）。
         anchors = {old["ingested_at"], current["ingested_at"], limit["ingested_at"]}

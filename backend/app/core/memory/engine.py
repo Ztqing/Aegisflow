@@ -1,4 +1,4 @@
-"""双时态 + 易变度分层记忆引擎（SPEC 6.1 / 契约 §4.2）。
+"""双时态 + 易变度分层记忆引擎（SPEC §1.6.1 / 契约 §4.2）。
 
 三条不可违背的语义：
 
@@ -70,7 +70,7 @@ SET valid_to = :now, superseded_by = CAST(:new_id AS uuid)
 WHERE id = CAST(:old_id AS uuid)
 """
 
-# RRF 混合检索（SPEC 6.1 契约 SQL 骨架，rank 为 1 起始的 ROW_NUMBER，两侧各 Top 20）
+# RRF 混合检索（SPEC §1.6.1 契约 SQL 骨架，rank 为 1 起始的 ROW_NUMBER，两侧各 Top 20）
 _RRF_RETRIEVE_SQL = """
 WITH filtered AS (
     SELECT id, domain_id, entity_key, volatility, content, valid_from, valid_to,

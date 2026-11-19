@@ -1,4 +1,4 @@
-"""运行轨迹记录器（SPEC 7.2 / 8.2 / 5.1 ``run_traces`` 表）。
+"""运行轨迹记录器（SPEC §1.7.2、API_SSE §3、DATA_MODEL §1 ``run_traces`` 表）。
 
 每条轨迹记录一个节点或关键事件：
 

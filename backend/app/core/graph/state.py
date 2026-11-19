@@ -1,6 +1,6 @@
-"""LangGraph 图状态定义（SPEC 7.1，字段严格锁定）。
+"""LangGraph 图状态定义（SPEC §1.7.1，字段严格锁定）。
 
-``AgentState`` 只包含 SPEC 7.1 列出的 11 个字段，不额外增加键；请求级的动态输入
+``AgentState`` 只包含 SPEC §1.7.1 列出的 11 个字段，不额外增加键；请求级的动态输入
 （例如历史时间点 ``as_of``）通过 LangGraph 的运行时上下文 :class:`GraphContext` 传入，
 不污染检查点中的状态结构。
 """
@@ -16,7 +16,7 @@ from langgraph.graph.message import add_messages
 
 
 class AgentState(TypedDict):
-    """图状态（SPEC 7.1 逐字段对齐）。"""
+    """图状态（SPEC §1.7.1 逐字段对齐）。"""
 
     thread_id: str
     domain_id: str

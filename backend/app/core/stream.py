@@ -1,4 +1,4 @@
-"""SSE 事件名常量与 Redis Stream 桥接工具（SPEC 5.2 / 8.2）。
+"""SSE 事件名常量与 Redis Stream 桥接工具（DATA_MODEL §2、API_SSE §3）。
 
 固定 9 种事件名（不得新增 / 改名）：``session_init`` / ``node_update`` / ``token_delta`` /
 ``tool_call`` / ``context_compact`` / ``hitl_interrupt`` / ``saga_rollback`` / ``ui_block`` /

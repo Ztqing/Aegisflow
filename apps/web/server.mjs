@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// AegisFlow Web 运行时服务（docs/STAGE6_DESIGN.md §6.2）
+// AegisFlow Web 运行时服务（docs/contracts/SPEC.md §1.4.2）
 //
 // 仅使用 Node 内置模块：
 //   * 静态托管 ./dist（index.html、assets 长缓存、其余 SPA fallback 到 index.html）；

@@ -1,4 +1,4 @@
-"""可逆指针上下文压缩（SPEC 6.3 / 契约 §6.2）。
+"""可逆指针上下文压缩（SPEC §1.6.3 / 契约 §6.2）。
 
 流程：tiktoken ``cl100k_base`` 计数 → 超过阈值（严格 ``>``）才压缩 → 生成 <=150 token 的
 确定性单行摘要 → 原文落 ``artifact_blobs``（一次事务）→ 发布 ``context_compact`` SSE →
@@ -122,7 +122,7 @@ def format_artifact_ref(
     compressed_tokens: int,
     summary_text: str,
 ) -> str:
-    """生成 SPEC 6.3 固定格式的单行 ARTIFACT_REF 文本（不含任何换行）。"""
+    """生成 SPEC §1.6.3 固定格式的单行 ARTIFACT_REF 文本（不含任何换行）。"""
     return (
         f'[ARTIFACT_REF id="{blob_id}" tool="{tool_name}" '
         f"raw_tokens={raw_tokens} compressed_tokens={compressed_tokens} "

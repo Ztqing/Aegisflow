@@ -1,7 +1,7 @@
-"""确定性护栏：工具风险策略注册表、前置校验与补偿参数解析（SPEC 6.2 / 9.1 / 9.2）。
+"""确定性护栏：工具风险策略注册表、前置校验与补偿参数解析（SPEC §1.6.2、SPEC §1.9.1、SPEC §1.9.2）。
 
 本模块是后端唯一策略真源，**不 import ``mcp_servers/``**（后端容器不挂载该目录）。
-表内容与 SPEC 9.1 / 9.2 的 12 个工具逐条对齐（it_ops 7 个含 ``rollback_config_patch``，
+表内容与 SPEC §1.9.1、SPEC §1.9.2 的 12 个工具逐条对齐（it_ops 7 个含 ``rollback_config_patch``，
 industrial_scada 5 个）。
 """
 
@@ -50,7 +50,7 @@ class ToolPolicy(BaseModel):
 
 
 # ---------------------------------------------------------------------------- 策略注册表
-# 全部采用默认 timeout_sec=10、max_retries=2（SPEC 9.1 / 9.2）
+# 全部采用默认 timeout_sec=10、max_retries=2（SPEC §1.9.1、SPEC §1.9.2）
 
 IT_OPS_TOOL_POLICIES: tuple[ToolPolicy, ...] = (
     ToolPolicy(

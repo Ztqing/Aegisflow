@@ -1,4 +1,4 @@
-"""确定性护栏 + Saga 补偿事务引擎（SPEC 6.2 / 契约 §5.2）。
+"""确定性护栏 + Saga 补偿事务引擎（SPEC §1.6.2 / 契约 §5.2）。
 
 状态机顺序不可调换（``execute_tool``）：
 
@@ -179,7 +179,7 @@ class HitlResolution(BaseModel):
 
 
 class HitlRequest(BaseModel):
-    """待人工审批的高危调用；``to_payload`` 与 SPEC 8.2 ``hitl_interrupt`` 的 data 逐字段一致。"""
+    """待人工审批的高危调用；``to_payload`` 与 API_SSE §3 ``hitl_interrupt`` 的 data 逐字段一致。"""
 
     tx_id: str
     tool_name: str

@@ -1,5 +1,0 @@
-$ node /tmp/aegis-s6-iso-functional.mjs --url http://127.0.0.1:15173 --cdp http://127.0.0.1:9333 --out docs/stage6-evidence/isolated/browser-check-functional.json --target-file /tmp/aegis-iso-target.json --screens-dir docs/stage6-evidence/isolated/screenshots
-started_utc=2026-12-17T14:09:34Z
-{"ok":false,"checks":71,"failures":["chat_completed_real_llm","run_post_body_matches_new_run"],"new_run_id":"f7cabf98-274e-479e-9d85-38c41edf0d5d","new_run_metrics":{"rag_recall_at_5":1,"saga_rollback_rate":1,"token_compression_rate":0.997231,"precondition_block_rate":1},"elapsed_ms":107436,"chat_ok":false,"chat_elapsed_ms":180298}
-exit_code=1
-finished_utc=2026-12-17T14:14:26Z

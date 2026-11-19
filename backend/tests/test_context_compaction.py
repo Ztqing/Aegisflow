@@ -1,5 +1,5 @@
 """Stage 2 KV-Cache 友好上下文中间件 + 可逆指针压缩 + 父子文档入库测试
-（SPEC 6.3 / 契约 §6、§7、§9.3）。
+（SPEC §1.6.3 / 契约 §6、§7、§9.3）。
 
 ``artifact_blobs`` / ``knowledge_documents`` / ``knowledge_chunks`` 全部真实写入
 PostgreSQL 并断言数据库行；事件真实写入 Redis stream；``Message[0]`` 的字节级稳定性

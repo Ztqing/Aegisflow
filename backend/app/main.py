@@ -1,4 +1,4 @@
-"""AegisFlow FastAPI 入口（SPEC 3 / 4.2 / 8）。
+"""AegisFlow FastAPI 入口（SPEC §1.3、SPEC §1.4.2、API_SSE §2）。
 
 ``lifespan`` 负责：结构化日志 → MCP 连接与工具发现 → Checkpointer 建表 → 引擎装配 →
 幂等种子数据 → ContextManager 配置 → 编译 LangGraph 图；关闭时释放 MCP / checkpointer /

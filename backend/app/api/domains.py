@@ -1,4 +1,4 @@
-"""行业场景接口（SPEC 8.1：/domains 与辅助接口 /domains/{domain_id}/tools）。"""
+"""行业场景接口（API_SSE §2：/domains 与辅助接口 /domains/{domain_id}/tools）。"""
 
 from __future__ import annotations
 

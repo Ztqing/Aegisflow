@@ -16,7 +16,7 @@
 .env.*
 .agents
 
-# 文档与证据（含 docs/stage6-evidence、GIF 等大文件）
+# 文档与媒体（docs/ 下的契约、规范与 GIF 等文档类大文件）
 docs
 
 # 非 Web 构建所需内容（各自有独立构建上下文：./backend、./mcp_servers/*）

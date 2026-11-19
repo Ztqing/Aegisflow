@@ -1,6 +1,6 @@
 """Redis 原子操作层：分布式锁 / 滑动窗口限流 / 语义查询缓存 / SSE 事件缓冲。
 
-严格实现 docs/SPEC.md 5.2 的四类 key 模板，key 统一带 ``settings.REDIS_KEY_PREFIX``
+严格实现 docs/contracts/DATA_MODEL.md §2 的四类 key 模板，key 统一带 ``settings.REDIS_KEY_PREFIX``
 （``aegis:``）前缀：
 
 * 分布式锁 ``aegis:lock:{domain_id}:{entity_key}``，TTL 30s，``SET NX EX`` +
@@ -97,7 +97,7 @@ def stream_key(thread_id: str) -> str:
 
 # 释放锁必须"先比对再删除"：若客户端 A 的锁因 TTL 到期被自动释放、又被客户端 B 抢到，
 # A 执行完直接 DEL 会误删 B 的锁。Lua 脚本在 Redis 单线程内原子完成比对 + 删除，
-# 这是 docs/CODING_STANDARDS.md 1.2 明确要求的写法。
+# 这是 docs/conventions/CODING.md §1.2 明确要求的写法。
 _LOCK_RELEASE_LUA = """
 if redis.call("get", KEYS[1]) == ARGV[1] then
     return redis.call("del", KEYS[1])
@@ -181,7 +181,7 @@ async def check_rate_limit(
     limit: int | None = None,
     window_sec: int | None = None,
 ) -> RateLimitResult:
-    """ZSET 滑动窗口限流（SPEC 5.2）。
+    """ZSET 滑动窗口限流（DATA_MODEL §2）。
 
     步骤与顺序严格按规范：``ZREMRANGEBYSCORE`` 清理窗口外旧记录 → ``ZCARD`` 判超限
     → 未超限则 ``ZADD`` 新记录并 ``EXPIRE``。分数用 Redis 时间戳，成员值额外带
@@ -232,7 +232,7 @@ async def check_rate_limit(
 
 # ---------------------------------------------------------------------------- 3. 语义查询缓存
 #
-# 只对"纯只读问答"缓存（SPEC 5.2）。失效机制不靠遍历删 key，而是靠版本号：
+# 只对"纯只读问答"缓存（DATA_MODEL §2）。失效机制不靠遍历删 key，而是靠版本号：
 # 任何 memories 写入 / knowledge 更新都 ``INCR aegis:ver:{domain_id}``，
 # 旧缓存条目内嵌的 version 与新版本不一致即视为未命中，从而一次 INCR 完成批量失效。
 
@@ -314,7 +314,7 @@ return entry_id
 
 @dataclass(frozen=True, slots=True)
 class StreamEvent:
-    """一条 SSE 事件。字段名与 SPEC 8.2 的 ``event`` / ``data`` 以及 ``Last-Event-ID`` 对齐。"""
+    """一条 SSE 事件。字段名与 API_SSE §3 的 ``event`` / ``data`` 以及 ``Last-Event-ID`` 对齐。"""
 
     id: str
     event: str

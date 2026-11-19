@@ -1,4 +1,4 @@
-"""Stage 2 双时态 + 易变度分层记忆引擎测试（SPEC 6.1 / 契约 §4、§9.1）。
+"""Stage 2 双时态 + 易变度分层记忆引擎测试（SPEC §1.6.1 / 契约 §4、§9.1）。
 
 全部写入 / 检索都走真实 PostgreSQL（SQLAlchemy 异步会话 + pgvector）与真实 Redis
 （``aegis:ver:{domain_id}`` 版本号），禁止用内存字典伪造存储；仅 Embedding 使用

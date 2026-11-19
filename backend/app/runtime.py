@@ -296,7 +296,7 @@ async def create_container() -> AppContainer:
     # 2) LangGraph Checkpointer：psycopg 连接池 + AsyncPostgresSaver.setup()
     # Checkpointer 的 4 张表（checkpoints / checkpoint_blobs / checkpoint_writes /
     # checkpoint_migrations）放在独立的 ``langgraph`` schema 中（连接 search_path =
-    # langgraph,public）：这样 public schema 始终恰好保留 SPEC 5.1 锁定的 10 张业务表，
+    # langgraph,public）：这样 public schema 始终恰好保留 DATA_MODEL §1 锁定的 10 张业务表，
     # Stage 1 的 schema 断言与 AsyncPostgresSaver.setup() 可以共存；业务表不受影响。
     async with await AsyncConnection.connect(settings.CHECKPOINTER_DB_URI, autocommit=True) as conn:
         await conn.execute("CREATE SCHEMA IF NOT EXISTS langgraph")

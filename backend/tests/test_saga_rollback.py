@@ -1,4 +1,4 @@
-"""Stage 2 确定性护栏 + Saga 补偿事务引擎测试（SPEC 6.2 / 契约 §5、§9.2）。
+"""Stage 2 确定性护栏 + Saga 补偿事务引擎测试（SPEC §1.6.2 / 契约 §5、§9.2）。
 
 PostgreSQL 与 Redis 全部真实执行 SQL / Lua（锁用真实 ``SET NX EX``、事件真实写入
 ``aegis:stream:{thread_id}``）；仅 MCP 工具调用使用可注入的确定性 ``FakeMcpCaller``，
@@ -57,7 +57,7 @@ from app.db import redis_client as redis_ops
 
 FROZEN_NOW = datetime(2026, 1, 2, 3, 4, 5, tzinfo=UTC)
 
-# 策略注册表真源（SPEC 9.1 / 9.2，含第 7 个 rollback_config_patch）
+# 策略注册表真源（SPEC §1.9.1、SPEC §1.9.2，含第 7 个 rollback_config_patch）
 EXPECTED_IT_OPS: dict[str, tuple[str, list[str], str | None, dict[str, str]]] = {
     "get_service_metrics": ("READ", [], None, {}),
     "fetch_service_logs": ("READ", [], None, {}),

@@ -1,6 +1,6 @@
 """SQLAlchemy 2.0 异步数据库访问层（连接池 + 会话工厂 + 健康检查）。
 
-事务边界约定（docs/CODING_STANDARDS.md 1.2，**强制**）：
+事务边界约定（docs/conventions/CODING.md §1.2，**强制**）：
 
 1. ``get_session()`` 只负责**创建并关闭**会话，**不做隐式提交**。因此：
 

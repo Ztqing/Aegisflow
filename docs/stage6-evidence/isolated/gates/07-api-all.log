@@ -1,6 +1,0 @@
-$ env DATABASE_URL=postgresql+asyncpg://aegis:aegis_pass@127.0.0.1:15432/aegisflow REDIS_URL=redis://127.0.0.1:16379/0 MCP_IT_OPS_URL=http://127.0.0.1:18101/mcp MCP_INDUSTRIAL_URL=http://127.0.0.1:18102/mcp backend/.venv/bin/python evals/live_check.py --mode isolated --base-url http://127.0.0.1:18000 --domain all --trigger-api --out docs/stage6-evidence/isolated/api-all/live-check.json
-started_utc=2026-12-17T13:55:17Z
-exit_code=0
-finished_utc=2026-12-17T13:57:46Z
--- stderr --
-{"ok": true, "run_id": "4f7d377b-3eb0-4bc8-8a58-82588be37139", "failed_checks": [], "duration_ms": 147890}

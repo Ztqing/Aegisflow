@@ -1,4 +1,4 @@
-"""知识库接口：上传（SPEC 8.1）与辅助检索（目录注释中的 /knowledge/search）。"""
+"""知识库接口：上传（API_SSE §2）与辅助检索（目录注释中的 /knowledge/search）。"""
 
 from __future__ import annotations
 

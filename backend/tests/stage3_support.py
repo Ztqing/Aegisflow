@@ -84,8 +84,8 @@ def _is_uuid_text(value: Any) -> bool:
 
 
 def assert_event_contract(event: str, data: dict[str, Any]) -> None:
-    """逐字段按 SPEC 8.2 校验单条 SSE 事件的 event 名与 data 结构/类型。"""
-    assert event in SSE_EVENT_NAMES, f"未知 SSE event 类型：{event!r}（SPEC 8.2 仅 9 种）"
+    """逐字段按 API_SSE §3 校验单条 SSE 事件的 event 名与 data 结构/类型。"""
+    assert event in SSE_EVENT_NAMES, f"未知 SSE event 类型：{event!r}（API_SSE §3 仅 9 种）"
     assert isinstance(data, dict), f"{event} data 必须是 JSON object，实际 {type(data).__name__}"
     expected = SPEC_EVENT_FIELDS[event]
     assert set(data.keys()) == set(expected), (

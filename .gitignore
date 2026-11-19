@@ -25,10 +25,11 @@ packages/agent-sdk/dist/
 
 # Logs & OS
 *.log
-# Stage 6 证据日志随仓库交付（仅 docs/stage6-evidence 下的 .log 不被忽略，其它位置 *.log 仍忽略）
-!docs/stage6-evidence/**/*.log
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/*
 !.vscode/settings.json
+
+# 本地看板与 WIP 工作现场（文档规范 workDir）：不入库
+.agents/work/

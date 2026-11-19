@@ -48,7 +48,7 @@ import type {
 } from './types.js';
 
 export interface AgentState {
-  // ---- SPEC 10.1 锁定字段
+  // ---- SPEC §1.10 锁定字段
   activeDomain: string; // 初始 'it_ops'
   threadId: string | null; // 初始 null，收到 session_init 后绑定
   messages: ChatMessage[];

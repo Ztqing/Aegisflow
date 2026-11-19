@@ -1,4 +1,4 @@
-# AegisFlow Web 控制台镜像（docs/STAGE6_DESIGN.md §6.2；唯一默认构建路径）
+# AegisFlow Web 控制台镜像（docs/contracts/SPEC.md §1.4.2；唯一默认构建路径）
 #
 # 构建上下文为仓库根（docker compose 中 web.build.context: .），由根 .dockerignore 裁剪：
 #   * build 阶段：corepack 激活 pnpm@9.15.4，按根 package.json / pnpm-lock.yaml /

@@ -1,4 +1,4 @@
-"""启动种子数据（SPEC 9.3）。"""
+"""启动种子数据（SPEC §1.9.3）。"""
 
 from app.seed.bootstrap import (
     DOMAIN_SEEDS,

@@ -1,4 +1,4 @@
-"""双时态记忆查询接口（SPEC 8.1：/memories 与 /memories/{entity_key}/timeline）。"""
+"""双时态记忆查询接口（API_SSE §2：/memories 与 /memories/{entity_key}/timeline）。"""
 
 from __future__ import annotations
 

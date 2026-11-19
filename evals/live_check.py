@@ -4,9 +4,9 @@
 
     backend/.venv/bin/python evals/live_check.py --mode shared \
         --base-url http://127.0.0.1:8000 --domain all --trigger-api \
-        --out docs/stage6-evidence/shared-baseline/live-check.json
+        --out /tmp/aegisflow-live-check.json
 
-执行内容（docs/STAGE6_DESIGN.md §7.1）：
+执行内容（docs/contracts/SPEC.md §1.11）：
 
 * ``--trigger-api`` 时真实 ``POST /api/v1/evals/run``（默认 timeout 600s），随后
   ``GET /api/v1/evals/latest`` 与 ``GET /api/v1/health``；

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// AegisFlow Agent SDK 隔离门禁（SPEC 10.1 / AGENTS.md 红线 4）：
+// AegisFlow Agent SDK 隔离门禁（SPEC §1.10 / AGENTS.md 红线 4）：
 // packages/agent-sdk 不得导入 react / react-dom / react-native，不得引用 window / document /
 // localStorage / sessionStorage / indexedDB 等浏览器全局对象，不得依赖 react。
 // 用法：node scripts/check-isolation.mjs（build 第一步执行；违规 exit 1）

@@ -1,4 +1,4 @@
-"""API 请求体模型（SPEC 8.1 锁定字段）。"""
+"""API 请求体模型（API_SSE §2 锁定字段）。"""
 
 from __future__ import annotations
 

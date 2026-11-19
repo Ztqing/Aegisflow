@@ -1,7 +1,0 @@
-$ cd backend && .venv/bin/ruff check app/api/evals.py app/api/errors.py tests/test_stage3_api.py tests/test_stage6_evals.py tests/test_stage3_seed.py tests/test_e2e_workflows.py ../evals/runner.py ../evals/__init__.py ../evals/live_check.py
-All checks passed!
-exit_code=0
-
-$ .venv/bin/ruff format --check app/api/evals.py app/api/errors.py tests/test_stage3_api.py tests/test_stage6_evals.py tests/test_stage3_seed.py tests/test_e2e_workflows.py ../evals/runner.py ../evals/__init__.py ../evals/live_check.py
-9 files already formatted
-exit_code=0

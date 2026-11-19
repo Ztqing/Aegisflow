@@ -1,17 +1,17 @@
 """AegisFlow · 矿场 / 石油 SCADA MCP Server（端口 8102）。
 
-本 Server 是 AegisFlow 的第二个行业插件（SPEC 9.2），用**内存字典**模拟"3 号井口 + 矿区
+本 Server 是 AegisFlow 的第二个行业插件（SPEC §1.9.2），用**内存字典**模拟"3 号井口 + 矿区
 传感网络"，通过 Streamable HTTP（路径 ``/mcp``）暴露 **恰好 5 个** MCP 工具，用于验证
 "零代码跨场景泛化"——运行时代码完全不变，仅靠 MCP 工具契约切换到工业场景。
 
 设计要点：
 
-1. 工具名 / 风险等级 / ``preconditions`` / 补偿工具与 SPEC 9.2 表格逐条一致，并导出
+1. 工具名 / 风险等级 / ``preconditions`` / 补偿工具与 SPEC §1.9.2 表格逐条一致，并导出
    ``TOOL_POLICIES`` 供 Stage 2 直接复用。
 2. ``set_well_valve_state`` 是 ``IRREVERSIBLE``：工具内部**不实现**审批，但必须把 HITL 所需
    的元数据（``requires_hitl=true`` + ``impact_diff``）一并返回，让 Stage 2/3 的
-   ``interrupt(payload)`` 有完整影响面可渲染（SPEC 6.2 步骤 3）。
-3. 传感状态模拟覆盖 正常 / 告警 / 离线 三种形态；3 号井口阈值与 SPEC 9.3 种子数据严格一致：
+   ``interrupt(payload)`` 有完整影响面可渲染（SPEC §1.6.2 步骤 3）。
+3. 传感状态模拟覆盖 正常 / 告警 / 离线 三种形态；3 号井口阈值与 SPEC §1.9.3 种子数据严格一致：
    当前告警阈值 12.0 MPa、硬件设计极限 15.0 MPa。
 """
 
@@ -34,7 +34,7 @@ SERVER_PORT = 8102
 # 时序基准时间：固定值而非 NOW()，保证评测可复现
 _TELEMETRY_BASE_TS = datetime(2025, 3, 18, 2, 0, 0, tzinfo=UTC)
 
-# 安全阈值（与 SPEC 9.3 的种子记忆一致，任何改动都必须同步种子数据）
+# 安全阈值（与 SPEC §1.9.3 的种子记忆一致，任何改动都必须同步种子数据）
 WELL_03_ALARM_THRESHOLD_MPA = 12.0
 WELL_03_DESIGN_LIMIT_MPA = 15.0
 # 联锁动作阈值：超过该压力必须先查联锁再人工审批关阀
@@ -123,7 +123,7 @@ def _ensure_node(node_id: str) -> dict[str, Any]:
 
 
 def _valve_impact(node: dict[str, Any], target_state: str) -> dict[str, Any]:
-    """构造 HITL 影响面预演数据（SPEC 6.2：目标实体、当前值、变更后值、风险说明）。
+    """构造 HITL 影响面预演数据（SPEC §1.6.2：目标实体、当前值、变更后值、风险说明）。
 
     该结构直接作为 ``interrupt(payload)["impact_diff"]`` 的素材，前端 ``HitlApprovalCard``
     据此渲染"当前 → 变更后"的 diff 与风险条目。
@@ -184,7 +184,7 @@ mcp = FastMCP(
     # 传输层安全（DNS-rebinding 保护）：mcp 1.30 的 FastMCP 默认
     # enable_dns_rebinding_protection=True，allowed_hosts 仅含
     # ['127.0.0.1:*', 'localhost:*', '[::1]:*']。但容器内跨服务访问用的是 compose 服务名
-    # ——backend 按 SPEC 4.1 的 MCP_INDUSTRIAL_URL=http://mcp-industrial:8102/mcp 发起
+    # ——backend 按 SPEC §1.4.1 的 MCP_INDUSTRIAL_URL=http://mcp-industrial:8102/mcp 发起
     # initialize，Host 头是 mcp-industrial:8102，会被直接判 421 Invalid Host header，
     # Stage 3 的 MCP 客户端因此全部工具调用失败；而 compose healthcheck 走 TCP 探活、
     # 宿主机手测又用 127.0.0.1，两处都表现为"健康"，测不出该缺陷。
@@ -456,7 +456,7 @@ def set_well_valve_state(
 ) -> dict[str, Any]:
     """调节或关闭井口阀门（IRREVERSIBLE，前置条件：``read_sensor_telemetry`` + ``check_safety_interlock``）。
 
-    **执行前必须由人工通过影响面预演卡片批准**（SPEC 9.2 / 6.2 步骤 3）。本工具内部
+    **执行前必须由人工通过影响面预演卡片批准**（SPEC §1.9.2、SPEC §1.6.2 步骤 3）。本工具内部
     **不实现**审批门禁——审批由运行时 ``interrupt()`` 完成——但会在返回值中标注
     ``requires_hitl=true`` 并给出 ``impact_diff`` 所需的全部字段，供审批卡渲染。
 
@@ -507,7 +507,7 @@ def set_well_valve_state(
 
 # ---------------------------------------------------------------------------- 策略常量（供 Stage 2/3 复用）
 
-# 与 SPEC 9.2 表格逐条一致；risk_level 字符串与 SPEC 6.2 的 RiskLevel 枚举值完全相同。
+# 与 SPEC §1.9.2 表格逐条一致；risk_level 字符串与 SPEC §1.6.2 的 RiskLevel 枚举值完全相同。
 TOOL_POLICIES: list[dict[str, Any]] = [
     {
         "tool_name": "read_sensor_telemetry",

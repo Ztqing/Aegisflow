@@ -1,4 +1,4 @@
-"""离线评测接口（SPEC 8.1）：读取评测记录 + 预留 Stage 6 真实 runner 集成。
+"""离线评测接口（API_SSE §2）：读取评测记录 + 预留 Stage 6 真实 runner 集成。
 
 Stage 6 尚未实现 ``evals/runner.py`` 时，``POST /api/v1/evals/run`` 返回结构化
 ``503 EVAL_RUNNER_UNAVAILABLE``，绝不编造任何指标。Stage 6 落地后，只要 ``evals.runner``

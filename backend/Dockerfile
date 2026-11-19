@@ -1,4 +1,4 @@
-# AegisFlow 后端镜像（SPEC 4.2：backend 构建上下文 ./backend，暴露 8000）
+# AegisFlow 后端镜像（SPEC §1.4.2：backend 构建上下文 ./backend，暴露 8000）
 FROM python:3.11-slim
 
 # PYTHONUNBUFFERED：让容器日志实时可见（结构化 JSON 日志经 stdout 输出）

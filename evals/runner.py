@@ -1,4 +1,4 @@
-"""AegisFlow Stage 6 离线评测 Runner（docs/STAGE6_DESIGN.md §3–§5）。
+"""AegisFlow Stage 6 离线评测 Runner（docs/contracts/SPEC.md §1.11）。
 
 公共入口是**同步**函数 :func:`run_eval`（别名 ``run_evaluation`` / ``run``）：
 

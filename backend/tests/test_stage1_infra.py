@@ -2,14 +2,14 @@
 
 覆盖范围严格限定 Stage 1 产出：
 
-* ``backend/app/config.py``：SPEC 5.2 / 6.3 锁定的常量；
+* ``backend/app/config.py``：DATA_MODEL §2、SPEC §1.6.3 锁定的常量；
 * ``backend/app/db/postgres.py`` + ``init.sql``：10 张表、``vector`` 扩展、``vector(1536)``
   列、generated stored 的 ``tsvector``、HNSW / GIN 索引、``volatility`` CHECK 约束，
   以及"带 1536 维向量的写入可回滚、不污染库"；
 * ``backend/app/db/redis_client.py``：分布式锁（并发互斥 / token 校验 / 异常释放 / TTL）、
   ZSET 滑动窗口限流、语义缓存版本失效、SSE 事件缓冲与 ``Last-Event-ID`` 补发；
 * 两套 MCP Server：真实 MCP 协议的 ``initialize`` + ``list_tools`` 契约、模块级
-  ``TOOL_POLICIES`` 与 SPEC 9.1 / 9.2 的一致性、以及工具行为冒烟。
+  ``TOOL_POLICIES`` 与 SPEC §1.9.1、SPEC §1.9.2 的一致性、以及工具行为冒烟。
 
 环境约定（见 ``_default_host``）：容器内默认用 compose 服务名（``postgres`` / ``redis`` /
 ``mcp-it-ops`` / ``mcp-industrial``），宿主机默认 ``127.0.0.1``，统一可用 ``AEGIS_TEST_HOST``
@@ -249,7 +249,7 @@ def _preflight_mcp_endpoint(url: str) -> None:
         pytest.skip(f"MCP Server 不可达（{url}）：{exc}")
     assert response.status_code == 200, (
         f"期望 {url} 上的 MCP initialize 返回 200，实际 {response.status_code} "
-        f"{response.text[:120]!r}——SPEC 4.1/4.2 要求后端容器以该服务名访问 MCP Server，"
+        f"{response.text[:120]!r}——SPEC §1.4.1、SPEC §1.4.2 要求后端容器以该服务名访问 MCP Server，"
         "Host 头被拒会让 Stage 3 的全部工具调用失败"
     )
 
@@ -301,7 +301,9 @@ class TestConfigContract:
             "COMPACT_THRESHOLD_TOKENS": 800,
         }
         actual = {name: getattr(app_settings, name) for name in expected}
-        assert actual == expected, f"期望 SPEC 5.2/6.3 锁定常量 {expected}，实际 {actual}"
+        assert actual == expected, (
+            f"期望 DATA_MODEL §2 与 SPEC §1.6.3 常量 {expected}，实际 {actual}"
+        )
 
     def test_database_and_redis_urls_are_async(self) -> None:
         _require_app_modules("app.config")
@@ -317,7 +319,7 @@ class TestConfigContract:
 
 
 class TestPostgresSchema:
-    """SPEC 5.1 的 DDL 落地结果：表、扩展、列类型、索引与约束必须逐项吻合。"""
+    """DATA_MODEL §1 的 DDL 落地结果：表、扩展、列类型、索引与约束必须逐项吻合。"""
 
     async def test_health_check_returns_true(self) -> None:
         _require_app_modules("app.db.postgres")
@@ -506,7 +508,7 @@ class TestPostgresSchema:
 
 
 class TestRedisLock:
-    """SPEC 5.2：``SET NX EX 30`` + Lua 校验 token 释放；并发互斥是 Stage 1 的破坏性实验。"""
+    """DATA_MODEL §2：``SET NX EX 30`` + Lua 校验 token 释放；并发互斥是 Stage 1 的破坏性实验。"""
 
     DOMAIN = "it_ops"
     ENTITY = "payment_svc"
@@ -585,7 +587,8 @@ class TestRedisLock:
 
 
 class TestRedisRateLimit:
-    """SPEC 5.2：``ZREMRANGEBYSCORE`` → ``ZCARD`` → ``ZADD``，超限返回 retry_after_sec >= 1。"""
+    """DATA_MODEL §2：``ZREMRANGEBYSCORE`` → ``ZCARD`` → ``ZADD``，
+    超限返回 retry_after_sec >= 1。"""
 
     @pytest.fixture
     async def client_id(self, redis_client: Any):
@@ -630,7 +633,7 @@ class TestRedisRateLimit:
 
 
 class TestSemanticCache:
-    """SPEC 5.2：缓存内嵌版本号，``INCR aegis:ver:{domain}`` 一次完成批量失效。"""
+    """DATA_MODEL §2：缓存内嵌版本号，``INCR aegis:ver:{domain}`` 一次完成批量失效。"""
 
     QUERY = "3 号井口超压应如何处理？"
 
@@ -677,7 +680,7 @@ class TestSemanticCache:
 
 
 class TestSseEventBuffer:
-    """SPEC 5.2 / 8.2：entry id 与 SSE ``id`` 严格一致，``Last-Event-ID`` 精确补发。"""
+    """DATA_MODEL §2、API_SSE §3：entry id 与 SSE ``id`` 严格一致，``Last-Event-ID`` 精确补发。"""
 
     @pytest.fixture
     async def thread_id(self, redis_client: Any):
@@ -825,7 +828,7 @@ class TestMcpToolCatalog:
                 assert tool.description, f"期望 {tool.name} 带 description，实际为空"
 
 
-# ================================================================ 8. 策略契约（SPEC 9.1/9.2）
+# ========================================== 8. 策略契约（SPEC §1.9.1、§1.9.2）
 
 
 IT_OPS_POLICY_SPEC: dict[str, dict[str, Any]] = {
@@ -959,7 +962,7 @@ def _assert_policies_match_spec(
 
 
 class TestToolPolicyContract:
-    """SPEC 9.1 / 9.2 是确定性护栏的唯一事实源，服务端策略常量不得与其漂移。"""
+    """SPEC §1.9.1、SPEC §1.9.2 是确定性护栏的唯一事实源，服务端策略常量不得与其漂移。"""
 
     def test_it_ops_policies_match_spec_9_1(self) -> None:
         _assert_policies_match_spec(
@@ -987,10 +990,10 @@ class TestToolPolicyContract:
             )
         }
         assert it_ops == set(IT_OPS_TOOLS), (
-            f"期望 it_ops 策略覆盖 SPEC 9.1 的 7 个工具，实际 {sorted(it_ops)}"
+            f"期望 it_ops 策略覆盖 SPEC §1.9.1 的 7 个工具，实际 {sorted(it_ops)}"
         )
         assert industrial == set(INDUSTRIAL_TOOLS), (
-            f"期望 industrial 策略覆盖 SPEC 9.2 的 5 个工具，实际 {sorted(industrial)}"
+            f"期望 industrial 策略覆盖 SPEC §1.9.2 的 5 个工具，实际 {sorted(industrial)}"
         )
 
 

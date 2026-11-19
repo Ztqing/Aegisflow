@@ -1,6 +1,0 @@
-$ env <isolated env> backend/.venv/bin/python evals/live_check.py --mode isolated --base-url http://127.0.0.1:18000 --domain it_ops --trigger-api --out docs/stage6-evidence/isolated/domain-scope/it_ops/live-check.json
-started_utc=2026-12-17T13:58:44Z
-exit_code=0
-finished_utc=2026-12-17T14:00:06Z
--- stderr --
-{"ok": true, "run_id": "b91e8674-af85-4a23-9760-679b1ab43a8f", "failed_checks": [], "duration_ms": 82121}

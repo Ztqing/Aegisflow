@@ -1,4 +1,4 @@
-"""父子文档切片入库流水线（Parent-Child RAG / SPEC 9.3 / 契约 §7）。
+"""父子文档切片入库流水线（Parent-Child RAG / SPEC §1.9.3 / 契约 §7）。
 
 * ``ParentChildChunker``：确定性 Markdown 切片 —— 按标题行分 section，section 超长时按空行
   段落贪心拼成父块（单段超限硬切），每个父块再滑窗切成 child 子块，子块必为父块的连续子串；

@@ -1,6 +1,6 @@
 """AegisFlow · IT 运维 MCP Server（端口 8101）。
 
-本 Server 是 AegisFlow 的行业插件之一（SPEC 9.1），用**内存字典**模拟一套生产级 IT 运维系统，
+本 Server 是 AegisFlow 的行业插件之一（SPEC §1.9.1），用**内存字典**模拟一套生产级 IT 运维系统，
 通过 Streamable HTTP（路径 ``/mcp``）暴露 **恰好 7 个** MCP 工具。
 
 边界说明：内存字典只模拟"被运维的外部业务系统"（服务副本数、工单、配置项、日志），
@@ -9,13 +9,13 @@ PostgreSQL，不存在"用内存字典替代持久化状态"的问题（AGENTS.m
 
 设计要点：
 
-1. 工具名 / 风险等级 / ``preconditions`` / 补偿工具与 SPEC 9.1 表格逐条一致，并额外导出
+1. 工具名 / 风险等级 / ``preconditions`` / 补偿工具与 SPEC §1.9.1 表格逐条一致，并额外导出
    模块级常量 ``TOOL_POLICIES``，供 Stage 2 的 ``SagaCoordinator`` 直接复用——避免"策略在
    MCP 服务端一份、在运行时又写一份"的双写漂移。
 2. ``fetch_service_logs`` 固定埋入 ``ERR_OOM_HEAP_512MB`` 与 ``ERR_TIMEOUT_UPSTREAM_504``，
-   供 Stage 2 的可逆指针压缩与 ``read_artifact_blob`` 回读断言使用（SPEC 12.5 用例 4）。
+   供 Stage 2 的可逆指针压缩与 ``read_artifact_blob`` 回读断言使用（SPEC §1.12 用例 4）。
 3. ``apply_config_patch`` 支持故障注入（``simulate_failure=true`` 或 ``patch`` 含
-   ``bad_timeout``），抛 ``RuntimeError`` 以触发 Saga 的 LIFO 逆序自动回滚（SPEC 12.5 用例 1）。
+   ``bad_timeout``），抛 ``RuntimeError`` 以触发 Saga 的 LIFO 逆序自动回滚（SPEC §1.12 用例 1）。
 4. 所有时序数据由固定基准时间 + 三角函数生成，**不含随机数**，保证离线评测可复现。
 """
 
@@ -39,7 +39,7 @@ SERVER_PORT = 8101
 # 时序基准时间：固定值而非 NOW()，保证同一请求多次调用返回一致序列，评测可复现
 _METRIC_BASE_TS = datetime(2025, 3, 18, 2, 0, 0, tzinfo=UTC)
 
-# 日志体量下限：SPEC 9.1 要求 "250+ 行"，低于此值不足以触发可逆指针压缩
+# 日志体量下限：SPEC §1.9.1 要求 "250+ 行"，低于此值不足以触发可逆指针压缩
 _LOG_MIN_LINES = 250
 _LOG_MAX_LINES = 2000
 # 两段堆栈的插入位置（相对请求行数取模），保证 250 行以上的任何请求都能命中错误码
@@ -302,7 +302,7 @@ mcp = FastMCP(
     # 传输层安全（DNS-rebinding 保护）：mcp 1.30 的 FastMCP 默认
     # enable_dns_rebinding_protection=True，allowed_hosts 仅含
     # ['127.0.0.1:*', 'localhost:*', '[::1]:*']。但容器内跨服务访问用的是 compose 服务名
-    # ——backend 按 SPEC 4.1 的 MCP_IT_OPS_URL=http://mcp-it-ops:8101/mcp 发起 initialize，
+    # ——backend 按 SPEC §1.4.1 的 MCP_IT_OPS_URL=http://mcp-it-ops:8101/mcp 发起 initialize，
     # Host 头是 mcp-it-ops:8101，会被直接判 421 Invalid Host header，Stage 3 的 MCP 客户端
     # 因此全部工具调用失败；而 compose healthcheck 走 TCP 探活、宿主机手测又用 127.0.0.1，
     # 两处都表现为"健康"，测不出该缺陷。
@@ -668,7 +668,7 @@ def rollback_config_patch(patch_id: str) -> dict[str, Any]:
 
 # ---------------------------------------------------------------------------- 策略常量（供 Stage 2/3 复用）
 
-# 与 SPEC 9.1 表格逐条一致。Stage 2 的 policy.py 直接读取本常量构建 ToolPolicy，
+# 与 SPEC §1.9.1 表格逐条一致。Stage 2 的 policy.py 直接读取本常量构建 ToolPolicy，
 # 不再手写第二份策略，杜绝"服务端说 READ、运行时当 WRITE"这类漂移。
 TOOL_POLICIES: list[dict[str, Any]] = [
     {

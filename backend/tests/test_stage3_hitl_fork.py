@@ -1,4 +1,4 @@
-"""Stage 3 HITL interrupt 跨重启恢复与 Fork 持久化测试（SPEC 7.2 / 8.1 / 8.2）。"""
+"""Stage 3 HITL interrupt 跨重启恢复与 Fork 持久化测试（SPEC §1.7.2、API_SSE §2、API_SSE §3）。"""
 
 from __future__ import annotations
 

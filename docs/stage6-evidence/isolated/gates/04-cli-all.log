@@ -1,4 +1,0 @@
-$ DATABASE_URL=postgresql+asyncpg://aegis:aegis_pass@127.0.0.1:15432/aegisflow REDIS_URL=redis://127.0.0.1:16379/0 MCP_IT_OPS_URL=http://127.0.0.1:18101/mcp MCP_INDUSTRIAL_URL=http://127.0.0.1:18102/mcp backend/.venv/bin/python evals/runner.py --domain all --output docs/stage6-evidence/isolated/cli-report.json
-started_utc=2026-12-17T13:51:55Z
-exit_code=0
-finished_utc=2026-12-17T13:54:55Z

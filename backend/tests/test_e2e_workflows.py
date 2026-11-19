@@ -13,7 +13,7 @@ PostgreSQL、Redis 与两套 MCP Server（mcp-it-ops:8101 / mcp-industrial:8102�
 * 每个用例使用固定 ``e2e-`` 前缀的 thread_id：运行前清理同 id 自建行保证可重复，
   运行结束清理本线程自建数据（不触碰种子 domains / memories / knowledge docs）。
 
-四个核心用例与 SPEC 12 Phase 5 一一对应：
+四个核心用例与 SPEC §1.12 端到端闭环（第 5 项） 一一对应：
 1. ``test_case1_saga_auto_rollback``：it_ops 多步写操作末尾注入失败 → LIFO 自动回滚；
 2. ``test_case2_bitemporal_conflict_and_as_of_history``：industrial_scada 3 号井口
    当前 / 7 天前阈值回溯与 PERSISTENT 设计极限；
@@ -309,7 +309,7 @@ async def _post_sse(
             elif line.startswith(":"):
                 continue
             else:
-                pytest.fail(f"SSE 行不符合 SPEC 8.2 格式: {line[:200]!r}")
+                pytest.fail(f"SSE 行不符合 API_SSE §3 格式: {line[:200]!r}")
         if ev_name is not None:  # 流末尾缺少空行时也收尾，不静默丢事件
             raw = "\n".join(data_lines)
             events.append({"id": ev_id, "event": ev_name, "data": json.loads(raw)})
@@ -355,7 +355,7 @@ def _assert_run_complete(events: list[dict[str, Any]]) -> dict[str, Any]:
         "cached_tokens",
         "completion_tokens",
         "total_latency_ms",
-    }, f"run_complete 字段集合不符合 SPEC 8.2: {sorted(complete.keys())}"
+    }, f"run_complete 字段集合不符合 API_SSE §3: {sorted(complete.keys())}"
     for key in ("prompt_tokens", "cached_tokens", "completion_tokens", "total_latency_ms"):
         assert isinstance(complete[key], int) and not isinstance(complete[key], bool), (
             f"run_complete.{key} 应为 int，实际 {complete[key]!r}"
@@ -736,7 +736,7 @@ async def _seed_memories(pg: asyncpg.Connection) -> list[dict[str, Any]]:
 
 
 def _assert_seed_chain(seed_rows: list[dict[str, Any]], evidence: dict[str, Any]) -> None:
-    """断言 SPEC 9.3 三条种子记忆的版本链形态（只读核对实际库内数据）。"""
+    """断言 SPEC §1.9.3 三条种子记忆的版本链形态（只读核对实际库内数据）。"""
     thresholds = [row for row in seed_rows if row["entity_key"] == "well_03_pressure_threshold"]
     assert len(thresholds) == 2, (
         f"well_03_pressure_threshold 种子版本应为 2 条，实际 {len(thresholds)}: "
@@ -965,7 +965,7 @@ async def _reset_industrial_mcp() -> dict[str, Any]:
 
 
 async def test_case1_saga_auto_rollback(live_env: LiveEnv) -> None:
-    """SPEC 12 用例 1：查指标→建工单→扩容→下发错误配置，断言 LIFO 自动回滚。"""
+    """SPEC §1.12 用例 1：查指标→建工单→扩容→下发错误配置，断言 LIFO 自动回滚。"""
     env = live_env
     thread_id = "e2e-saga-auto-rollback"
     evidence: dict[str, Any] = {"thread_id": thread_id}
@@ -1141,7 +1141,7 @@ async def test_case1_saga_auto_rollback(live_env: LiveEnv) -> None:
 
 
 async def test_case2_bitemporal_conflict_and_as_of_history(live_env: LiveEnv) -> None:
-    """SPEC 12 用例 2：as_of=None 命中 12.0 MPa，as_of=7 天前命中 10.0 MPa。
+    """SPEC §1.12 用例 2：as_of=None 命中 12.0 MPa，as_of=7 天前命中 10.0 MPa。
 
     PERSISTENT 设计极限 15.0 MPa 在两种查询下都必须保留。
     """
@@ -1305,7 +1305,7 @@ async def test_case2_bitemporal_conflict_and_as_of_history(live_env: LiveEnv) ->
 
 
 async def test_case3_precondition_guard_and_hitl_approve_edit(live_env: LiveEnv) -> None:
-    """SPEC 12 用例 3：确定性前置拦截 + HITL 预演（approve 与 edit）。
+    """SPEC §1.12 用例 3：确定性前置拦截 + HITL 预演（approve 与 edit）。
 
     未补齐前置只读检查时被硬拦截；补齐后 hitl_interrupt，/resume approve 成功提交；
     另用隔离线程断言 edit 改参后实际生效参数为人工值。
@@ -1720,7 +1720,7 @@ async def test_case3_precondition_guard_and_hitl_approve_edit(live_env: LiveEnv)
 
 
 async def test_case4_reversible_pointer_compaction_and_readback(live_env: LiveEnv) -> None:
-    """SPEC 12 用例 4：可逆指针压缩与回读。
+    """SPEC §1.12 用例 4：可逆指针压缩与回读。
 
     fetch_service_logs 触发 artifact_blobs 且压缩后 token < raw * 0.25；
     模型经 read_artifact_blob 准确提取日志中的具体报错码。

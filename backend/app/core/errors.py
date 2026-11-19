@@ -1,4 +1,4 @@
-"""统一结构化错误模型（docs/CODING_STANDARDS.md 1.3 / Stage 2 契约 §2）。
+"""统一结构化错误模型（docs/conventions/CODING.md §1.3 / Stage 2 契约 §2）。
 
 约定：
 

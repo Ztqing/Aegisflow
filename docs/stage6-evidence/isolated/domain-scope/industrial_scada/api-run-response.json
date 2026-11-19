@@ -1,9 +1,0 @@
-{
-  "run_id": "03203bc9-29b1-487a-80d3-92d054c0d8e1",
-  "metrics": {
-    "conflict_qa_accuracy": 0.75,
-    "precondition_block_rate": 1.0,
-    "saga_rollback_rate": 1.0,
-    "rag_recall_at_5": 1.0
-  }
-}

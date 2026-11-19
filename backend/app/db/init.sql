@@ -1,6 +1,6 @@
 -- AegisFlow PostgreSQL 初始化 DDL
 -- 由 docker-entrypoint-initdb.d 首启自动执行（PostgreSQL 容器首次初始化数据目录时运行一次）。
--- 逐字对应 docs/SPEC.md 5.1，字段名 / 类型 / CHECK 约束 / 默认值 / 外键与索引均不得改动。
+-- 逐字对应 docs/contracts/DATA_MODEL.md §1，字段名 / 类型 / CHECK 约束 / 默认值 / 外键与索引均不得改动。
 
 CREATE EXTENSION IF NOT EXISTS vector;
 CREATE EXTENSION IF NOT EXISTS pgcrypto;

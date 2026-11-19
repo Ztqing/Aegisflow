@@ -1,4 +1,4 @@
-"""敏感信息脱敏工具（CODING_STANDARDS §3 / SPEC 6.3 / run_traces 落库前过滤）。
+"""敏感信息脱敏工具（CODING_STANDARDS §3 / SPEC §1.6.3 / run_traces 落库前过滤）。
 
 规则：
 
