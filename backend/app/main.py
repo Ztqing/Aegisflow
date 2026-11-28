@@ -40,7 +40,7 @@ def create_app() -> FastAPI:
     application = FastAPI(
         title="AegisFlow",
         description="高可靠通用多智能体运行时：双时态记忆 + Saga 补偿 + 可逆指针上下文",
-        version="0.3.0",
+        version="1.0.0",
         lifespan=lifespan,
     )
     register_exception_handlers(application)

@@ -31,5 +31,5 @@ Thumbs.db
 .vscode/*
 !.vscode/settings.json
 
-# 本地看板与 WIP 工作现场（文档规范 workDir）：不入库
-.agents/work/
+# 本地会话记忆、看板与 WIP 工作现场（文档规范 workDir）：不入库
+.agents/

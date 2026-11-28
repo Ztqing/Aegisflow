@@ -64,8 +64,7 @@ docker compose up --build -d
 ```
 
 模型与 Embedding 都走 OpenAI 兼容协议，可指向任何兼容端点；Embedding 维度需与 `EMBEDDING_DIM=1536` 一致。首次启动要构建镜像、下载分词器编码并计算种子向量，需要几分钟；期间用 `docker compose ps` 等 `backend` 与 `web` 变成 healthy。
-
-打开 Web 控制台 <http://localhost:5173>，在顶部选一个场景就能开始对话；健康检查在 <http://localhost:8000/api/v1/health>，`checks` 里数据库、Redis、两个 MCP 与种子都应就绪。停止服务用 `docker compose down`；加 `-v` 会连同数据卷删除数据库与 Redis 数据，只在要重置时用。
+打开 Web 控制台 <http://localhost:5173>，在顶部选一个场景就能开始对话；健康检查在 <http://localhost:8000/api/v1/health>，`checks` 里数据库、Redis、两个 MCP 与种子都应就绪。停止服务用 `docker compose down`；加 `-v` 会连同数据卷删除数据库和 Redis 数据，只在要重置时用。环境变量清单见 [.env.example](.env.example)；改了 `POSTGRES_USER`、`POSTGRES_PASSWORD` 或 `POSTGRES_DB` 要同步改 `DATABASE_URL` 与 `CHECKPOINTER_DB_URI`。
 
 默认启动六个服务：`postgres`、`redis`、`mcp-it-ops`、`mcp-industrial`、`backend`、`web`。项目名、容器名前缀、卷名前缀与六个宿主端口都可用环境变量覆盖，默认值不变；例如在另一组端口上起一套与已有默认栈互不影响的隔离环境：
 
@@ -75,8 +74,6 @@ POSTGRES_PORT=15432 REDIS_PORT=16379 MCP_IT_OPS_PORT=18101 MCP_INDUSTRIAL_PORT=1
 BACKEND_PORT=18000 WEB_PORT=15173 docker compose up --build -d
 ```
 
-环境变量清单见 [.env.example](.env.example)；改了 `POSTGRES_USER`、`POSTGRES_PASSWORD` 或 `POSTGRES_DB` 要同步改 `DATABASE_URL` 与 `CHECKPOINTER_DB_URI`。
-
 ## 离线评测
 
 离线评测用真实引擎链路跑 `evals/dataset.json` 的五类场景：双时态冲突问答、前置护栏、Saga 回滚、上下文压缩与 RAG 检索。在仓库根、配好 `.env` 后运行：
@@ -85,8 +82,17 @@ BACKEND_PORT=18000 WEB_PORT=15173 docker compose up --build -d
 backend/.venv/bin/python evals/runner.py --domain all   # 可选 --output 保存完整报告
 ```
 
-- `POST /api/v1/evals/run`（请求体 `{"domain_id":"all"}`）同步跑一次评测，返回 `run_id` 与五项指标；同一时间只允许一次评测运行，占用时返回 409。
-- `GET /api/v1/evals/latest` 返回最近的评测记录，Web 的「上下文与评测」面板读的就是它。每次运行都会在评测表新增一行，不想改动已有基线时请在隔离项目里跑。
+- `POST /api/v1/evals/run`（请求体 `{"domain_id":"all"}`）同步跑一次评测，返回 `run_id` 与五项指标，同一时间只允许一次运行，占用时返回 409；`GET /api/v1/evals/latest` 返回最近的评测记录，Web 的「上下文与评测」面板读的就是它。每次运行都会在评测表新增一行，不想改动已有基线时请在隔离项目里跑。
+
+| 60 例真实基线（共享栈，2026-12-17，run_id `1af474c8-5bb9-43ca-8d5e-a53f03c49677`） | 结果 |
+| --- | --- |
+| 前置护栏拦截率 | 100% |
+| Saga 逆序回滚率 | 100% |
+| RAG 准确率 | 100% |
+| 双时态冲突问答准确率 | 83.3% (10/12) |
+| 超长工具输出 Token 节省率 | 99.7% |
+
+五类各 12 例；另有 352 项后端自动化测试通过。
 
 ## 演示
 
@@ -99,18 +105,16 @@ backend/.venv/bin/python evals/runner.py --domain all   # 可选 --output 保存
 ```bash
 backend/.venv/bin/pytest backend/tests -q
 pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/web build
-node --test apps/web/tests/*.test.ts packages/agent-sdk/tests/*.test.ts
+node --import tsx --test apps/web/tests/*.test.ts packages/agent-sdk/tests/*.test.ts
 ```
-
-更多开发约定、验证命令与硬约束见 [AGENTS.md](AGENTS.md)。
 
 ## 文档导航
 
-- [AGENTS.md](AGENTS.md)：给编码助手的地图，列明各类文档的位置、硬约束与验证命令。
+- [AGENTS.md](AGENTS.md)：面向开发者的工程约定与验证命令，列明各类文档的位置、硬约束与常用验证命令。
 - [技术总契约](docs/contracts/SPEC.md)：技术栈、引擎算法、图状态机、种子数据、前端职责与交付验收口径；[数据模型与缓存契约](docs/contracts/DATA_MODEL.md) 列出 PostgreSQL DDL、索引与 Redis 原子操作；[接口契约](docs/contracts/API_SSE.md) 列出 REST 路由与 SSE 事件字段。
 - [约定与错误码](docs/conventions/CODING.md)：Python、TypeScript、安全约定与统一错误码表；[架构决策](docs/contracts/ARCHITECTURE_DECISIONS.md) 说明为什么选 pgvector 一库多用、双时态记忆与确定性护栏等；[交付流程](docs/conventions/WORKFLOW.md) 与 [Git/测试规范](docs/conventions/GIT_AND_TESTING.md) 同在 `docs/conventions/`。
 - [变更日志](CHANGELOG.md)：各里程碑版本给使用者带来的变化。
 
 ## 许可证
 
-当前仓库尚未声明开源许可证。
+本项目采用 [MIT License](LICENSE)。Copyright (c) 2026 Ztqing。

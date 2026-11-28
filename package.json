@@ -13,5 +13,8 @@
     "dev": "pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/web dev",
     "lint": "pnpm --filter @aegisflow/agent-sdk lint && pnpm --filter @aegisflow/web lint",
     "docs:check": "node scripts/check-docs.mjs --root ."
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
   }
 }

@@ -1,0 +1,40 @@
+name: CI
+
+# 只跑无需外部 LLM API 与 Docker 的轻量门禁：构建、前端单测、文档门禁。
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build agent-sdk
+        run: pnpm --filter @aegisflow/agent-sdk build
+
+      - name: Build web
+        run: pnpm --filter @aegisflow/web build
+
+      # Node 20 不能原生加载 .ts 测试；tsx 只做 TypeScript 转译，测试文件与语义不变。
+      - name: Frontend unit tests
+        run: node --import tsx --test apps/web/tests/*.test.ts packages/agent-sdk/tests/*.test.ts
+
+      - name: Docs gate
+        run: node scripts/check-docs.mjs --root .
