@@ -18,19 +18,81 @@ import type {
 import { StatusBadge } from './StatusBadge';
 import { formatAxisTime, formatTime, prettyJson } from '../lib/format';
 import type { Tone } from '../lib/labels';
+import { readThemeColor, useThemeRevision } from '../lib/useTheme';
 
 export interface UiBlockCardProps {
   block: UiBlockRecord;
 }
 
-const PALETTE: readonly string[] = [
-  '#38bdf8',
-  '#f59e0b',
-  '#34d399',
-  '#a78bfa',
-  '#fb7185',
-  '#22d3ee',
+/**
+ * 图表系列色板：全部来自 index.css 的 --chart-series-{1..6}（Light / Dark 各自取过 AA 的明暗变体）。
+ * Recharts 的 stroke / fill 是 SVG 表现属性，不能直接写 var(...)，由 readThemeColor() 在渲染时
+ * 读取当前主题下 CSS 变量的计算值；主题版本变化会触发重渲染从而重新取色。
+ */
+const PALETTE_VARS: readonly string[] = [
+  '--chart-series-1',
+  '--chart-series-2',
+  '--chart-series-3',
+  '--chart-series-4',
+  '--chart-series-5',
+  '--chart-series-6',
 ];
+
+// 读取失败或 SSR 时的兜底：Light 系列色可读，Dark 由 CSS 变量优先
+const FALLBACK_COLORS: readonly string[] = [
+  '#2563eb',
+  '#b45309',
+  '#047857',
+  '#7c3aed',
+  '#be123c',
+  '#0e7490',
+];
+
+/**
+ * 把后端阈值语义色名（amber / red / orange / …）映射到主题变量，保证浅色下也足够深。
+ * 不认识的色名原样返回（由后端数据方负责其取值）。
+ */
+const THRESHOLD_COLOR_VARS: Record<string, string> = {
+  amber: '--chart-threshold-warning',
+  orange: '--chart-threshold-warning',
+  yellow: '--chart-threshold-warning',
+  gold: '--chart-threshold-warning',
+  warning: '--chart-threshold-warning',
+  red: '--chart-threshold-danger',
+  rose: '--chart-threshold-danger',
+  crimson: '--chart-threshold-danger',
+  danger: '--chart-threshold-danger',
+  critical: '--chart-threshold-danger',
+};
+
+/** 当前主题下的图表配色（随明暗模式返回不同具体色值）。 */
+interface ChartPalette {
+  colors: string[];
+  warning: string;
+  danger: string;
+  grid: string;
+  axis: string;
+  axisText: string;
+  cursor: string;
+}
+
+/**
+ * 读取当前主题的图表色板：CSS 变量 → 计算后的具体颜色字符串。
+ * 背景是 Recharts 的 SVG 表现属性（stroke / fill / tick.fill），直接写 var(...) 兼容性不稳，
+ * 统一在渲染时读取 getComputedStyle 的计算值，并在主题（模式 / accent）变化时重渲染刷新。
+ */
+function readChartPalette(): ChartPalette {
+  const colors = PALETTE_VARS.map((name, i) => readThemeColor(name, FALLBACK_COLORS[i] ?? '#2563eb'));
+  return {
+    colors,
+    warning: readThemeColor('--chart-threshold-warning', '#b45309'),
+    danger: readThemeColor('--chart-threshold-danger', '#be123c'),
+    grid: readThemeColor('--chart-grid', '#e2e8f0'),
+    axis: readThemeColor('--chart-axis', '#94a3b8'),
+    axisText: readThemeColor('--chart-axis-text', '#475569'),
+    cursor: readThemeColor('--chart-cursor', 'rgba(15, 23, 42, 0.06)'),
+  };
+}
 
 interface ParsedChart {
   xKey: string;
@@ -123,23 +185,24 @@ function formatTooltipValue(value: unknown): string {
   return JSON.stringify(value) ?? String(value);
 }
 
+/** 图表 Tooltip：背景 / 边框 / 文字全部走语义令牌，明暗模式下都可读。 */
 function ChartTooltip({ active, payload, label, units }: ChartTooltipProps) {
   if (active !== true || payload === undefined || payload.length === 0) return null;
   return (
-    <div className="rounded-lg border border-slate-700 bg-slate-900/95 px-3 py-2 text-xs shadow-xl">
-      <div className="mb-1 text-slate-400">{formatAxisTime(label)}</div>
+    <div className="rounded-lg border border-strong/60 bg-surface px-3 py-2 text-xs text-primary shadow-xl">
+      <div className="mb-1 tabular-nums text-muted">{formatAxisTime(label)}</div>
       {payload.map((entry, i) => {
         const key = String(entry.dataKey ?? entry.name ?? i);
         const unit = units[key];
-        const color = entry.color ?? PALETTE[i % PALETTE.length] ?? '#38bdf8';
+        const color = entry.color ?? FALLBACK_COLORS[i % FALLBACK_COLORS.length] ?? '#2563eb';
         return (
           <div key={key} className="flex items-center gap-2">
             <span
               className="inline-block h-2 w-2 rounded-full"
               style={{ backgroundColor: color }}
             />
-            <span className="text-slate-300">{key}</span>
-            <span className="ml-auto pl-3 font-mono text-slate-100">
+            <span className="text-secondary">{key}</span>
+            <span className="ml-auto pl-3 font-mono tabular-nums text-primary">
               {formatTooltipValue(entry.value)}
               {unit !== undefined ? ` ${unit}` : ''}
             </span>
@@ -150,31 +213,46 @@ function ChartTooltip({ active, payload, label, units }: ChartTooltipProps) {
   );
 }
 
+/**
+ * 主题化的坐标轴 / 网格公共属性。
+ * 通过 CSS 变量字符串 + Recharts 的 SVG 属性传递，模式切换时由浏览器即时重算颜色；
+ * 同时订阅 useThemeRevision 触发重渲染，确保图例 / Tooltip 等 JS 侧取色也刷新。
+ */
 function MetricChart({ chart }: { chart: ParsedChart }) {
+  // 订阅主题版本：切换 Light/Dark 或 Accent 时重渲染，重新读取当前 CSS 变量计算值
+  useThemeRevision();
   if (chart.series.length === 0 || chart.yKeys.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-slate-800 px-3 py-6 text-center text-xs text-slate-500">
+      <div className="rounded-lg border border-dashed border-subtle px-3 py-6 text-center text-xs text-muted">
         暂无可视化数据（series 为空）
       </div>
     );
   }
+  const palette = readChartPalette();
   const highlightEntries = Object.entries(chart.highlight);
   return (
     <div className="space-y-2">
       <div className="w-full" style={{ height: 220 }}>
         <ResponsiveContainer width="100%" height={220}>
           <LineChart data={chart.series} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+            <CartesianGrid strokeDasharray="3 3" stroke={palette.grid} />
             <XAxis
               dataKey={chart.xKey}
               tickFormatter={formatAxisTime}
-              tick={{ fill: '#94a3b8', fontSize: 11 }}
-              stroke="#334155"
+              tick={{ fill: palette.axisText, fontSize: 11 }}
+              stroke={palette.axis}
               minTickGap={24}
             />
-            <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} stroke="#334155" width={48} />
-            <Tooltip content={<ChartTooltip units={chart.units} />} />
-            <Legend wrapperStyle={{ fontSize: 12, color: '#cbd5e1' }} />
+            <YAxis
+              tick={{ fill: palette.axisText, fontSize: 11 }}
+              stroke={palette.axis}
+              width={48}
+            />
+            <Tooltip
+              content={<ChartTooltip units={chart.units} />}
+              cursor={{ fill: palette.cursor }}
+            />
+            <Legend wrapperStyle={{ fontSize: 12, color: palette.axisText }} />
             {chart.yKeys.map((key, i) => (
               <Line
                 key={key}
@@ -184,32 +262,43 @@ function MetricChart({ chart }: { chart: ParsedChart }) {
                 dot={false}
                 isAnimationActive={false}
                 connectNulls={false}
-                stroke={PALETTE[i % PALETTE.length] ?? '#38bdf8'}
+                stroke={palette.colors[i % palette.colors.length] ?? '#2563eb'}
                 strokeWidth={2}
               />
             ))}
             {chart.yKeys.flatMap((key) =>
-              (chart.thresholds[key] ?? []).map((t, j) => (
-                <ReferenceLine
-                  key={`${key}-threshold-${j}`}
-                  y={t.value}
-                  stroke={t.color !== '' ? t.color : '#f59e0b'}
-                  strokeDasharray="4 4"
-                  ifOverflow="extendDomain"
-                  label={{
-                    value: t.label,
-                    fill: t.color !== '' ? t.color : '#f59e0b',
-                    fontSize: 10,
-                    position: 'insideTopRight',
-                  }}
-                />
-              )),
+              (chart.thresholds[key] ?? []).map((t, j) => {
+                const mappedVar = THRESHOLD_COLOR_VARS[t.color.trim().toLowerCase()];
+                const color =
+                  mappedVar === '--chart-threshold-danger'
+                    ? palette.danger
+                    : mappedVar === '--chart-threshold-warning'
+                      ? palette.warning
+                      : t.color !== ''
+                        ? t.color
+                        : palette.warning;
+                return (
+                  <ReferenceLine
+                    key={`${key}-threshold-${j}`}
+                    y={t.value}
+                    stroke={color}
+                    strokeDasharray="4 4"
+                    ifOverflow="extendDomain"
+                    label={{
+                      value: t.label,
+                      fill: color,
+                      fontSize: 10,
+                      position: 'insideTopRight',
+                    }}
+                  />
+                );
+              }),
             )}
           </LineChart>
         </ResponsiveContainer>
       </div>
       {highlightEntries.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
           <span>最大值：</span>
           {highlightEntries.map(([key, value]) => {
             const unit = chart.units[key];
@@ -239,19 +328,19 @@ function AlertCardBody({ payload }: { payload: JsonObject }) {
   const message = firstString(payload, ['message', 'summary', 'description']);
   if (message === null) {
     return (
-      <pre className="scrollbar-thin max-h-64 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-slate-950/70 p-2 font-mono text-[11px] text-slate-200">
+      <pre className="scrollbar-thin max-h-64 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-inset p-2 font-mono text-[11px] text-primary">
         {prettyJson(payload)}
       </pre>
     );
   }
   let tone: Tone = 'sky';
-  let border = 'border-sky-500/40 bg-sky-950/30 text-sky-100';
+  let border = 'border-tone-info-border/70 bg-tone-info-bg text-tone-info-text';
   if (severity !== null && /critical|high|major|fatal|danger/i.test(severity)) {
     tone = 'rose';
-    border = 'border-rose-500/50 bg-rose-950/40 text-rose-100';
+    border = 'border-tone-danger-border/70 bg-tone-danger-bg text-tone-danger-text';
   } else if (severity !== null && /warn|medium/i.test(severity)) {
     tone = 'amber';
-    border = 'border-amber-500/50 bg-amber-950/30 text-amber-100';
+    border = 'border-tone-warning-border/70 bg-tone-warning-bg text-tone-warning-text';
   }
   return (
     <div className={`rounded-lg border px-3 py-2 text-sm ${border}`}>
@@ -271,19 +360,19 @@ export function UiBlockCard({ block }: UiBlockCardProps) {
     <div
       data-testid="ui-block-card"
       data-block-type={block.blockType}
-      className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-sm"
+      className="rounded-xl border border-subtle bg-surface p-3 text-sm"
     >
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <span className="font-medium text-slate-100">{block.title}</span>
+        <span className="font-medium text-primary">{block.title}</span>
         <StatusBadge tone="slate">{block.blockType}</StatusBadge>
-        <span className="ml-auto text-[11px] text-slate-500" title={block.receivedAt}>
+        <span className="ml-auto text-[11px] tabular-nums text-muted" title={block.receivedAt}>
           {formatTime(block.receivedAt)}
         </span>
       </div>
       {chart !== null && <MetricChart chart={chart} />}
       {block.blockType === 'alert_card' && <AlertCardBody payload={block.payload} />}
       {block.blockType !== 'metric_chart' && block.blockType !== 'alert_card' && (
-        <pre className="scrollbar-thin max-h-64 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-slate-950/70 p-2 font-mono text-[11px] text-slate-200">
+        <pre className="scrollbar-thin max-h-64 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-inset p-2 font-mono text-[11px] text-primary">
           {prettyJson(block.payload)}
         </pre>
       )}

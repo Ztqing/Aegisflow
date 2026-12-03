@@ -108,60 +108,63 @@ export function HitlApprovalCard() {
   return (
     <section
       data-testid="hitl-approval-card"
-      className="space-y-3 rounded-2xl border border-rose-500/60 bg-rose-950/25 p-4 text-sm shadow-lg"
+      className="space-y-3 rounded-2xl border border-tone-danger-border/70 bg-tone-danger-bg p-4 text-sm shadow-lg"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <ShieldAlert className="h-5 w-5 text-rose-300" aria-hidden="true" />
-        <h3 className="text-base font-semibold text-rose-100">高危操作人工审批</h3>
+        <ShieldAlert className="h-5 w-5 text-tone-danger-solid" aria-hidden="true" />
+        <h3 className="text-base font-semibold text-tone-danger-text">高危操作人工审批</h3>
         <StatusBadge tone="rose">{pendingHitl.risk_level}</StatusBadge>
         <StatusBadge tone="slate">不可逆高危</StatusBadge>
-        <span className="ml-auto text-[11px] text-rose-300/70" title={pendingHitl.receivedAt}>
+        <span
+          className="ml-auto text-[11px] tabular-nums text-tone-danger-text"
+          title={pendingHitl.receivedAt}
+        >
           {formatTime(pendingHitl.receivedAt)}
         </span>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-secondary">
         <span>
-          工具：<span className="font-medium text-slate-100">{toolLabel(pendingHitl.tool)}</span>{' '}
-          <code className="font-mono text-[11px] text-slate-500">{pendingHitl.tool}</code>
+          工具：<span className="font-medium text-primary">{toolLabel(pendingHitl.tool)}</span>{' '}
+          <code className="font-mono text-[11px] text-muted">{pendingHitl.tool}</code>
         </span>
         <span>
-          风险：<span className="text-rose-300">{riskLabel(pendingHitl.risk_level)}</span>
+          风险：<span className="text-tone-danger-text">{riskLabel(pendingHitl.risk_level)}</span>
         </span>
         <span>
-          事务：<code className="font-mono text-[11px] text-slate-400" title={pendingHitl.tx_id}>{pendingHitl.tx_id}</code>
+          事务：<code className="font-mono text-[11px] text-muted" title={pendingHitl.tx_id}>{pendingHitl.tx_id}</code>
         </span>
         <span>
-          目标实体：<code className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] text-amber-200">{diff.target_entity}</code>
+          目标实体：<code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-[11px] text-tone-warning-text">{diff.target_entity}</code>
         </span>
       </div>
 
       <div className="grid gap-3 md:grid-cols-3">
-        <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
-          <div className="mb-1 text-[11px] font-medium text-slate-400">当前值 current_value</div>
-          <pre className="scrollbar-thin max-h-40 overflow-auto whitespace-pre-wrap break-all font-mono text-xs text-slate-200">
+        <div className="rounded-xl border border-subtle bg-surface p-3">
+          <div className="mb-1 text-[11px] font-medium text-muted">当前值 current_value</div>
+          <pre className="scrollbar-thin max-h-40 overflow-auto whitespace-pre-wrap break-all font-mono text-xs text-primary">
             {displayImpactValue(diff.current_value)}
           </pre>
         </div>
-        <div className="rounded-xl border border-amber-500/30 bg-amber-950/20 p-3">
-          <div className="mb-1 text-[11px] font-medium text-amber-300">拟执行值 proposed_value</div>
-          <pre className="scrollbar-thin max-h-40 overflow-auto whitespace-pre-wrap break-all font-mono text-xs text-amber-100">
+        <div className="rounded-xl border border-tone-warning-border/70 bg-tone-warning-bg p-3">
+          <div className="mb-1 text-[11px] font-medium text-tone-warning-text">拟执行值 proposed_value</div>
+          <pre className="scrollbar-thin max-h-40 overflow-auto whitespace-pre-wrap break-all font-mono text-xs text-primary">
             {prettyJson(diff.proposed_value)}
           </pre>
         </div>
-        <div className="rounded-xl border border-rose-500/30 bg-rose-950/30 p-3">
-          <div className="mb-1 flex items-center gap-1 text-[11px] font-medium text-rose-300">
+        <div className="rounded-xl border border-tone-danger-border/50 bg-surface p-3">
+          <div className="mb-1 flex items-center gap-1 text-[11px] font-medium text-tone-danger-text">
             <AlertTriangle className="h-3 w-3" aria-hidden="true" />
             风险说明 risk_description
           </div>
-          <p className="whitespace-pre-wrap break-words text-xs text-rose-100">
+          <p className="whitespace-pre-wrap break-words text-xs text-primary">
             {diff.risk_description}
           </p>
         </div>
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="hitl-args-editor" className="block text-xs font-medium text-slate-300">
+        <label htmlFor="hitl-args-editor" className="block text-xs font-medium text-secondary">
           可编辑参数 editable_args（完整 JSON 对象；修改后批准将按修改后参数执行）
         </label>
         <textarea
@@ -175,20 +178,20 @@ export function HitlApprovalCard() {
             setDraft(ev.target.value);
             setJsonError(null);
           }}
-          className="scrollbar-thin w-full resize-y rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs leading-relaxed text-slate-100 focus:border-amber-400 focus:outline-none"
+          className="scrollbar-thin w-full resize-y rounded-xl border border-strong/70 bg-surface px-3 py-2 font-mono text-xs leading-relaxed text-primary focus:border-accent focus:outline-none"
         />
         {jsonError !== null && (
-          <p role="alert" className="text-xs text-rose-300" data-testid="hitl-json-error">
+          <p role="alert" className="text-xs text-tone-danger-text" data-testid="hitl-json-error">
             {jsonError}
           </p>
         )}
         {hasChanges && jsonError === null && (
-          <p className="text-[11px] text-amber-300">将按修改后参数执行（edit）</p>
+          <p className="text-[11px] text-tone-warning-text">将按修改后参数执行（edit）</p>
         )}
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="hitl-reject-reason" className="block text-xs font-medium text-slate-300">
+        <label htmlFor="hitl-reject-reason" className="block text-xs font-medium text-secondary">
           拒绝原因（可选）
         </label>
         <input
@@ -197,7 +200,7 @@ export function HitlApprovalCard() {
           value={reason}
           onChange={(ev) => setReason(ev.target.value)}
           placeholder="例如：参数超出安全阈值，需重新评估"
-          className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder:text-slate-600 focus:border-rose-400 focus:outline-none"
+          className="w-full rounded-xl border border-strong/70 bg-surface px-3 py-2 text-xs text-primary placeholder:text-muted focus:border-tone-danger-solid focus:outline-none"
         />
       </div>
 
@@ -207,7 +210,7 @@ export function HitlApprovalCard() {
           data-testid="hitl-approve"
           onClick={() => void handleApprove()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-tone-success-solid px-4 py-2 text-sm font-semibold text-tone-success-on-solid transition hover:bg-tone-success-solid-hover disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isSubmittingHitl ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -216,7 +219,7 @@ export function HitlApprovalCard() {
           )}
           {isSubmittingHitl ? '提交中…' : '批准执行'}
           {hasChanges && !busy && (
-            <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-medium text-amber-200">
+            <span className="rounded bg-surface px-1.5 py-0.5 text-[10px] font-medium text-tone-warning-text">
               edit
             </span>
           )}
@@ -226,7 +229,7 @@ export function HitlApprovalCard() {
           data-testid="hitl-reject"
           onClick={() => void handleReject()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/50 bg-rose-500/10 px-4 py-2 text-sm font-semibold text-rose-200 transition hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-tone-danger-border/70 bg-surface px-4 py-2 text-sm font-semibold text-tone-danger-text transition hover:bg-tone-danger-border/20 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isSubmittingHitl ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -236,7 +239,7 @@ export function HitlApprovalCard() {
           拒绝并回滚
         </button>
         {busy && (
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-muted">
             {isSubmittingHitl ? '正在提交审批决策，等待后端恢复执行…' : '当前正在生成，请稍候…'}
           </span>
         )}

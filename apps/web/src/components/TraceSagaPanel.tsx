@@ -89,10 +89,10 @@ export function TraceSagaPanel() {
 
       {/* 头部 */}
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-base font-semibold text-slate-100">轨迹与回滚</h2>
+        <h2 className="text-base font-semibold text-primary">轨迹与回滚</h2>
         <StatusBadge tone={runStatusTone(runStatus)}>{runStatusLabel(runStatus)}</StatusBadge>
         <code
-          className="truncate font-mono text-[11px] text-slate-500"
+          className="truncate font-mono text-[11px] text-muted"
           title={threadId ?? undefined}
         >
           {threadId !== null ? shortId(threadId, 12) : '未创建线程'}
@@ -101,7 +101,7 @@ export function TraceSagaPanel() {
           type="button"
           onClick={() => void refreshTrace()}
           disabled={isRefreshingTrace || threadId === null}
-          className="ml-auto inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+          className="ml-auto inline-flex items-center gap-1 rounded-lg border border-subtle px-2.5 py-1 text-xs text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isRefreshingTrace ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -116,25 +116,25 @@ export function TraceSagaPanel() {
         <div
           role="alert"
           data-testid="run-failed-banner"
-          className="rounded-xl border border-rose-500/50 bg-rose-950/40 px-3 py-2 text-xs text-rose-100"
+          className="rounded-xl border border-tone-danger-border/60 bg-tone-danger-bg px-3 py-2 text-xs text-tone-danger-text"
         >
-          <div className="mb-0.5 font-semibold text-rose-200">本轮运行失败 run_failed</div>
+          <div className="mb-0.5 font-semibold text-tone-danger-text">本轮运行失败 run_failed</div>
           <div className="whitespace-pre-wrap break-words">{failedMessage}</div>
         </div>
       )}
 
       {/* 节点轨迹 */}
       <div>
-        <div className="mb-1.5 flex items-center gap-2 text-xs text-slate-500">
-          <span className="font-medium text-slate-400">节点轨迹</span>
-          <span>（按时间顺序 · 共 {sortedNodes.length} 条）</span>
+        <div className="mb-1.5 flex items-center gap-2 text-xs text-muted">
+          <span className="font-medium text-muted">节点轨迹</span>
+          <span className="tabular-nums">（按时间顺序 · 共 {sortedNodes.length} 条）</span>
         </div>
         {threadId === null && sortedNodes.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-800 px-3 py-6 text-center text-xs text-slate-500">
+          <div className="rounded-xl border border-dashed border-subtle px-3 py-6 text-center text-xs text-muted">
             发送一条消息后，这里会实时显示 LangGraph 节点轨迹。
           </div>
         ) : sortedNodes.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-800 px-3 py-6 text-center text-xs text-slate-500">
+          <div className="rounded-xl border border-dashed border-subtle px-3 py-6 text-center text-xs text-muted">
             当前线程暂无节点轨迹，可点击右上角刷新，或发送消息开始一轮运行。
           </div>
         ) : (
@@ -149,14 +149,14 @@ export function TraceSagaPanel() {
                   data-testid="trace-node-card"
                   data-status={node.status}
                   data-node={node.node}
-                  className="rounded-xl border border-slate-800 bg-slate-900/60 p-3"
+                  className="rounded-xl border border-subtle bg-surface p-3"
                 >
                   <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="w-5 text-right font-mono text-[11px] text-slate-600">
+                    <span className="w-5 text-right font-mono text-[11px] tabular-nums text-muted">
                       {index + 1}
                     </span>
-                    <span className="font-medium text-slate-100">{nodeLabel(node.node)}</span>
-                    <code className="font-mono text-[11px] text-slate-500">{node.node}</code>
+                    <span className="font-medium text-primary">{nodeLabel(node.node)}</span>
+                    <code className="font-mono text-[11px] text-muted">{node.node}</code>
                     {running ? (
                       <StatusBadge tone="sky">
                         <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
@@ -169,23 +169,23 @@ export function TraceSagaPanel() {
                       </StatusBadge>
                     )}
                     <span
-                      className="ml-auto font-mono text-[11px] text-slate-400"
+                      className="ml-auto font-mono text-[11px] tabular-nums text-muted"
                       title={`${node.latencyMs} ms`}
                     >
                       {formatMs(node.latencyMs)}
                     </span>
                   </div>
 
-                  <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-muted">
                     <span>checkpoint</span>
                     <code
-                      className="font-mono text-slate-400"
+                      className="font-mono text-muted"
                       title={node.checkpointId === '' ? '无 checkpoint 锚点' : node.checkpointId}
                     >
                       {node.checkpointId === '' ? '—' : shortId(node.checkpointId, 12)}
                     </code>
                     {node.checkpointId === '' && (
-                      <span className="text-amber-400/80">无锚点，不可 Fork</span>
+                      <span className="text-tone-warning-text">无锚点，不可 Fork</span>
                     )}
                     <button
                       type="button"
@@ -205,7 +205,7 @@ export function TraceSagaPanel() {
                           setOverrideText('');
                         }
                       }}
-                      className="ml-auto inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2 py-1 text-[11px] text-slate-300 transition hover:border-sky-500/60 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="ml-auto inline-flex items-center gap-1 rounded-lg border border-subtle px-2 py-1 text-[11px] text-secondary transition hover:border-accent/60 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <GitFork className="h-3.5 w-3.5" aria-hidden="true" />
                       Fork
@@ -213,8 +213,8 @@ export function TraceSagaPanel() {
                   </div>
 
                   {forkOpen && (
-                    <div className="mt-2 space-y-1.5 rounded-lg border border-sky-500/30 bg-sky-950/20 p-2">
-                      <div className="text-[11px] text-slate-400">
+                    <div className="mt-2 space-y-1.5 rounded-lg border border-accent/40 bg-accent-soft p-2">
+                      <div className="text-[11px] text-muted">
                         方案 A：仅克隆检查点快照并切换到新线程，不自动重放；切换后请在新线程输入框继续发送。
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -224,14 +224,14 @@ export function TraceSagaPanel() {
                           onChange={(ev) => setOverrideText(ev.target.value)}
                           placeholder="可选：覆盖最后一条用户消息"
                           aria-label="覆盖最后一条用户消息"
-                          className="min-w-[180px] flex-1 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs text-slate-100 placeholder:text-slate-600 focus:border-sky-500 focus:outline-none"
+                          className="min-w-[180px] flex-1 rounded-lg border border-strong/70 bg-surface px-2 py-1.5 text-xs text-primary placeholder:text-muted focus:border-accent focus:outline-none"
                         />
                         <button
                           type="button"
                           data-testid="fork-confirm-button"
                           onClick={() => void handleFork(node)}
                           disabled={isForking}
-                          className="inline-flex items-center gap-1 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="inline-flex items-center gap-1 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-accent-fg transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {isForking ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -246,14 +246,14 @@ export function TraceSagaPanel() {
                             setForkNodeId(null);
                             setOverrideText('');
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 transition hover:bg-slate-800"
+                          className="inline-flex items-center gap-1 rounded-lg border border-subtle px-2.5 py-1.5 text-xs text-secondary transition hover:bg-elevated"
                         >
                           <X className="h-3.5 w-3.5" aria-hidden="true" />
                           取消
                         </button>
                       </div>
                       {isRefreshingTrace && (
-                        <div className="flex items-center gap-1 text-[11px] text-slate-500">
+                        <div className="flex items-center gap-1 text-[11px] text-muted">
                           <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                           正在同步轨迹…
                         </div>
@@ -273,35 +273,35 @@ export function TraceSagaPanel() {
         data-rollback={rollbackActive ? 'true' : 'false'}
         className={`mt-4 rounded-xl border p-3 ${
           rollbackActive
-            ? 'border-rose-500/60 bg-rose-950/30'
-            : 'border-slate-800 bg-slate-900/50'
+            ? 'border-tone-danger-border/70 bg-tone-danger-bg'
+            : 'border-subtle bg-surface'
         }`}
       >
         <div className="mb-2 flex flex-wrap items-center gap-2">
-          <h3 className="text-sm font-semibold text-slate-100">Saga 事务栈</h3>
+          <h3 className="text-sm font-semibold text-primary">Saga 事务栈</h3>
           {rollbackActive && (
             <StatusBadge tone="rose">逆序补偿链路（LIFO）</StatusBadge>
           )}
         </div>
 
         {sagaTx === null && rollbackEvent === null ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted">
             暂无 Saga 事务记录。写操作执行后会在此压栈。
           </p>
         ) : (
           <div className="space-y-2">
             {sagaTx !== null && (
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
-                <span className="text-slate-500">tx</span>
-                <code className="font-mono text-[11px] text-slate-400" title={sagaTx.tx_id}>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-secondary">
+                <span className="text-muted">tx</span>
+                <code className="font-mono text-[11px] text-muted" title={sagaTx.tx_id}>
                   {shortId(sagaTx.tx_id, 12)}
                 </code>
                 <StatusBadge tone={sagaStatusTone(sagaTx.status)}>
                   {sagaStatusLabel(sagaTx.status)}
                 </StatusBadge>
-                <span className="text-slate-500">{domainLabel(sagaTx.domain_id)}</span>
+                <span className="text-muted">{domainLabel(sagaTx.domain_id)}</span>
                 {sagaTx.error_message !== null && (
-                  <span className="basis-full whitespace-pre-wrap break-words text-[11px] text-rose-300">
+                  <span className="basis-full whitespace-pre-wrap break-words text-[11px] text-tone-danger-text">
                     事务错误：{sagaTx.error_message}
                   </span>
                 )}
@@ -309,7 +309,7 @@ export function TraceSagaPanel() {
             )}
 
             {rollbackReason !== null && (
-              <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-200">
+              <div className="rounded-lg border border-tone-warning-border/60 bg-tone-warning-bg px-2.5 py-1.5 text-xs text-tone-warning-text">
                 <span className="font-medium">回滚原因：</span>
                 <span className="whitespace-pre-wrap break-words">{rollbackReason}</span>
               </div>
@@ -324,11 +324,11 @@ export function TraceSagaPanel() {
                       : null;
                   const rowClass = rollbackActive
                     ? step.status === 'COMPENSATED'
-                      ? 'border-emerald-500/30 bg-emerald-950/30'
+                      ? 'border-tone-success-border/60 bg-tone-success-bg'
                       : step.status === 'COMPENSATE_FAILED'
-                        ? 'border-rose-500/40 bg-rose-950/40'
-                        : 'border-slate-800 bg-slate-900/40'
-                    : 'border-slate-800 bg-slate-900/40';
+                        ? 'border-tone-danger-border/60 bg-tone-danger-bg'
+                        : 'border-subtle bg-inset'
+                    : 'border-subtle bg-inset';
                   return (
                     <li
                       key={step.step_id}
@@ -337,13 +337,13 @@ export function TraceSagaPanel() {
                       className={`rounded-lg border px-2.5 py-2 text-xs ${rowClass}`}
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[10px] text-slate-500">
+                        <span className="font-mono text-[10px] tabular-nums text-muted">
                           step #{step.step_order}
                         </span>
-                        <span className="font-medium text-slate-100">
+                        <span className="font-medium text-primary">
                           {toolLabel(step.tool_name)}
                         </span>
-                        <code className="font-mono text-[10px] text-slate-500">
+                        <code className="font-mono text-[10px] text-muted">
                           {step.tool_name}
                         </code>
                         <StatusBadge tone={sagaStepTone(step.status)} className="ml-auto">
@@ -351,25 +351,25 @@ export function TraceSagaPanel() {
                         </StatusBadge>
                       </div>
                       <div
-                        className="mt-1 truncate font-mono text-[11px] text-slate-400"
+                        className="mt-1 truncate font-mono text-[11px] tabular-nums text-muted"
                         title={prettyJson(step.args)}
                       >
                         args: {compactJson(step.args, 90)}
                       </div>
                       {step.compensate_tool !== null && (
-                        <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[11px] text-slate-300">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[11px] text-secondary">
                           <RotateCcw
-                            className="h-3 w-3 text-amber-300"
+                            className="h-3 w-3 text-tone-warning-text"
                             aria-hidden="true"
                           />
                           <span>↩ {toolLabel(step.compensate_tool)}</span>
-                          <code className="font-mono text-[10px] text-slate-500">
+                          <code className="font-mono text-[10px] text-muted">
                             {step.compensate_tool}
                           </code>
                         </div>
                       )}
                       {stepError !== null && (
-                        <div className="mt-0.5 whitespace-pre-wrap break-words text-[11px] text-rose-300">
+                        <div className="mt-0.5 whitespace-pre-wrap break-words text-[11px] text-tone-danger-text">
                           error: {stepError}
                         </div>
                       )}
@@ -386,21 +386,21 @@ export function TraceSagaPanel() {
                     data-status={step.status}
                     className={`rounded-lg border px-2.5 py-2 text-xs ${
                       step.status === 'COMPENSATED'
-                        ? 'border-emerald-500/30 bg-emerald-950/30'
-                        : 'border-rose-500/40 bg-rose-950/40'
+                        ? 'border-tone-success-border/60 bg-tone-success-bg'
+                        : 'border-tone-danger-border/60 bg-tone-danger-bg'
                     }`}
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[10px] text-slate-500">
+                      <span className="font-mono text-[10px] tabular-nums text-muted">
                         补偿 #{index + 1}
                       </span>
-                      <span className="font-medium text-slate-100">
+                      <span className="font-medium text-primary">
                         {toolLabel(step.tool)}
                       </span>
-                      <code className="font-mono text-[10px] text-slate-500">{step.tool}</code>
-                      <span className="text-slate-500">↩</span>
-                      <span className="text-slate-300">{toolLabel(step.compensate_tool)}</span>
-                      <code className="font-mono text-[10px] text-slate-500">
+                      <code className="font-mono text-[10px] text-muted">{step.tool}</code>
+                      <span className="text-muted">↩</span>
+                      <span className="text-secondary">{toolLabel(step.compensate_tool)}</span>
+                      <code className="font-mono text-[10px] text-muted">
                         {step.compensate_tool}
                       </code>
                       <StatusBadge
@@ -414,7 +414,7 @@ export function TraceSagaPanel() {
                 ))}
               </ol>
             ) : (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted">
                 该事务暂无 Saga 步骤记录（纯读操作或尚未写入 saga_steps）。
               </p>
             )}

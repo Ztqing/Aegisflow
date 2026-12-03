@@ -85,13 +85,13 @@ export function KnowledgeUploadPanel() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-base font-semibold text-slate-100">知识库上传</h2>
+        <h2 className="text-base font-semibold text-primary">知识库上传</h2>
         <StatusBadge tone="sky">当前场景：{domainLabel(activeDomain)}</StatusBadge>
-        <code className="text-[11px] text-slate-500">domain_id: {activeDomain}</code>
+        <code className="text-[11px] text-muted">domain_id: {activeDomain}</code>
       </div>
 
-      <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/50 p-3 text-xs">
-        <p className="leading-relaxed text-slate-400">
+      <div className="space-y-3 rounded-xl border border-subtle bg-surface p-3 text-xs">
+        <p className="leading-relaxed text-secondary">
           上传 UTF-8 Markdown / 文本文件（≤ 10 MiB）。后端会切分为知识切片并写入向量库，上传目标始终为当前场景。
         </p>
 
@@ -102,7 +102,7 @@ export function KnowledgeUploadPanel() {
           data-testid="knowledge-file-input"
           aria-label="选择知识库文件"
           onChange={handleInputChange}
-          className="block w-full cursor-pointer rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-300 file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-sky-500 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-slate-950 hover:file:bg-sky-400"
+          className="block w-full cursor-pointer rounded-lg border border-strong/70 bg-surface px-3 py-2 text-xs text-secondary file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-fg hover:file:bg-accent-strong"
         />
 
         <div
@@ -114,8 +114,8 @@ export function KnowledgeUploadPanel() {
           onDrop={handleDrop}
           className={`flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed px-3 py-4 text-center transition ${
             dragActive
-              ? 'border-sky-400 bg-sky-500/10 text-sky-200'
-              : 'border-slate-700 bg-slate-950/30 text-slate-500'
+              ? 'border-accent bg-accent-soft text-accent-text'
+              : 'border-strong/50 bg-inset text-muted'
           }`}
         >
           <Upload className="h-4 w-4" aria-hidden="true" />
@@ -125,15 +125,15 @@ export function KnowledgeUploadPanel() {
         {selectedFile !== null && (
           <div
             data-testid="knowledge-selected-file"
-            className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2"
+            className="flex flex-wrap items-center gap-2 rounded-lg border border-subtle bg-inset px-3 py-2"
           >
-            <FileText className="h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
-            <span className="break-all font-medium text-slate-200">{selectedFile.name || '（无文件名）'}</span>
-            <span className="font-mono text-[11px] text-slate-400">
+            <FileText className="h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
+            <span className="break-all font-medium text-primary">{selectedFile.name || '（无文件名）'}</span>
+            <span className="font-mono text-[11px] tabular-nums text-muted">
               {formatBytes(selectedFile.size)}
             </span>
             {selectedFile.type !== '' && (
-              <span className="font-mono text-[11px] text-slate-500">{selectedFile.type}</span>
+              <span className="font-mono text-[11px] text-muted">{selectedFile.type}</span>
             )}
             <button
               type="button"
@@ -142,7 +142,7 @@ export function KnowledgeUploadPanel() {
                 setLocalError(null);
                 setInputKey((k) => k + 1);
               }}
-              className="ml-auto rounded-md border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 transition hover:bg-slate-800"
+              className="ml-auto rounded-md border border-subtle px-2 py-0.5 text-[11px] text-secondary transition hover:bg-elevated"
             >
               移除
             </button>
@@ -153,7 +153,7 @@ export function KnowledgeUploadPanel() {
           <div
             role="alert"
             data-testid="knowledge-local-error"
-            className="rounded-lg border border-rose-500/40 bg-rose-950/30 px-3 py-2 text-rose-200"
+            className="rounded-lg border border-tone-danger-border/60 bg-tone-danger-bg px-3 py-2 text-tone-danger-text"
           >
             本地校验：{localError}
           </div>
@@ -161,7 +161,7 @@ export function KnowledgeUploadPanel() {
         {extWarning && localError === null && (
           <div
             data-testid="knowledge-ext-warning"
-            className="rounded-lg border border-amber-500/40 bg-amber-950/20 px-3 py-2 text-amber-200"
+            className="rounded-lg border border-tone-warning-border/60 bg-tone-warning-bg px-3 py-2 text-tone-warning-text"
           >
             提示：所选文件不是 .md / .markdown / .txt 扩展名；后端只要求 UTF-8 文本，仍可上传。
           </div>
@@ -173,7 +173,7 @@ export function KnowledgeUploadPanel() {
             data-testid="knowledge-upload-button"
             onClick={() => void handleUpload()}
             disabled={uploadDisabled}
-            className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-fg transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isUploadingKnowledge ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -182,13 +182,13 @@ export function KnowledgeUploadPanel() {
             )}
             {isUploadingKnowledge ? '上传中…' : '上传到知识库'}
           </button>
-          <span className="text-[11px] text-slate-500">
+          <span className="text-[11px] text-muted">
             上传期间请勿切换场景；成功后会显示 doc_id 与 chunks_count。
           </span>
         </div>
 
         {isUploadingKnowledge && (
-          <div className="flex items-center gap-2 text-[11px] text-sky-300">
+          <div className="flex items-center gap-2 text-[11px] text-accent-text">
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
             正在上传并切分知识切片…
           </div>
@@ -198,22 +198,22 @@ export function KnowledgeUploadPanel() {
           <div
             role="alert"
             data-testid="knowledge-upload-error"
-            className="space-y-1 rounded-lg border border-rose-500/50 bg-rose-950/40 px-3 py-2 text-rose-100"
+            className="space-y-1 rounded-lg border border-tone-danger-border/60 bg-tone-danger-bg px-3 py-2 text-tone-danger-text"
           >
             <div>
-              <span className="font-semibold text-rose-200">上传失败</span>{' '}
-              <code className="rounded bg-rose-500/20 px-1 py-0.5 font-mono text-[11px]">
+              <span className="font-semibold text-tone-danger-text">上传失败</span>{' '}
+              <code className="rounded bg-tone-danger-border/20 px-1 py-0.5 font-mono text-[11px]">
                 {uploadError.code}
               </code>
               {uploadError.status !== null && (
-                <span className="ml-1.5 text-[11px] text-rose-300">
+                <span className="ml-1.5 text-[11px] tabular-nums text-tone-danger-text">
                   HTTP {uploadError.status}
                 </span>
               )}
             </div>
             <div className="break-words">{uploadError.message}</div>
             {uploadErrorHint !== null && (
-              <div className="text-[11px] text-amber-200/90">提示：{uploadErrorHint}</div>
+              <div className="text-[11px] text-tone-warning-text">提示：{uploadErrorHint}</div>
             )}
           </div>
         )}
@@ -221,19 +221,19 @@ export function KnowledgeUploadPanel() {
         {lastUpload !== null && !staleSuccessHidden && (
           <div
             data-testid="knowledge-upload-result"
-            className="space-y-1 rounded-xl border border-emerald-500/40 bg-emerald-950/20 px-3 py-2.5 text-xs"
+            className="space-y-1 rounded-xl border border-tone-success-border/60 bg-tone-success-bg px-3 py-2.5 text-xs"
           >
-            <div className="flex flex-wrap items-center gap-2 text-emerald-200">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-2 text-tone-success-text">
+              <CheckCircle2 className="h-4 w-4 text-tone-success-solid" aria-hidden="true" />
               <span className="font-medium">上传成功</span>
               <StatusBadge tone="emerald">
                 已写入 {lastUpload.chunks_count} 个知识切片
               </StatusBadge>
             </div>
-            <div className="break-all font-mono text-slate-300">
+            <div className="break-all font-mono text-secondary">
               doc_id: {lastUpload.doc_id}
             </div>
-            <div className="font-mono text-slate-400">
+            <div className="font-mono tabular-nums text-muted">
               chunks_count: {lastUpload.chunks_count}
             </div>
           </div>

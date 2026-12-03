@@ -33,11 +33,11 @@ const ROW_DIFF_TONE: Record<ForkRowDiff, 'slate' | 'amber' | 'violet' | 'sky'> =
 function DiffLine({ label, diff, prefix }: { label: string; diff: NameDiff; prefix: string }) {
   const renderNames = (kind: string, names: readonly string[], tone: string): ReactElement => (
     <span data-testid={`${prefix}-${kind}`} className="inline-flex flex-wrap items-center gap-1">
-      <span className="shrink-0 text-slate-500">
+      <span className="shrink-0 text-muted">
         {kind === 'parent-only' ? '仅父线程' : kind === 'child-only' ? '仅子线程' : '共有'}：
       </span>
       {names.length === 0 ? (
-        <span className="text-slate-600">无</span>
+        <span className="text-muted">无</span>
       ) : (
         names.map((name, index) => (
           <code
@@ -52,11 +52,11 @@ function DiffLine({ label, diff, prefix }: { label: string; diff: NameDiff; pref
     </span>
   );
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
-      <span className="shrink-0 font-medium text-slate-300">{label}：</span>
-      {renderNames('parent-only', diff.parentOnly, 'bg-violet-500/15 text-violet-200')}
-      {renderNames('child-only', diff.childOnly, 'bg-sky-500/15 text-sky-200')}
-      {renderNames('common', diff.common, 'bg-slate-800 text-slate-300')}
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
+      <span className="shrink-0 font-medium text-secondary">{label}：</span>
+      {renderNames('parent-only', diff.parentOnly, 'bg-tone-violet-bg text-tone-violet-text')}
+      {renderNames('child-only', diff.childOnly, 'bg-tone-info-bg text-tone-info-text')}
+      {renderNames('common', diff.common, 'bg-elevated text-secondary')}
     </div>
   );
 }
@@ -69,7 +69,7 @@ function SideSummary({ testId, summary }: { testId: string; summary: ForkSideSum
       data-run-status={summary.runStatus}
       data-node-count={summary.nodeCount}
       data-tool-count={summary.toolCount}
-      className="space-y-1 rounded-lg border border-slate-800 bg-slate-900/40 p-2 text-[11px] text-slate-400"
+      className="space-y-1 rounded-lg border border-subtle bg-inset p-2 text-[11px] text-muted"
     >
       <div className="flex flex-wrap items-center gap-1.5">
         <StatusBadge tone={runStatusTone(summary.runStatus)}>
@@ -77,14 +77,14 @@ function SideSummary({ testId, summary }: { testId: string; summary: ForkSideSum
         </StatusBadge>
       </div>
       <div className="flex flex-wrap gap-x-2 gap-y-0.5">
-        <span>节点 {summary.nodeCount}</span>
-        <span>工具 {summary.toolCount}</span>
-        <span>总耗时 {formatMs(summary.totalLatencyMs)}</span>
+        <span className="tabular-nums">节点 {summary.nodeCount}</span>
+        <span className="tabular-nums">工具 {summary.toolCount}</span>
+        <span className="tabular-nums">总耗时 {formatMs(summary.totalLatencyMs)}</span>
       </div>
-      <div className="font-mono text-[10px] text-slate-500" title="最近一轮 token：prompt / cached / completion">
+      <div className="font-mono text-[10px] tabular-nums text-muted" title="最近一轮 token：prompt / cached / completion">
         tokens {tokens.prompt_tokens}/{tokens.cached_tokens}/{tokens.completion_tokens}
       </div>
-      <div className="text-[10px]">
+      <div className="text-[10px] tabular-nums">
         Saga：
         {summary.sagaTx === null
           ? '无'
@@ -105,7 +105,7 @@ function ToolList({
 }) {
   if (tools.length === 0) {
     return (
-      <div data-testid={testId} data-empty="true" className="mt-1 text-[10px] text-slate-600">
+      <div data-testid={testId} data-empty="true" className="mt-1 text-[10px] text-muted">
         {emptyText}
       </div>
     );
@@ -118,19 +118,19 @@ function ToolList({
           data-testid="fork-tool-item"
           data-tool={tool.tool}
           data-status={tool.status}
-          className="rounded-md border border-slate-800/80 bg-slate-950/40 px-1.5 py-1 text-[10px]"
+          className="rounded-md border border-subtle bg-inset px-1.5 py-1 text-[10px]"
           title={`args: ${tool.argsText}${tool.resultPreview !== '' ? `\nresult: ${tool.resultPreview}` : ''}`}
         >
           <div className="flex flex-wrap items-center gap-1">
-            <span className="text-slate-200">{toolLabel(tool.tool)}</span>
-            <code className="font-mono text-slate-500">{tool.tool}</code>
+            <span className="text-secondary">{toolLabel(tool.tool)}</span>
+            <code className="font-mono text-muted">{tool.tool}</code>
             <span
               className={
                 tool.status === 'failed'
-                  ? 'ml-auto text-rose-300'
+                  ? 'ml-auto text-tone-danger-text'
                   : tool.status === 'succeeded'
-                    ? 'ml-auto text-emerald-300'
-                    : 'ml-auto text-sky-300'
+                    ? 'ml-auto text-tone-success-text'
+                    : 'ml-auto text-tone-info-text'
               }
             >
               {tool.status === 'started' ? '执行中' : tool.status}
@@ -148,7 +148,7 @@ function StepCell({ step, testId }: { step: TrajectoryStep | null; testId: strin
       <div
         data-testid={testId}
         data-empty="true"
-        className="rounded-lg border border-dashed border-slate-800 px-2 py-1.5 text-[10px] text-slate-600"
+        className="rounded-lg border border-dashed border-subtle px-2 py-1.5 text-[10px] text-muted"
       >
         —（无对应节点）
       </div>
@@ -159,19 +159,19 @@ function StepCell({ step, testId }: { step: TrajectoryStep | null; testId: strin
       data-testid={testId}
       data-node={step.node}
       data-status={step.status}
-      className="rounded-lg border border-slate-800 bg-slate-900/60 px-2 py-1.5"
+      className="rounded-lg border border-subtle bg-surface px-2 py-1.5"
     >
       <div className="flex flex-wrap items-center gap-1 text-[11px]">
-        <span className="font-mono text-[10px] text-slate-500">#{step.index}</span>
-        <span className="font-medium text-slate-100">{nodeLabel(step.node)}</span>
-        <code className="font-mono text-[10px] text-slate-500">{step.node}</code>
+        <span className="font-mono text-[10px] tabular-nums text-muted">#{step.index}</span>
+        <span className="font-medium text-primary">{nodeLabel(step.node)}</span>
+        <code className="font-mono text-[10px] text-muted">{step.node}</code>
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px]">
-        <span className={step.status === 'running' ? 'text-sky-300' : 'text-emerald-300'}>
+        <span className={step.status === 'running' ? 'text-tone-info-text' : 'text-tone-success-text'}>
           {step.status === 'running' ? '运行中' : '完成'}
         </span>
-        <span className="text-slate-400">{formatMs(step.latencyMs)}</span>
-        {step.derived && <span className="text-slate-600">来自 /trace 推导</span>}
+        <span className="tabular-nums text-muted">{formatMs(step.latencyMs)}</span>
+        {step.derived && <span className="text-muted">来自 /trace 推导</span>}
       </div>
     </div>
   );
@@ -183,10 +183,10 @@ function DiffRow({ row }: { row: ForkCompareRow }) {
     <div
       data-testid="fork-diff-row"
       data-diff={row.kind}
-      className="rounded-lg border border-slate-800/80 bg-slate-950/30 p-1.5"
+      className="rounded-lg border border-subtle bg-inset p-1.5"
     >
-      <div className="mb-1 flex items-center gap-2 text-[10px] text-slate-500">
-        <span>分叉后 #{row.index}</span>
+      <div className="mb-1 flex items-center gap-2 text-[10px] text-muted">
+        <span className="tabular-nums">分叉后 #{row.index}</span>
         <StatusBadge tone={tone} className="ml-auto">
           {ROW_DIFF_LABEL[row.kind]}
         </StatusBadge>
@@ -260,11 +260,11 @@ export function ForkComparePanel() {
       data-parent-thread={forkOrigin.parentThreadId}
       data-child-thread={forkOrigin.childThreadId}
       data-has-child-steps={comparison.childSteps.length > 0 ? 'true' : 'false'}
-      className="rounded-xl border border-sky-500/40 bg-sky-950/20 p-3"
+      className="rounded-xl border border-tone-info-border/60 bg-tone-info-bg p-3"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <GitCompare className="h-4 w-4 text-sky-300" aria-hidden="true" />
-        <h3 className="text-sm font-semibold text-slate-100">Fork 父子轨迹对比</h3>
+        <GitCompare className="h-4 w-4 text-tone-info-text" aria-hidden="true" />
+        <h3 className="text-sm font-semibold text-primary">Fork 父子轨迹对比</h3>
         <StatusBadge tone="sky">方案 A · 克隆后继续</StatusBadge>
         <button
           type="button"
@@ -272,7 +272,7 @@ export function ForkComparePanel() {
           onClick={() => void refreshForkParentTrace()}
           disabled={forkOrigin.isRefreshingParent}
           title="通过 GET /threads/{父线程}/trace 回取父线程权威轨迹"
-          className="ml-auto inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2 py-1 text-[11px] text-slate-300 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+          className="ml-auto inline-flex items-center gap-1 rounded-lg border border-strong/50 px-2 py-1 text-[11px] text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
         >
           {forkOrigin.isRefreshingParent ? (
             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
@@ -285,7 +285,7 @@ export function ForkComparePanel() {
           type="button"
           data-testid="fork-compare-toggle"
           onClick={() => setCollapsed((v) => !v)}
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2 py-1 text-[11px] text-slate-300 transition hover:bg-slate-800"
+          className="inline-flex items-center gap-1 rounded-lg border border-strong/50 px-2 py-1 text-[11px] text-secondary transition hover:bg-elevated"
         >
           {collapsed ? (
             <ChevronDown className="h-3 w-3" aria-hidden="true" />
@@ -298,45 +298,45 @@ export function ForkComparePanel() {
 
       {!collapsed && (
         <div className="mt-2 space-y-2">
-          <div className="space-y-1 rounded-lg border border-slate-800 bg-slate-900/40 p-2 text-[11px] text-slate-400">
+          <div className="space-y-1 rounded-lg border border-subtle bg-inset p-2 text-[11px] text-muted">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="shrink-0 text-slate-500">父线程</span>
+              <span className="shrink-0 text-muted">父线程</span>
               <code
                 data-testid="fork-parent-thread"
                 title={forkOrigin.parentThreadId}
-                className="break-all font-mono text-[11px] text-violet-200"
+                className="break-all font-mono text-[11px] text-tone-violet-text"
               >
                 {forkOrigin.parentThreadId}
               </code>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="shrink-0 text-slate-500">子线程</span>
+              <span className="shrink-0 text-muted">子线程</span>
               <code
                 data-testid="fork-child-thread"
                 title={forkOrigin.childThreadId}
-                className="break-all font-mono text-[11px] text-sky-200"
+                className="break-all font-mono text-[11px] text-tone-info-text"
               >
                 {forkOrigin.childThreadId}
               </code>
             </div>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="shrink-0 text-slate-500">分叉锚点 checkpoint</span>
+              <span className="shrink-0 text-muted">分叉锚点 checkpoint</span>
               <code
                 data-testid="fork-checkpoint"
                 title={forkOrigin.checkpointId}
-                className="font-mono text-[10px] text-slate-300"
+                className="font-mono text-[10px] text-secondary"
               >
                 {shortId(forkOrigin.checkpointId, 16)}
               </code>
-              <span className="text-slate-500">Fork 时间 {formatTime(forkOrigin.forkedAt)}</span>
+              <span className="tabular-nums text-muted">Fork 时间 {formatTime(forkOrigin.forkedAt)}</span>
             </div>
             {forkOrigin.parentSyncedAt !== null && (
-              <div data-testid="fork-parent-synced" className="text-[10px] text-slate-500">
+              <div data-testid="fork-parent-synced" className="text-[10px] tabular-nums text-muted">
                 父轨迹已于 {formatTime(forkOrigin.parentSyncedAt)} 从 /trace 回取
               </div>
             )}
             {forkOrigin.parentTraceError !== null && (
-              <div data-testid="fork-parent-error" role="alert" className="text-[11px] text-rose-300">
+              <div data-testid="fork-parent-error" role="alert" className="text-[11px] text-tone-danger-text">
                 刷新父轨迹失败：{forkOrigin.parentTraceError}
               </div>
             )}
@@ -345,17 +345,17 @@ export function ForkComparePanel() {
           <div
             data-testid="fork-same-prefix"
             data-prefix-count={comparison.prefixSteps.length}
-            className="rounded-lg border border-violet-500/30 bg-violet-950/20 p-2 text-[11px] text-slate-300"
+            className="rounded-lg border border-tone-violet-border/60 bg-tone-violet-bg p-2 text-[11px] text-secondary"
           >
-            <div className="font-medium text-violet-200">
+            <div className="font-medium tabular-nums text-tone-violet-text">
               同源前缀：父线程分叉前 {comparison.prefixSteps.length} 个节点 ·{' '}
               {comparison.prefixTools.length} 次工具调用
             </div>
-            <div className="mt-1 text-[10px] text-slate-500">
+            <div className="mt-1 text-[10px] text-muted">
               子线程从该 checkpoint 克隆状态；后端不复制 run_traces，子线程轨迹只记录分叉后的新运行。
             </div>
             {!comparison.anchorFound && (
-              <div className="mt-1 text-[11px] text-amber-300">
+              <div className="mt-1 text-[11px] text-tone-warning-text">
                 未在父轨迹快照中定位到分叉锚点对应的节点 checkpoint，同源前缀按空处理，父线程全部节点计入分叉后。
               </div>
             )}
@@ -366,11 +366,11 @@ export function ForkComparePanel() {
                     key={`prefix-${step.index}`}
                     data-testid="fork-prefix-step"
                     data-node={step.node}
-                    className="rounded border border-violet-500/30 bg-violet-500/10 px-1.5 py-0.5 text-[10px] text-violet-200"
+                    className="rounded border border-tone-violet-border/60 bg-tone-violet-bg px-1.5 py-0.5 text-[10px] tabular-nums text-tone-violet-text"
                     title={`#${step.index} ${step.node} · checkpoint ${step.checkpointId}`}
                   >
                     #{step.index} {nodeLabel(step.node)}{' '}
-                    <code className="font-mono text-slate-400">{step.node}</code>
+                    <code className="font-mono text-muted">{step.node}</code>
                   </span>
                 ))}
               </div>
@@ -379,9 +379,9 @@ export function ForkComparePanel() {
 
           <div
             data-testid="fork-diff-summary"
-            className="space-y-1.5 rounded-lg border border-slate-800 bg-slate-900/40 p-2"
+            className="space-y-1.5 rounded-lg border border-subtle bg-inset p-2"
           >
-            <div className="text-[11px] font-medium text-slate-300">
+            <div className="text-[11px] font-medium text-secondary">
               分叉后差异（父线程锚点后 vs 子线程新增）
             </div>
             <DiffLine label="节点" diff={comparison.nodeDiff} prefix="fork-node-diff" />
@@ -389,7 +389,7 @@ export function ForkComparePanel() {
             {comparison.childSteps.length === 0 && (
               <div
                 data-testid="fork-child-empty"
-                className="rounded-md border border-dashed border-slate-700 px-2 py-1.5 text-[11px] text-slate-400"
+                className="rounded-md border border-dashed border-strong/50 px-2 py-1.5 text-[11px] text-muted"
               >
                 子线程尚未推进：请在新线程输入框发送消息，分叉后轨迹会显示在这里。
               </div>
@@ -398,7 +398,7 @@ export function ForkComparePanel() {
 
           <div className="grid grid-cols-2 gap-2">
             <div data-testid="fork-parent-column" className="min-w-0">
-              <div className="mb-1 text-[11px] font-medium text-violet-200">父线程（分叉后）</div>
+              <div className="mb-1 text-[11px] font-medium text-tone-violet-text">父线程（分叉后）</div>
               <SideSummary testId="fork-parent-summary" summary={comparison.parentSummary} />
               <ToolList
                 testId="fork-parent-tools"
@@ -407,7 +407,7 @@ export function ForkComparePanel() {
               />
             </div>
             <div data-testid="fork-child-column" className="min-w-0">
-              <div className="mb-1 text-[11px] font-medium text-sky-200">子线程（分叉后）</div>
+              <div className="mb-1 text-[11px] font-medium text-tone-info-text">子线程（分叉后）</div>
               <SideSummary testId="fork-child-summary" summary={comparison.childSummary} />
               <ToolList
                 testId="fork-child-tools"
@@ -418,11 +418,11 @@ export function ForkComparePanel() {
           </div>
 
           <div>
-            <div className="mb-1 text-[11px] text-slate-400">分叉后节点并排对比</div>
+            <div className="mb-1 text-[11px] text-muted">分叉后节点并排对比</div>
             {comparison.rows.length === 0 ? (
               <div
                 data-testid="fork-rows-empty"
-                className="rounded-lg border border-dashed border-slate-800 px-2 py-3 text-center text-[11px] text-slate-500"
+                className="rounded-lg border border-dashed border-subtle px-2 py-3 text-center text-[11px] text-muted"
               >
                 分叉后两侧均无新节点。
               </div>

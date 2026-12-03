@@ -1,10 +1,68 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-mode="light" data-accent="ocean">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="AegisFlow 高可靠多智能体运行时控制台" />
+    <meta name="color-scheme" content="light dark" />
     <title>AegisFlow 控制台</title>
+    <!-- 简洁 SVG favicon：深墨蓝盾牌 + 对勾 + 琥珀状态点（内联 data URI，无额外请求） -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M16 5.5l8 3v7.2c0 4.9-3.3 8.4-8 10.3-4.7-1.9-8-5.4-8-10.3V8.5l8-3z' fill='%23f8fafc'/%3E%3Cpath d='M12.2 15.8l2.8 2.9 5-5.6' fill='none' stroke='%230f172a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23.6' cy='8.2' r='2.6' fill='%23f59e0b'/%3E%3C/svg%3E"
+    />
+    <!--
+      同步主题初始化（FOUC 防护）：在 CSS 解析与 React 挂载之前立即读取 localStorage，
+      把有效模式与强调色写到 <html>：data-mode / data-accent / .dark。
+      存储契约必须与 src/lib/themeCore.ts 完全一致：
+        key = 'aegisflow.theme'，值 {"v":1,"mode":"light|dark|system","accent":"ocean|emerald|amber"}
+      校验失败（JSON 非法 / 版本不符 / 字段非法 / localStorage 抛错 / 无 matchMedia）一律回退
+        mode = 'system'、accent = 'ocean'。
+      此处有意使用 ES5 语法并整段 try/catch，保证任何异常都不会阻断页面渲染。
+    -->
+    <script>
+      (function () {
+        var KEY = 'aegisflow.theme';
+        var mode = 'system';
+        var accent = 'ocean';
+        var validModes = ['light', 'dark', 'system'];
+        var validAccents = ['ocean', 'emerald', 'amber'];
+        try {
+          var raw = window.localStorage.getItem(KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (
+              parsed &&
+              typeof parsed === 'object' &&
+              !Array.isArray(parsed) &&
+              parsed.v === 1 &&
+              validModes.indexOf(parsed.mode) !== -1 &&
+              validAccents.indexOf(parsed.accent) !== -1
+            ) {
+              mode = parsed.mode;
+              accent = parsed.accent;
+            }
+          }
+        } catch (err) {
+          mode = 'system';
+          accent = 'ocean';
+        }
+        var prefersDark = false;
+        try {
+          prefersDark =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+        } catch (err) {
+          prefersDark = false;
+        }
+        var effective = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+        var root = document.documentElement;
+        root.setAttribute('data-mode', effective);
+        root.setAttribute('data-accent', accent);
+        root.classList.toggle('dark', effective === 'dark');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

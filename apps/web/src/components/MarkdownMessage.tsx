@@ -16,14 +16,14 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       nodes.push(
         <code
           key={`${keyPrefix}-c${idx}`}
-          className="rounded bg-slate-800 px-1 py-0.5 font-mono text-[0.85em] text-sky-200"
+          className="rounded bg-elevated px-1 py-0.5 font-mono text-[0.85em] text-accent-text"
         >
           {token.slice(1, -1)}
         </code>,
       );
     } else {
       nodes.push(
-        <strong key={`${keyPrefix}-b${idx}`} className="font-semibold text-slate-50">
+        <strong key={`${keyPrefix}-b${idx}`} className="font-semibold text-primary">
           {renderInline(token.slice(2, -2), `${keyPrefix}-b${idx}`)}
         </strong>,
       );
@@ -57,14 +57,14 @@ function renderMarkdown(content: string): ReactNode[] {
         return (
           <div
             key={`code-${key}`}
-            className="overflow-hidden rounded-lg border border-slate-800 bg-slate-950/80"
+            className="overflow-hidden rounded-lg border border-subtle bg-inset"
           >
             {block.lang !== '' && (
-              <div className="border-b border-slate-800 px-3 py-1 font-mono text-[11px] text-slate-400">
+              <div className="border-b border-subtle bg-elevated px-3 py-1 font-mono text-[11px] text-muted">
                 {block.lang}
               </div>
             )}
-            <pre className="scrollbar-thin overflow-x-auto p-3 font-mono text-xs leading-relaxed text-slate-200">
+            <pre className="scrollbar-thin overflow-x-auto p-3 font-mono text-xs leading-relaxed text-primary">
               <code>{block.lines.join('\n')}</code>
             </pre>
           </div>
@@ -77,14 +77,14 @@ function renderMarkdown(content: string): ReactNode[] {
               ? 'text-base font-semibold'
               : 'text-sm font-semibold';
         return (
-          <div key={`h-${key}`} className={`${cls} text-slate-50`}>
+          <div key={`h-${key}`} className={`${cls} text-primary`}>
             {renderInline(block.text, `h-${key}`)}
           </div>
         );
       }
       case 'ul':
         return (
-          <ul key={`ul-${key}`} className="list-disc space-y-1 pl-5 marker:text-slate-500">
+          <ul key={`ul-${key}`} className="list-disc space-y-1 pl-5 marker:text-muted">
             {block.items.map((it, n) => (
               <li key={n}>{renderInline(it, `ul-${key}-${n}`)}</li>
             ))}
@@ -92,7 +92,7 @@ function renderMarkdown(content: string): ReactNode[] {
         );
       case 'ol':
         return (
-          <ol key={`ol-${key}`} className="list-decimal space-y-1 pl-5 marker:text-slate-500">
+          <ol key={`ol-${key}`} className="list-decimal space-y-1 pl-5 marker:text-muted">
             {block.items.map((it, n) => (
               <li key={n}>{renderInline(it, `ol-${key}-${n}`)}</li>
             ))}
@@ -101,13 +101,13 @@ function renderMarkdown(content: string): ReactNode[] {
       case 'table':
         return (
           <div key={`table-${key}`} className="scrollbar-thin -mx-1 overflow-x-auto px-1">
-            <table className="w-full border-collapse text-left text-xs">
+            <table className="w-full border-collapse text-left text-xs tabular-nums">
               <thead>
-                <tr>
+                <tr className="bg-elevated">
                   {block.header.map((cell, i) => (
                     <th
                       key={i}
-                      className={`border-b border-slate-700 px-2 py-1.5 font-semibold text-slate-100 ${alignClass(block.align[i])}`}
+                      className={`border-b border-strong/60 px-2 py-1.5 font-semibold text-primary ${alignClass(block.align[i])}`}
                     >
                       {renderInline(cell, `th-${key}-${i}`)}
                     </th>
@@ -116,11 +116,11 @@ function renderMarkdown(content: string): ReactNode[] {
               </thead>
               <tbody>
                 {block.rows.map((row, r) => (
-                  <tr key={r}>
+                  <tr key={r} className="even:bg-inset">
                     {row.map((cell, c) => (
                       <td
                         key={c}
-                        className={`border-b border-slate-800 px-2 py-1.5 align-top text-slate-200 ${alignClass(block.align[c])}`}
+                        className={`border-b border-subtle px-2 py-1.5 align-top text-secondary ${alignClass(block.align[c])}`}
                       >
                         {renderInline(cell, `td-${key}-${r}-${c}`)}
                       </td>

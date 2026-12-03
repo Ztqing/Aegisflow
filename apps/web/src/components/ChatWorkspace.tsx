@@ -66,34 +66,37 @@ function RollbackFeedCard({ rollback }: { rollback: RollbackEventRecord }) {
   return (
     <div
       data-testid="rollback-feed-card"
-      className="rounded-xl border border-rose-500/60 bg-rose-950/30 p-3 text-sm"
+      className="rounded-xl border border-tone-danger-border/70 bg-tone-danger-bg p-3 text-sm"
     >
       <div className="mb-1.5 flex items-center gap-2">
-        <AlertTriangle className="h-4 w-4 text-rose-300" aria-hidden="true" />
-        <span className="font-semibold text-rose-100">Saga 逆序回滚</span>
+        <AlertTriangle className="h-4 w-4 text-tone-danger-solid" aria-hidden="true" />
+        <span className="font-semibold text-tone-danger-text">Saga 逆序回滚</span>
         <StatusBadge tone="rose">LIFO</StatusBadge>
-        <span className="ml-auto text-[11px] text-rose-300/70" title={rollback.receivedAt}>
+        <span
+          className="ml-auto text-[11px] tabular-nums text-tone-danger-text"
+          title={rollback.receivedAt}
+        >
           {formatTime(rollback.receivedAt)}
         </span>
       </div>
-      <p className="mb-2 whitespace-pre-wrap break-words text-xs text-rose-100/90">
+      <p className="mb-2 whitespace-pre-wrap break-words text-xs text-primary">
         回滚原因：{rollback.reason}
       </p>
       {rollback.steps.length === 0 ? (
-        <p className="text-xs text-rose-200/70">无补偿步骤。</p>
+        <p className="text-xs text-tone-danger-text">无补偿步骤。</p>
       ) : (
         <ol className="space-y-1">
           {rollback.steps.map((step, index) => (
             <li
               key={`${step.tool}-${step.compensate_tool}-${index}`}
-              className="flex flex-wrap items-center gap-2 rounded-lg bg-slate-950/40 px-2 py-1 text-xs"
+              className="flex flex-wrap items-center gap-2 rounded-lg bg-surface/70 px-2 py-1 text-xs"
             >
-              <span className="text-slate-500">#{index + 1}</span>
-              <span className="font-medium text-slate-100">{toolLabel(step.tool)}</span>
-              <code className="font-mono text-[10px] text-slate-500">{step.tool}</code>
-              <span className="text-rose-300">→</span>
-              <span className="text-slate-200">{toolLabel(step.compensate_tool)}</span>
-              <code className="font-mono text-[10px] text-slate-500">{step.compensate_tool}</code>
+              <span className="tabular-nums text-muted">#{index + 1}</span>
+              <span className="font-medium text-primary">{toolLabel(step.tool)}</span>
+              <code className="font-mono text-[10px] text-muted">{step.tool}</code>
+              <span className="text-tone-danger-text">→</span>
+              <span className="text-secondary">{toolLabel(step.compensate_tool)}</span>
+              <code className="font-mono text-[10px] text-muted">{step.compensate_tool}</code>
               <StatusBadge
                 tone={step.status === 'COMPENSATED' ? 'emerald' : 'rose'}
                 className="ml-auto"
@@ -124,18 +127,18 @@ function BlobPointerBadge({
       data-testid="blob-badge"
       onClick={onOpen}
       title="点击查看压缩原文"
-      className="flex w-full flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-left text-xs transition hover:border-amber-400/60 hover:bg-amber-500/10"
+      className="flex w-full flex-wrap items-center gap-2 rounded-xl border border-accent/35 bg-accent-soft px-3 py-2 text-left text-xs transition hover:border-accent/60"
     >
       {loading ? (
-        <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-300" aria-hidden="true" />
+        <Loader2 className="h-3.5 w-3.5 animate-spin text-accent-text" aria-hidden="true" />
       ) : (
-        <Database className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+        <Database className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
       )}
-      <span className="font-medium text-amber-200">
+      <span className="font-medium text-accent-text">
         上下文已压缩 · {toolLabel(blob.tool)}
       </span>
-      <code className="font-mono text-[10px] text-slate-500">{blob.blobId}</code>
-      <span className="ml-auto font-mono text-[11px] text-amber-200/90">
+      <code className="font-mono text-[10px] text-muted">{blob.blobId}</code>
+      <span className="ml-auto font-mono text-[11px] tabular-nums text-accent-text">
         {blob.rawTokens} → {blob.compressedTokens} tokens（压缩比 {formatPercent(ratio)}）
       </span>
     </button>
@@ -249,12 +252,12 @@ export function ChatWorkspace() {
   return (
     <section className="flex h-full min-h-0 flex-col">
       {/* 顶部条：场景、运行状态、线程 id、本轮 as_of */}
-      <div className="flex h-11 shrink-0 items-center gap-2 overflow-hidden border-b border-slate-800 px-4 text-xs">
-        <span className="shrink-0 font-medium text-slate-200">{domainLabel(activeDomain)}</span>
+      <div className="flex h-11 shrink-0 items-center gap-2 overflow-hidden border-b border-subtle px-4 text-xs">
+        <span className="shrink-0 font-medium text-primary">{domainLabel(activeDomain)}</span>
         <StatusBadge tone={runStatusTone(runStatus)}>{runStatusLabel(runStatus)}</StatusBadge>
-        <span className="shrink-0 text-slate-500">线程</span>
+        <span className="shrink-0 text-muted">线程</span>
         <code
-          className="shrink-0 rounded bg-slate-800/70 px-1.5 py-0.5 font-mono text-[11px] text-slate-300"
+          className="shrink-0 rounded bg-elevated px-1.5 py-0.5 font-mono text-[11px] text-secondary"
           title={threadId ?? undefined}
         >
           {threadId !== null ? shortId(threadId, 12) : '未创建'}
@@ -263,14 +266,14 @@ export function ChatWorkspace() {
           <span
             data-testid="fork-parent-indicator"
             title={`父线程：${forkOrigin.parentThreadId}`}
-            className="shrink-0 rounded-full border border-violet-500/40 bg-violet-500/10 px-2 py-0.5 text-[11px] text-violet-200"
+            className="shrink-0 rounded-full border border-tone-violet-border/60 bg-tone-violet-bg px-2 py-0.5 text-[11px] text-tone-violet-text"
           >
             分叉自 {shortId(forkOrigin.parentThreadId, 12)}
           </span>
         )}
         {lastAsOf !== null && (
           <span
-            className="ml-auto truncate rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-200"
+            className="ml-auto truncate rounded-full border border-accent/35 bg-accent-soft px-2 py-0.5 text-[11px] tabular-nums text-accent-text"
             title={lastAsOf}
           >
             本轮 as_of: {formatTime(lastAsOf)}（UTC ISO: {lastAsOf}）
@@ -284,8 +287,8 @@ export function ChatWorkspace() {
         className="scrollbar-thin flex-1 space-y-3 overflow-y-auto px-4 py-3"
       >
         {feed.length === 0 && pendingHitl === null && (
-          <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-sm text-slate-500">
-            <div className="text-base font-medium text-slate-300">
+          <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-sm text-muted">
+            <div className="text-base font-medium text-secondary">
               开始与「{domainLabel(activeDomain)}」场景对话
             </div>
             <p>
@@ -304,11 +307,11 @@ export function ChatWorkspace() {
                 const asOfText = asOfByMessageId.current[m.id];
                 return (
                   <div key={key} className="flex justify-end">
-                    <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-slate-800 px-4 py-2 text-sm text-slate-100">
+                    <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-elevated px-4 py-2 text-sm text-primary">
                       <div className="whitespace-pre-wrap break-words">{m.content}</div>
-                      <div className="mt-1 flex items-center justify-end gap-2 text-[10px] text-slate-500">
+                      <div className="mt-1 flex items-center justify-end gap-2 text-[10px] tabular-nums text-muted">
                         {asOfText !== undefined && (
-                          <span className="text-amber-300/80">as_of: {asOfText}</span>
+                          <span className="text-accent-text">as_of: {asOfText}</span>
                         )}
                         <span title={m.createdAt}>{formatTimeShort(m.createdAt)}</span>
                       </div>
@@ -320,7 +323,7 @@ export function ChatWorkspace() {
                 return (
                   <div
                     key={key}
-                    className="mx-auto max-w-[92%] whitespace-pre-wrap break-words rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-center text-xs text-amber-200"
+                    className="mx-auto max-w-[92%] whitespace-pre-wrap break-words rounded-lg border border-tone-warning-border/60 bg-tone-warning-bg px-3 py-2 text-center text-xs text-tone-warning-text"
                   >
                     {m.content}
                   </div>
@@ -328,9 +331,9 @@ export function ChatWorkspace() {
               }
               return (
                 <div key={key} className="flex justify-start">
-                  <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm text-slate-100">
+                  <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-subtle bg-surface px-4 py-3 text-sm text-primary">
                     {m.content === '' && m.streaming ? (
-                      <div className="flex items-center gap-2 text-xs text-slate-400">
+                      <div className="flex items-center gap-2 text-xs text-muted">
                         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                         思考中…
                       </div>
@@ -372,21 +375,21 @@ export function ChatWorkspace() {
       </div>
 
       {/* 底部输入区 */}
-      <div className="shrink-0 space-y-2 border-t border-slate-800 p-3">
+      <div className="shrink-0 space-y-2 border-t border-subtle bg-canvas p-3">
         {isStreaming && (
-          <div className="flex items-center gap-2 text-xs text-sky-300">
+          <div className="flex items-center gap-2 text-xs text-accent-text">
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
             正在生成…
           </div>
         )}
         {pendingHitl !== null && (
-          <div className="flex items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200">
+          <div className="flex items-center gap-2 rounded-lg border border-tone-warning-border/60 bg-tone-warning-bg px-3 py-1.5 text-xs text-tone-warning-text">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             请先在下方完成人工审批，审批期间不能发送新消息。
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
           <label htmlFor="as-of-input" className="shrink-0">
             历史时间点查询 as_of（可选，按 UTC 00:00 解释）
           </label>
@@ -398,22 +401,22 @@ export function ChatWorkspace() {
             value={asOfDate}
             onChange={(ev) => setAsOfDate(ev.target.value)}
             disabled={isStreaming}
-            className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 focus:border-sky-500 focus:outline-none disabled:opacity-50 [color-scheme:dark]"
+            className="rounded-md border border-strong/70 bg-surface px-2 py-1 text-xs text-primary focus:border-accent focus:outline-none disabled:opacity-50"
           />
           {asOfDate !== '' && (
             <button
               type="button"
               onClick={() => setAsOfDate('')}
-              className="rounded-md border border-slate-700 px-2 py-1 text-slate-300 transition hover:bg-slate-800"
+              className="rounded-md border border-subtle px-2 py-1 text-secondary transition hover:bg-elevated"
             >
               清除
             </button>
           )}
           {asOfInvalid && (
-            <span className="text-rose-300">日期无效，请使用日期选择器（YYYY-MM-DD）</span>
+            <span className="text-tone-danger-text">日期无效，请使用日期选择器（YYYY-MM-DD）</span>
           )}
           {asOfPreview !== null && (
-            <span className="truncate text-slate-500">将发送 {asOfPreview}</span>
+            <span className="truncate text-muted">将发送 {asOfPreview}</span>
           )}
         </div>
 
@@ -426,14 +429,14 @@ export function ChatWorkspace() {
             onChange={(ev) => setText(ev.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="输入消息，Enter 发送，Shift+Enter 换行（中文输入法组合期间 Enter 不发送）"
-            className="scrollbar-thin min-h-[52px] flex-1 resize-none rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-sky-500 focus:outline-none"
+            className="scrollbar-thin min-h-[52px] flex-1 resize-none rounded-xl border border-strong/70 bg-surface px-3 py-2 text-sm text-primary placeholder:text-muted focus:border-accent focus:outline-none"
           />
           {isStreaming ? (
             <button
               type="button"
               data-testid="stop-button"
               onClick={() => abortStream()}
-              className="flex h-[52px] shrink-0 items-center gap-1.5 rounded-xl border border-rose-500/50 bg-rose-500/10 px-4 text-sm font-medium text-rose-200 transition hover:bg-rose-500/20"
+              className="flex h-[52px] shrink-0 items-center gap-1.5 rounded-xl border border-tone-danger-border/70 bg-surface px-4 text-sm font-medium text-tone-danger-text transition hover:bg-tone-danger-border/20"
             >
               <Square className="h-4 w-4" aria-hidden="true" />
               停止
@@ -444,7 +447,7 @@ export function ChatWorkspace() {
               data-testid="send-button"
               onClick={() => void handleSend()}
               disabled={sendDisabled}
-              className="flex h-[52px] shrink-0 items-center gap-1.5 rounded-xl bg-sky-500 px-4 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-[52px] shrink-0 items-center gap-1.5 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-fg transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40"
             >
               {isSubmittingHitl ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -457,7 +460,7 @@ export function ChatWorkspace() {
         </div>
 
         {runStatus === 'awaiting_hitl' && pendingHitl === null && (
-          <div className="flex items-center gap-2 text-xs text-amber-300">
+          <div className="flex items-center gap-2 text-xs text-tone-warning-text">
             <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
             会话正在等待人工审批，审批卡尚未同步，可稍候或刷新轨迹。
           </div>

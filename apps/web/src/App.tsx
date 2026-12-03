@@ -9,6 +9,7 @@ import { ErrorBanner } from './components/ErrorBanner';
 import { KnowledgeUploadPanel } from './components/KnowledgeUploadPanel';
 import { MemoryTimeline } from './components/MemoryTimeline';
 import { StatusBadge } from './components/StatusBadge';
+import { ThemeControl } from './components/ThemeControl';
 import { TraceSagaPanel } from './components/TraceSagaPanel';
 import { shortId } from './lib/format';
 import { domainLabel, runStatusLabel, runStatusTone } from './lib/labels';
@@ -24,7 +25,7 @@ const TABS: ReadonlyArray<{ key: TabKey; label: string; icon: typeof Activity }>
 
 /**
  * AegisFlow 工作台总装：
- * 顶部导航（品牌 + 场景切换 + 新建会话 + 运行状态/线程 + 4 个右侧 Tab）
+ * 顶部导航（品牌 + 场景切换 + 新建会话 + 运行状态/线程 + 4 个右侧 Tab + 主题控件）
  * 主区：左 60% ChatWorkspace / 右 40% 工程面板（≥1024px 保持 60/40，窄屏纵向堆叠）。
  */
 export function App() {
@@ -53,11 +54,11 @@ export function App() {
   const showDomainRetry = domains.length === 0 && error !== null;
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-slate-950 text-slate-100">
+    <div className="flex h-screen flex-col overflow-hidden bg-canvas text-primary">
       {/* ================= 顶部导航栏 ================= */}
-      <header className="flex h-14 shrink-0 items-center gap-2 overflow-x-auto whitespace-nowrap border-b border-slate-800 px-3 sm:gap-3 sm:px-4">
-        <div className="flex shrink-0 items-center gap-2 text-slate-100">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/15 text-sky-300">
+      <header className="flex h-14 shrink-0 items-center gap-2 overflow-x-auto whitespace-nowrap border-b border-subtle bg-canvas px-3 sm:gap-3 sm:px-4">
+        <div className="flex shrink-0 items-center gap-2 text-primary">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-soft text-accent-text">
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="text-sm font-semibold tracking-wide sm:text-base">
@@ -65,7 +66,7 @@ export function App() {
           </span>
         </div>
 
-        <div className="mx-1 h-6 w-px shrink-0 bg-slate-800" aria-hidden="true" />
+        <div className="mx-1 h-6 w-px shrink-0 bg-subtle" aria-hidden="true" />
 
         <label className="sr-only" htmlFor="domain-select">
           场景切换
@@ -81,7 +82,7 @@ export function App() {
             const next = ev.target.value;
             if (next !== activeDomain) void setActiveDomain(next);
           }}
-          className="h-9 shrink-0 rounded-xl border border-slate-700 bg-slate-900 px-2.5 text-xs text-slate-100 focus:border-sky-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+          className="h-9 shrink-0 rounded-xl border border-strong/70 bg-surface px-2.5 text-xs text-primary focus:border-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         >
           {sortedDomains.length === 0 && (
             <option value={activeDomain}>
@@ -101,7 +102,7 @@ export function App() {
             data-testid="retry-domains-button"
             onClick={() => void loadDomains()}
             disabled={isLoadingDomains}
-            className="shrink-0 rounded-lg border border-amber-500/50 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-200 transition hover:bg-amber-500/20 disabled:opacity-40"
+            className="shrink-0 rounded-lg border border-tone-warning-border/60 bg-tone-warning-bg px-2.5 py-1.5 text-xs text-tone-warning-text transition hover:border-tone-warning-solid/60 disabled:opacity-40"
           >
             {isLoadingDomains ? '加载中…' : '重试加载场景'}
           </button>
@@ -113,7 +114,7 @@ export function App() {
           onClick={() => resetThread()}
           disabled={isStreaming}
           title={isStreaming ? '流式生成中，无法新建会话' : '新建会话（清空当前线程状态）'}
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-2.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/60 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-subtle bg-surface px-2.5 text-xs font-medium text-primary transition hover:border-accent/50 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           新建会话
@@ -124,7 +125,7 @@ export function App() {
         </StatusBadge>
 
         <code
-          className="hidden shrink-0 rounded bg-slate-800/70 px-1.5 py-0.5 font-mono text-[11px] text-slate-300 md:inline"
+          className="hidden shrink-0 rounded bg-elevated px-1.5 py-0.5 font-mono text-[11px] text-secondary md:inline"
           title={threadId ?? '尚未创建线程'}
         >
           {threadId !== null ? shortId(threadId, 12) : '未创建会话'}
@@ -134,7 +135,7 @@ export function App() {
         <div
           role="tablist"
           aria-label="右侧视图切换"
-          className="ml-auto flex shrink-0 items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/60 p-1"
+          className="ml-auto flex shrink-0 items-center gap-1 rounded-xl border border-subtle bg-surface p-1"
         >
           {TABS.map((tab) => {
             const Icon = tab.icon;
@@ -149,8 +150,8 @@ export function App() {
                 onClick={() => setActiveTab(tab.key)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-medium transition sm:px-2.5 sm:text-xs ${
                   selected
-                    ? 'bg-slate-800 text-sky-200 shadow-sm'
-                    : 'text-slate-400 hover:bg-slate-800/50 hover:text-slate-200'
+                    ? 'bg-elevated text-accent-text shadow-sm'
+                    : 'text-muted hover:bg-elevated hover:text-primary'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -159,10 +160,13 @@ export function App() {
             );
           })}
         </div>
+
+        {/* 主题切换控件：Light / Dark / System + 3 套 Accent 色点 */}
+        <ThemeControl />
       </header>
 
       {/* ================= 主区：全局错误横幅 + 左右分栏 ================= */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-canvas">
         {error !== null && (
           <div className="shrink-0 px-4 pt-3">
             <ErrorBanner error={error} onClose={clearError} />
@@ -171,7 +175,7 @@ export function App() {
 
         <main className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
           {/* 左侧主区：60% */}
-          <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col border-b border-slate-800 lg:h-full lg:w-[60%] lg:flex-none lg:border-b-0 lg:border-r">
+          <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col border-b border-subtle lg:h-full lg:w-[60%] lg:flex-none lg:border-b-0 lg:border-r">
             <ChatWorkspace />
           </div>
 

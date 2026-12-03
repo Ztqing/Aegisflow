@@ -75,14 +75,14 @@ export function MemoryTimeline() {
     <div className="space-y-3">
       {/* 头部 */}
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-base font-semibold text-slate-100">双时态记忆</h2>
+        <h2 className="text-base font-semibold text-primary">双时态记忆</h2>
         <StatusBadge tone="sky">{domainLabel(activeDomain)}</StatusBadge>
-        <code className="text-[11px] text-slate-500">domain_id: {activeDomain}</code>
+        <code className="text-[11px] text-muted">domain_id: {activeDomain}</code>
         <button
           type="button"
           onClick={() => void loadMemories()}
           disabled={isLoadingMemory}
-          className="ml-auto inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+          className="ml-auto inline-flex items-center gap-1 rounded-lg border border-subtle px-2.5 py-1 text-xs text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isLoadingMemory ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -94,10 +94,10 @@ export function MemoryTimeline() {
       </div>
 
       {/* 客户端时间点查询器 */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-3 text-xs">
+      <div className="rounded-xl border border-subtle bg-surface p-3 text-xs">
         <div className="mb-1.5 flex flex-wrap items-center gap-2">
-          <History className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
-          <span className="font-medium text-slate-200">
+          <History className="h-3.5 w-3.5 text-tone-violet-text" aria-hidden="true" />
+          <span className="font-medium text-primary">
             记忆时间点回溯（纯客户端筛选已加载版本链）
           </span>
           {pointMs !== null && (
@@ -109,7 +109,7 @@ export function MemoryTimeline() {
             <button
               type="button"
               onClick={() => setPointInTime('')}
-              className="ml-auto rounded-md border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 transition hover:bg-slate-800"
+              className="ml-auto rounded-md border border-subtle px-2 py-0.5 text-[11px] text-secondary transition hover:bg-elevated"
             >
               清除
             </button>
@@ -121,23 +121,23 @@ export function MemoryTimeline() {
           data-testid="memory-point-in-time"
           value={pointInTime}
           onChange={(ev) => setPointInTime(ev.target.value)}
-          className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 focus:border-violet-500 focus:outline-none [color-scheme:dark]"
+          className="rounded-md border border-strong/70 bg-surface px-2 py-1 text-xs tabular-nums text-primary focus:border-accent focus:outline-none"
         />
-        {pointInputInvalid && <span className="ml-2 text-rose-300">时间格式无效</span>}
-        <p className="mt-1.5 text-[11px] text-slate-500">
+        {pointInputInvalid && <span className="ml-2 text-tone-danger-text">时间格式无效</span>}
+        <p className="mt-1.5 text-[11px] text-muted">
           按本地时间解释，闭开区间 [valid_from, valid_to)；与左侧对话的 as_of（后端检索参数）相互独立。
         </p>
       </div>
 
       {/* 空态 / 加载态 */}
       {isLoadingMemory && memories.length === 0 && (
-        <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-800 px-3 py-8 text-xs text-slate-400">
+        <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-subtle px-3 py-8 text-xs text-muted">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           加载中…
         </div>
       )}
       {!isLoadingMemory && groups.length === 0 && (
-        <div className="rounded-xl border border-dashed border-slate-800 px-3 py-8 text-center text-xs text-slate-500">
+        <div className="rounded-xl border border-dashed border-subtle px-3 py-8 text-center text-xs text-muted">
           当前场景暂无记忆条目。
         </div>
       )}
@@ -157,13 +157,13 @@ export function MemoryTimeline() {
             key={group.entityKey}
             data-testid="memory-entity-group"
             data-entity={group.entityKey}
-            className="rounded-xl border border-slate-800 bg-slate-900/50 p-3"
+            className="rounded-xl border border-subtle bg-surface p-3"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <code className="rounded bg-slate-800/80 px-1.5 py-0.5 font-mono text-xs text-amber-200">
+              <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-tone-warning-text">
                 {group.entityKey}
               </code>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] tabular-nums text-muted">
                 {group.versions.length} 个版本
               </span>
               {group.authoritative && <StatusBadge tone="violet">权威版本链</StatusBadge>}
@@ -172,7 +172,7 @@ export function MemoryTimeline() {
                 data-testid="view-versions-button"
                 onClick={() => void fetchMemoryTimeline(group.entityKey)}
                 disabled={loading}
-                className="ml-auto inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-sky-500/60 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-40"
+                className="ml-auto inline-flex items-center gap-1 rounded-lg border border-subtle px-2.5 py-1 text-[11px] text-secondary transition hover:border-accent/50 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {loading ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -183,14 +183,14 @@ export function MemoryTimeline() {
               </button>
             </div>
             {latest !== null && (
-              <div className="mt-1.5 text-[11px] text-slate-500">
+              <div className="mt-1.5 text-[11px] text-muted">
                 当前版本摘要：
-                <span className="ml-1 text-slate-300">{latest.content}</span>
+                <span className="ml-1 text-secondary">{latest.content}</span>
               </div>
             )}
 
             {/* 版本垂直时间轴 */}
-            <ol className="relative mt-3 space-y-1.5 border-l border-slate-800 pl-4">
+            <ol className="relative mt-3 space-y-1.5 border-l border-subtle pl-4">
               {group.versions.map((v, idx) => {
                 const isActive = v.valid_to === null;
                 const superseded = v.valid_to !== null || v.superseded_by !== null;
@@ -204,26 +204,26 @@ export function MemoryTimeline() {
                     data-volatility={v.volatility}
                     className={`relative rounded-lg border px-2.5 py-2 text-xs ${
                       isPointActive
-                        ? 'border-violet-400/70 bg-violet-950/20'
+                        ? 'border-tone-violet-border/70 bg-tone-violet-bg'
                         : superseded
-                          ? 'border-slate-800/70 bg-slate-950/30'
-                          : 'border-emerald-500/30 bg-emerald-950/10'
+                          ? 'border-subtle bg-inset'
+                          : 'border-tone-success-border/60 bg-tone-success-bg'
                     }`}
                   >
                     <span
-                      className={`absolute -left-[21px] top-3 h-2.5 w-2.5 rounded-full border-2 border-slate-950 ${
-                        superseded ? 'bg-slate-600' : 'bg-emerald-400'
+                      className={`absolute -left-[21px] top-3 h-2.5 w-2.5 rounded-full border-2 border-canvas ${
+                        superseded ? 'bg-strong' : 'bg-tone-success-solid'
                       }`}
                       aria-hidden="true"
                     />
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono text-[11px] text-slate-500">v{idx + 1}</span>
+                      <span className="font-mono text-[11px] tabular-nums text-muted">v{idx + 1}</span>
                       {persistent && <StatusBadge tone="sky">Persistent</StatusBadge>}
                       {isActive && <StatusBadge tone="emerald">Active</StatusBadge>}
                       {superseded && <StatusBadge tone="slate">Superseded</StatusBadge>}
                       {isPointActive && <StatusBadge tone="violet">该时间点生效</StatusBadge>}
                       <span
-                        className="ml-auto font-mono text-[10px] text-slate-600"
+                        className="ml-auto font-mono text-[10px] tabular-nums text-muted"
                         title={v.id}
                       >
                         {shortId(v.id, 8)}
@@ -231,19 +231,19 @@ export function MemoryTimeline() {
                     </div>
                     <div
                       className={`mt-1.5 whitespace-pre-wrap break-words text-[13px] leading-relaxed ${
-                        superseded ? 'text-slate-500 line-through' : 'text-slate-100'
+                        superseded ? 'text-muted line-through' : 'text-primary'
                       }`}
                     >
                       {v.content}
                     </div>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-slate-500">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] tabular-nums text-muted">
                       <span title={v.valid_from}>{formatTime(v.valid_from)}</span>
                       <span>→</span>
                       <span title={v.valid_to ?? '至今'}>
                         {v.valid_to !== null ? formatTime(v.valid_to) : '至今'}
                       </span>
                       {v.superseded_by !== null && (
-                        <span className="text-amber-300/80" title={v.superseded_by}>
+                        <span className="text-tone-warning-text" title={v.superseded_by}>
                           被版本 {shortId(v.superseded_by, 8)} 替代
                         </span>
                       )}
@@ -256,7 +256,7 @@ export function MemoryTimeline() {
                         </span>
                       )}
                     </div>
-                    <details className="mt-1 text-[10px] text-slate-500">
+                    <details className="mt-1 text-[10px] tabular-nums text-muted">
                       <summary className="cursor-pointer select-none">摄入时间</summary>
                       <span title={v.ingested_at}>{formatTime(v.ingested_at)}</span>
                     </details>
@@ -268,10 +268,10 @@ export function MemoryTimeline() {
             {pointMs !== null && (
               <div
                 data-testid="memory-point-result"
-                className={`mt-2 rounded-lg border px-2.5 py-1.5 text-xs ${
+                className={`mt-2 rounded-lg border px-2.5 py-1.5 text-xs tabular-nums ${
                   activeAt !== null
-                    ? 'border-violet-500/40 bg-violet-950/20 text-violet-100'
-                    : 'border-slate-700 bg-slate-900/60 text-slate-400'
+                    ? 'border-tone-violet-border/60 bg-tone-violet-bg text-tone-violet-text'
+                    : 'border-subtle bg-elevated text-muted'
                 }`}
               >
                 {activeAt !== null
@@ -286,9 +286,9 @@ export function MemoryTimeline() {
                 key={`${group.entityKey}-diff-${group.authoritative ? 'auth' : 'local'}`}
                 open={group.authoritative ? true : undefined}
                 data-testid="memory-diff-section"
-                className="mt-2 rounded-lg border border-slate-800 bg-slate-950/40 px-2.5 py-2 text-xs"
+                className="mt-2 rounded-lg border border-subtle bg-inset px-2.5 py-2 text-xs"
               >
-                <summary className="cursor-pointer select-none text-slate-300">
+                <summary className="cursor-pointer select-none text-secondary">
                   版本链变更（{changedPairs.length} 处内容差异）
                 </summary>
                 <div className="mt-2 space-y-2">
@@ -298,23 +298,23 @@ export function MemoryTimeline() {
                       data-testid="memory-diff-row"
                       className="grid gap-2 md:grid-cols-[1fr_auto_1fr] md:items-stretch"
                     >
-                      <div className="rounded-lg border border-rose-500/30 bg-rose-950/20 p-2">
-                        <div className="mb-1 text-[10px] text-rose-300/80">
+                      <div className="rounded-lg border border-tone-danger-border/50 bg-tone-danger-bg p-2">
+                        <div className="mb-1 text-[10px] text-tone-danger-text">
                           旧版本 · 至{' '}
                           {older.valid_to !== null ? formatTime(older.valid_to) : '至今'}
                         </div>
-                        <div className="whitespace-pre-wrap break-words text-rose-100/80 line-through">
+                        <div className="whitespace-pre-wrap break-words text-tone-danger-text line-through">
                           {older.content}
                         </div>
                       </div>
-                      <div className="flex items-center justify-center text-slate-500">
+                      <div className="flex items-center justify-center text-muted">
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </div>
-                      <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-2">
-                        <div className="mb-1 text-[10px] text-emerald-300/80">
+                      <div className="rounded-lg border border-tone-success-border/50 bg-tone-success-bg p-2">
+                        <div className="mb-1 text-[10px] text-tone-success-text">
                           新版本 · 自 {formatTime(newer.valid_from)}
                         </div>
-                        <div className="whitespace-pre-wrap break-words text-emerald-100/90">
+                        <div className="whitespace-pre-wrap break-words text-primary">
                           {newer.content}
                         </div>
                       </div>

@@ -18,6 +18,7 @@ import { StatusBadge } from './StatusBadge';
 import { formatMs, formatPercent, formatTime, formatTokens, shortId } from '../lib/format';
 import { domainLabel } from '../lib/labels';
 import { formatMetricValue, metricEntries, metricLabel } from '../lib/metrics';
+import { readThemeColor, useThemeRevision } from '../lib/useTheme';
 
 const EVAL_DOMAIN_OPTIONS: ReadonlyArray<{ value: EvalDomainId; label: string }> = [
   { value: 'all', label: 'all · 全部场景' },
@@ -45,9 +46,26 @@ export function ContextEvalBoard() {
   const loadEvalLatest = useStore(agentStore, (s) => s.loadEvalLatest);
   const fetchArtifactBlob = useStore(agentStore, (s) => s.fetchArtifactBlob);
 
+  // 订阅主题版本：Light / Dark 或 Accent 切换时重渲染，图表重新读取 CSS 变量计算值
+  useThemeRevision();
+
   const [evalDomain, setEvalDomain] = useState<EvalDomainId>('all');
   const [activeBlobId, setActiveBlobId] = useState<string | null>(null);
   const [blobLoadingId, setBlobLoadingId] = useState<string | null>(null);
+
+  // ---- 图表主题配色（与 UiBlockCard 同一套 CSS 变量）----
+  const chart = {
+    grid: readThemeColor('--chart-grid', '#e2e8f0'),
+    axis: readThemeColor('--chart-axis', '#94a3b8'),
+    axisText: readThemeColor('--chart-axis-text', '#475569'),
+    cursor: readThemeColor('--chart-cursor', 'rgba(15, 23, 42, 0.06)'),
+    raw: readThemeColor('--chart-threshold-warning', '#b45309'),
+    compressed: readThemeColor('--chart-series-3', '#047857'),
+    tooltipBg: readThemeColor('--bg-surface', '#ffffff'),
+    tooltipBorder: readThemeColor('--border-strong', '#94a3b8'),
+    tooltipText: readThemeColor('--text-primary', '#0f172a'),
+    tooltipLabel: readThemeColor('--text-secondary', '#475569'),
+  };
 
   // ---- 1. 上下文压缩汇总
   const totalRaw = compactedBlobs.reduce((sum, b) => sum + b.rawTokens, 0);
@@ -92,55 +110,55 @@ export function ContextEvalBoard() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-base font-semibold text-slate-100">上下文与评测</h2>
+        <h2 className="text-base font-semibold text-primary">上下文与评测</h2>
         <StatusBadge tone="slate">最近一次运行口径</StatusBadge>
       </div>
 
       {/* ============ 1. 上下文压缩 ============ */}
       <section
         data-testid="context-compaction-section"
-        className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/50 p-3"
+        className="space-y-2 rounded-xl border border-subtle bg-surface p-3"
       >
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-sm font-semibold text-slate-100">上下文压缩</h3>
-          <span className="text-[11px] text-slate-500">
+          <h3 className="text-sm font-semibold text-primary">上下文压缩</h3>
+          <span className="text-[11px] text-muted">
             按 context_compact 事件上报值汇总
           </span>
         </div>
 
         {compactedBlobs.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-slate-800 px-3 py-4 text-xs text-slate-500">
+          <p className="rounded-lg border border-dashed border-subtle px-3 py-4 text-xs text-muted">
             本轮尚未触发上下文压缩（工具输出超过 800 tokens 时，后端会落盘原文并发布压缩事件）。
           </p>
         ) : (
           <>
             <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-lg border border-slate-800 bg-slate-950/50 p-2.5">
-                <div className="text-[10px] uppercase tracking-wide text-slate-500">
+              <div className="rounded-lg border border-subtle bg-inset p-2.5">
+                <div className="text-[10px] uppercase tracking-wide text-muted">
                   raw_tokens
                 </div>
-                <div className="mt-0.5 font-mono text-sm text-amber-300">
+                <div className="mt-0.5 font-mono text-sm tabular-nums text-tone-warning-text">
                   {formatTokens(totalRaw)}
                 </div>
-                <div className="text-[10px] text-slate-500">原始 tokens</div>
+                <div className="text-[10px] text-muted">原始 tokens</div>
               </div>
-              <div className="rounded-lg border border-slate-800 bg-slate-950/50 p-2.5">
-                <div className="text-[10px] uppercase tracking-wide text-slate-500">
+              <div className="rounded-lg border border-subtle bg-inset p-2.5">
+                <div className="text-[10px] uppercase tracking-wide text-muted">
                   compressed_tokens
                 </div>
-                <div className="mt-0.5 font-mono text-sm text-emerald-300">
+                <div className="mt-0.5 font-mono text-sm tabular-nums text-tone-success-text">
                   {formatTokens(totalCompressed)}
                 </div>
-                <div className="text-[10px] text-slate-500">压缩后 tokens</div>
+                <div className="text-[10px] text-muted">压缩后 tokens</div>
               </div>
-              <div className="rounded-lg border border-slate-800 bg-slate-950/50 p-2.5">
-                <div className="text-[10px] uppercase tracking-wide text-slate-500">
+              <div className="rounded-lg border border-subtle bg-inset p-2.5">
+                <div className="text-[10px] uppercase tracking-wide text-muted">
                   savings
                 </div>
-                <div className="mt-0.5 font-mono text-sm text-sky-300">
+                <div className="mt-0.5 font-mono text-sm tabular-nums text-accent-text">
                   {formatPercent(savingsRate)}
                 </div>
-                <div className="text-[10px] text-slate-500">
+                <div className="text-[10px] tabular-nums text-muted">
                   节省率（压缩比 {formatPercent(ratio)}）
                 </div>
               </div>
@@ -149,11 +167,11 @@ export function ContextEvalBoard() {
             <div className="w-full" style={{ height: 240 }}>
               <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 8 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                  <CartesianGrid strokeDasharray="3 3" stroke={chart.grid} />
                   <XAxis
                     dataKey="name"
-                    tick={{ fill: '#94a3b8', fontSize: 10 }}
-                    stroke="#334155"
+                    tick={{ fill: chart.axisText, fontSize: 10 }}
+                    stroke={chart.axis}
                     interval={0}
                     angle={-12}
                     textAnchor="end"
@@ -161,31 +179,33 @@ export function ContextEvalBoard() {
                   />
                   <YAxis
                     allowDecimals={false}
-                    tick={{ fill: '#94a3b8', fontSize: 11 }}
-                    stroke="#334155"
+                    tick={{ fill: chart.axisText, fontSize: 11 }}
+                    stroke={chart.axis}
                     width={48}
                   />
                   <Tooltip
+                    wrapperClassName="tabular-nums"
+                    cursor={{ fill: chart.cursor }}
                     contentStyle={{
-                      backgroundColor: '#0f172a',
-                      border: '1px solid #334155',
+                      backgroundColor: chart.tooltipBg,
+                      border: `1px solid ${chart.tooltipBorder}`,
                       borderRadius: 8,
                       fontSize: 12,
                     }}
-                    labelStyle={{ color: '#94a3b8' }}
-                    itemStyle={{ color: '#e2e8f0' }}
+                    labelStyle={{ color: chart.tooltipLabel }}
+                    itemStyle={{ color: chart.tooltipText }}
                   />
-                  <Legend wrapperStyle={{ fontSize: 12, color: '#cbd5e1' }} />
+                  <Legend wrapperStyle={{ fontSize: 12, color: chart.axisText }} />
                   <Bar
                     dataKey="raw"
                     name="raw_tokens"
-                    fill="#f59e0b"
+                    fill={chart.raw}
                     isAnimationActive={false}
                   />
                   <Bar
                     dataKey="compressed"
                     name="compressed_tokens"
-                    fill="#34d399"
+                    fill={chart.compressed}
                     isAnimationActive={false}
                   />
                 </BarChart>
@@ -199,22 +219,22 @@ export function ContextEvalBoard() {
                   <li
                     key={blob.blobId}
                     data-testid="compaction-badge-row"
-                    className="rounded-lg border border-slate-800 bg-slate-950/40 px-2.5 py-2 text-xs"
+                    className="rounded-lg border border-subtle bg-inset px-2.5 py-2 text-xs"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <Database className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
-                      <span className="font-medium text-slate-100">{blob.tool}</span>
-                      <code className="font-mono text-[10px] text-slate-500">
+                      <Database className="h-3.5 w-3.5 text-tone-warning-text" aria-hidden="true" />
+                      <span className="font-medium text-primary">{blob.tool}</span>
+                      <code className="font-mono text-[10px] text-muted">
                         {blob.blobId}
                       </code>
-                      <span className="font-mono text-[11px] text-amber-200/90">
+                      <span className="font-mono text-[11px] tabular-nums text-tone-warning-text">
                         {blob.rawTokens} → {blob.compressedTokens} tokens
                       </span>
                       <button
                         type="button"
                         data-testid="view-blob-raw-button"
                         onClick={() => void handleOpenBlob(blob.blobId)}
-                        className="ml-auto inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2 py-1 text-[11px] text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200"
+                        className="ml-auto inline-flex items-center gap-1 rounded-lg border border-subtle px-2 py-1 text-[11px] text-secondary transition hover:border-accent/50 hover:text-accent-text"
                       >
                         {loading ? (
                           <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
@@ -224,7 +244,7 @@ export function ContextEvalBoard() {
                         {loading ? '加载原文…' : '查看原文'}
                       </button>
                     </div>
-                    <div className="mt-1 whitespace-pre-wrap break-words text-[11px] text-slate-400">
+                    <div className="mt-1 whitespace-pre-wrap break-words text-[11px] text-secondary">
                       {blob.summary}
                     </div>
                   </li>
@@ -238,69 +258,69 @@ export function ContextEvalBoard() {
       {/* ============ 2. KV-Cache 估算 ============ */}
       <section
         data-testid="kv-cache-section"
-        className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/50 p-3"
+        className="space-y-2 rounded-xl border border-subtle bg-surface p-3"
       >
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-sm font-semibold text-slate-100">Token 与 KV-Cache（估算）</h3>
-          <span className="text-[11px] text-slate-500">最近一次 run_complete</span>
+          <h3 className="text-sm font-semibold text-primary">Token 与 KV-Cache（估算）</h3>
+          <span className="text-[11px] text-muted">最近一次 run_complete</span>
         </div>
 
         {!hasRunComplete ? (
-          <div className="flex items-center gap-2 rounded-lg border border-dashed border-slate-800 px-3 py-4 text-xs text-slate-500">
+          <div className="flex items-center gap-2 rounded-lg border border-dashed border-subtle px-3 py-4 text-xs text-muted">
             <Info className="h-3.5 w-3.5" aria-hidden="true" />
             等待本轮运行完成（run_complete）…
           </div>
         ) : (
           <>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <div className="rounded-lg border border-slate-800 bg-slate-950/50 p-2.5">
-                <div className="text-[10px] text-slate-500">prompt_tokens</div>
-                <div className="mt-0.5 font-mono text-sm text-slate-100">
+              <div className="rounded-lg border border-subtle bg-inset p-2.5">
+                <div className="text-[10px] text-muted">prompt_tokens</div>
+                <div className="mt-0.5 font-mono text-sm tabular-nums text-primary">
                   {formatTokens(tokenStats.prompt_tokens)}
                 </div>
               </div>
-              <div className="rounded-lg border border-slate-800 bg-slate-950/50 p-2.5">
-                <div className="text-[10px] text-slate-500">cached_tokens</div>
-                <div className="mt-0.5 font-mono text-sm text-emerald-300">
+              <div className="rounded-lg border border-subtle bg-inset p-2.5">
+                <div className="text-[10px] text-muted">cached_tokens</div>
+                <div className="mt-0.5 font-mono text-sm tabular-nums text-tone-success-text">
                   {formatTokens(tokenStats.cached_tokens)}
                 </div>
               </div>
-              <div className="rounded-lg border border-slate-800 bg-slate-950/50 p-2.5">
-                <div className="text-[10px] text-slate-500">completion_tokens</div>
-                <div className="mt-0.5 font-mono text-sm text-sky-300">
+              <div className="rounded-lg border border-subtle bg-inset p-2.5">
+                <div className="text-[10px] text-muted">completion_tokens</div>
+                <div className="mt-0.5 font-mono text-sm tabular-nums text-accent-text">
                   {formatTokens(tokenStats.completion_tokens)}
                 </div>
               </div>
-              <div className="rounded-lg border border-slate-800 bg-slate-950/50 p-2.5">
-                <div className="text-[10px] text-slate-500">total_latency_ms</div>
-                <div className="mt-0.5 font-mono text-sm text-slate-100">
+              <div className="rounded-lg border border-subtle bg-inset p-2.5">
+                <div className="text-[10px] text-muted">total_latency_ms</div>
+                <div className="mt-0.5 font-mono text-sm tabular-nums text-primary">
                   {formatMs(tokenStats.total_latency_ms)}
                 </div>
-                <div className="text-[10px] text-slate-500">
+                <div className="text-[10px] tabular-nums text-muted">
                   {tokenStats.total_latency_ms} ms
                 </div>
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-800 bg-slate-950/50 p-2.5 text-xs">
+            <div className="rounded-lg border border-subtle bg-inset p-2.5 text-xs">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-slate-300">估算 KV-Cache 命中率</span>
+                <span className="text-secondary">估算 KV-Cache 命中率</span>
                 <span
                   data-testid="kv-cache-hit-rate"
-                  className="ml-auto font-mono text-sm font-semibold text-emerald-300"
+                  className="ml-auto font-mono text-sm font-semibold tabular-nums text-tone-success-text"
                 >
                   {formatPercent(hitRate)}
                 </span>
               </div>
-              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-elevated">
                 <div
-                  className="h-full rounded-full bg-emerald-400"
+                  className="h-full rounded-full bg-tone-success-solid"
                   style={{
                     width: `${hitRate === null ? 0 : Math.min(100, Math.max(0, hitRate * 100))}%`,
                   }}
                 />
               </div>
-              <p className="mt-1.5 text-[11px] text-slate-500">
+              <p className="mt-1.5 text-[11px] text-muted">
                 估算 KV-Cache 命中率 = cached_tokens / prompt_tokens（最近一次 run_complete，后端按
                 tx 聚合 run_traces）
               </p>
@@ -312,10 +332,10 @@ export function ContextEvalBoard() {
       {/* ============ 3. 离线评测 ============ */}
       <section
         data-testid="eval-section"
-        className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/50 p-3"
+        className="space-y-2 rounded-xl border border-subtle bg-surface p-3"
       >
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-sm font-semibold text-slate-100">离线评测</h3>
+          <h3 className="text-sm font-semibold text-primary">离线评测</h3>
           <select
             aria-label="评测范围"
             data-testid="eval-domain-select"
@@ -327,7 +347,7 @@ export function ContextEvalBoard() {
               }
             }}
             disabled={isRunningEvaluation}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 focus:border-sky-500 focus:outline-none disabled:opacity-50"
+            className="rounded-lg border border-strong/70 bg-surface px-2 py-1 text-xs text-primary focus:border-accent focus:outline-none disabled:opacity-50"
           >
             {EVAL_DOMAIN_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -340,7 +360,7 @@ export function ContextEvalBoard() {
             data-testid="run-eval-button"
             onClick={() => void handleRunEvaluation()}
             disabled={isRunningEvaluation}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-violet-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-tone-violet-solid px-3 py-1.5 text-xs font-semibold text-tone-violet-on-solid transition hover:bg-tone-violet-solid-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isRunningEvaluation ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -354,7 +374,7 @@ export function ContextEvalBoard() {
             data-testid="refresh-eval-history-button"
             onClick={() => void loadEvalLatest()}
             disabled={isLoadingEvalHistory}
-            className="ml-auto inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+            className="ml-auto inline-flex items-center gap-1 rounded-lg border border-subtle px-2.5 py-1 text-xs text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isLoadingEvalHistory ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -368,16 +388,16 @@ export function ContextEvalBoard() {
         {evalUnavailable && (
           <div
             data-testid="eval-unavailable"
-            className="rounded-xl border border-amber-500/50 bg-amber-950/25 px-3 py-3 text-xs text-amber-100"
+            className="rounded-xl border border-tone-warning-border/70 bg-tone-warning-bg px-3 py-3 text-xs text-tone-warning-text"
           >
-            <div className="mb-1 flex items-center gap-2 text-sm font-semibold text-amber-200">
+            <div className="mb-1 flex items-center gap-2 text-sm font-semibold">
               <Info className="h-4 w-4" aria-hidden="true" />
               评测尚未接入
             </div>
             <p className="leading-relaxed">
               离线评测执行器（evals.runner）将在 Stage 6 接入；当前后端未产出任何指标，本看板不展示任何模拟、估算或占位分数。
             </p>
-            <p className="mt-1 text-[11px] text-amber-300/70">
+            <p className="mt-1 text-[11px] text-tone-warning-text">
               后端返回 EVAL_RUNNER_UNAVAILABLE（Stage 6）。
             </p>
           </div>
@@ -385,10 +405,10 @@ export function ContextEvalBoard() {
 
         {!evalUnavailable && evalResult !== null && (
           <div data-testid="eval-result" className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
               <span>
                 run_id:{' '}
-                <code className="font-mono text-slate-400" title={evalResult.run_id}>
+                <code className="font-mono text-secondary" title={evalResult.run_id}>
                   {shortId(evalResult.run_id, 12)}
                 </code>
               </span>
@@ -398,27 +418,27 @@ export function ContextEvalBoard() {
               )}
             </div>
             {metricRows.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-slate-800 px-3 py-3 text-xs text-slate-500">
+              <p className="rounded-lg border border-dashed border-subtle px-3 py-3 text-xs text-muted">
                 后端返回的 metrics 为空。
               </p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs" data-testid="eval-metrics-table">
-                  <thead className="border-b border-slate-800 text-[11px] text-slate-500">
+                <table className="w-full text-left text-xs tabular-nums" data-testid="eval-metrics-table">
+                  <thead className="border-b border-subtle text-[11px] text-muted">
                     <tr>
                       <th className="py-1.5 pr-2 font-medium">指标名称</th>
                       <th className="py-1.5 pr-2 font-medium">指标键</th>
                       <th className="py-1.5 font-medium">原始值</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70">
+                  <tbody className="divide-y divide-subtle">
                     {metricRows.map(([key, value]) => (
                       <tr key={key}>
-                        <td className="py-1.5 pr-2 text-slate-200">{metricLabel(key)}</td>
-                        <td className="py-1.5 pr-2 font-mono text-[11px] text-slate-400">
+                        <td className="py-1.5 pr-2 text-primary">{metricLabel(key)}</td>
+                        <td className="py-1.5 pr-2 font-mono text-[11px] text-muted">
                           {key}
                         </td>
-                        <td className="py-1.5 break-all font-mono text-[11px] text-slate-200">
+                        <td className="py-1.5 break-all font-mono text-[11px] text-primary">
                           {formatMetricValue(key, value)}
                         </td>
                       </tr>
@@ -434,20 +454,20 @@ export function ContextEvalBoard() {
       {/* ============ 4. 历史评测记录 ============ */}
       <section
         data-testid="eval-history-section"
-        className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/50 p-3"
+        className="space-y-2 rounded-xl border border-subtle bg-surface p-3"
       >
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-sm font-semibold text-slate-100">历史评测记录</h3>
-          <span className="text-[11px] text-slate-500">共 {evalRuns.length} 条</span>
+          <h3 className="text-sm font-semibold text-primary">历史评测记录</h3>
+          <span className="text-[11px] tabular-nums text-muted">共 {evalRuns.length} 条</span>
         </div>
         {evalRuns.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-slate-800 px-3 py-4 text-xs text-slate-500">
+          <p className="rounded-lg border border-dashed border-subtle px-3 py-4 text-xs text-muted">
             {isLoadingEvalHistory ? '正在加载评测历史…' : '暂无离线评测记录。'}
           </p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs" data-testid="eval-history-table">
-              <thead className="border-b border-slate-800 text-[11px] text-slate-500">
+            <table className="w-full text-left text-xs tabular-nums" data-testid="eval-history-table">
+              <thead className="border-b border-subtle text-[11px] text-muted">
                 <tr>
                   <th className="py-1.5 pr-2 font-medium">时间（本地）</th>
                   <th className="py-1.5 pr-2 font-medium">场景</th>
@@ -456,32 +476,32 @@ export function ContextEvalBoard() {
                   <th className="py-1.5 font-medium">指标摘要</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-subtle">
                 {evalRuns.map((run) => {
                   const entries = metricEntries(run.metrics);
                   return (
                     <tr key={run.run_id}>
                       <td
-                        className="whitespace-nowrap py-1.5 pr-2 text-slate-400"
+                        className="whitespace-nowrap py-1.5 pr-2 text-muted"
                         title={run.created_at}
                       >
                         {formatTime(run.created_at)}
                       </td>
-                      <td className="whitespace-nowrap py-1.5 pr-2 text-slate-300">
+                      <td className="whitespace-nowrap py-1.5 pr-2 text-secondary">
                         {domainLabel(run.domain_id)}
                       </td>
-                      <td className="py-1.5 pr-2 font-mono text-slate-300">
+                      <td className="py-1.5 pr-2 font-mono text-secondary">
                         {run.total_cases}
                       </td>
                       <td
-                        className="py-1.5 pr-2 font-mono text-[11px] text-slate-400"
+                        className="py-1.5 pr-2 font-mono text-[11px] text-muted"
                         title={run.run_id}
                       >
                         {shortId(run.run_id, 8)}
                       </td>
                       <td className="py-1.5">
                         {entries.length === 0 ? (
-                          <span className="text-slate-600">—</span>
+                          <span className="text-muted">—</span>
                         ) : (
                           <div className="flex flex-wrap gap-1">
                             {entries.map(([key, value]) => (
