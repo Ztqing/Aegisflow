@@ -5,6 +5,7 @@ import {
   Database,
   Loader2,
   Send,
+  Sparkles,
   Square,
   XCircle,
 } from 'lucide-react';
@@ -37,6 +38,8 @@ import {
   sagaStepLabel,
   toolLabel,
 } from '../lib/labels';
+import { getDemoScenarios, resolveQuickStartAsOfDate } from '../lib/demoScenarios';
+import type { DemoScenarioCard } from '../lib/demoScenarios';
 
 type FeedItem =
   | { kind: 'message'; seq: number; message: ChatMessage }
@@ -148,6 +151,8 @@ function BlobPointerBadge({
 /**
  * 左侧对话工作区：
  * 流式消息 Markdown、折叠工具卡、动态 UI 卡片、压缩徽章、回滚卡、HITL 审批卡与底部输入区（含 as_of）。
+ * 空会话（无任何消息 / 工具 / UI 块且无待审批）时额外展示按 activeDomain 匹配的「一键试玩剧本」卡片，
+ * 点击卡片与普通发送共用同一提交逻辑（尊重 as_of、待审批、流式状态与场景）。
  */
 export function ChatWorkspace() {
   const messages = useStore(agentStore, (s) => s.messages);
@@ -175,6 +180,10 @@ export function ChatWorkspace() {
   // 本轮每条用户消息实际携带的 as_of（用于气泡展示；消息记录本身不含 as_of 字段）
   const asOfByMessageId = useRef<Record<string, string>>({});
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  // 试玩卡片防超快重复点击：同步锁（store.isStreaming 也在 sendMessage 同步段立刻置位，双保险）
+  const quickStartInFlight = useRef(false);
+  // as_of 输入框的同步镜像：点击卡片的瞬间读取最新值，避免 React 批处理下 useState 闭包过期
+  const asOfDateRef = useRef<string>('');
 
   const feed = useMemo<FeedItem[]>(() => {
     const items: FeedItem[] = [];
@@ -202,22 +211,29 @@ export function ChatWorkspace() {
   const sendDisabled =
     text.trim() === '' || isStreaming || isSubmittingHitl || pendingHitl !== null || activeDomain === '' || asOfInvalid;
 
-  const handleSend = async (): Promise<void> => {
-    const trimmed = text.trim();
+  /**
+   * 统一提交入口：输入框发送与试玩卡片发送共用（尊重流式 / 审批 / as_of / 场景等全部约束）。
+   * @param raw           要发送的文本
+   * @param overrideAsOf  可选：本次要带入的 as_of 日期输入值（YYYY-MM-DD）。试玩卡片自动带入的
+   *                      「N 天前」日期经此传入同一次提交，避免 setAsOfDate 之后的 stale closure；
+   *                      不传则使用当前输入框 as_of（普通发送原行为）。
+   */
+  const submitPrompt = async (raw: string, overrideAsOf?: string): Promise<void> => {
+    const trimmed = raw.trim();
     if (trimmed === '') return;
     const state = agentStore.getState();
     if (state.isStreaming || state.isSubmittingHitl) return;
     if (state.pendingHitl !== null) {
-      // 由 store.sendMessage 记 HITL_PENDING 错误并拒绝发送
+      // 由 store.sendMessage 记 HITL_PENDING 错误并拒绝发送（保持原有行为）
       await sendMessage(trimmed);
       return;
     }
-    let asOfIso: string | undefined;
-    if (asOfDate.trim() !== '') {
-      const iso = toIsoFromDateInput(asOfDate.trim());
-      if (iso === null) return;
-      asOfIso = iso;
-    }
+    // 本次有效的 as_of 输入值：显式带入的优先（卡片自动日期 / 用户手填），否则为输入框最新值（同步 ref，避免过期闭包）
+    const effectiveAsOfInput = overrideAsOf ?? asOfDateRef.current;
+    const effectiveAsOfIso = toIsoFromDateInput(effectiveAsOfInput.trim());
+    // 非法日期时与输入框发送一样拒绝提交（保留输入）
+    if (effectiveAsOfInput.trim() !== '' && effectiveAsOfIso === null) return;
+    const asOfIso = effectiveAsOfIso ?? undefined;
     setText('');
     const pending = sendMessage(trimmed, asOfIso);
     // sendMessage 同步段已乐观追加用户消息：记录该消息携带的 as_of
@@ -230,12 +246,55 @@ export function ChatWorkspace() {
     // 失败后若用户输入已被清空且流未开始，保留错误由 ErrorBanner 展示；输入允许重新输入
   };
 
+  const handleSend = async (): Promise<void> => {
+    await submitPrompt(text);
+  };
+
+  /**
+   * 一键试玩卡片：直接发送卡片自带 prompt。
+   * - 卡片声明了 asOfDaysAgo 且用户尚未填 as_of → 自动把日期框设为 N 天前（UTC 日期），
+   *   并把同一日期对应的 ISO 传给同一次 sendMessage（一次提交生效，无 stale closure）；
+   * - 用户已填有效 as_of → 尊重用户值，不改写日期框；
+   * - 其它卡片 → 原行为（使用输入框当前 as_of，未填则不携带）。
+   */
+  const handleQuickStart = async (scenario: DemoScenarioCard): Promise<void> => {
+    if (quickStartInFlight.current) return;
+    const state = agentStore.getState();
+    if (state.isStreaming || state.isSubmittingHitl) return;
+    if (state.pendingHitl !== null) return;
+    quickStartInFlight.current = true;
+    try {
+      // 用最新输入框值判断「是否已手填」，避免依赖可能过期的闭包
+      const currentInput = asOfDateRef.current;
+      const effectiveAsOf = resolveQuickStartAsOfDate({
+        currentInput,
+        asOfDaysAgo: scenario.asOfDaysAgo,
+        nowMs: Date.now(),
+      });
+      if (effectiveAsOf.trim() !== currentInput.trim() && toIsoFromDateInput(effectiveAsOf.trim()) !== null) {
+        // 仅在「自动带入且计算出了合法日期」时更新可见日期控件；用户手填值永不覆盖
+        asOfDateRef.current = effectiveAsOf;
+        setAsOfDate(effectiveAsOf);
+      }
+      await submitPrompt(scenario.prompt, effectiveAsOf);
+    } finally {
+      quickStartInFlight.current = false;
+    }
+  };
+
   const handleKeyDown = (ev: KeyboardEvent<HTMLTextAreaElement>): void => {
     if (ev.key === 'Enter' && !ev.shiftKey && !ev.nativeEvent.isComposing) {
       ev.preventDefault();
       void handleSend();
     }
   };
+
+  // 空会话试玩卡片：按当前 activeDomain 匹配（未知场景为空数组，不展示）
+  const demoScenarios = getDemoScenarios(activeDomain);
+  const showQuickStart =
+    demoScenarios.length > 0 && messages.length === 0 && feed.length === 0 && pendingHitl === null;
+  const quickStartDisabled =
+    isStreaming || isSubmittingHitl || pendingHitl !== null || activeDomain === '' || asOfInvalid;
 
   const handleOpenBlob = async (blobId: string): Promise<void> => {
     setActiveBlobId(blobId);
@@ -252,7 +311,7 @@ export function ChatWorkspace() {
   return (
     <section className="flex h-full min-h-0 flex-col">
       {/* 顶部条：场景、运行状态、线程 id、本轮 as_of */}
-      <div className="flex h-11 shrink-0 items-center gap-2 overflow-hidden border-b border-subtle px-4 text-xs">
+      <div className="flex h-11 shrink-0 items-center gap-2 overflow-hidden border-b border-subtle px-4 text-xs max-lg:h-auto max-lg:min-h-11 max-lg:flex-wrap max-lg:gap-y-1 max-lg:py-1.5">
         <span className="shrink-0 font-medium text-primary">{domainLabel(activeDomain)}</span>
         <StatusBadge tone={runStatusTone(runStatus)}>{runStatusLabel(runStatus)}</StatusBadge>
         <span className="shrink-0 text-muted">线程</span>
@@ -273,7 +332,7 @@ export function ChatWorkspace() {
         )}
         {lastAsOf !== null && (
           <span
-            className="ml-auto truncate rounded-full border border-accent/35 bg-accent-soft px-2 py-0.5 text-[11px] tabular-nums text-accent-text"
+            className="ml-auto truncate rounded-full border border-accent/35 bg-accent-soft px-2 py-0.5 text-[11px] tabular-nums text-accent-text max-lg:min-w-0"
             title={lastAsOf}
           >
             本轮 as_of: {formatTime(lastAsOf)}（UTC ISO: {lastAsOf}）
@@ -287,7 +346,7 @@ export function ChatWorkspace() {
         className="scrollbar-thin flex-1 space-y-3 overflow-y-auto px-4 py-3"
       >
         {feed.length === 0 && pendingHitl === null && (
-          <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-sm text-muted">
+          <div className="flex min-h-full flex-col items-center justify-center gap-2 px-6 text-center text-sm text-muted max-lg:px-3">
             <div className="text-base font-medium text-secondary">
               开始与「{domainLabel(activeDomain)}」场景对话
             </div>
@@ -295,6 +354,45 @@ export function ChatWorkspace() {
               发送一条消息后，左侧会流式展示回复、工具调用与动态图表，右侧实时显示 LangGraph
               节点轨迹与 Saga 事务栈。
             </p>
+
+            {/* 一键试玩剧本：仅空会话显示；点击直接发送对应提示词（非仅填入输入框） */}
+            {showQuickStart && (
+              <section
+                aria-label="一键试玩剧本"
+                data-testid="quick-start-panel"
+                className="mt-1 w-full max-w-2xl text-left"
+              >
+                <div className="mb-2 flex items-center justify-center gap-1.5 text-xs font-medium text-secondary">
+                  <Sparkles className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
+                  <span>一键试玩 · 点击卡片直接发送</span>
+                </div>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {demoScenarios.map((scenario, index) => (
+                    <button
+                      key={scenario.id}
+                      type="button"
+                      data-testid="quick-start-card"
+                      data-scenario-id={scenario.id}
+                      data-domain={activeDomain}
+                      disabled={quickStartDisabled}
+                      onClick={() => void handleQuickStart(scenario)}
+                      title={`发送试玩提示词：${scenario.title}`}
+                      className="flex w-full min-w-0 flex-col items-start gap-1 rounded-xl border border-subtle bg-surface p-3 text-left transition enabled:hover:border-accent/50 enabled:hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <span className="flex w-full min-w-0 items-center gap-2 text-[13px] font-medium leading-5 text-primary">
+                        <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-accent-soft text-[11px] font-semibold tabular-nums text-accent-text">
+                          {index + 1}
+                        </span>
+                        <span className="min-w-0">{scenario.title}</span>
+                      </span>
+                      <span className="text-xs font-normal leading-relaxed text-muted">
+                        {scenario.description}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         )}
 
@@ -390,7 +488,7 @@ export function ChatWorkspace() {
         )}
 
         <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
-          <label htmlFor="as-of-input" className="shrink-0">
+          <label htmlFor="as-of-input" className="shrink-0 max-lg:basis-full">
             历史时间点查询 as_of（可选，按 UTC 00:00 解释）
           </label>
           <input
@@ -399,14 +497,20 @@ export function ChatWorkspace() {
             aria-label="历史时间点查询 as_of"
             data-testid="as-of-input"
             value={asOfDate}
-            onChange={(ev) => setAsOfDate(ev.target.value)}
+            onChange={(ev) => {
+              asOfDateRef.current = ev.target.value;
+              setAsOfDate(ev.target.value);
+            }}
             disabled={isStreaming}
             className="rounded-md border border-strong/70 bg-surface px-2 py-1 text-xs text-primary focus:border-accent focus:outline-none disabled:opacity-50"
           />
           {asOfDate !== '' && (
             <button
               type="button"
-              onClick={() => setAsOfDate('')}
+              onClick={() => {
+                asOfDateRef.current = '';
+                setAsOfDate('');
+              }}
               className="rounded-md border border-subtle px-2 py-1 text-secondary transition hover:bg-elevated"
             >
               清除
@@ -429,7 +533,7 @@ export function ChatWorkspace() {
             onChange={(ev) => setText(ev.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="输入消息，Enter 发送，Shift+Enter 换行（中文输入法组合期间 Enter 不发送）"
-            className="scrollbar-thin min-h-[52px] flex-1 resize-none rounded-xl border border-strong/70 bg-surface px-3 py-2 text-sm text-primary placeholder:text-muted focus:border-accent focus:outline-none"
+            className="scrollbar-thin min-h-[52px] min-w-0 flex-1 resize-none rounded-xl border border-strong/70 bg-surface px-3 py-2 text-sm text-primary placeholder:text-muted focus:border-accent focus:outline-none"
           />
           {isStreaming ? (
             <button

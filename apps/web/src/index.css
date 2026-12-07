@@ -407,3 +407,23 @@
     animation: none;
   }
 }
+
+/* ==========================================================================
+ * 第二阶段 · 移动端触控目标（仅 <1024px 生效；桌面 >=1024px 完全不受影响）
+ * 主要交互控件（按钮 / 选择器 / 输入框 / 文本域）最小高度 40px，按钮最小宽度 40px，
+ * 避免小图标按钮在触屏上难以点按。仅约束最小尺寸，不改动任何既有颜色 / 圆角 / 间距 / 布局。
+ * ========================================================================== */
+@media (max-width: 1023px) {
+  /* :where() 零特异性：只作为触控兜底，任何显式尺寸工具类（h-10 / h-11 / min-h-[56px] / min-h-[52px] 等）仍然生效 */
+  :where(#root) :where(button, select, input, textarea) {
+    min-height: 40px;
+  }
+
+  :where(#root) button {
+    min-width: 40px;
+  }
+
+  :where(#root) :where(input[type='date'], input[type='datetime-local']) {
+    min-width: 40px;
+  }
+}

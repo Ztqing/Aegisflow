@@ -8,7 +8,7 @@ import {
   Tooltip,
   XAxis,
   YAxis,
-} from 'recharts';
+} from '../lib/recharts';
 import { Database, Info, Loader2, Play, RefreshCw } from 'lucide-react';
 import { useStore } from 'zustand';
 import type { EvalDomainId } from '@aegisflow/agent-sdk';
