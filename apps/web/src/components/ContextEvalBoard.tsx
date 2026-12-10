@@ -14,6 +14,7 @@ import { useStore } from 'zustand';
 import type { EvalDomainId } from '@aegisflow/agent-sdk';
 import { agentStore } from '../agentStore';
 import { ArtifactBlobModal } from './ArtifactBlobModal';
+import { EmptyState } from './EmptyState';
 import { StatusBadge } from './StatusBadge';
 import { formatMs, formatPercent, formatTime, formatTokens, shortId } from '../lib/format';
 import { domainLabel } from '../lib/labels';
@@ -46,7 +47,7 @@ export function ContextEvalBoard() {
   const loadEvalLatest = useStore(agentStore, (s) => s.loadEvalLatest);
   const fetchArtifactBlob = useStore(agentStore, (s) => s.fetchArtifactBlob);
 
-  // 订阅主题版本：Light / Dark 或 Accent 切换时重渲染，图表重新读取 CSS 变量计算值
+  // 订阅主题版本：Light / Dark 切换时重渲染，图表重新读取 CSS 变量计算值
   useThemeRevision();
 
   const [evalDomain, setEvalDomain] = useState<EvalDomainId>('all');
@@ -55,16 +56,16 @@ export function ContextEvalBoard() {
 
   // ---- 图表主题配色（与 UiBlockCard 同一套 CSS 变量）----
   const chart = {
-    grid: readThemeColor('--chart-grid', '#e2e8f0'),
-    axis: readThemeColor('--chart-axis', '#94a3b8'),
-    axisText: readThemeColor('--chart-axis-text', '#475569'),
-    cursor: readThemeColor('--chart-cursor', 'rgba(15, 23, 42, 0.06)'),
+    grid: readThemeColor('--chart-grid', '#e4e4e7'),
+    axis: readThemeColor('--chart-axis', '#a1a1aa'),
+    axisText: readThemeColor('--chart-axis-text', '#52525b'),
+    cursor: readThemeColor('--chart-cursor', 'rgba(9, 9, 11, 0.05)'),
     raw: readThemeColor('--chart-threshold-warning', '#b45309'),
     compressed: readThemeColor('--chart-series-3', '#047857'),
     tooltipBg: readThemeColor('--bg-surface', '#ffffff'),
-    tooltipBorder: readThemeColor('--border-strong', '#94a3b8'),
-    tooltipText: readThemeColor('--text-primary', '#0f172a'),
-    tooltipLabel: readThemeColor('--text-secondary', '#475569'),
+    tooltipBorder: readThemeColor('--border-strong', '#a1a1aa'),
+    tooltipText: readThemeColor('--text-primary', '#09090b'),
+    tooltipLabel: readThemeColor('--text-secondary', '#52525b'),
   };
 
   // ---- 1. 上下文压缩汇总
@@ -127,9 +128,9 @@ export function ContextEvalBoard() {
         </div>
 
         {compactedBlobs.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-subtle px-3 py-4 text-xs text-muted">
+          <EmptyState>
             本轮尚未触发上下文压缩（工具输出超过 800 tokens 时，后端会落盘原文并发布压缩事件）。
-          </p>
+          </EmptyState>
         ) : (
           <>
             <div className="grid grid-cols-3 gap-2">
@@ -234,7 +235,7 @@ export function ContextEvalBoard() {
                         type="button"
                         data-testid="view-blob-raw-button"
                         onClick={() => void handleOpenBlob(blob.blobId)}
-                        className="ml-auto inline-flex items-center gap-1 rounded-lg border border-subtle px-2 py-1 text-[11px] text-secondary transition hover:border-accent/50 hover:text-accent-text"
+                        className="ml-auto inline-flex h-8 items-center gap-1 rounded-lg border border-subtle px-2 text-[11px] text-secondary transition hover:border-strong hover:text-primary"
                       >
                         {loading ? (
                           <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
@@ -266,10 +267,10 @@ export function ContextEvalBoard() {
         </div>
 
         {!hasRunComplete ? (
-          <div className="flex items-center gap-2 rounded-lg border border-dashed border-subtle px-3 py-4 text-xs text-muted">
+          <EmptyState className="flex items-center justify-center gap-2">
             <Info className="h-3.5 w-3.5" aria-hidden="true" />
             等待本轮运行完成（run_complete）…
-          </div>
+          </EmptyState>
         ) : (
           <>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -347,7 +348,7 @@ export function ContextEvalBoard() {
               }
             }}
             disabled={isRunningEvaluation}
-            className="rounded-lg border border-strong/70 bg-surface px-2 py-1 text-xs text-primary focus:border-accent focus:outline-none disabled:opacity-50"
+            className="h-8 rounded-lg border border-subtle bg-elevated px-2 text-xs text-primary focus:border-strong focus:outline-none disabled:opacity-50"
           >
             {EVAL_DOMAIN_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -360,7 +361,7 @@ export function ContextEvalBoard() {
             data-testid="run-eval-button"
             onClick={() => void handleRunEvaluation()}
             disabled={isRunningEvaluation}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-tone-violet-solid px-3 py-1.5 text-xs font-semibold text-tone-violet-on-solid transition hover:bg-tone-violet-solid-hover disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-tone-violet-solid px-3 text-xs font-semibold text-tone-violet-on-solid transition hover:bg-tone-violet-solid-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isRunningEvaluation ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -374,7 +375,7 @@ export function ContextEvalBoard() {
             data-testid="refresh-eval-history-button"
             onClick={() => void loadEvalLatest()}
             disabled={isLoadingEvalHistory}
-            className="ml-auto inline-flex items-center gap-1 rounded-lg border border-subtle px-2.5 py-1 text-xs text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
+            className="ml-auto inline-flex h-8 items-center gap-1 rounded-lg border border-subtle px-2.5 text-xs text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isLoadingEvalHistory ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -418,17 +419,15 @@ export function ContextEvalBoard() {
               )}
             </div>
             {metricRows.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-subtle px-3 py-3 text-xs text-muted">
-                后端返回的 metrics 为空。
-              </p>
+              <EmptyState>后端返回的 metrics 为空。</EmptyState>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs tabular-nums" data-testid="eval-metrics-table">
                   <thead className="border-b border-subtle text-[11px] text-muted">
                     <tr>
-                      <th className="py-1.5 pr-2 font-medium">指标名称</th>
-                      <th className="py-1.5 pr-2 font-medium">指标键</th>
-                      <th className="py-1.5 font-medium">原始值</th>
+                      <th className="whitespace-nowrap py-1.5 pr-2 font-medium">指标名称</th>
+                      <th className="whitespace-nowrap py-1.5 pr-2 font-medium">指标键</th>
+                      <th className="whitespace-nowrap py-1.5 font-medium">原始值</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-subtle">
@@ -461,19 +460,22 @@ export function ContextEvalBoard() {
           <span className="text-[11px] tabular-nums text-muted">共 {evalRuns.length} 条</span>
         </div>
         {evalRuns.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-subtle px-3 py-4 text-xs text-muted">
+          <EmptyState>
             {isLoadingEvalHistory ? '正在加载评测历史…' : '暂无离线评测记录。'}
-          </p>
+          </EmptyState>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs tabular-nums" data-testid="eval-history-table">
+            <table
+              className="w-full min-w-[500px] text-left text-xs tabular-nums"
+              data-testid="eval-history-table"
+            >
               <thead className="border-b border-subtle text-[11px] text-muted">
                 <tr>
-                  <th className="py-1.5 pr-2 font-medium">时间（本地）</th>
-                  <th className="py-1.5 pr-2 font-medium">场景</th>
-                  <th className="py-1.5 pr-2 font-medium">用例数</th>
-                  <th className="py-1.5 pr-2 font-medium">run_id</th>
-                  <th className="py-1.5 font-medium">指标摘要</th>
+                  <th className="whitespace-nowrap py-1.5 pr-2 font-medium">时间（本地）</th>
+                  <th className="whitespace-nowrap py-1.5 pr-2 font-medium">场景</th>
+                  <th className="whitespace-nowrap py-1.5 pr-2 font-medium">用例数</th>
+                  <th className="whitespace-nowrap py-1.5 pr-2 font-medium">run_id</th>
+                  <th className="whitespace-nowrap py-1.5 font-medium">指标摘要</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-subtle">
@@ -490,11 +492,11 @@ export function ContextEvalBoard() {
                       <td className="whitespace-nowrap py-1.5 pr-2 text-secondary">
                         {domainLabel(run.domain_id)}
                       </td>
-                      <td className="py-1.5 pr-2 font-mono text-secondary">
+                      <td className="whitespace-nowrap py-1.5 pr-2 font-mono text-secondary">
                         {run.total_cases}
                       </td>
                       <td
-                        className="py-1.5 pr-2 font-mono text-[11px] text-muted"
+                        className="whitespace-nowrap py-1.5 pr-2 font-mono text-[11px] text-muted"
                         title={run.run_id}
                       >
                         {shortId(run.run_id, 8)}

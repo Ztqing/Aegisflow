@@ -108,7 +108,7 @@ export function HitlApprovalCard() {
   return (
     <section
       data-testid="hitl-approval-card"
-      className="space-y-3 rounded-2xl border border-tone-danger-border/70 bg-tone-danger-bg p-4 text-sm shadow-lg"
+      className="space-y-3 rounded-xl border border-tone-danger-border/70 bg-tone-danger-bg p-4 text-sm shadow-lg"
     >
       <div className="flex flex-wrap items-center gap-2">
         <ShieldAlert className="h-5 w-5 text-tone-danger-solid" aria-hidden="true" />
@@ -178,7 +178,7 @@ export function HitlApprovalCard() {
             setDraft(ev.target.value);
             setJsonError(null);
           }}
-          className="scrollbar-thin w-full resize-y rounded-xl border border-strong/70 bg-surface px-3 py-2 font-mono text-xs leading-relaxed text-primary focus:border-accent focus:outline-none"
+          className="scrollbar-thin w-full resize-y rounded-lg border border-strong/70 bg-surface px-3 py-2 font-mono text-xs leading-relaxed text-primary focus:border-strong focus:outline-none"
         />
         {jsonError !== null && (
           <p role="alert" className="text-xs text-tone-danger-text" data-testid="hitl-json-error">
@@ -200,7 +200,7 @@ export function HitlApprovalCard() {
           value={reason}
           onChange={(ev) => setReason(ev.target.value)}
           placeholder="例如：参数超出安全阈值，需重新评估"
-          className="w-full rounded-xl border border-strong/70 bg-surface px-3 py-2 text-xs text-primary placeholder:text-muted focus:border-tone-danger-solid focus:outline-none"
+          className="w-full rounded-lg border border-strong/70 bg-surface px-3 py-2 text-xs text-primary placeholder:text-muted focus:border-tone-danger-solid focus:outline-none"
         />
       </div>
 
@@ -210,7 +210,7 @@ export function HitlApprovalCard() {
           data-testid="hitl-approve"
           onClick={() => void handleApprove()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-tone-success-solid px-4 py-2 text-sm font-semibold text-tone-success-on-solid transition hover:bg-tone-success-solid-hover disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-tone-success-solid px-4 text-sm font-semibold text-tone-success-on-solid transition hover:bg-tone-success-solid-hover disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isSubmittingHitl ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -229,7 +229,7 @@ export function HitlApprovalCard() {
           data-testid="hitl-reject"
           onClick={() => void handleReject()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-tone-danger-border/70 bg-surface px-4 py-2 text-sm font-semibold text-tone-danger-text transition hover:bg-tone-danger-border/20 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-tone-danger-border/70 bg-surface px-4 text-sm font-semibold text-tone-danger-text transition hover:bg-tone-danger-border/20 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isSubmittingHitl ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

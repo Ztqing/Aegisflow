@@ -2,27 +2,23 @@
  * 主题纯逻辑模块（零 React / DOM 副作用，可被 Node 单测直接导入）。
  *
  * 存储契约（与 index.html 的同步内联脚本逐项一致）：
- * - localStorage 键 `aegisflow.theme`，值形如 `{"v":1,"mode":"dark","accent":"ocean"}`
- * - 解析时逐字段校验：mode ∈ light|dark|system，accent ∈ ocean|emerald|amber；
- *   任一项非法即整体回退默认值（mode=system、accent=ocean），不会半途混合。
+ * - localStorage 键 `aegisflow.theme`，值形如 `{"v":1,"mode":"dark"}`
+ * - 解析时校验版本 v=1 与 mode ∈ light|dark|system；旧版缓存里的 accent
+ *   及其他多余字段一并忽略，只保留 mode。
  * - localStorage 不可读 / 抛错 / JSON 非法时回退默认值；写入失败静默降级为仅内存态。
  *
  * 应用契约：
  * - `document.documentElement.dataset.mode` 仅写有效模式 `light` | `dark`（system 已解析）
  * - `document.documentElement.classList.toggle('dark', effective === 'dark')`（Tailwind darkMode: class）
- * - `document.documentElement.dataset.accent` 写 `ocean` | `emerald` | `amber`
  */
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type EffectiveMode = 'light' | 'dark';
-export type AccentTheme = 'ocean' | 'emerald' | 'amber';
 
 export const THEME_MODES: readonly ThemeMode[] = ['light', 'dark', 'system'];
 export const EFFECTIVE_MODES: readonly EffectiveMode[] = ['light', 'dark'];
-export const ACCENT_THEMES: readonly AccentTheme[] = ['ocean', 'emerald', 'amber'];
 
 export const DEFAULT_THEME_MODE: ThemeMode = 'system';
-export const DEFAULT_ACCENT: AccentTheme = 'ocean';
 export const THEME_STORAGE_KEY = 'aegisflow.theme';
 export const THEME_SCHEMA_VERSION = 1;
 
@@ -30,18 +26,15 @@ export const THEME_SCHEMA_VERSION = 1;
 export interface StoredTheme {
   v: typeof THEME_SCHEMA_VERSION;
   mode: ThemeMode;
-  accent: AccentTheme;
 }
 
 /** 运行时主题偏好。 */
 export interface ThemePreferences {
   mode: ThemeMode;
-  accent: AccentTheme;
 }
 
 export const DEFAULT_PREFERENCES: Readonly<ThemePreferences> = {
   mode: DEFAULT_THEME_MODE,
-  accent: DEFAULT_ACCENT,
 };
 
 /** 读取本地存储所需的最小接口（便于在 Node 下注入假实现）。 */
@@ -69,10 +62,6 @@ export function isThemeMode(value: unknown): value is ThemeMode {
   return typeof value === 'string' && (THEME_MODES as readonly string[]).includes(value);
 }
 
-export function isAccentTheme(value: unknown): value is AccentTheme {
-  return typeof value === 'string' && (ACCENT_THEMES as readonly string[]).includes(value);
-}
-
 /** 解析原始字符串（localStorage 值 / 内联脚本同款逻辑）；非法输入回退默认值。 */
 export function parseStoredTheme(raw: string | null | undefined): ThemePreferences {
   if (typeof raw !== 'string' || raw === '') return { ...DEFAULT_PREFERENCES };
@@ -87,9 +76,8 @@ export function parseStoredTheme(raw: string | null | undefined): ThemePreferenc
   }
   const record = parsed as Record<string, unknown>;
   if (record.v !== THEME_SCHEMA_VERSION) return { ...DEFAULT_PREFERENCES };
-  const { mode, accent } = record;
-  if (!isThemeMode(mode) || !isAccentTheme(accent)) return { ...DEFAULT_PREFERENCES };
-  return { mode, accent };
+  if (!isThemeMode(record.mode)) return { ...DEFAULT_PREFERENCES };
+  return { mode: record.mode };
 }
 
 /** 序列化为持久化字符串。 */
@@ -97,7 +85,6 @@ export function serializeTheme(preferences: ThemePreferences): string {
   const payload: StoredTheme = {
     v: THEME_SCHEMA_VERSION,
     mode: preferences.mode,
-    accent: preferences.accent,
   };
   return JSON.stringify(payload);
 }
@@ -135,7 +122,7 @@ export function resolveEffectiveMode(mode: ThemeMode, systemPrefersDark: boolean
 }
 
 /**
- * 把主题写到根元素：data-mode（有效模式）、.dark 类、data-accent。
+ * 把主题写到根元素：data-mode（有效模式）与 .dark 类。
  * 这是页面样式唯一依赖的 DOM 契约。
  */
 export function applyThemeToRoot(
@@ -144,9 +131,9 @@ export function applyThemeToRoot(
   systemPrefersDark: boolean,
 ): EffectiveMode {
   const effective = resolveEffectiveMode(preferences.mode, systemPrefersDark);
-  const accent = isAccentTheme(preferences.accent) ? preferences.accent : DEFAULT_ACCENT;
   root.dataset.mode = effective;
-  root.dataset.accent = accent;
+  // 清理旧版页面可能残留的多主题属性，避免被外部样式或缓存脚本继续读取。
+  if ('accent' in root.dataset) delete root.dataset.accent;
   root.classList.toggle('dark', effective === 'dark');
   return effective;
 }

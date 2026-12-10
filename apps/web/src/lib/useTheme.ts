@@ -37,24 +37,21 @@ export function useEffectiveMode(): 'light' | 'dark' {
 
 function subscribeThemeRevision(onStoreChange: () => void): () => void {
   return useThemeStore.subscribe((state, prev) => {
-    if (state.effectiveMode !== prev.effectiveMode || state.accent !== prev.accent) {
-      onStoreChange();
-    }
+    if (state.effectiveMode !== prev.effectiveMode) onStoreChange();
   });
 }
 
 function getThemeRevision(): string {
-  const state = useThemeStore.getState();
-  return `${state.effectiveMode}:${state.accent}`;
+  return useThemeStore.getState().effectiveMode;
 }
 
 function getServerThemeRevision(): string {
-  return 'light:ocean';
+  return 'light';
 }
 
 /**
- * 主题版本号（`${effectiveMode}:${accent}`）。供 Recharts 等需要「具体色值」而非 CSS 类的图表组件订阅：
- * 主题任一维度变化都触发重渲染，重新用 getComputedStyle 读取 CSS 变量（此刻 data-mode / data-accent 已同步更新）。
+ * 主题版本号（`effectiveMode`）。供 Recharts 等需要「具体色值」而非 CSS 类的图表组件订阅：
+ * 深浅色切换时触发重渲染，重新用 getComputedStyle 读取 CSS 变量（此刻 data-mode 已同步更新）。
  */
 export function useThemeRevision(): string {
   return useSyncExternalStore(

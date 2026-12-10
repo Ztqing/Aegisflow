@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="light" data-accent="ocean">
+<html lang="zh-CN" data-mode="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -14,20 +14,19 @@
     />
     <!--
       同步主题初始化（FOUC 防护）：在 CSS 解析与 React 挂载之前立即读取 localStorage，
-      把有效模式与强调色写到 <html>：data-mode / data-accent / .dark。
+      仅把有效明暗模式写到 <html>：data-mode / .dark。
       存储契约必须与 src/lib/themeCore.ts 完全一致：
-        key = 'aegisflow.theme'，值 {"v":1,"mode":"light|dark|system","accent":"ocean|emerald|amber"}
+        key = 'aegisflow.theme'，值 {"v":1,"mode":"light|dark|system"}
+      旧缓存若带有 accent 等多余字段，只读取并校验 v 与 mode，其余字段忽略。
       校验失败（JSON 非法 / 版本不符 / 字段非法 / localStorage 抛错 / 无 matchMedia）一律回退
-        mode = 'system'、accent = 'ocean'。
+        mode = 'system'。
       此处有意使用 ES5 语法并整段 try/catch，保证任何异常都不会阻断页面渲染。
     -->
     <script>
       (function () {
         var KEY = 'aegisflow.theme';
         var mode = 'system';
-        var accent = 'ocean';
         var validModes = ['light', 'dark', 'system'];
-        var validAccents = ['ocean', 'emerald', 'amber'];
         try {
           var raw = window.localStorage.getItem(KEY);
           if (raw) {
@@ -37,16 +36,13 @@
               typeof parsed === 'object' &&
               !Array.isArray(parsed) &&
               parsed.v === 1 &&
-              validModes.indexOf(parsed.mode) !== -1 &&
-              validAccents.indexOf(parsed.accent) !== -1
+              validModes.indexOf(parsed.mode) !== -1
             ) {
               mode = parsed.mode;
-              accent = parsed.accent;
             }
           }
         } catch (err) {
           mode = 'system';
-          accent = 'ocean';
         }
         var prefersDark = false;
         try {
@@ -59,7 +55,6 @@
         var effective = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
         var root = document.documentElement;
         root.setAttribute('data-mode', effective);
-        root.setAttribute('data-accent', accent);
         root.classList.toggle('dark', effective === 'dark');
       })();
     </script>

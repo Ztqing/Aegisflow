@@ -25,11 +25,11 @@ import { useIsDesktop } from './lib/useIsDesktop';
 
 type TabKey = 'trace' | 'memory' | 'eval' | 'knowledge';
 
-const TABS: ReadonlyArray<{ key: TabKey; label: string; icon: typeof Activity }> = [
-  { key: 'trace', label: '轨迹与回滚', icon: Activity },
-  { key: 'memory', label: '双时态记忆', icon: History },
-  { key: 'eval', label: '上下文与评测', icon: Gauge },
-  { key: 'knowledge', label: '知识库上传', icon: Upload },
+const TABS: ReadonlyArray<{ key: TabKey; label: string }> = [
+  { key: 'trace', label: '轨迹与回滚' },
+  { key: 'memory', label: '双时态记忆' },
+  { key: 'eval', label: '上下文与评测' },
+  { key: 'knowledge', label: '知识库上传' },
 ];
 
 /** 移动端底部导航图标（5 个互斥全屏视图）。 */
@@ -85,8 +85,16 @@ interface DomainSelectProps {
   onChange: (next: string) => void;
 }
 
-/** 场景选择器：桌面保持原样式；移动端紧凑版共用同一个 data-testid / option value 与标签。 */
-function DomainSelect({ compact, activeDomain, domains, disabled, loadingDomains, title, onChange }: DomainSelectProps) {
+/** 场景选择器：桌面与移动端共用 h-8 / rounded-lg 规范，移动端占满剩余宽度。 */
+function DomainSelect({
+  compact,
+  activeDomain,
+  domains,
+  disabled,
+  loadingDomains,
+  title,
+  onChange,
+}: DomainSelectProps) {
   return (
     <>
       <label className="sr-only" htmlFor="domain-select">
@@ -105,8 +113,8 @@ function DomainSelect({ compact, activeDomain, domains, disabled, loadingDomains
         }}
         className={
           compact
-            ? 'h-10 min-w-0 flex-1 rounded-xl border border-strong/70 bg-surface px-2 text-xs text-primary focus:border-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-50'
-            : 'h-9 shrink-0 rounded-xl border border-strong/70 bg-surface px-2.5 text-xs text-primary focus:border-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm'
+            ? 'h-8 min-w-0 flex-1 rounded-lg border border-subtle bg-surface px-2 text-xs text-primary focus:border-strong focus:outline-none disabled:cursor-not-allowed disabled:opacity-50'
+            : 'h-8 w-44 shrink-0 rounded-lg border border-subtle bg-surface px-2.5 text-xs text-primary focus:border-strong focus:outline-none disabled:cursor-not-allowed disabled:opacity-50'
         }
       >
         {domains.length === 0 && (
@@ -143,8 +151,8 @@ function NewSessionButton({ compact, isStreaming, onReset }: NewSessionButtonPro
       aria-label={compact ? '新建会话' : undefined}
       className={
         compact
-          ? 'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-subtle bg-surface text-primary transition hover:border-accent/50 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-40'
-          : 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-subtle bg-surface px-2.5 text-xs font-medium text-primary transition hover:border-accent/50 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm'
+          ? 'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-subtle bg-surface text-primary transition hover:border-strong hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40'
+          : 'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-subtle bg-surface px-2.5 text-xs font-medium text-primary transition hover:border-strong hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40'
       }
     >
       <Plus className="h-4 w-4" aria-hidden="true" />
@@ -166,7 +174,7 @@ function RetryDomainsButton({ isLoading, onRetry }: RetryDomainsButtonProps) {
       data-testid="retry-domains-button"
       onClick={() => void onRetry()}
       disabled={isLoading}
-      className="shrink-0 rounded-lg border border-tone-warning-border/60 bg-tone-warning-bg px-2.5 py-1.5 text-xs text-tone-warning-text transition hover:border-tone-warning-solid/60 disabled:opacity-40"
+      className="inline-flex h-8 shrink-0 items-center rounded-lg border border-tone-warning-border/60 bg-tone-warning-bg px-2.5 text-xs text-tone-warning-text transition hover:border-tone-warning-solid/60 disabled:opacity-40"
     >
       {isLoading ? '加载中…' : '重试加载场景'}
     </button>
@@ -183,7 +191,7 @@ interface MobileNavProps {
  * <1024px 底部固定导航：5 个互斥全屏视图（对话 / 轨迹 / 记忆 / 评测 / 知识库）。
  * - 每个条目原生 button，可见文字 + aria-label，当前项 aria-current="page" 且 aria-pressed；
  * - 图标上的状态指示点：对话 ← 待审批 HITL（待办，不因已读消失）；轨迹 ← 新的 Saga 回滚（打开轨迹后消除）；
- * - 底部安全区 pb-[env(safe-area-inset-bottom)]；z-40 低于主题弹层 / 模态框；>=1024px 隐藏。
+ * - 底部安全区 pb-[env(safe-area-inset-bottom)]；z-40 低于主题菜单 / 模态框；>=1024px 隐藏。
  */
 function MobileNav({ view, badges, onSelect }: MobileNavProps) {
   return (
@@ -240,11 +248,11 @@ function MobileNav({ view, badges, onSelect }: MobileNavProps) {
 }
 
 /**
- * AegisFlow 工作台总装（第二阶段）：
+ * AegisFlow 工作台总装（设计语言统一版）：
  * - 根容器 h-[100dvh]（移动端动态视口高度，避免地址栏遮挡）；
- * - >=1024px：桌面双栏（左 60% ChatWorkspace / 右 40% 工程面板），顶栏保留原全部元素与 4 个工程 Tab；
- * - <1024px：紧凑顶栏（品牌图标/简称 + 场景选择 + 新建会话图标 + 主题按钮）+ 底部固定 5 视图导航，
- *   同一时刻只挂载一个全屏视图；
+ * - >=1024px：桌面双栏（左 60% ChatWorkspace / 右 40% 工程面板），全局顶栏 h-12 仅保留场景 / 新建 / 状态 / 线程 / 主题，
+ *   右侧 4 个工程 Tab 下沉到 40% 面板顶部的下划线标签栏；
+ * - <1024px：紧凑顶栏（品牌 + 场景 + 新建 + 主题）+ 底部固定 5 视图导航，同一时刻只挂载一个全屏视图；
  * - 四个工程面板 React.lazy + Suspense（轻量骨架 PanelLoading），按选中按需加载。
  */
 export function App() {
@@ -316,18 +324,12 @@ export function App() {
     <div className="flex h-[100dvh] flex-col overflow-hidden bg-canvas text-primary">
       {isDesktop ? (
         <>
-          {/* ================= 桌面端顶部导航栏（>=1024px，保持原有布局） ================= */}
-          <header className="flex h-14 shrink-0 items-center gap-2 overflow-x-auto whitespace-nowrap border-b border-subtle bg-canvas px-3 sm:gap-3 sm:px-4">
-            <div className="flex shrink-0 items-center gap-2 text-primary">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-soft text-accent-text">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="text-sm font-semibold tracking-wide sm:text-base">
-                AegisFlow 控制台
-              </span>
+          {/* ================= 桌面端全局顶栏（>=1024px）：h-12 / 中性表面 / 控件统一 h-8 ================= */}
+          <header className="flex h-12 shrink-0 items-center gap-2 border-b border-subtle bg-surface px-4">
+            <div className="flex h-8 shrink-0 items-center gap-2 text-primary">
+              <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="text-sm font-semibold tracking-tight">AegisFlow</span>
             </div>
-
-            <div className="mx-1 h-6 w-px shrink-0 bg-subtle" aria-hidden="true" />
 
             <DomainSelect
               compact={false}
@@ -345,49 +347,18 @@ export function App() {
 
             <NewSessionButton compact={false} isStreaming={isStreaming} onReset={() => resetThread()} />
 
-            <StatusBadge tone={runStatusTone(runStatus)} className="shrink-0">
-              {isLoadingDomains ? '加载中…' : runStatusLabel(runStatus)}
-            </StatusBadge>
-
-            <code
-              className="hidden shrink-0 rounded bg-elevated px-1.5 py-0.5 font-mono text-[11px] text-secondary md:inline"
-              title={threadId ?? '尚未创建线程'}
-            >
-              {threadId !== null ? shortId(threadId, 12) : '未创建会话'}
-            </code>
-
-            {/* 4 个右侧视图切换 Tab（仅桌面） */}
-            <div
-              role="tablist"
-              aria-label="右侧视图切换"
-              className="ml-auto flex shrink-0 items-center gap-1 rounded-xl border border-subtle bg-surface p-1"
-            >
-              {TABS.map((tab) => {
-                const Icon = tab.icon;
-                const selected = activeTab === tab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    data-testid={`tab-${tab.key}`}
-                    onClick={() => openDesktopTab(tab.key)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-medium transition sm:px-2.5 sm:text-xs ${
-                      selected
-                        ? 'bg-elevated text-accent-text shadow-sm'
-                        : 'text-muted hover:bg-elevated hover:text-primary'
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                    {tab.label}
-                  </button>
-                );
-              })}
+            <div className="ml-auto flex shrink-0 items-center gap-2">
+              <StatusBadge tone={runStatusTone(runStatus)} className="h-8 shrink-0 px-2.5 text-xs">
+                {isLoadingDomains ? '加载中…' : runStatusLabel(runStatus)}
+              </StatusBadge>
+              <code
+                className="inline-flex h-8 shrink-0 items-center rounded-lg bg-elevated px-2.5 font-mono text-[11px] text-secondary"
+                title={threadId ?? '尚未创建线程'}
+              >
+                {threadId !== null ? shortId(threadId, 12) : '未创建会话'}
+              </code>
+              <ThemeControl />
             </div>
-
-            {/* 主题切换控件：Light / Dark / System + 3 套 Accent 色点 */}
-            <ThemeControl />
           </header>
 
           {/* ================= 桌面主区：全局错误横幅 + 左右 60/40 分栏 ================= */}
@@ -404,11 +375,39 @@ export function App() {
                 <ChatWorkspace />
               </div>
 
-              {/* 右侧工程面板：40%，按当前 Tab 懒加载 */}
-              <aside className="scrollbar-thin min-h-0 w-full min-w-0 overflow-y-auto p-4 lg:h-full lg:w-[40%] lg:flex-none">
-                <Suspense fallback={<PanelLoading />}>
-                  <PanelContent tab={activeTab} />
-                </Suspense>
+              {/* 右侧工程面板：40% 顶部的独立下划线 Tab 栏 + 可滚动内容区 */}
+              <aside className="flex min-h-0 w-full min-w-0 flex-col lg:h-full lg:w-[40%] lg:flex-none">
+                <div
+                  role="tablist"
+                  aria-label="右侧工程面板"
+                  className="sticky top-0 z-10 flex h-11 shrink-0 items-center gap-5 border-b border-subtle bg-surface px-4"
+                >
+                  {TABS.map((tab) => {
+                    const selected = activeTab === tab.key;
+                    return (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        data-testid={`tab-${tab.key}`}
+                        onClick={() => openDesktopTab(tab.key)}
+                        className={`inline-flex h-full shrink-0 items-center border-b-2 px-0.5 text-xs transition ${
+                          selected
+                            ? 'border-primary font-medium text-primary'
+                            : 'border-transparent text-muted hover:text-primary'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto p-4">
+                  <Suspense fallback={<PanelLoading />}>
+                    <PanelContent tab={activeTab} />
+                  </Suspense>
+                </div>
               </aside>
             </main>
           </div>
@@ -416,12 +415,10 @@ export function App() {
       ) : (
         <>
           {/* ================= 移动端紧凑顶栏（<1024px）：仅 品牌 + 场景 + 新建 + 主题 四组 ================= */}
-          <header className="flex h-14 shrink-0 items-center gap-2 overflow-hidden whitespace-nowrap border-b border-subtle bg-canvas px-3">
-            <div className="flex shrink-0 items-center gap-2 text-primary" title="AegisFlow 控制台">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-text">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="hidden text-sm font-semibold tracking-wide min-[360px]:inline">
+          <header className="flex h-12 shrink-0 items-center gap-2 border-b border-subtle bg-surface px-3">
+            <div className="flex h-8 shrink-0 items-center gap-2 text-primary" title="AegisFlow 控制台">
+              <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="hidden text-sm font-semibold tracking-tight min-[360px]:inline">
                 AegisFlow
               </span>
             </div>
@@ -438,7 +435,6 @@ export function App() {
 
             <NewSessionButton compact isStreaming={isStreaming} onReset={() => resetThread()} />
 
-            {/* 移动端主题按钮：点击打开小弹层（与桌面同一 store；弹层内才是 theme-mode-* / theme-accent-* 节点） */}
             <ThemeControl />
           </header>
 

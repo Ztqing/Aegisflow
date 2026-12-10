@@ -3,6 +3,7 @@ import { ArrowRight, History, Loader2, RefreshCw } from 'lucide-react';
 import { useStore } from 'zustand';
 import type { MemoryRecord } from '@aegisflow/agent-sdk';
 import { agentStore } from '../agentStore';
+import { EmptyState } from './EmptyState';
 import { StatusBadge } from './StatusBadge';
 import { activeVersionAt, buildVersionPairs } from '../lib/diff';
 import { formatTime, shortId } from '../lib/format';
@@ -82,7 +83,7 @@ export function MemoryTimeline() {
           type="button"
           onClick={() => void loadMemories()}
           disabled={isLoadingMemory}
-          className="ml-auto inline-flex items-center gap-1 rounded-lg border border-subtle px-2.5 py-1 text-xs text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
+          className="ml-auto inline-flex h-8 items-center gap-1 rounded-lg border border-subtle px-2.5 text-xs text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isLoadingMemory ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -109,7 +110,7 @@ export function MemoryTimeline() {
             <button
               type="button"
               onClick={() => setPointInTime('')}
-              className="ml-auto rounded-md border border-subtle px-2 py-0.5 text-[11px] text-secondary transition hover:bg-elevated"
+              className="ml-auto inline-flex h-8 items-center rounded-lg border border-subtle px-2 text-[11px] text-secondary transition hover:bg-elevated"
             >
               清除
             </button>
@@ -121,7 +122,7 @@ export function MemoryTimeline() {
           data-testid="memory-point-in-time"
           value={pointInTime}
           onChange={(ev) => setPointInTime(ev.target.value)}
-          className="rounded-md border border-strong/70 bg-surface px-2 py-1 text-xs tabular-nums text-primary focus:border-accent focus:outline-none"
+          className="h-8 rounded-lg border border-subtle bg-elevated px-2 text-xs tabular-nums text-primary focus:border-strong focus:outline-none"
         />
         {pointInputInvalid && <span className="ml-2 text-tone-danger-text">时间格式无效</span>}
         <p className="mt-1.5 text-[11px] text-muted">
@@ -131,15 +132,13 @@ export function MemoryTimeline() {
 
       {/* 空态 / 加载态 */}
       {isLoadingMemory && memories.length === 0 && (
-        <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-subtle px-3 py-8 text-xs text-muted">
+        <EmptyState className="flex items-center justify-center gap-2">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           加载中…
-        </div>
+        </EmptyState>
       )}
       {!isLoadingMemory && groups.length === 0 && (
-        <div className="rounded-xl border border-dashed border-subtle px-3 py-8 text-center text-xs text-muted">
-          当前场景暂无记忆条目。
-        </div>
+        <EmptyState>当前场景暂无记忆条目。</EmptyState>
       )}
 
       {/* 实体分组 */}
@@ -172,7 +171,7 @@ export function MemoryTimeline() {
                 data-testid="view-versions-button"
                 onClick={() => void fetchMemoryTimeline(group.entityKey)}
                 disabled={loading}
-                className="ml-auto inline-flex items-center gap-1 rounded-lg border border-subtle px-2.5 py-1 text-[11px] text-secondary transition hover:border-accent/50 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-40"
+                className="ml-auto inline-flex h-8 items-center gap-1 rounded-lg border border-subtle px-2.5 text-[11px] text-secondary transition hover:border-strong hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {loading ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

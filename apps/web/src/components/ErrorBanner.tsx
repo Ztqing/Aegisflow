@@ -48,7 +48,7 @@ export function ErrorBanner({ error, onClose }: ErrorBannerProps) {
         type="button"
         onClick={onClose}
         aria-label="关闭错误提示"
-        className="rounded-md p-1 text-tone-danger-text transition hover:bg-tone-danger-border/20 hover:text-tone-danger-text"
+        className="rounded-lg p-1 text-tone-danger-text transition hover:bg-tone-danger-border/20 hover:text-tone-danger-text"
       >
         <X className="h-4 w-4" aria-hidden="true" />
       </button>

@@ -10,6 +10,7 @@ import {
   YAxis,
 } from '../lib/recharts';
 import type { ParsedChart } from '../lib/metricChart';
+import { EmptyState } from './EmptyState';
 import { StatusBadge } from './StatusBadge';
 import { formatAxisTime } from '../lib/format';
 import { readThemeColor, useThemeRevision } from '../lib/useTheme';
@@ -20,7 +21,7 @@ import { readThemeColor, useThemeRevision } from '../lib/useTheme';
  *
  * 主题行为与阶段一一致：
  * - 系列色 / 网格 / 轴 / 阈值色全部读取 index.css 的 CSS 变量计算值（readThemeColor）；
- * - useThemeRevision 订阅模式与 Accent 变化并重渲染重新取色；
+ * - useThemeRevision 订阅有效明暗模式变化并重渲染重新取色；
  * - 自定义 Tooltip 走语义令牌，坐标轴文字与数值 tabular-nums。
  */
 
@@ -76,10 +77,10 @@ function readChartPalette(): ChartPalette {
     colors,
     warning: readThemeColor('--chart-threshold-warning', '#b45309'),
     danger: readThemeColor('--chart-threshold-danger', '#be123c'),
-    grid: readThemeColor('--chart-grid', '#e2e8f0'),
-    axis: readThemeColor('--chart-axis', '#94a3b8'),
-    axisText: readThemeColor('--chart-axis-text', '#475569'),
-    cursor: readThemeColor('--chart-cursor', 'rgba(15, 23, 42, 0.06)'),
+    grid: readThemeColor('--chart-grid', '#e4e4e7'),
+    axis: readThemeColor('--chart-axis', '#a1a1aa'),
+    axisText: readThemeColor('--chart-axis-text', '#52525b'),
+    cursor: readThemeColor('--chart-cursor', 'rgba(9, 9, 11, 0.05)'),
   };
 }
 
@@ -137,13 +138,11 @@ function ChartTooltip({ active, payload, label, units }: ChartTooltipProps) {
  * 同时订阅 useThemeRevision 触发重渲染，确保图例 / Tooltip 等 JS 侧取色也刷新。
  */
 export function MetricChart({ chart }: { chart: ParsedChart }) {
-  // 订阅主题版本：切换 Light/Dark 或 Accent 时重渲染，重新读取当前 CSS 变量计算值
+  // 订阅主题版本：切换 Light/Dark 时重渲染，重新读取当前 CSS 变量计算值
   useThemeRevision();
   if (chart.series.length === 0 || chart.yKeys.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-subtle px-3 py-6 text-center text-xs text-muted">
-        暂无可视化数据（series 为空）
-      </div>
+      <EmptyState>暂无可视化数据（series 为空）</EmptyState>
     );
   }
   const palette = readChartPalette();

@@ -102,7 +102,7 @@ export function KnowledgeUploadPanel() {
           data-testid="knowledge-file-input"
           aria-label="选择知识库文件"
           onChange={handleInputChange}
-          className="block w-full cursor-pointer rounded-lg border border-strong/70 bg-surface px-3 py-2 text-xs text-secondary file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-fg hover:file:bg-accent-strong"
+          className="block w-full cursor-pointer rounded-lg border border-subtle bg-surface px-3 py-2 text-xs text-secondary file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-fg hover:file:bg-accent-strong"
         />
 
         <div
@@ -112,10 +112,10 @@ export function KnowledgeUploadPanel() {
           }}
           onDragLeave={() => setDragActive(false)}
           onDrop={handleDrop}
-          className={`flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed px-3 py-4 text-center transition ${
+          className={`flex flex-col items-center justify-center gap-1 rounded-xl border px-3 py-4 text-center transition ${
             dragActive
-              ? 'border-accent bg-accent-soft text-accent-text'
-              : 'border-strong/50 bg-inset text-muted'
+              ? 'border-strong bg-elevated text-primary'
+              : 'border-subtle bg-inset text-muted'
           }`}
         >
           <Upload className="h-4 w-4" aria-hidden="true" />
@@ -142,7 +142,7 @@ export function KnowledgeUploadPanel() {
                 setLocalError(null);
                 setInputKey((k) => k + 1);
               }}
-              className="ml-auto rounded-md border border-subtle px-2 py-0.5 text-[11px] text-secondary transition hover:bg-elevated"
+              className="ml-auto inline-flex h-8 items-center rounded-lg border border-subtle px-2 text-[11px] text-secondary transition hover:bg-elevated"
             >
               移除
             </button>
@@ -173,7 +173,7 @@ export function KnowledgeUploadPanel() {
             data-testid="knowledge-upload-button"
             onClick={() => void handleUpload()}
             disabled={uploadDisabled}
-            className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-fg transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-8 items-center gap-2 rounded-lg bg-accent px-3 text-xs font-medium text-accent-fg transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isUploadingKnowledge ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

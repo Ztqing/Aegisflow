@@ -76,7 +76,7 @@ export function ToolCallCard({ record, defaultOpen = false }: ToolCallCardProps)
               {running ? '等待执行结果…' : '结果预览 result_preview'}
             </div>
             {running ? (
-              <div className="rounded-lg border border-dashed border-strong/60 px-2 py-1.5 text-muted">
+              <div className="rounded-lg border border-subtle bg-surface/60 px-3 py-2 text-muted">
                 工具正在执行，暂无结果预览。
               </div>
             ) : (

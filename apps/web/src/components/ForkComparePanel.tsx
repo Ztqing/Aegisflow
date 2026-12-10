@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 import { ChevronDown, ChevronUp, GitCompare, Loader2, RefreshCw } from 'lucide-react';
 import { useStore } from 'zustand';
 import { agentStore } from '../agentStore';
+import { EmptyState } from './EmptyState';
 import { StatusBadge } from './StatusBadge';
 import { formatMs, formatTime, shortId } from '../lib/format';
 import { nodeLabel, runStatusLabel, runStatusTone, sagaStatusLabel, toolLabel } from '../lib/labels';
@@ -118,7 +119,7 @@ function ToolList({
           data-testid="fork-tool-item"
           data-tool={tool.tool}
           data-status={tool.status}
-          className="rounded-md border border-subtle bg-inset px-1.5 py-1 text-[10px]"
+          className="rounded-lg border border-subtle bg-inset px-1.5 py-1 text-[10px]"
           title={`args: ${tool.argsText}${tool.resultPreview !== '' ? `\nresult: ${tool.resultPreview}` : ''}`}
         >
           <div className="flex flex-wrap items-center gap-1">
@@ -148,7 +149,7 @@ function StepCell({ step, testId }: { step: TrajectoryStep | null; testId: strin
       <div
         data-testid={testId}
         data-empty="true"
-        className="rounded-lg border border-dashed border-subtle px-2 py-1.5 text-[10px] text-muted"
+        className="rounded-lg border border-subtle bg-surface/60 px-2 py-1.5 text-center text-[10px] text-muted"
       >
         —（无对应节点）
       </div>
@@ -272,7 +273,7 @@ export function ForkComparePanel() {
           onClick={() => void refreshForkParentTrace()}
           disabled={forkOrigin.isRefreshingParent}
           title="通过 GET /threads/{父线程}/trace 回取父线程权威轨迹"
-          className="ml-auto inline-flex items-center gap-1 rounded-lg border border-strong/50 px-2 py-1 text-[11px] text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
+          className="ml-auto inline-flex h-8 items-center gap-1 rounded-lg border border-subtle px-2 text-[11px] text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
         >
           {forkOrigin.isRefreshingParent ? (
             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
@@ -285,7 +286,7 @@ export function ForkComparePanel() {
           type="button"
           data-testid="fork-compare-toggle"
           onClick={() => setCollapsed((v) => !v)}
-          className="inline-flex items-center gap-1 rounded-lg border border-strong/50 px-2 py-1 text-[11px] text-secondary transition hover:bg-elevated"
+          className="inline-flex h-8 items-center gap-1 rounded-lg border border-subtle px-2 text-[11px] text-secondary transition hover:bg-elevated"
         >
           {collapsed ? (
             <ChevronDown className="h-3 w-3" aria-hidden="true" />
@@ -387,11 +388,10 @@ export function ForkComparePanel() {
             <DiffLine label="节点" diff={comparison.nodeDiff} prefix="fork-node-diff" />
             <DiffLine label="工具" diff={comparison.toolDiff} prefix="fork-tool-diff" />
             {comparison.childSteps.length === 0 && (
-              <div
-                data-testid="fork-child-empty"
-                className="rounded-md border border-dashed border-strong/50 px-2 py-1.5 text-[11px] text-muted"
-              >
-                子线程尚未推进：请在新线程输入框发送消息，分叉后轨迹会显示在这里。
+              <div data-testid="fork-child-empty">
+                <EmptyState>
+                  子线程尚未推进：请在新线程输入框发送消息，分叉后轨迹会显示在这里。
+                </EmptyState>
               </div>
             )}
           </div>
@@ -420,11 +420,8 @@ export function ForkComparePanel() {
           <div>
             <div className="mb-1 text-[11px] text-muted">分叉后节点并排对比</div>
             {comparison.rows.length === 0 ? (
-              <div
-                data-testid="fork-rows-empty"
-                className="rounded-lg border border-dashed border-subtle px-2 py-3 text-center text-[11px] text-muted"
-              >
-                分叉后两侧均无新节点。
+              <div data-testid="fork-rows-empty">
+                <EmptyState>分叉后两侧均无新节点。</EmptyState>
               </div>
             ) : (
               <div className="space-y-1.5">

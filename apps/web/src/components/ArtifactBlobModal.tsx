@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Database, Loader2, X } from 'lucide-react';
 import type { ArtifactBlob } from '@aegisflow/agent-sdk';
+import { EmptyState } from './EmptyState';
 import { formatTime, formatTokens } from '../lib/format';
 import { toolLabel } from '../lib/labels';
 
@@ -38,7 +39,7 @@ export function ArtifactBlobModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-subtle bg-surface shadow-2xl"
+        className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-subtle bg-surface shadow-2xl"
         onClick={(ev) => ev.stopPropagation()}
       >
         <div className="flex shrink-0 items-center gap-2 border-b border-subtle px-4 py-3">
@@ -51,7 +52,7 @@ export function ArtifactBlobModal({
             type="button"
             onClick={onClose}
             aria-label="关闭原文回读弹窗"
-            className="ml-auto rounded-md p-1 text-muted transition hover:bg-elevated hover:text-primary"
+            className="ml-auto rounded-lg p-1 text-muted transition hover:bg-elevated hover:text-primary"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -65,9 +66,9 @@ export function ArtifactBlobModal({
             </div>
           )}
           {!loading && blob === null && (
-            <div className="rounded-lg border border-dashed border-strong/60 px-3 py-6 text-center text-xs text-muted">
+            <EmptyState>
               原文尚未同步，请稍后重试
-            </div>
+            </EmptyState>
           )}
           {!loading && blob !== null && (
             <div className="space-y-3">

@@ -2,11 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import {
   AlertTriangle,
+  CalendarDays,
   Database,
   Loader2,
   Send,
   Sparkles,
   Square,
+  X,
   XCircle,
 } from 'lucide-react';
 import { useStore } from 'zustand';
@@ -33,8 +35,6 @@ import {
 } from '../lib/format';
 import {
   domainLabel,
-  runStatusLabel,
-  runStatusTone,
   sagaStepLabel,
   toolLabel,
 } from '../lib/labels';
@@ -130,7 +130,7 @@ function BlobPointerBadge({
       data-testid="blob-badge"
       onClick={onOpen}
       title="点击查看压缩原文"
-      className="flex w-full flex-wrap items-center gap-2 rounded-xl border border-accent/35 bg-accent-soft px-3 py-2 text-left text-xs transition hover:border-accent/60"
+      className="flex w-full flex-wrap items-center gap-2 rounded-lg border border-accent/35 bg-accent-soft px-3 py-2 text-left text-xs transition hover:border-accent/60"
     >
       {loading ? (
         <Loader2 className="h-3.5 w-3.5 animate-spin text-accent-text" aria-hidden="true" />
@@ -164,7 +164,6 @@ export function ChatWorkspace() {
   const isStreaming = useStore(agentStore, (s) => s.isStreaming);
   const isSubmittingHitl = useStore(agentStore, (s) => s.isSubmittingHitl);
   const activeDomain = useStore(agentStore, (s) => s.activeDomain);
-  const threadId = useStore(agentStore, (s) => s.threadId);
   const forkOrigin = useStore(agentStore, (s) => s.forkOrigin);
   const lastAsOf = useStore(agentStore, (s) => s.lastAsOf);
   const runStatus = useStore(agentStore, (s) => s.runStatus);
@@ -175,6 +174,7 @@ export function ChatWorkspace() {
 
   const [text, setText] = useState<string>('');
   const [asOfDate, setAsOfDate] = useState<string>('');
+  const [asOfExpanded, setAsOfExpanded] = useState<boolean>(false);
   const [activeBlobId, setActiveBlobId] = useState<string | null>(null);
   const [blobLoadingId, setBlobLoadingId] = useState<string | null>(null);
   // 本轮每条用户消息实际携带的 as_of（用于气泡展示；消息记录本身不含 as_of 字段）
@@ -208,6 +208,7 @@ export function ChatWorkspace() {
 
   const asOfInvalid = asOfDate.trim() !== '' && toIsoFromDateInput(asOfDate.trim()) === null;
   const asOfPreview = asOfDate.trim() !== '' && !asOfInvalid ? toIsoFromDateInput(asOfDate.trim()) : null;
+  const showAsOfControls = asOfExpanded || asOfDate.trim() !== '';
   const sendDisabled =
     text.trim() === '' || isStreaming || isSubmittingHitl || pendingHitl !== null || activeDomain === '' || asOfInvalid;
 
@@ -310,41 +311,33 @@ export function ChatWorkspace() {
 
   return (
     <section className="flex h-full min-h-0 flex-col">
-      {/* 顶部条：场景、运行状态、线程 id、本轮 as_of */}
-      <div className="flex h-11 shrink-0 items-center gap-2 overflow-hidden border-b border-subtle px-4 text-xs max-lg:h-auto max-lg:min-h-11 max-lg:flex-wrap max-lg:gap-y-1 max-lg:py-1.5">
-        <span className="shrink-0 font-medium text-primary">{domainLabel(activeDomain)}</span>
-        <StatusBadge tone={runStatusTone(runStatus)}>{runStatusLabel(runStatus)}</StatusBadge>
-        <span className="shrink-0 text-muted">线程</span>
-        <code
-          className="shrink-0 rounded bg-elevated px-1.5 py-0.5 font-mono text-[11px] text-secondary"
-          title={threadId ?? undefined}
-        >
-          {threadId !== null ? shortId(threadId, 12) : '未创建'}
-        </code>
-        {forkOrigin !== null && (
-          <span
-            data-testid="fork-parent-indicator"
-            title={`父线程：${forkOrigin.parentThreadId}`}
-            className="shrink-0 rounded-full border border-tone-violet-border/60 bg-tone-violet-bg px-2 py-0.5 text-[11px] text-tone-violet-text"
-          >
-            分叉自 {shortId(forkOrigin.parentThreadId, 12)}
-          </span>
-        )}
-        {lastAsOf !== null && (
-          <span
-            className="ml-auto truncate rounded-full border border-accent/35 bg-accent-soft px-2 py-0.5 text-[11px] tabular-nums text-accent-text max-lg:min-w-0"
-            title={lastAsOf}
-          >
-            本轮 as_of: {formatTime(lastAsOf)}（UTC ISO: {lastAsOf}）
-          </span>
-        )}
-      </div>
-
       {/* 消息滚动区：按 seq 合并渲染对话消息 / 工具卡 / UI 卡 / 压缩徽章 / 回滚卡 / 审批卡 */}
       <div
         ref={scrollRef}
         className="scrollbar-thin flex-1 space-y-3 overflow-y-auto px-4 py-3"
       >
+        {(forkOrigin !== null || lastAsOf !== null) && (
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            {forkOrigin !== null && (
+              <span
+                data-testid="fork-parent-indicator"
+                title={`父线程：${forkOrigin.parentThreadId}`}
+                className="shrink-0 rounded-full border border-tone-violet-border/60 bg-tone-violet-bg px-2 py-0.5 text-tone-violet-text"
+              >
+                分叉自 {shortId(forkOrigin.parentThreadId, 12)}
+              </span>
+            )}
+            {lastAsOf !== null && (
+              <span
+                className="min-w-0 truncate rounded-full border border-subtle bg-elevated px-2 py-0.5 tabular-nums text-secondary"
+                title={lastAsOf}
+              >
+                本轮 as_of: {formatTime(lastAsOf)}（UTC ISO: {lastAsOf}）
+              </span>
+            )}
+          </div>
+        )}
+
         {feed.length === 0 && pendingHitl === null && (
           <div className="flex min-h-full flex-col items-center justify-center gap-2 px-6 text-center text-sm text-muted max-lg:px-3">
             <div className="text-base font-medium text-secondary">
@@ -366,7 +359,13 @@ export function ChatWorkspace() {
                   <Sparkles className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
                   <span>一键试玩 · 点击卡片直接发送</span>
                 </div>
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div
+                  className={`grid gap-3 ${
+                    demoScenarios.length === 3
+                      ? 'grid-cols-1 md:grid-cols-3'
+                      : 'grid-cols-1 md:grid-cols-2'
+                  }`}
+                >
                   {demoScenarios.map((scenario, index) => (
                     <button
                       key={scenario.id}
@@ -377,11 +376,11 @@ export function ChatWorkspace() {
                       disabled={quickStartDisabled}
                       onClick={() => void handleQuickStart(scenario)}
                       title={`发送试玩提示词：${scenario.title}`}
-                      className="flex w-full min-w-0 flex-col items-start gap-1 rounded-xl border border-subtle bg-surface p-3 text-left transition enabled:hover:border-accent/50 enabled:hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex h-full w-full min-w-0 flex-col items-start gap-1.5 rounded-xl border border-subtle bg-surface p-3.5 text-left transition enabled:hover:border-strong disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <span className="flex w-full min-w-0 items-center gap-2 text-[13px] font-medium leading-5 text-primary">
-                        <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-accent-soft text-[11px] font-semibold tabular-nums text-accent-text">
-                          {index + 1}
+                        <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-elevated font-mono text-[10px] tabular-nums text-muted">
+                          {String(index + 1).padStart(2, '0')}
                         </span>
                         <span className="min-w-0">{scenario.title}</span>
                       </span>
@@ -472,103 +471,153 @@ export function ChatWorkspace() {
         {pendingHitl !== null && <HitlApprovalCard />}
       </div>
 
-      {/* 底部输入区 */}
-      <div className="shrink-0 space-y-2 border-t border-subtle bg-canvas p-3">
-        {isStreaming && (
-          <div className="flex items-center gap-2 text-xs text-accent-text">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-            正在生成…
-          </div>
-        )}
-        {pendingHitl !== null && (
-          <div className="flex items-center gap-2 rounded-lg border border-tone-warning-border/60 bg-tone-warning-bg px-3 py-1.5 text-xs text-tone-warning-text">
-            <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            请先在下方完成人工审批，审批期间不能发送新消息。
-          </div>
-        )}
+      {/* 底部一体化 Composer：输入框 + as_of 折叠时间栏 + 内嵌发送 / 停止按钮 */}
+      <div className="shrink-0 border-t border-subtle bg-canvas px-4 py-3">
+        <div className="mx-auto max-w-3xl space-y-2">
+          {isStreaming && (
+            <div className="flex items-center gap-2 text-xs text-secondary">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              正在生成…
+            </div>
+          )}
+          {pendingHitl !== null && (
+            <div className="flex items-center gap-2 rounded-lg border border-tone-warning-border/60 bg-tone-warning-bg px-3 py-1.5 text-xs text-tone-warning-text">
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              请先在下方完成人工审批，审批期间不能发送新消息。
+            </div>
+          )}
 
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
-          <label htmlFor="as-of-input" className="shrink-0 max-lg:basis-full">
-            历史时间点查询 as_of（可选，按 UTC 00:00 解释）
-          </label>
-          <input
-            id="as-of-input"
-            type="date"
-            aria-label="历史时间点查询 as_of"
-            data-testid="as-of-input"
-            value={asOfDate}
-            onChange={(ev) => {
-              asOfDateRef.current = ev.target.value;
-              setAsOfDate(ev.target.value);
-            }}
-            disabled={isStreaming}
-            className="rounded-md border border-strong/70 bg-surface px-2 py-1 text-xs text-primary focus:border-accent focus:outline-none disabled:opacity-50"
-          />
-          {asOfDate !== '' && (
-            <button
-              type="button"
-              onClick={() => {
-                asOfDateRef.current = '';
-                setAsOfDate('');
-              }}
-              className="rounded-md border border-subtle px-2 py-1 text-secondary transition hover:bg-elevated"
-            >
-              清除
-            </button>
-          )}
-          {asOfInvalid && (
-            <span className="text-tone-danger-text">日期无效，请使用日期选择器（YYYY-MM-DD）</span>
-          )}
-          {asOfPreview !== null && (
-            <span className="truncate text-muted">将发送 {asOfPreview}</span>
+          <div
+            data-testid="chat-composer"
+            className="mx-auto max-w-3xl rounded-xl border border-subtle bg-surface shadow-sm transition focus-within:border-strong"
+          >
+            <textarea
+              aria-label="对话输入"
+              data-testid="chat-input"
+              rows={2}
+              value={text}
+              onChange={(ev) => setText(ev.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="输入运维指令或问题…（Enter 发送，Shift+Enter 换行）"
+              className="scrollbar-thin block w-full resize-none border-0 bg-transparent px-4 pb-2 pt-3 text-sm text-primary placeholder:text-muted focus:outline-none"
+            />
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-subtle px-3 py-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-testid="as-of-toggle"
+                  aria-expanded={showAsOfControls}
+                  aria-controls="as-of-controls"
+                  onClick={() => {
+                    if (asOfDate.trim() !== '') {
+                      document.getElementById('as-of-input')?.focus();
+                      return;
+                    }
+                    setAsOfExpanded((value) => !value);
+                  }}
+                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs transition ${
+                    showAsOfControls
+                      ? 'border-strong bg-elevated text-primary'
+                      : 'border-subtle bg-surface text-secondary hover:bg-elevated hover:text-primary'
+                  }`}
+                >
+                  <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  历史时间点
+                </button>
+
+                {showAsOfControls && (
+                  <div
+                    id="as-of-controls"
+                    className="flex min-w-0 flex-wrap items-center gap-1.5"
+                  >
+                    <label htmlFor="as-of-input" className="sr-only">
+                      历史时间点查询 as_of（按 UTC 00:00 解释）
+                    </label>
+                    <input
+                      id="as-of-input"
+                      type="date"
+                      aria-label="历史时间点查询 as_of"
+                      data-testid="as-of-input"
+                      value={asOfDate}
+                      onChange={(ev) => {
+                        asOfDateRef.current = ev.target.value;
+                        setAsOfDate(ev.target.value);
+                      }}
+                      disabled={isStreaming}
+                      className="h-8 w-[8.5rem] rounded-lg border border-subtle bg-elevated px-2 text-xs tabular-nums text-primary focus:border-strong focus:outline-none disabled:opacity-50"
+                    />
+                    {asOfDate !== '' && (
+                      <button
+                        type="button"
+                        data-testid="as-of-clear"
+                        aria-label="清除历史时间点"
+                        onClick={() => {
+                          asOfDateRef.current = '';
+                          setAsOfDate('');
+                          setAsOfExpanded(false);
+                        }}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-subtle px-2 text-xs text-secondary transition hover:bg-elevated hover:text-primary"
+                      >
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        清除
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className="ml-auto flex shrink-0 items-center gap-2">
+                {isStreaming ? (
+                  <button
+                    type="button"
+                    data-testid="stop-button"
+                    onClick={() => abortStream()}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-tone-danger-border/70 bg-surface px-3 text-xs font-medium text-tone-danger-text transition hover:bg-tone-danger-bg"
+                  >
+                    <Square className="h-3.5 w-3.5" aria-hidden="true" />
+                    停止
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    data-testid="send-button"
+                    onClick={() => void handleSend()}
+                    disabled={sendDisabled}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-accent px-3 text-xs font-medium text-accent-fg transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    {isSubmittingHitl ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    {isSubmittingHitl ? '提交中…' : '发送'}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {(asOfInvalid || asOfPreview !== null) && (
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-subtle px-3 py-1.5 text-[11px] text-muted">
+                {asOfInvalid && (
+                  <span className="text-tone-danger-text">
+                    日期无效，请使用日期选择器（YYYY-MM-DD）
+                  </span>
+                )}
+                {asOfPreview !== null && (
+                  <span className="truncate">将发送 {asOfPreview}</span>
+                )}
+              </div>
+            )}
+          </div>
+
+          {runStatus === 'awaiting_hitl' && pendingHitl === null && (
+            <div className="flex items-center gap-2 text-xs text-tone-warning-text">
+              <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              会话正在等待人工审批，审批卡尚未同步，可稍候或刷新轨迹。
+            </div>
           )}
         </div>
-
-        <div className="flex items-end gap-2">
-          <textarea
-            aria-label="对话输入"
-            data-testid="chat-input"
-            rows={2}
-            value={text}
-            onChange={(ev) => setText(ev.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="输入消息，Enter 发送，Shift+Enter 换行（中文输入法组合期间 Enter 不发送）"
-            className="scrollbar-thin min-h-[52px] min-w-0 flex-1 resize-none rounded-xl border border-strong/70 bg-surface px-3 py-2 text-sm text-primary placeholder:text-muted focus:border-accent focus:outline-none"
-          />
-          {isStreaming ? (
-            <button
-              type="button"
-              data-testid="stop-button"
-              onClick={() => abortStream()}
-              className="flex h-[52px] shrink-0 items-center gap-1.5 rounded-xl border border-tone-danger-border/70 bg-surface px-4 text-sm font-medium text-tone-danger-text transition hover:bg-tone-danger-border/20"
-            >
-              <Square className="h-4 w-4" aria-hidden="true" />
-              停止
-            </button>
-          ) : (
-            <button
-              type="button"
-              data-testid="send-button"
-              onClick={() => void handleSend()}
-              disabled={sendDisabled}
-              className="flex h-[52px] shrink-0 items-center gap-1.5 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-fg transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {isSubmittingHitl ? (
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <Send className="h-4 w-4" aria-hidden="true" />
-              )}
-              {isSubmittingHitl ? '提交中…' : '发送'}
-            </button>
-          )}
-        </div>
-
-        {runStatus === 'awaiting_hitl' && pendingHitl === null && (
-          <div className="flex items-center gap-2 text-xs text-tone-warning-text">
-            <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            会话正在等待人工审批，审批卡尚未同步，可稍候或刷新轨迹。
-          </div>
-        )}
       </div>
 
       {activeBlobId !== null && (

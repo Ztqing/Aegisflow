@@ -3,14 +3,13 @@ import { Check, GitFork, Loader2, RefreshCw, RotateCcw, X } from 'lucide-react';
 import { useStore } from 'zustand';
 import type { TraceNode } from '@aegisflow/agent-sdk';
 import { agentStore } from '../agentStore';
+import { EmptyState } from './EmptyState';
 import { ForkComparePanel } from './ForkComparePanel';
 import { StatusBadge } from './StatusBadge';
 import { compactJson, formatMs, prettyJson, shortId } from '../lib/format';
 import {
   domainLabel,
   nodeLabel,
-  runStatusLabel,
-  runStatusTone,
   sagaStatusLabel,
   sagaStatusTone,
   sagaStepLabel,
@@ -35,7 +34,6 @@ export function TraceSagaPanel() {
   const isSubmittingHitl = useStore(agentStore, (s) => s.isSubmittingHitl);
   const isForking = useStore(agentStore, (s) => s.isForking);
   const isRefreshingTrace = useStore(agentStore, (s) => s.isRefreshingTrace);
-  const runStatus = useStore(agentStore, (s) => s.runStatus);
   const refreshTrace = useStore(agentStore, (s) => s.refreshTrace);
   const forkFromCheckpoint = useStore(agentStore, (s) => s.forkFromCheckpoint);
 
@@ -88,20 +86,13 @@ export function TraceSagaPanel() {
       <ForkComparePanel />
 
       {/* 头部 */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex items-center justify-between gap-2">
         <h2 className="text-base font-semibold text-primary">轨迹与回滚</h2>
-        <StatusBadge tone={runStatusTone(runStatus)}>{runStatusLabel(runStatus)}</StatusBadge>
-        <code
-          className="truncate font-mono text-[11px] text-muted"
-          title={threadId ?? undefined}
-        >
-          {threadId !== null ? shortId(threadId, 12) : '未创建线程'}
-        </code>
         <button
           type="button"
           onClick={() => void refreshTrace()}
           disabled={isRefreshingTrace || threadId === null}
-          className="ml-auto inline-flex items-center gap-1 rounded-lg border border-subtle px-2.5 py-1 text-xs text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-subtle px-2.5 text-xs text-secondary transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isRefreshingTrace ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -130,13 +121,13 @@ export function TraceSagaPanel() {
           <span className="tabular-nums">（按时间顺序 · 共 {sortedNodes.length} 条）</span>
         </div>
         {threadId === null && sortedNodes.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-subtle px-3 py-6 text-center text-xs text-muted">
+          <EmptyState>
             发送一条消息后，这里会实时显示 LangGraph 节点轨迹。
-          </div>
+          </EmptyState>
         ) : sortedNodes.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-subtle px-3 py-6 text-center text-xs text-muted">
+          <EmptyState>
             当前线程暂无节点轨迹，可点击右上角刷新，或发送消息开始一轮运行。
-          </div>
+          </EmptyState>
         ) : (
           <div className="space-y-2">
             {sortedNodes.map((node, index) => {
@@ -285,9 +276,9 @@ export function TraceSagaPanel() {
         </div>
 
         {sagaTx === null && rollbackEvent === null ? (
-          <p className="text-xs text-muted">
+          <EmptyState>
             暂无 Saga 事务记录。写操作执行后会在此压栈。
-          </p>
+          </EmptyState>
         ) : (
           <div className="space-y-2">
             {sagaTx !== null && (
@@ -414,9 +405,9 @@ export function TraceSagaPanel() {
                 ))}
               </ol>
             ) : (
-              <p className="text-xs text-muted">
+              <EmptyState>
                 该事务暂无 Saga 步骤记录（纯读操作或尚未写入 saga_steps）。
-              </p>
+              </EmptyState>
             )}
           </div>
         )}

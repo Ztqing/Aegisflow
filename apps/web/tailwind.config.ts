@@ -52,7 +52,7 @@ const config: Config = {
         primary: token('--text-primary'),
         secondary: token('--text-secondary'),
         muted: token('--text-muted'),
-        // ---- 主题强调色（随 data-accent / data-mode 变化）----
+        // ---- 主操作色（随 data-mode 在炭黑 / 亮白之间反转）----
         accent: {
           DEFAULT: token('--accent'),
           strong: token('--accent-strong'),
@@ -121,12 +121,6 @@ const config: Config = {
           'read-soft': token('--risk-read-soft'),
           'write-soft': token('--risk-write-soft'),
           'irreversible-soft': token('--risk-irreversible-soft'),
-        },
-        // ---- 强调色色点预览（仅用于顶栏主题控件的小圆点）----
-        swatch: {
-          ocean: token('--swatch-ocean'),
-          emerald: token('--swatch-emerald'),
-          amber: token('--swatch-amber'),
         },
         // ---- 图表系列色（Recharts 的 SVG 属性不继承 CSS 变量，需在运行时读取计算值）----
         chart: {

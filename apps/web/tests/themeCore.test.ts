@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, test } from 'node:test';
 import {
-  ACCENT_THEMES,
-  DEFAULT_ACCENT,
   DEFAULT_PREFERENCES,
   DEFAULT_THEME_MODE,
   EFFECTIVE_MODES,
@@ -11,7 +9,6 @@ import {
   THEME_STORAGE_KEY,
   applyThemeToRoot,
   getSystemMediaQuery,
-  isAccentTheme,
   isThemeMode,
   loadThemePreferences,
   parseStoredTheme,
@@ -22,7 +19,6 @@ import {
   systemPrefersDark,
 } from '../src/lib/themeCore.ts';
 import type {
-  AccentTheme,
   MediaQueryListLike,
   StorageLike,
   ThemeMode,
@@ -112,16 +108,17 @@ afterEach(() => {
 // ---- constants & type guards ---------------------------------------------
 
 describe('常量与默认值', () => {
-  test('模式 / 有效模式 / Accent 常量按约定顺序列出且无重复', () => {
+  test('模式 / 有效模式常量按约定顺序列出且无重复', () => {
     assert.deepEqual([...THEME_MODES], ['light', 'dark', 'system']);
     assert.deepEqual([...EFFECTIVE_MODES], ['light', 'dark']);
-    assert.deepEqual([...ACCENT_THEMES], ['ocean', 'emerald', 'amber']);
+    assert.equal(new Set(THEME_MODES).size, THEME_MODES.length);
+    assert.equal(new Set(EFFECTIVE_MODES).size, EFFECTIVE_MODES.length);
   });
 
-  test('默认偏好：system + ocean，与预置 DEFAULT_PREFERENCES 一致', () => {
+  test('默认偏好只有 mode=system，且不包含 accent 字段', () => {
     assert.equal(DEFAULT_THEME_MODE, 'system');
-    assert.equal(DEFAULT_ACCENT, 'ocean');
-    assert.deepEqual({ ...DEFAULT_PREFERENCES }, { mode: 'system', accent: 'ocean' });
+    assert.deepEqual({ ...DEFAULT_PREFERENCES }, { mode: 'system' });
+    assert.deepEqual(Object.keys(DEFAULT_PREFERENCES), ['mode']);
   });
 
   test('存储契约常量：key 与 schema 版本稳定', () => {
@@ -130,18 +127,29 @@ describe('常量与默认值', () => {
   });
 });
 
-describe('isThemeMode / isAccentTheme', () => {
+describe('isThemeMode', () => {
   test('合法值通过', () => {
     for (const m of ['light', 'dark', 'system']) assert.equal(isThemeMode(m), true);
-    for (const a of ['ocean', 'emerald', 'amber']) assert.equal(isAccentTheme(a), true);
   });
 
-  test('非法值被拒绝：拼写错误、大小写、空白、空串、非字符串', () => {
-    for (const m of ['Light', 'light ', ' dark', 'auto', '', 'ocean', 'emerald', null, undefined, 1, true, {}, []]) {
+  test('非法值被拒绝：拼写错误、大小写、空白、空串、非字符串、旧 accent 值', () => {
+    for (const m of [
+      'Light',
+      'light ',
+      ' dark',
+      'auto',
+      '',
+      'ocean',
+      'emerald',
+      'amber',
+      null,
+      undefined,
+      1,
+      true,
+      {},
+      [],
+    ]) {
       assert.equal(isThemeMode(m), false, `isThemeMode(${JSON.stringify(m)})`);
-    }
-    for (const a of ['Ocean', 'emerald ', 'blue', 'amber-orange', '', 'ocean|emerald|amber', null, undefined, 0, true, {}, []]) {
-      assert.equal(isAccentTheme(a), false, `isAccentTheme(${JSON.stringify(a)})`);
     }
   });
 });
@@ -149,43 +157,56 @@ describe('isThemeMode / isAccentTheme', () => {
 // ---- parseStoredTheme -----------------------------------------------------
 
 describe('parseStoredTheme: 合法输入', () => {
-  const MODES: ThemeMode[] = ['light', 'dark', 'system'];
-  const ACCENTS: AccentTheme[] = ['ocean', 'emerald', 'amber'];
-
-  test('3 mode × 3 accent 全部解析正确（完整往返）', () => {
-    let count = 0;
-    for (const mode of MODES) {
-      for (const accent of ACCENTS) {
-        const raw = JSON.stringify({ v: 1, mode, accent });
-        assert.deepEqual(parseStoredTheme(raw), { mode, accent });
-        count += 1;
-      }
+  test('3 种 mode 全部解析正确（完整往返）', () => {
+    for (const mode of THEME_MODES) {
+      const raw = JSON.stringify({ v: 1, mode });
+      assert.deepEqual(parseStoredTheme(raw), { mode });
     }
-    assert.equal(count, 9);
   });
 
-  test('忽略未知附加字段，只取 v/mode/accent', () => {
-    const raw = JSON.stringify({ v: 1, mode: 'dark', accent: 'amber', extra: 'ignored', nested: { a: 1 } });
-    assert.deepEqual(parseStoredTheme(raw), { mode: 'dark', accent: 'amber' });
+  test('兼容旧缓存：带 accent 字段仍只解析 mode', () => {
+    assert.deepEqual(parseStoredTheme('{"v":1,"mode":"dark","accent":"emerald"}'), {
+      mode: 'dark',
+    });
+    assert.deepEqual(parseStoredTheme('{"v":1,"mode":"light","accent":"amber"}'), {
+      mode: 'light',
+    });
+    // 旧 accent 值即使已不在新枚举里（或类型错误）也不影响 mode 的读取
+    assert.deepEqual(parseStoredTheme('{"v":1,"mode":"system","accent":"neon"}'), {
+      mode: 'system',
+    });
+    assert.deepEqual(parseStoredTheme('{"v":1,"mode":"dark","accent":42}'), {
+      mode: 'dark',
+    });
+  });
+
+  test('忽略未知附加字段，只取 v/mode', () => {
+    const raw = JSON.stringify({
+      v: 1,
+      mode: 'dark',
+      accent: 'amber',
+      extra: 'ignored',
+      nested: { a: 1 },
+    });
+    assert.deepEqual(parseStoredTheme(raw), { mode: 'dark' });
   });
 
   test('键顺序无关', () => {
     assert.deepEqual(parseStoredTheme('{"accent":"emerald","mode":"dark","v":1}'), {
       mode: 'dark',
-      accent: 'emerald',
     });
   });
 
   test('返回的偏好对象不与默认值或内部状态共享引用', () => {
-    const raw = serializeTheme({ mode: 'light', accent: 'emerald' });
+    const raw = serializeTheme({ mode: 'light' });
     const a = parseStoredTheme(raw);
     a.mode = 'dark';
-    assert.deepEqual(parseStoredTheme(raw), { mode: 'light', accent: 'emerald' });
+    assert.deepEqual(parseStoredTheme(raw), { mode: 'light' });
   });
 });
 
 describe('parseStoredTheme: 缺失 / 非法输入整体回退默认', () => {
-  const DEFAULT = { mode: 'system', accent: 'ocean' };
+  const DEFAULT: ThemePreferences = { mode: 'system' };
 
   test('null / undefined / 空串', () => {
     assert.deepEqual(parseStoredTheme(null), DEFAULT);
@@ -194,100 +215,101 @@ describe('parseStoredTheme: 缺失 / 非法输入整体回退默认', () => {
   });
 
   test('非法 JSON 与空白串', () => {
-    for (const raw of ['{', 'not json', '{"v":1,"mode":"dark","accent":"ocean"', "'ocean'", '   ', 'NaN', 'undefined']) {
+    for (const raw of [
+      '{',
+      'not json',
+      '{"v":1,"mode":"dark"',
+      "'dark'",
+      '   ',
+      'NaN',
+      'undefined',
+    ]) {
       assert.deepEqual(parseStoredTheme(raw), DEFAULT, raw);
     }
   });
 
   test('JSON 非对象：数组、数字、字符串、布尔、null', () => {
-    for (const raw of ['[]', '["dark","ocean"]', '42', '0', '"dark"', '"ocean"', 'true', 'false', 'null']) {
+    for (const raw of ['[]', '["dark"]', '42', '0', '"dark"', '"ocean"', 'true', 'false', 'null']) {
       assert.deepEqual(parseStoredTheme(raw), DEFAULT, raw);
     }
   });
 
-  test('对象但缺字段（v / mode / accent 任意缺失）', () => {
+  test('对象但缺字段（v / mode 任意缺失）', () => {
     const cases = [
       {},
-      { mode: 'dark', accent: 'amber' }, // 缺 v
-      { v: 1, accent: 'amber' }, // 缺 mode
-      { v: 1, mode: 'dark' }, // 缺 accent
-      { v: 1, mode: 'dark', accent: undefined },
-      { v: 1, mode: undefined, accent: 'amber' },
+      { mode: 'dark', accent: 'amber' },
+      { v: 1, accent: 'amber' },
+      { v: 1, mode: undefined },
+      { v: 1, mode: null },
     ];
     for (const obj of cases) {
       assert.deepEqual(parseStoredTheme(JSON.stringify(obj)), DEFAULT, JSON.stringify(obj));
     }
   });
 
-  test('版本 v 错误（0 / 2 / "1" / true / null）即使 mode+accent 合法也整体回退', () => {
+  test('版本 v 错误（0 / 2 / -1 / "1" / true / null / 缺省）回退默认', () => {
     for (const v of [0, 2, -1, '1', true, null, undefined]) {
-      const raw = JSON.stringify({ v, mode: 'dark', accent: 'emerald' });
+      const raw = JSON.stringify({ v, mode: 'dark' });
       assert.deepEqual(parseStoredTheme(raw), DEFAULT, raw);
     }
   });
 
-  test('非法 mode（大小写错、拼错、非字符串）整体回退，不保留合法 accent', () => {
+  test('非法 mode（大小写错、拼错、非字符串）回退默认', () => {
     for (const mode of ['DARK', 'Dark', 'auto', 'auto-dark', '', 'dark ', 1, null, true, [], {}]) {
-      const raw = JSON.stringify({ v: 1, mode, accent: 'emerald' });
+      const raw = JSON.stringify({ v: 1, mode });
       assert.deepEqual(parseStoredTheme(raw), DEFAULT, raw);
     }
   });
 
-  test('非法 accent 整体回退，不保留合法 mode', () => {
-    for (const accent of ['OCEAN', 'blue', 'sky', 'emerald-teal', '', ' amber', 2, null, false, [], {}]) {
-      const raw = JSON.stringify({ v: 1, mode: 'dark', accent });
-      assert.deepEqual(parseStoredTheme(raw), DEFAULT, raw);
-    }
-  });
-
-  test('v 错 × mode 错 × accent 错的交叉组合全部回退为 system/ocean', () => {
+  test('v × mode 交叉组合：仅 v=1 且合法 mode 才解析，否则回退 system', () => {
     const vs = [1, 2, '1', undefined];
     const modes = ['dark', 'system', 'bogus', 'LIGHT', undefined];
-    const accents = ['amber', 'ocean', 'purple', 'EMERALD', undefined];
     let checked = 0;
     for (const v of vs) {
       for (const mode of modes) {
-        for (const accent of accents) {
-          const obj: Record<string, unknown> = { mode, accent };
-          if (v !== undefined) obj.v = v;
-          const raw = JSON.stringify(obj);
-          const expected =
-            v === 1 && (mode === 'light' || mode === 'dark' || mode === 'system') &&
-            (accent === 'ocean' || accent === 'emerald' || accent === 'amber')
-              ? { mode, accent }
-              : DEFAULT;
-          assert.deepEqual(parseStoredTheme(raw), expected, raw);
-          checked += 1;
-        }
+        const obj: Record<string, unknown> = { mode };
+        if (v !== undefined) obj.v = v;
+        const raw = JSON.stringify(obj);
+        const expected =
+          v === 1 && (mode === 'light' || mode === 'dark' || mode === 'system')
+            ? { mode }
+            : DEFAULT;
+        assert.deepEqual(parseStoredTheme(raw), expected, raw);
+        checked += 1;
       }
     }
-    assert.equal(checked, 4 * 5 * 5);
+    assert.equal(checked, 4 * 5);
   });
 });
 
 // ---- serializeTheme -------------------------------------------------------
 
 describe('serializeTheme', () => {
-  test('产出带版本 v=1 的紧凑 JSON，字段为 v/mode/accent', () => {
-    const raw = serializeTheme({ mode: 'dark', accent: 'amber' });
-    assert.equal(raw, '{"v":1,"mode":"dark","accent":"amber"}');
-    assert.deepEqual(Object.keys(JSON.parse(raw)), ['v', 'mode', 'accent']);
+  test('产出带版本 v=1 的紧凑 JSON，字段仅有 v/mode（无 accent）', () => {
+    const raw = serializeTheme({ mode: 'dark' });
+    assert.equal(raw, '{"v":1,"mode":"dark"}');
+    assert.deepEqual(Object.keys(JSON.parse(raw)), ['v', 'mode']);
     assert.equal(JSON.parse(raw).v, THEME_SCHEMA_VERSION);
+    assert.equal('accent' in JSON.parse(raw), false);
   });
 
-  test('serialize → parse 往返保持等价（3 mode × 3 accent）', () => {
+  test('serialize → parse 往返保持等价（3 种 mode）', () => {
     for (const mode of THEME_MODES) {
-      for (const accent of ACCENT_THEMES) {
-        const prefs: ThemePreferences = { mode, accent };
-        const back = parseStoredTheme(serializeTheme(prefs));
-        assert.deepEqual(back, prefs);
-      }
+      const prefs: ThemePreferences = { mode };
+      const back = parseStoredTheme(serializeTheme(prefs));
+      assert.deepEqual(back, prefs);
     }
   });
 
-  test('serialize 不接受多余字段（payload 只含契约字段）', () => {
-    const raw = serializeTheme({ mode: 'light', accent: 'ocean', extra: 'x' } as ThemePreferences);
-    assert.deepEqual(JSON.parse(raw), { v: 1, mode: 'light', accent: 'ocean' });
+  test('serialize 不接受多余字段（payload 只含契约字段 v/mode）', () => {
+    const dirty = { mode: 'light', accent: 'emerald', extra: 'x' } as unknown as ThemePreferences;
+    const raw = serializeTheme(dirty);
+    assert.deepEqual(JSON.parse(raw), { v: 1, mode: 'light' });
+  });
+
+  test('旧缓存被重新序列化后自然收敛为新格式', () => {
+    const loaded = parseStoredTheme('{"v":1,"mode":"dark","accent":"emerald"}');
+    assert.equal(serializeTheme(loaded), '{"v":1,"mode":"dark"}');
   });
 });
 
@@ -295,31 +317,37 @@ describe('serializeTheme', () => {
 
 describe('loadThemePreferences', () => {
   test('从注入 storage 读取 key 并解析合法值', () => {
-    const storage = makeStorage({ [THEME_STORAGE_KEY]: serializeTheme({ mode: 'light', accent: 'amber' }) });
-    assert.deepEqual(loadThemePreferences(storage), { mode: 'light', accent: 'amber' });
+    const storage = makeStorage({ [THEME_STORAGE_KEY]: serializeTheme({ mode: 'light' }) });
+    assert.deepEqual(loadThemePreferences(storage), { mode: 'light' });
     assert.deepEqual(storage.reads, [THEME_STORAGE_KEY]);
+  });
+
+  test('旧版缓存带 accent 字段：正常读取 mode', () => {
+    const storage = makeStorage({
+      [THEME_STORAGE_KEY]: '{"v":1,"mode":"dark","accent":"emerald"}',
+    });
+    assert.deepEqual(loadThemePreferences(storage), { mode: 'dark' });
   });
 
   test('storage 中无此 key（getItem 返回 null）→ 默认值', () => {
     const storage = makeStorage();
-    assert.deepEqual(loadThemePreferences(storage), { mode: 'system', accent: 'ocean' });
+    assert.deepEqual(loadThemePreferences(storage), { mode: 'system' });
     assert.deepEqual(storage.reads, [THEME_STORAGE_KEY]);
   });
 
   test('storage 中值损坏 → 默认值', () => {
     assert.deepEqual(loadThemePreferences(makeStorage({ [THEME_STORAGE_KEY]: '###' })), {
       mode: 'system',
-      accent: 'ocean',
     });
     assert.deepEqual(
-      loadThemePreferences(makeStorage({ [THEME_STORAGE_KEY]: '{"v":9,"mode":"dark","accent":"amber"}' })),
-      { mode: 'system', accent: 'ocean' },
+      loadThemePreferences(makeStorage({ [THEME_STORAGE_KEY]: '{"v":9,"mode":"dark"}' })),
+      { mode: 'system' },
     );
   });
 
   test('storage 为 null / undefined 显式传入 → 默认值，不触碰全局', () => {
-    assert.deepEqual(loadThemePreferences(null), { mode: 'system', accent: 'ocean' });
-    assert.deepEqual(loadThemePreferences(undefined), { mode: 'system', accent: 'ocean' });
+    assert.deepEqual(loadThemePreferences(null), { mode: 'system' });
+    assert.deepEqual(loadThemePreferences(undefined), { mode: 'system' });
   });
 
   test('getItem 抛错（隐私模式 / 配额 / 被禁用）→ 默认值且不向外抛', () => {
@@ -329,51 +357,52 @@ describe('loadThemePreferences', () => {
       },
       setItem() {},
     };
-    assert.deepEqual(loadThemePreferences(throwing), { mode: 'system', accent: 'ocean' });
+    assert.deepEqual(loadThemePreferences(throwing), { mode: 'system' });
   });
 
   test('返回值与 DEFAULT_PREFERENCES 不共享引用', () => {
     const loaded = loadThemePreferences(null);
     loaded.mode = 'dark';
     assert.equal(DEFAULT_PREFERENCES.mode, 'system');
-    loaded.mode = 'system';
-    loaded.accent = 'amber';
-    assert.equal(DEFAULT_PREFERENCES.accent, 'ocean');
   });
 });
 
 describe('saveThemePreferences', () => {
   test('写入约定 key 并序列化，返回 true', () => {
     const storage = makeStorage();
-    const ok = saveThemePreferences({ mode: 'dark', accent: 'emerald' }, storage);
+    const ok = saveThemePreferences({ mode: 'dark' }, storage);
     assert.equal(ok, true);
-    assert.deepEqual(storage.writes, [
-      [THEME_STORAGE_KEY, '{"v":1,"mode":"dark","accent":"emerald"}'],
-    ]);
-    assert.equal(storage.data.get(THEME_STORAGE_KEY), '{"v":1,"mode":"dark","accent":"emerald"}');
+    assert.deepEqual(storage.writes, [[THEME_STORAGE_KEY, '{"v":1,"mode":"dark"}']]);
+    assert.equal(storage.data.get(THEME_STORAGE_KEY), '{"v":1,"mode":"dark"}');
   });
 
-  test('save → load 往返', () => {
+  test('save → load 往返（3 种 mode）', () => {
     const storage = makeStorage();
     for (const mode of THEME_MODES) {
-      for (const accent of ACCENT_THEMES) {
-        assert.equal(saveThemePreferences({ mode, accent }, storage), true);
-        assert.deepEqual(loadThemePreferences(storage), { mode, accent });
-      }
+      assert.equal(saveThemePreferences({ mode }, storage), true);
+      assert.deepEqual(loadThemePreferences(storage), { mode });
     }
   });
 
   test('覆盖旧值（后写胜出）', () => {
     const storage = makeStorage();
-    saveThemePreferences({ mode: 'dark', accent: 'ocean' }, storage);
-    saveThemePreferences({ mode: 'light', accent: 'amber' }, storage);
-    assert.deepEqual(loadThemePreferences(storage), { mode: 'light', accent: 'amber' });
+    saveThemePreferences({ mode: 'dark' }, storage);
+    saveThemePreferences({ mode: 'light' }, storage);
+    assert.deepEqual(loadThemePreferences(storage), { mode: 'light' });
     assert.equal(storage.data.size, 1);
   });
 
+  test('保存时会自然去掉旧缓存里的 accent 字段', () => {
+    const storage = makeStorage({
+      [THEME_STORAGE_KEY]: '{"v":1,"mode":"dark","accent":"emerald"}',
+    });
+    saveThemePreferences(loadThemePreferences(storage), storage);
+    assert.equal(storage.data.get(THEME_STORAGE_KEY), '{"v":1,"mode":"dark"}');
+  });
+
   test('storage 为 null / undefined → 返回 false，不抛错', () => {
-    assert.equal(saveThemePreferences({ mode: 'dark', accent: 'ocean' }, null), false);
-    assert.equal(saveThemePreferences({ mode: 'dark', accent: 'ocean' }, undefined), false);
+    assert.equal(saveThemePreferences({ mode: 'dark' }, null), false);
+    assert.equal(saveThemePreferences({ mode: 'dark' }, undefined), false);
   });
 
   test('setItem 抛错（配额满 / 隐私模式）→ 返回 false，不向外抛', () => {
@@ -385,7 +414,7 @@ describe('saveThemePreferences', () => {
         throw new Error('QuotaExceededError');
       },
     };
-    assert.equal(saveThemePreferences({ mode: 'light', accent: 'emerald' }, throwing), false);
+    assert.equal(saveThemePreferences({ mode: 'light' }, throwing), false);
   });
 
   test('写入失败不影响随后读取旧值', () => {
@@ -398,11 +427,11 @@ describe('saveThemePreferences', () => {
         backing.setItem(k, v);
       },
     };
-    assert.equal(saveThemePreferences({ mode: 'dark', accent: 'amber' }, flaky), false);
+    assert.equal(saveThemePreferences({ mode: 'dark' }, flaky), false);
     assert.equal(backing.data.size, 0);
     fail = false;
-    assert.equal(saveThemePreferences({ mode: 'dark', accent: 'amber' }, flaky), true);
-    assert.deepEqual(loadThemePreferences(flaky), { mode: 'dark', accent: 'amber' });
+    assert.equal(saveThemePreferences({ mode: 'dark' }, flaky), true);
+    assert.deepEqual(loadThemePreferences(flaky), { mode: 'dark' });
   });
 });
 
@@ -428,76 +457,72 @@ describe('resolveEffectiveMode', () => {
 // ---- applyThemeToRoot -----------------------------------------------------
 
 describe('applyThemeToRoot', () => {
-  test('显式 light × 3 accent：data-mode=light、.dark 移除、data-accent 生效，返回 light', () => {
-    for (const accent of ACCENT_THEMES) {
-      for (const sysDark of [false, true]) {
-        const root = makeRoot();
-        if (sysDark) root.classList.toggle('dark', true); // 预置残留的 dark 类
-        const effective = applyThemeToRoot(root, { mode: 'light', accent }, sysDark);
-        assert.equal(effective, 'light');
-        assert.equal(root.dataset.mode, 'light');
-        assert.equal(root.dataset.accent, accent);
-        assert.equal(root.hasDark(), false, '显式 light 必须移除残留 dark 类');
-      }
+  test('显式 light：data-mode=light、.dark 移除、无 data-accent，返回 light', () => {
+    for (const sysDark of [false, true]) {
+      const root = makeRoot();
+      if (sysDark) root.classList.toggle('dark', true);
+      const effective = applyThemeToRoot(root, { mode: 'light' }, sysDark);
+      assert.equal(effective, 'light');
+      assert.equal(root.dataset.mode, 'light');
+      assert.equal(root.dataset.accent, undefined);
+      assert.equal(root.hasDark(), false, '显式 light 必须移除残留 dark 类');
     }
   });
 
-  test('显式 dark × 3 accent：data-mode=dark、.dark 存在、data-accent 生效，返回 dark', () => {
-    for (const accent of ACCENT_THEMES) {
-      for (const sysDark of [false, true]) {
-        const root = makeRoot();
-        const effective = applyThemeToRoot(root, { mode: 'dark', accent }, sysDark);
-        assert.equal(effective, 'dark');
-        assert.equal(root.dataset.mode, 'dark');
-        assert.equal(root.dataset.accent, accent);
-        assert.equal(root.hasDark(), true);
-        assert.equal(root.tokens.size, 1);
-      }
+  test('显式 dark：data-mode=dark、.dark 存在、无 data-accent，返回 dark', () => {
+    for (const sysDark of [false, true]) {
+      const root = makeRoot();
+      const effective = applyThemeToRoot(root, { mode: 'dark' }, sysDark);
+      assert.equal(effective, 'dark');
+      assert.equal(root.dataset.mode, 'dark');
+      assert.equal(root.dataset.accent, undefined);
+      assert.equal(root.hasDark(), true);
+      assert.equal(root.tokens.size, 1);
     }
   });
 
-  test('system × 3 accent 随系统：深色写 dark+class，浅色写 light 且清 class', () => {
-    for (const accent of ACCENT_THEMES) {
-      const darkRoot = makeRoot();
-      assert.equal(applyThemeToRoot(darkRoot, { mode: 'system', accent }, true), 'dark');
-      assert.equal(darkRoot.dataset.mode, 'dark');
-      assert.equal(darkRoot.hasDark(), true);
-      assert.equal(darkRoot.dataset.accent, accent);
+  test('system 随系统：深色写 dark+class，浅色写 light 且清 class，且都不写 accent', () => {
+    const darkRoot = makeRoot();
+    assert.equal(applyThemeToRoot(darkRoot, { mode: 'system' }, true), 'dark');
+    assert.equal(darkRoot.dataset.mode, 'dark');
+    assert.equal(darkRoot.hasDark(), true);
+    assert.equal(darkRoot.dataset.accent, undefined);
 
-      // 同一个 root 上系统由深转浅：状态必须可逆
-      assert.equal(applyThemeToRoot(darkRoot, { mode: 'system', accent }, false), 'light');
-      assert.equal(darkRoot.dataset.mode, 'light');
-      assert.equal(darkRoot.hasDark(), false);
-      assert.equal(darkRoot.dataset.accent, accent);
-    }
+    // 同一个 root 上系统由深转浅：状态必须可逆
+    assert.equal(applyThemeToRoot(darkRoot, { mode: 'system' }, false), 'light');
+    assert.equal(darkRoot.dataset.mode, 'light');
+    assert.equal(darkRoot.hasDark(), false);
+    assert.equal(darkRoot.dataset.accent, undefined);
+  });
+
+  test('会清理旧版残留的 data-accent 属性', () => {
+    const root = makeRoot();
+    root.dataset.accent = 'emerald';
+    applyThemeToRoot(root, { mode: 'dark' }, false);
+    assert.equal(root.dataset.mode, 'dark');
+    assert.equal(root.dataset.accent, undefined);
+    assert.deepEqual(Object.keys(root.dataset), ['mode']);
   });
 
   test('dataset.mode 永远是有效明暗（不写 system），classList.toggle 带显式 force', () => {
     const root = makeRoot();
-    applyThemeToRoot(root, { mode: 'system', accent: 'ocean' }, false);
+    applyThemeToRoot(root, { mode: 'system' }, false);
     assert.notEqual(root.dataset.mode, 'system');
     assert.ok(['light', 'dark'].includes(root.dataset.mode as string));
     assert.deepEqual(root.toggleCalls, [['dark', false]]);
-    applyThemeToRoot(root, { mode: 'system', accent: 'ocean' }, true);
+    applyThemeToRoot(root, { mode: 'system' }, true);
     assert.deepEqual(root.toggleCalls, [
       ['dark', false],
       ['dark', true],
     ]);
   });
 
-  test('运行时非法 accent 兜底为 ocean（防御式）', () => {
-    const root = makeRoot();
-    applyThemeToRoot(root, { mode: 'dark', accent: 'neon' as AccentTheme }, false);
-    assert.equal(root.dataset.accent, 'ocean');
-    assert.equal(root.dataset.mode, 'dark');
-  });
-
   test('连续切换不残留旧值（light→dark→system 浅色）', () => {
     const root = makeRoot();
-    applyThemeToRoot(root, { mode: 'light', accent: 'amber' }, false);
-    applyThemeToRoot(root, { mode: 'dark', accent: 'emerald' }, false);
-    applyThemeToRoot(root, { mode: 'system', accent: 'ocean' }, false);
-    assert.deepEqual({ ...root.dataset }, { mode: 'light', accent: 'ocean' });
+    applyThemeToRoot(root, { mode: 'light' }, false);
+    applyThemeToRoot(root, { mode: 'dark' }, false);
+    applyThemeToRoot(root, { mode: 'system' }, false);
+    assert.deepEqual({ ...root.dataset }, { mode: 'light' });
     assert.equal(root.hasDark(), false);
   });
 });
@@ -689,7 +714,6 @@ describe('subscribeSystemTheme', () => {
     assert.equal(media.listeners.size, 1);
     unsubscribe();
     assert.equal(media.listeners.size, 0);
-    // 底层 Set.delete 对不存在的元素是安全的，再次调用不应抛错或复活监听
     assert.doesNotThrow(() => unsubscribe());
     assert.doesNotThrow(() => unsubscribe());
     assert.equal(media.listeners.size, 0);

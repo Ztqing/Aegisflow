@@ -1,19 +1,16 @@
 import { create } from 'zustand';
 import {
-  DEFAULT_ACCENT,
   DEFAULT_THEME_MODE,
   applyThemeToRoot,
-  isAccentTheme,
   isThemeMode,
   loadThemePreferences,
   saveThemePreferences,
   subscribeSystemTheme,
   systemPrefersDark,
 } from './themeCore';
-import type { AccentTheme, EffectiveMode, ThemeMode, ThemePreferences } from './themeCore';
+import type { EffectiveMode, ThemeMode, ThemePreferences } from './themeCore';
 
 export type {
-  AccentTheme,
   EffectiveMode,
   ThemeMode,
   ThemePreferences,
@@ -23,8 +20,6 @@ export type {
   MediaQueryListLike,
 } from './themeCore';
 export {
-  ACCENT_THEMES,
-  DEFAULT_ACCENT,
   DEFAULT_PREFERENCES,
   DEFAULT_THEME_MODE,
   EFFECTIVE_MODES,
@@ -32,7 +27,6 @@ export {
   THEME_SCHEMA_VERSION,
   THEME_STORAGE_KEY,
   applyThemeToRoot,
-  isAccentTheme,
   isThemeMode,
   loadThemePreferences,
   parseStoredTheme,
@@ -48,12 +42,8 @@ export interface ThemeState {
   mode: ThemeMode;
   /** 实际生效的明暗模式（system 时跟随系统实时更新） */
   effectiveMode: EffectiveMode;
-  /** 强调色：ocean | emerald | amber */
-  accent: AccentTheme;
   /** 设置模式并持久化；非法值忽略 */
   setMode: (mode: ThemeMode) => void;
-  /** 设置强调色并持久化；非法值忽略 */
-  setAccent: (accent: AccentTheme) => void;
   /** 系统配色变化（来自 prefers-color-scheme）时同步有效模式 */
   syncSystem: (prefersDark: boolean) => void;
   /** 从 localStorage 重新加载并应用 */
@@ -81,7 +71,6 @@ export const useThemeStore = create<ThemeState>((set, get) => {
   const initial = loadThemePreferences();
   const firstPrefs: ThemePreferences = {
     mode: isThemeMode(initial.mode) ? initial.mode : DEFAULT_THEME_MODE,
-    accent: isAccentTheme(initial.accent) ? initial.accent : DEFAULT_ACCENT,
   };
   const initialDark = systemPrefersDark();
   const initialEffective = syncRoot(firstPrefs, initialDark);
@@ -89,29 +78,18 @@ export const useThemeStore = create<ThemeState>((set, get) => {
   return {
     mode: firstPrefs.mode,
     effectiveMode: initialEffective,
-    accent: firstPrefs.accent,
 
     setMode: (mode) => {
       if (!isThemeMode(mode)) return;
-      const { accent } = get();
-      const next: ThemePreferences = { mode, accent };
+      const next: ThemePreferences = { mode };
       saveThemePreferences(next);
       const effective = syncRoot(next, systemPrefersDark());
       set({ mode, effectiveMode: effective });
     },
 
-    setAccent: (accent) => {
-      if (!isAccentTheme(accent)) return;
-      const { mode } = get();
-      const next: ThemePreferences = { mode, accent };
-      saveThemePreferences(next);
-      const effective = syncRoot(next, systemPrefersDark());
-      set({ accent, effectiveMode: effective });
-    },
-
     syncSystem: (prefersDark) => {
-      const { mode, accent } = get();
-      const effective = syncRoot({ mode, accent }, prefersDark);
+      const { mode } = get();
+      const effective = syncRoot({ mode }, prefersDark);
       if (effective !== get().effectiveMode) set({ effectiveMode: effective });
     },
 
@@ -119,10 +97,9 @@ export const useThemeStore = create<ThemeState>((set, get) => {
       const loaded = loadThemePreferences();
       const next: ThemePreferences = {
         mode: isThemeMode(loaded.mode) ? loaded.mode : DEFAULT_THEME_MODE,
-        accent: isAccentTheme(loaded.accent) ? loaded.accent : DEFAULT_ACCENT,
       };
       const effective = syncRoot(next, systemPrefersDark());
-      set({ mode: next.mode, accent: next.accent, effectiveMode: effective });
+      set({ mode: next.mode, effectiveMode: effective });
     },
   };
 });

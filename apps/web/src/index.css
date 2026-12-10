@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 /* ==========================================================================
- * AegisFlow 设计令牌 · 主题架构
+ * AegisFlow 设计令牌 · Zinc 中性工程风
  * --------------------------------------------------------------------------
- * 风格基线：Linear / Vercel / LangSmith —— 柔和画布 + 干净卡片 + 发丝边框 + 克制强调色。
+ * 风格基线：Linear / Vercel / LangSmith —— 柔和画布 + 干净卡片 + 发丝边框 + 克制的炭黑 / 亮白主操作色。
  *
  * 结构：
  *   1) 模式无关的全局令牌（滚动条、闪烁光标、焦点环、等宽数字特性）
- *   2) Light 模式语义令牌（默认，未声明 data-mode 时兜底）与 Accent 色板
+ *   2) Light 模式语义令牌（Zinc 中性色，默认兜底）
  *   3) Dark 模式语义令牌：html[data-mode='dark']（由 <html class="dark"> 同源驱动）
- *   4) 三套 Accent（data-accent="ocean|emerald|amber"）在 Light / Dark 下各自覆盖
- *      --accent / --accent-soft / --accent-fg / --accent-strong / --accent-text
+ *   4) 业务语义色（tone-info / success / warning / danger / violet 与三级风险色）保持独立色相，
+ *      用于 HITL 高危拦截、Saga 回滚与图表语义表达，不随主操作色去色。
  *
  * 注意：颜色一律写成完整十六进制或 rgba() 色值（不是 RGB 通道三元组）。Tailwind 在
  * tailwind.config.ts 中用函数色映射为 `var(--x)`（不带透明度修饰符时）或
@@ -30,43 +30,38 @@
       'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 
     /* 滚动条：轨道透明，滑块为低对比中性灰，仅在有滚动内容时可见 */
-    --scrollbar-thumb: #cbd5e1;
-    --scrollbar-thumb-hover: #94a3b8;
+    --scrollbar-thumb: #d4d4d8;
+    --scrollbar-thumb-hover: #a1a1aa;
     --scrollbar-track: transparent;
 
-    /* 流式输出闪烁光标：跟随 Accent */
-    --caret-color: #2563eb;
-
-    /* 强调色色点预览（顶栏主题控件；不随当前 accent 改变） */
-    --swatch-ocean: #2563eb;
-    --swatch-emerald: #047857;
-    --swatch-amber: #d97706;
+    /* 流式输出闪烁光标：跟随主操作色 */
+    --caret-color: #18181b;
 
     /* 键盘焦点环（:focus-visible） */
-    --focus-ring: #2563eb;
+    --focus-ring: #18181b;
 
-    /* ---- Light 模式中性色（精确色值）---- */
-    --bg-canvas: #f8fafc; /* 柔和微灰画布 */
-    --bg-surface: #ffffff; /* 纯白卡片 */
-    --bg-elevated: #f1f5f9; /* 悬浮 / 次级表面（浮层、输入框、代码块、页签容器） */
-    --bg-inset: #f8fafc; /* 卡片内更弱的底色（说明块、只读摘要） */
-    --bg-overlay: rgba(15, 23, 42, 0.32); /* 模态遮罩 */
+    /* ---- Light 模式中性色（Zinc）---- */
+    --bg-canvas: #fafafa;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f4f4f5; /* 次级 / 悬浮表面 */
+    --bg-inset: #f4f4f5; /* 内嵌块 */
+    --bg-overlay: rgba(9, 9, 11, 0.32);
 
-    /* ---- Light 模式边框（发丝边框）---- */
-    --border-subtle: #e2e8f0;
-    --border-strong: #74849a; /* 用于输入控件等可交互边框（在画布/卡片/次级表面 ≥ 3:1） */
+    /* ---- Light 模式边框 ---- */
+    --border-subtle: #e4e4e7;
+    --border-strong: #a1a1aa;
 
     /* ---- Light 模式文字 ---- */
-    --text-primary: #0f172a; /* 深灰文字 */
-    --text-secondary: #475569;
-    --text-muted: #5f6f85; /* 在画布/卡片/次级表面上均 ≥ AA 4.5:1 */
+    --text-primary: #09090b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
 
-    /* ---- Light 模式 Accent 默认值（ocean）---- */
-    --accent: #2563eb; /* 填充色：白字在其上 5.17:1 */
-    --accent-strong: #1d4ed8; /* 悬停填充 */
-    --accent-soft: #eff6ff; /* 强调色浅底（配 --accent-text 文本 ≥ AA） */
-    --accent-fg: #ffffff; /* 填充上的前景文字 */
-    --accent-text: #1d4ed8; /* 强调色文本 / 图标（在表面与 --accent-soft 上 ≥ AA） */
+    /* ---- Light 模式主操作色：高对比炭黑 ---- */
+    --accent: #18181b;
+    --accent-strong: #27272a;
+    --accent-soft: #f4f4f5;
+    --accent-fg: #fafafa;
+    --accent-text: #18181b;
 
     /* ---- Light 模式语义状态色（tone 统一使用 soft 底 + 深色文本，均 ≥ AA）---- */
     /* info（sky） */
@@ -91,8 +86,8 @@
     --warning-text: #92400e;
     --warning-bg: #fffbeb;
     --warning-border: #fcd34d;
-    --warning-solid: #d97706; /* 常态实心填充：深色前景 #1c1408 下 5.72:1 */
-    --warning-solid-hover: #f59e0b; /* 悬停变亮（与 accent amber 悬停同值）：深色前景 #1c1408 下 8.48:1 ≥ AA */
+    --warning-solid: #d97706;
+    --warning-solid-hover: #f59e0b;
     --warning-on-solid: #1c1408;
     --warning-border-soft: rgba(180, 83, 9, 0.22);
 
@@ -115,8 +110,7 @@
     --violet-border-soft: rgba(109, 40, 217, 0.22);
 
     /* ---- 三级风险语义色（只读 / 可逆写 / 不可逆高危）----
-     * risk.read / risk.write / risk.irreversible 与 status 命名空间共享同一底层令牌，
-     * Light 下取深色变体：在画布 / 卡片 / 次级表面 / 各自 soft 底上文本对比度均 ≥ AA。 */
+     * 与 status 命名空间共享同一底层令牌；保持蓝 / 琥珀 / 玫红三级色相。 */
     --risk-read: var(--info-text);
     --risk-read-soft: var(--info-bg);
     --risk-write: var(--warning-text);
@@ -125,10 +119,10 @@
     --risk-irreversible-soft: var(--danger-bg);
 
     /* ---- 图表（Recharts 通过 CSS 变量字符串读取，随模式切换实时生效）---- */
-    --chart-grid: #e2e8f0;
-    --chart-axis: #94a3b8;
-    --chart-axis-text: #475569;
-    --chart-cursor: rgba(15, 23, 42, 0.06);
+    --chart-grid: #e4e4e7;
+    --chart-axis: #a1a1aa;
+    --chart-axis-text: #52525b;
+    --chart-cursor: rgba(9, 9, 11, 0.05);
     --chart-series-1: #2563eb;
     --chart-series-2: #b45309;
     --chart-series-3: #047857;
@@ -140,38 +134,37 @@
   }
 
   /* ------------------------------------------------------------------------
-   * Dark 模式：柔和深炭灰画布、深蓝灰卡片、悬浮层、发丝边框、柔和白文字
+   * Dark 模式：Zinc 深空黑画布、干净卡片、发丝边框、高对比亮白文字
    * ---------------------------------------------------------------------- */
   html[data-mode='dark'] {
     color-scheme: dark;
 
-    --scrollbar-thumb: #334155;
-    --scrollbar-thumb-hover: #475569;
+    --scrollbar-thumb: #3f3f46;
+    --scrollbar-thumb-hover: #52525b;
     --scrollbar-track: transparent;
 
-    --swatch-ocean: #60a5fa;
-    --swatch-emerald: #34d399;
-    --swatch-amber: #fbbf24;
+    --caret-color: #fafafa;
+    --focus-ring: #d4d4d8;
 
-    --bg-canvas: #0b0d12;
-    --bg-surface: #131720;
-    --bg-elevated: #1b2130;
-    --bg-inset: #0f131b;
-    --bg-overlay: rgba(2, 4, 9, 0.72);
+    --bg-canvas: #09090b;
+    --bg-surface: #111114;
+    --bg-elevated: #18181b;
+    --bg-inset: #18181b;
+    --bg-overlay: rgba(0, 0, 0, 0.72);
 
-    --border-subtle: rgba(255, 255, 255, 0.08); /* 发丝边框 */
-    --border-strong: #64748b;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.22);
 
-    --text-primary: #f1f5f9; /* 柔和白文字 */
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
 
-    /* Dark ocean 默认 */
-    --accent: #60a5fa;
-    --accent-strong: #7db7ff;
-    --accent-soft: #10233d;
-    --accent-fg: #0b1220;
-    --accent-text: #93c5fd;
+    /* ---- Dark 模式主操作色：亮白反转 ---- */
+    --accent: #fafafa;
+    --accent-strong: #e4e4e7;
+    --accent-soft: rgba(255, 255, 255, 0.08);
+    --accent-fg: #09090b;
+    --accent-text: #fafafa;
 
     /* Dark info */
     --info-text: #7dd3fc;
@@ -229,7 +222,7 @@
     /* Dark 图表 */
     --chart-grid: rgba(255, 255, 255, 0.08);
     --chart-axis: rgba(255, 255, 255, 0.16);
-    --chart-axis-text: #94a3b8;
+    --chart-axis-text: #a1a1aa;
     --chart-cursor: rgba(255, 255, 255, 0.06);
     --chart-series-1: #60a5fa;
     --chart-series-2: #fbbf24;
@@ -239,70 +232,6 @@
     --chart-series-6: #22d3ee;
     --chart-threshold-warning: #fbbf24;
     --chart-threshold-danger: #fb7185;
-  }
-
-  /* ========================================================================
-   * Accent 主题色：data-accent="ocean"（默认）| "emerald" | "amber"
-   * 显式写全 ocean 以便无论 data-accent 是否存在都有确定值。
-   * ====================================================================== */
-  html[data-accent='ocean'] {
-    --accent: #2563eb;
-    --accent-strong: #1d4ed8;
-    --accent-soft: #eff6ff;
-    --accent-fg: #ffffff;
-    --accent-text: #1d4ed8;
-    --caret-color: #2563eb;
-    --focus-ring: #2563eb;
-  }
-
-  html[data-accent='emerald'] {
-    --accent: #047857; /* 白字 5.48:1 */
-    --accent-strong: #065f46;
-    --accent-soft: #ecfdf5;
-    --accent-fg: #ffffff;
-    --accent-text: #047857;
-    --caret-color: #10b981;
-    --focus-ring: #047857;
-  }
-
-  html[data-accent='amber'] {
-    --accent: #d97706; /* 深色前景 5.72:1 */
-    --accent-strong: #f59e0b; /* 悬停变亮：深色前景仍 8.48:1 */
-    --accent-soft: #fffbeb;
-    --accent-fg: #1c1408;
-    --accent-text: #92400e;
-    --caret-color: #d97706;
-    --focus-ring: #b45309;
-  }
-
-  html[data-mode='dark'][data-accent='ocean'] {
-    --accent: #60a5fa; /* 深色前景 7.36:1 */
-    --accent-strong: #7db7ff;
-    --accent-soft: #10233d;
-    --accent-fg: #0b1220;
-    --accent-text: #93c5fd;
-    --caret-color: #60a5fa;
-    --focus-ring: #60a5fa;
-  }
-
-  html[data-mode='dark'][data-accent='emerald'] {
-    --accent: #34d399; /* 深色前景 8.67:1 */
-    --accent-strong: #6ee7b7;
-    --accent-soft: #0c2a22;
-    --accent-fg: #04231a;
-    --accent-text: #6ee7b7;
-    --caret-color: #34d399;
-    --focus-ring: #34d399;
-  }
-
-  html[data-mode='dark'][data-accent='amber'] {
-    --accent: #fbbf24; /* 深色前景 10.52:1 */
-    --accent-strong: #fcd34d;
-    --accent-soft: #2a2110;
-    --accent-fg: #231705;
-    --accent-text: #fcd34d;
-    --caret-color: #fbbf24;
-    --focus-ring: #fbbf24;
   }
 
   html,
@@ -336,7 +265,7 @@
     color: var(--text-primary);
   }
 
-  /* 键盘可达性：可见焦点环跟随 Accent，不干扰鼠标点击 */
+  /* 键盘可达性：可见焦点环跟随当前主题，不干扰鼠标点击 */
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
@@ -382,7 +311,7 @@
     background: var(--scrollbar-track);
   }
 
-  /* 流式输出光标：颜色取 Accent，随主题切换 */
+  /* 流式输出光标：颜色取当前主操作色，随主题切换 */
   .streaming-caret::after {
     content: '';
     display: inline-block;
@@ -399,7 +328,6 @@
       visibility: hidden;
     }
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -409,12 +337,12 @@
 }
 
 /* ==========================================================================
- * 第二阶段 · 移动端触控目标（仅 <1024px 生效；桌面 >=1024px 完全不受影响）
+ * 移动端触控目标（仅 <1024px 生效；桌面 >=1024px 完全不受影响）
  * 主要交互控件（按钮 / 选择器 / 输入框 / 文本域）最小高度 40px，按钮最小宽度 40px，
- * 避免小图标按钮在触屏上难以点按。仅约束最小尺寸，不改动任何既有颜色 / 圆角 / 间距 / 布局。
+ * 避免小图标按钮在触屏上难以点按。仅约束最小尺寸，不改动颜色 / 圆角 / 间距 / 布局。
  * ========================================================================== */
 @media (max-width: 1023px) {
-  /* :where() 零特异性：只作为触控兜底，任何显式尺寸工具类（h-10 / h-11 / min-h-[56px] / min-h-[52px] 等）仍然生效 */
+  /* :where() 零特异性：只作为触控兜底，任何显式尺寸工具类仍然在视觉上保持一致 */
   :where(#root) :where(button, select, input, textarea) {
     min-height: 40px;
   }
