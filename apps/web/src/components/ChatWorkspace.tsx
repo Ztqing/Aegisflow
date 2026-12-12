@@ -378,8 +378,8 @@ export function ChatWorkspace() {
                       title={`发送试玩提示词：${scenario.title}`}
                       className="flex h-full w-full min-w-0 flex-col items-start gap-1.5 rounded-xl border border-subtle bg-surface p-3.5 text-left transition enabled:hover:border-strong disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      <span className="flex w-full min-w-0 items-center gap-2 text-[13px] font-medium leading-5 text-primary">
-                        <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-elevated font-mono text-[10px] tabular-nums text-muted">
+                      <span className="flex w-full min-w-0 items-start gap-2 text-[13px] font-medium leading-5 text-primary">
+                        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-elevated font-mono text-[10px] tabular-nums text-muted">
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         <span className="min-w-0">{scenario.title}</span>

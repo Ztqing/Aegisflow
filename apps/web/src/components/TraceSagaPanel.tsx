@@ -67,6 +67,7 @@ export function TraceSagaPanel() {
   const sortedSteps = [...sagaSteps].sort(
     (a, b) => b.step_order - a.step_order || b.step_id - a.step_id,
   );
+  const sagaEmpty = sagaTx === null && rollbackEvent === null;
 
   const handleFork = async (node: TraceNode): Promise<void> => {
     const message = overrideText.trim();
@@ -262,20 +263,32 @@ export function TraceSagaPanel() {
       <div
         data-testid="saga-stack"
         data-rollback={rollbackActive ? 'true' : 'false'}
-        className={`mt-4 rounded-xl border p-3 ${
-          rollbackActive
-            ? 'border-tone-danger-border/70 bg-tone-danger-bg'
-            : 'border-subtle bg-surface'
-        }`}
+        className={
+          sagaEmpty
+            ? 'mt-4'
+            : `mt-4 rounded-xl border p-3 ${
+                rollbackActive
+                  ? 'border-tone-danger-border/70 bg-tone-danger-bg'
+                  : 'border-subtle bg-surface'
+              }`
+        }
       >
-        <div className="mb-2 flex flex-wrap items-center gap-2">
-          <h3 className="text-sm font-semibold text-primary">Saga 事务栈</h3>
+        <div
+          className={
+            sagaEmpty
+              ? 'mb-1.5 flex flex-wrap items-center gap-2 text-xs text-muted'
+              : 'mb-2 flex flex-wrap items-center gap-2'
+          }
+        >
+          <h3 className={sagaEmpty ? 'font-medium text-muted' : 'text-sm font-semibold text-primary'}>
+            Saga 事务栈
+          </h3>
           {rollbackActive && (
             <StatusBadge tone="rose">逆序补偿链路（LIFO）</StatusBadge>
           )}
         </div>
 
-        {sagaTx === null && rollbackEvent === null ? (
+        {sagaEmpty ? (
           <EmptyState>
             暂无 Saga 事务记录。写操作执行后会在此压栈。
           </EmptyState>
