@@ -12,18 +12,18 @@
 
 ## 1 分支与里程碑 Tag
 
-仓库当前以里程碑分支和 annotated tag 组织交付，不设长期 `main` 分支：每个交付面对应一条 `feat/stage-<N>-<slug>` 分支，在该分支的里程碑提交上打 tag，六条分支与 tag 都保留以便回溯。
+仓库以 `main` 为唯一的长期分支与默认分支：每个交付面从 `main` 拉出短生命周期分支，完成后合回 `main` 并删除该分支。已交付的六个里程碑由下表 tag 标记，回溯历史以 tag 与 `main` 的提交记录为准。
 
-- `feat/stage-<N>-<slug>`：为一个交付面拉独立分支并在其上提交。已交付的里程碑如下（事实表，不是待执行的命令）：
+- `main`：长期主干与默认分支。已交付的里程碑如下（事实表，不是待执行的命令）：
 
-| 已交付里程碑 | 分支名 | Tag |
-| --- | --- | --- |
-| 基础设施与模拟环境 | `feat/stage-1-infra` | `v0.1-infra` |
-| 三大核心引擎与单测 | `feat/stage-2-engines` | `v0.2-engines` |
-| LangGraph 与 FastAPI | `feat/stage-3-backend` | `v0.3-backend` |
-| 多端 SDK 与 Web 控制台 | `feat/stage-4-frontend` | `v0.4-frontend` |
-| 端到端回环验收 | `feat/stage-5-e2e` | `v0.5-e2e` |
-| 离线评测与发布打包 | `feat/stage-6-evals-release` | `v1.0-release` |
+| 已交付里程碑 | Tag |
+| --- | --- |
+| 基础设施与模拟环境 | `v0.1-infra` |
+| 三大核心引擎与单测 | `v0.2-engines` |
+| LangGraph 与 FastAPI | `v0.3-backend` |
+| 多端 SDK 与 Web 控制台 | `v0.4-frontend` |
+| 端到端回环验收 | `v0.5-e2e` |
+| 离线评测与发布打包 | `v1.0-release` |
 
 - `fix/<issue-slug>`：修复联调或运行中发现的独立缺陷，分支保持可独立审阅。
 - Tag 用 annotated tag（`git tag -a <里程碑名> -m "…"`）指向该里程碑的提交，名称与上表逐字一致以便对照历史。
