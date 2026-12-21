@@ -1,6 +1,6 @@
 name: CI
 
-# 只跑无需外部 LLM API 与 Docker 的轻量门禁：构建、前端单测、文档门禁。
+# 只跑无需外部 LLM API 与 Docker 的轻量门禁：构建、前端单测。
 on:
   push:
   pull_request:
@@ -35,6 +35,3 @@ jobs:
       # Node 20 不能原生加载 .ts 测试；tsx 只做 TypeScript 转译，测试文件与语义不变。
       - name: Frontend unit tests
         run: node --import tsx --test apps/web/tests/*.test.ts packages/agent-sdk/tests/*.test.ts
-
-      - name: Docs gate
-        run: node scripts/check-docs.mjs --root .

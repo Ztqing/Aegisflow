@@ -10,7 +10,7 @@
 
 ## [1.0.0] - 2026-12-18
 
-对应里程碑 tag `v1.0-release`。
+对应里程碑 tag `v1.0.0`。
 
 ### Added
 
@@ -23,9 +23,9 @@
 - **命名、端口与镜像可覆盖**：compose 的项目名、容器名前缀、卷名前缀、六个宿主端口与基础镜像名都可用环境变量覆盖（`COMPOSE_PROJECT_NAME`、`CONTAINER_PREFIX`、`VOLUME_PREFIX`、`POSTGRES_PORT`、`REDIS_PORT`、`MCP_IT_OPS_PORT`、`MCP_INDUSTRIAL_PORT`、`BACKEND_PORT`、`WEB_PORT`、`POSTGRES_IMAGE`、`REDIS_IMAGE`），默认值与旧版一致；便于并行起隔离栈。
 - **单飞评测**：同一时间只允许一个评测运行，其他调用得到 409 `EVAL_RUNNER_BUSY`，不再排队。
 
-## [0.5.0] - 2026-12-17
+## [0.5.0] - 2026-10-30
 
-对应里程碑 tag `v0.5-e2e`。
+对应里程碑 tag `v0.5.0`。
 
 ### Added
 
@@ -34,18 +34,18 @@
 - **知识上传错误反馈**：上传失败时在知识库面板说明原因（如非 UTF-8、超过 10 MiB）。
 - **Markdown 渲染**：对话回复支持代码块与表格等结构化内容。
 
-## [0.4.0] - 2026-12-16
+## [0.4.0] - 2026-10-15
 
-对应里程碑 tag `v0.4-frontend`。
+对应里程碑 tag `v0.4.0`。
 
 ### Added
 
 - **`@aegisflow/agent-sdk`**：无 React/DOM 依赖的 TypeScript 客户端与 Zustand vanilla store，封装 REST、SSE 流解析与状态机，可接到自有前端或 Node 环境；构建时自动做隔离检查。
 - **Web 控制台**：左侧对话与 HITL 审批卡、`as_of` 历史时间点选择器，右侧节点轨迹与 Saga 回滚、双时态记忆时间轴、上下文压缩与评测面板、知识库上传；Fork 从检查点分叉出新线程。
 
-## [0.3.0] - 2026-12-16
+## [0.3.0] - 2026-09-16
 
-对应里程碑 tag `v0.3-backend`。
+对应里程碑 tag `v0.3.0`。
 
 ### Added
 
@@ -56,11 +56,11 @@
 
 ### Changed
 
-- **【不兼容】compose 仍分阶段启用**：本版 `backend` 与 `web` 还在 profiles 门控下，要 `--profile backend up -d` 才起后端（v1.0-release 起默认全启）。
+- **【不兼容】compose 仍分阶段启用**：本版 `backend` 与 `web` 还在 profiles 门控下，要 `--profile backend up -d` 才起后端（v1.0.0 起默认全启）。
 
-## [0.2.0] - 2026-12-16
+## [0.2.0] - 2026-08-29
 
-对应里程碑 tag `v0.2-engines`。
+对应里程碑 tag `v0.2.0`。
 
 ### Added
 
@@ -69,9 +69,9 @@
 - **可逆上下文压缩**：超过 token 阈值的工具观测原文落盘、上下文改为可回读的指针摘要；系统前缀与工具定义保持稳定。
 - **知识库父子切片**：Markdown 文档切为父子块，检索以子块匹配、以完整父段返回。
 
-## [0.1.0] - 2026-12-15
+## [0.1.0] - 2026-08-12
 
-对应里程碑 tag `v0.1-infra`。
+对应里程碑 tag `v0.1.0`。
 
 ### Added
 

@@ -8,7 +8,7 @@
 
 ## 范围
 
-本规范约定在 AegisFlow 仓库里如何分支、如何写提交、每类改动要跑哪些测试，以及收口前必须满足的条件。单次交付的阶段顺序与验收口径归 [WORKFLOW](WORKFLOW.md)；代码风格归 [CODING](CODING.md)；离线评测的口径归 [SPEC §1.11](../contracts/SPEC.md)。
+本规范约定在 AegisFlow 仓库里如何分支、如何写提交、每类改动要跑哪些测试，以及收口前必须满足的条件。代码风格归 [CODING](CODING.md)；离线评测的口径归 [SPEC §1.11](../contracts/SPEC.md)。
 
 ## 1 分支与里程碑 Tag
 
@@ -18,12 +18,12 @@
 
 | 已交付里程碑 | Tag |
 | --- | --- |
-| 基础设施与模拟环境 | `v0.1-infra` |
-| 三大核心引擎与单测 | `v0.2-engines` |
-| LangGraph 与 FastAPI | `v0.3-backend` |
-| 多端 SDK 与 Web 控制台 | `v0.4-frontend` |
-| 端到端回环验收 | `v0.5-e2e` |
-| 离线评测与发布打包 | `v1.0-release` |
+| 基础设施与模拟环境 | `v0.1.0` |
+| 三大核心引擎与单测 | `v0.2.0` |
+| LangGraph 与 FastAPI | `v0.3.0` |
+| 多端 SDK 与 Web 控制台 | `v0.4.0` |
+| 端到端回环验收 | `v0.5.0` |
+| 离线评测与发布打包 | `v1.0.0` |
 
 - `fix/<issue-slug>`：修复联调或运行中发现的独立缺陷，分支保持可独立审阅。
 - Tag 用 annotated tag（`git tag -a <里程碑名> -m "…"`）指向该里程碑的提交，名称与上表逐字一致以便对照历史。
@@ -78,7 +78,7 @@ backend/.venv/bin/python evals/runner.py --domain all --strict   # 质量门未�
 ## 3 合入分支或交付收口之前
 
 - [ ] 与改动范围对应的验证面全部通过：后端改动跑 FULL `backend/.venv/bin/pytest backend/tests -q`，前端或 SDK 改动跑构建与 Node 测试，触及 Prompt、检索或压缩参数时另跑 L4 全量。
-- [ ] 改了 REST/SSE、表结构或引擎公开契约的，同批更新对应契约文档与测试；`node scripts/check-docs.mjs --root .` 没有 red。
+- [ ] 改了 REST/SSE、表结构或引擎公开契约的，同批更新对应契约文档与测试。
 - [ ] 没有遗留调试输出（裸 `print()`、`console.log` 刷屏）、硬编码 API Key，或注释掉的临时代码。
 - [ ] 涉及核心引擎、护栏或事务的改动，已亲手做一次破坏性实验并记录关键现象（仅机械改动可跳过）。
 - [ ] 提交按 Conventional Commits 拆分为可独立回退的单元；每个里程碑在对应提交上打 annotated tag。

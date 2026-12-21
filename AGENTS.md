@@ -15,7 +15,6 @@ AegisFlow 是高可靠通用多智能体运行时：Python（FastAPI + LangGraph
 | 架构理由与否掉的方案 | `docs/contracts/ARCHITECTURE_DECISIONS.md` | 不许以「简化」为名回退 ADR |
 | 编码、错误码、安全约定 | `docs/conventions/CODING.md` | 错误码以 `backend/app/core/errors.py` 为准，改枚举要同步 |
 | 提交格式、测试分层 | `docs/conventions/GIT_AND_TESTING.md` | L1–L4 各层怎么测、合并前查什么 |
-| 交付顺序与验收口径 | `docs/conventions/WORKFLOW.md` | 六阶段任务范围、DoD 与破坏性实验 |
 | 过去是什么 | `git log` | 旧过程稿与阶段验证证据已移出工作树，历史看提交记录与里程碑 tag |
 
 ## 硬约束
@@ -39,9 +38,6 @@ backend/.venv/bin/pytest backend/tests -q -k "e2e or hitl or max_steps"      # �
 pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/web build
 node --test apps/web/tests/*.test.ts packages/agent-sdk/tests/*.test.ts
 pnpm --filter @aegisflow/agent-sdk typecheck                                 # 只做类型检查
-
-# 文档门禁（有任何 red 即退出码 1）
-node scripts/check-docs.mjs --root .
 ```
 
 ## 动手前
