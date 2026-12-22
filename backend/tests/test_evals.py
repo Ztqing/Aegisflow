@@ -27,9 +27,10 @@ BACKEND_DIR = REPO_ROOT / "backend"
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from evals import runner as eval_runner  # noqa: E402
+
 from app.api import evals as evals_api  # noqa: E402
 from app.api.errors import status_for_code  # noqa: E402
-from evals import runner as eval_runner  # noqa: E402
 
 # ---------------------------------------------------------------------------- 设计真源常量
 

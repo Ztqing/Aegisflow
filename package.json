@@ -11,7 +11,7 @@
   "scripts": {
     "build": "pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/web build",
     "dev": "pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/web dev",
-    "lint": "pnpm --filter @aegisflow/agent-sdk lint && pnpm --filter @aegisflow/web lint"
+    "lint": "pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/agent-sdk lint && pnpm --filter @aegisflow/web lint"
   },
   "devDependencies": {
     "tsx": "^4.23.16"

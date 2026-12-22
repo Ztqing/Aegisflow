@@ -57,7 +57,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install ruff
-        run: python -m pip install "ruff>=0.6"
+        run: python -m pip install ruff==0.17.8
 
       - name: Ruff lint
         run: ruff check backend mcp_servers evals
