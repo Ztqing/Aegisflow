@@ -13,8 +13,7 @@ from typing import Any
 
 import pytest
 import pytest_asyncio
-from conftest import deterministic_vector, ensure_domain
-from stage3_support import (  # noqa: F401
+from backend_support import (  # noqa: F401
     Stage3Harness,
     assert_http_error,
     events_as_pairs,
@@ -23,6 +22,7 @@ from stage3_support import (  # noqa: F401
     post_chat_stream,
     wait_tasks,
 )
+from conftest import deterministic_vector, ensure_domain
 
 from app.api import evals as evals_api
 from app.config import settings as app_settings

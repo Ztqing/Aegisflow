@@ -1,6 +1,6 @@
 > 类型：契约
 > 读者：调用或修改 REST/SSE 的后端、SDK、前端工程师与 QA
-> 真源：backend/app/api/*.py、backend/app/core/stream.py、backend/app/runtime.py、packages/agent-sdk/src/types.ts 与 backend/tests/test_stage3_api.py、test_stage3_graph.py、test_stage5_fix_hitl.py
+> 真源：backend/app/api/*.py、backend/app/core/stream.py、backend/app/runtime.py、packages/agent-sdk/src/types.ts 与 backend/tests/test_api.py、test_graph.py、test_hitl_regression.py
 > 更新触发：增删路由、改请求/响应字段、改 SSE 事件或错误映射时同批修改
 > 规模上限：300
 
@@ -90,9 +90,9 @@ Fork 在单个事务内把父线程从该检查点起的检查点链（含 `chec
 
 ## 验收
 
-- [ ] `backend/.venv/bin/pytest backend/tests/test_stage3_api.py -q` 通过：错误响应体、429 的 `Retry-After`、域与策略列表、记忆排序与键规范化、评测接口的 200 / 409 / 502 / 503 分支。
-- [ ] `backend/.venv/bin/pytest backend/tests/test_stage3_graph.py -q` 通过：一轮对话的严格事件序列、多工具逐个执行、护栏拦截零 MCP 调用、Saga 回滚事件、步数上限收敛。
-- [ ] `backend/.venv/bin/pytest backend/tests/test_stage5_fix_hitl.py backend/tests/test_stage3_hitl_fork.py -q` 通过：审批 / 改参 / 拒绝的事件与生效参数，Fork 克隆与覆盖项持久化。
+- [ ] `backend/.venv/bin/pytest backend/tests/test_api.py -q` 通过：错误响应体、429 的 `Retry-After`、域与策略列表、记忆排序与键规范化、评测接口的 200 / 409 / 502 / 503 分支。
+- [ ] `backend/.venv/bin/pytest backend/tests/test_graph.py -q` 通过：一轮对话的严格事件序列、多工具逐个执行、护栏拦截零 MCP 调用、Saga 回滚事件、步数上限收敛。
+- [ ] `backend/.venv/bin/pytest backend/tests/test_hitl_regression.py backend/tests/test_hitl_fork.py -q` 通过：审批 / 改参 / 拒绝的事件与生效参数，Fork 克隆与覆盖项持久化。
 - [ ] 手工核对：
 
 ```bash

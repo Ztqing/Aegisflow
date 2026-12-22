@@ -19,7 +19,7 @@ export function isJsonObject(value: unknown): value is JsonObject {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-// ============================================================================ 9 种 SSE 事件 data（与 backend/app/api/chat.py、core/stream.py、tests/stage3_support.py 逐字段一致）
+// ============================================================================ 9 种 SSE 事件 data（与 backend/app/api/chat.py、core/stream.py、tests/backend_support.py 逐字段一致）
 export interface SessionInitData {
   thread_id: string;
   tx_id: string; // uuid

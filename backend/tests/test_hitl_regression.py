@@ -15,8 +15,7 @@ from typing import Any
 
 import pytest
 import pytest_asyncio
-from langchain_core.messages import AIMessage, ToolMessage
-from stage3_support import (  # noqa: F401
+from backend_support import (  # noqa: F401
     Stage3Harness,
     assert_events_contract,
     assert_terminal_run_complete,
@@ -29,6 +28,7 @@ from stage3_support import (  # noqa: F401
     tc,
     wait_tasks,
 )
+from langchain_core.messages import AIMessage, ToolMessage
 
 from app.core.graph.builder import (
     HITL_EXECUTED_MARKER,

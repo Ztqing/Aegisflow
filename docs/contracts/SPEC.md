@@ -252,11 +252,11 @@ class AgentState(TypedDict):
 
 以下六项是各交付面的验收标准，用命令执行即可核对；不规定实现顺序。
 
-1. **基础设施与数据层**：`docker compose up --build -d` 后六个服务全部 healthy；`docker exec aegisflow-postgres psql -U aegis -d aegisflow -c '\dt public.*'` 恰好十张业务表、`\dx` 可见 `vector`；`backend/.venv/bin/pytest backend/tests/test_stage1_infra.py -q` 通过，确认十表、向量扩展、锁与限流语义以及两套 server 各自暴露的完整工具目录与输入 Schema。
+1. **基础设施与数据层**：`docker compose up --build -d` 后六个服务全部 healthy；`docker exec aegisflow-postgres psql -U aegis -d aegisflow -c '\dt public.*'` 恰好十张业务表、`\dx` 可见 `vector`；`backend/.venv/bin/pytest backend/tests/test_infra.py -q` 通过，确认十表、向量扩展、锁与限流语义以及两套 server 各自暴露的完整工具目录与输入 Schema。
 2. **三大核心引擎**：`backend/.venv/bin/pytest backend/tests/test_memory_bitemporal.py backend/tests/test_saga_rollback.py backend/tests/test_context_compaction.py -q` 通过；其中版本链演进后旧行仍在且带 `valid_to` 与 `superseded_by`、补偿按 `step_order DESC` 执行、RRF 得分精确等于公式、超阈值观测生成 `ARTIFACT_REF`。
-3. **LangGraph 编排与 FastAPI 接口**：启动 `backend` 后种子幂等，重启不重复插入；`curl -s http://localhost:8000/api/v1/domains` 返回两套场景及各自 `ToolPolicy`；`curl -N -X POST http://localhost:8000/api/v1/chat/stream -H 'Content-Type: application/json' -d '{"domain_id":"it_ops","message":"查看 payment-svc 最近指标"}'` 流式返回标准 SSE；`backend/.venv/bin/pytest backend/tests/test_stage3_api.py backend/tests/test_stage3_graph.py backend/tests/test_stage3_registry.py backend/tests/test_stage3_seed.py -q` 通过。
+3. **LangGraph 编排与 FastAPI 接口**：启动 `backend` 后种子幂等，重启不重复插入；`curl -s http://localhost:8000/api/v1/domains` 返回两套场景及各自 `ToolPolicy`；`curl -N -X POST http://localhost:8000/api/v1/chat/stream -H 'Content-Type: application/json' -d '{"domain_id":"it_ops","message":"查看 payment-svc 最近指标"}'` 流式返回标准 SSE；`backend/.venv/bin/pytest backend/tests/test_api.py backend/tests/test_graph.py backend/tests/test_registry.py backend/tests/test_seed.py -q` 通过。
 4. **SDK 与 Web 控制台**：`pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/web build` 零 TypeScript 错误且隔离检查通过；打开 `http://localhost:5173` 可切换场景、流式对话、展开轨迹并查看记忆时间轴。
-5. **端到端闭环**：`backend/.venv/bin/pytest backend/tests/test_e2e_workflows.py backend/tests/test_stage5_fix_hitl.py -q` 全部通过，覆盖以下四个剧本：
+5. **端到端闭环**：`backend/.venv/bin/pytest backend/tests/test_e2e_workflows.py backend/tests/test_hitl_regression.py -q` 全部通过，覆盖以下四个剧本：
    - **Saga 自动回滚**：`it_ops` 场景“查指标 → 建工单 → 扩容 → 下发错误配置”触发故障注入，事务 `ROLLED_BACK` 且工单与副本变更被补偿。
    - **双时态冲突与历史回溯**：`industrial_scada` 场景现行查询命中 `12.0 MPa`、7 天前查询命中 `10.0 MPa`，持久极限 `13.0 MPa／15.0 MPa` 的规程仍可召回。
    - **前置硬拦截 + HITL**：直接关闭阀门被硬拦截；补齐只读检查后挂起 `hitl_interrupt`，审批或改参后执行成功，拒绝则回滚。

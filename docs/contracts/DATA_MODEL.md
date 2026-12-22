@@ -1,6 +1,6 @@
 > 类型：契约
 > 读者：改 PostgreSQL 表结构、索引、Redis key 或原子脚本的工程师与编码助手
-> 真源：backend/app/db/init.sql、backend/app/db/postgres.py、backend/app/db/redis_client.py、backend/app/runtime.py 与 backend/tests/test_stage1_infra.py
+> 真源：backend/app/db/init.sql、backend/app/db/postgres.py、backend/app/db/redis_client.py、backend/app/runtime.py 与 backend/tests/test_infra.py
 > 更新触发：改 DDL、索引、schema 划分、Redis key 模板、TTL 或 Lua 脚本时同批修改
 > 规模上限：300
 
@@ -159,5 +159,5 @@ CREATE TABLE IF NOT EXISTS eval_runs (
 
 ## 验收
 
-- [ ] `backend/.venv/bin/pytest backend/tests/test_stage1_infra.py -q` 通过：public schema 的业务表、扩展、索引，以及锁、限流、缓存失效和 SSE entry id 语义与本文一致。
+- [ ] `backend/.venv/bin/pytest backend/tests/test_infra.py -q` 通过：public schema 的业务表、扩展、索引，以及锁、限流、缓存失效和 SSE entry id 语义与本文一致。
 - [ ] `docker exec aegisflow-postgres psql -U aegis -d aegisflow -c '\dt public.*'` 列出的业务表与 `backend/app/db/init.sql` 完全对应，`\dx` 可见 `vector`。

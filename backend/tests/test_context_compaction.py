@@ -19,15 +19,7 @@ from typing import Any
 import pytest
 import pytest_asyncio
 import tiktoken
-from conftest import (
-    FakeEmbedder,
-    cleanup_domain_rows,
-    cleanup_thread_rows,
-    ensure_domain,
-    insert_session,
-    read_events,
-)
-from stage3_support import (
+from backend_support import (
     assert_events_contract,
     assert_terminal_run_complete,
     events_as_pairs,
@@ -37,6 +29,14 @@ from stage3_support import (
     post_chat_stream,
     tc,
     wait_tasks,
+)
+from conftest import (
+    FakeEmbedder,
+    cleanup_domain_rows,
+    cleanup_thread_rows,
+    ensure_domain,
+    insert_session,
+    read_events,
 )
 
 from app.core.context.compactor import (

@@ -1,6 +1,6 @@
 {
   "name": "aegisflow",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "AegisFlow — 高可靠通用多智能体运行时（FastAPI + LangGraph + pgvector + Redis + MCP + React Monorepo）",
   "packageManager": "pnpm@9.15.4",

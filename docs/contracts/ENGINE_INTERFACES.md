@@ -74,6 +74,6 @@
 
 - [ ] `grep -n "def \|class " backend/app/core/ports.py` 中的协议方法名与本文表一致；测试里 `async def embed(` / `async def call_tool(` 的替身可直接传给引擎构造。
 - [ ] `backend/.venv/bin/pytest backend/tests/test_memory_bitemporal.py backend/tests/test_saga_rollback.py backend/tests/test_context_compaction.py -q` 通过，`get_timeline` 返回含已关闭版本且升序。
-- [ ] `backend/.venv/bin/pytest backend/tests/test_stage3_registry.py -q` 通过：业务错误 `McpToolError` 不重试，传输失败重试后成功或抛出 `McpConnectionError`，`HALF_OPEN` 探测使用重建后的会话。
-- [ ] `backend/.venv/bin/pytest backend/tests/test_stage3_graph.py -q -k "agent_state_fields_exact_spec_7_1 or max_steps"` 通过：`AgentState` 恰有 11 个键，达到步数上限后不新增工具调用。
+- [ ] `backend/.venv/bin/pytest backend/tests/test_registry.py -q` 通过：业务错误 `McpToolError` 不重试，传输失败重试后成功或抛出 `McpConnectionError`，`HALF_OPEN` 探测使用重建后的会话。
+- [ ] `backend/.venv/bin/pytest backend/tests/test_graph.py -q -k "agent_state_fields_exact_spec_7_1 or max_steps"` 通过：`AgentState` 恰有 11 个键，达到步数上限后不新增工具调用。
 - [ ] 代码中 `from app.core.graph.builder import build_agent_graph, GraphDependencies`、`from app.runtime import AppContainer, create_container` 能成功导入（`backend/.venv/bin/python -c ...` 在 `backend/` 目录下执行）。

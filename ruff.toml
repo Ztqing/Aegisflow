@@ -1,0 +1,7 @@
+# 仓库根目录的统一 Ruff 策略，覆盖 backend / mcp_servers / evals；
+# backend 子目录仍以 backend/pyproject.toml 为准，两处规则保持一致。
+line-length = 100
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aegisflow-backend"
-version = "0.1.0"
+version = "1.0.0"
 description = "AegisFlow 后端运行时：FastAPI + LangGraph + pgvector + Redis + MCP"
 requires-python = ">=3.11"
 # 依赖严格对齐 docs/contracts/SPEC.md §1.2「锁定技术栈与版本」。
-# 编排层（langgraph / checkpoint-postgres / langchain-openai）在 Stage 3 才被 import，
-# 但版本是 SPEC 一次性锁定的，故在此统一声明，避免后续阶段改动锁文件。
+# 编排层依赖（langgraph / checkpoint-postgres / langchain-openai）在运行时才被 import，
+# 但版本由 SPEC 一次性锁定，故在此统一声明，避免改锁文件时出现版本漂移。
 dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
@@ -39,7 +39,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-# app/ 为命名空间包（Stage 1 不新增 __init__.py 以外的文件），显式声明打包根
+# app/ 为命名空间包，显式声明打包根
 packages = ["app"]
 
 [tool.ruff]

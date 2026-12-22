@@ -14,6 +14,15 @@ from typing import Any
 
 import pytest
 import pytest_asyncio
+from conftest import (
+    FakeEmbedder,
+    cleanup_domain_rows,
+    ensure_domain,
+    vector_with_cosine,
+)
+from pydantic import ValidationError
+from sqlalchemy.exc import DBAPIError
+
 from app.core.errors import AegisError
 from app.core.memory.engine import MemoryEngine
 from app.core.memory.schemas import (
@@ -24,15 +33,6 @@ from app.core.memory.schemas import (
     Volatility,
     normalize_entity_key,
 )
-from conftest import (
-    FakeEmbedder,
-    cleanup_domain_rows,
-    ensure_domain,
-    vector_with_cosine,
-)
-from pydantic import ValidationError
-from sqlalchemy.exc import DBAPIError
-
 from app.db import postgres as postgres_db
 from app.db import redis_client as redis_ops
 

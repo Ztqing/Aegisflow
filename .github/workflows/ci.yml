@@ -1,16 +1,23 @@
 name: CI
 
-# 只跑无需外部 LLM API 与 Docker 的轻量门禁：构建、前端单测。
+# 只跑无需外部 LLM API 与 Docker 的轻量门禁：前端 lint / 构建 / 单测与后端静态检查。
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  verify:
+  frontend:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -26,6 +33,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Typecheck
+        run: pnpm lint
+
       - name: Build agent-sdk
         run: pnpm --filter @aegisflow/agent-sdk build
 
@@ -35,3 +45,22 @@ jobs:
       # Node 20 不能原生加载 .ts 测试；tsx 只做 TypeScript 转译，测试文件与语义不变。
       - name: Frontend unit tests
         run: node --import tsx --test apps/web/tests/*.test.ts packages/agent-sdk/tests/*.test.ts
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ruff
+        run: python -m pip install "ruff>=0.6"
+
+      - name: Ruff lint
+        run: ruff check backend mcp_servers evals
+
+      - name: Python byte-compile
+        run: python -m compileall -q backend mcp_servers evals

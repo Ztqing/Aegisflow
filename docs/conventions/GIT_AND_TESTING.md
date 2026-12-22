@@ -50,7 +50,7 @@
 
 ### 2.2 L2 接口契约与构建
 
-- 后端：用 `httpx.AsyncClient`（`test_stage3_api.py`、`test_stage3_graph.py`、`test_stage5_fix_hitl.py`）或 `curl -N` 验证 REST 响应结构、错误码与 SSE 事件流格式符合 [API_SSE](../contracts/API_SSE.md)；`test_stage3_registry.py` 与 `test_stage3_seed.py` 覆盖 MCP 注册表重连/熔断与种子幂等。
+- 后端：用 `httpx.AsyncClient`（`test_api.py`、`test_graph.py`、`test_hitl_regression.py`）或 `curl -N` 验证 REST 响应结构、错误码与 SSE 事件流格式符合 [API_SSE](../contracts/API_SSE.md)；`test_registry.py` 与 `test_seed.py` 覆盖 MCP 注册表重连/熔断与种子幂等。
 - 前端与 SDK：强制 `pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/web build` 在严格模式下零错误，SDK 构建同时跑隔离检查；`node --test apps/web/tests/*.test.ts packages/agent-sdk/tests/*.test.ts` 通过。
 
 ### 2.3 L3 端到端闭环（`backend/tests/test_e2e_workflows.py`）

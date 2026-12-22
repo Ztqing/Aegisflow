@@ -7,9 +7,7 @@ import uuid
 from typing import Any
 
 import pytest_asyncio
-from conftest import read_events
-from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
-from stage3_support import (  # noqa: F401
+from backend_support import (  # noqa: F401
     Stage3Harness,
     assert_events_contract,
     assert_http_error,
@@ -24,6 +22,8 @@ from stage3_support import (  # noqa: F401
     tc,
     wait_tasks,
 )
+from conftest import read_events
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
 from app.core.graph.builder import HITL_EXECUTED_MARKER
 from app.core.ports import canonical_json

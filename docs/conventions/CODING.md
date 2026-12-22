@@ -83,4 +83,4 @@
 - [ ] `pnpm --filter @aegisflow/agent-sdk build && pnpm --filter @aegisflow/web build` 退出码 0（含 SDK 隔离检查）。
 - [ ] `grep -rn "os.getenv\|os.environ" backend/app --include=*.py` 只命中配置或测试替身，不在业务模块；真实密钥不出现在 `git ls-files` 的文本文件中。
 - [ ] 业务块代码里的 `AegisError(...)` 第一参数都能在 `ErrorCode` 或 `backend/app/api/errors.py` 的映射中找到；新增错误码会在 `backend/tests` 中有对应断言。
-- [ ] `backend/.venv/bin/pytest backend/tests/test_stage1_infra.py backend/tests/test_saga_rollback.py -q` 中锁、限流、缓存与错误语义相关用例通过。
+- [ ] `backend/.venv/bin/pytest backend/tests/test_infra.py backend/tests/test_saga_rollback.py -q` 中锁、限流、缓存与错误语义相关用例通过。

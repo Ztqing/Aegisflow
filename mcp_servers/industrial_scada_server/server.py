@@ -158,7 +158,10 @@ def _valve_impact(node: dict[str, Any], target_state: str) -> dict[str, Any]:
         "proposed_value": target_state,
         "affected_scope": [
             f"{node['display_name']} 井口阀门",
-            f"下游管网 {node['pipeline_id']}（当前承载 {_PIPELINE_STATE[node['pipeline_id']]['capacity_pct']}%）",
+            (
+                f"下游管网 {node['pipeline_id']}（当前承载 "
+                f"{_PIPELINE_STATE[node['pipeline_id']]['capacity_pct']}%）"
+            ),
         ],
         "risk_level": "IRREVERSIBLE",
         "risk_notes": risk_notes,
@@ -362,7 +365,7 @@ def check_safety_interlock(node_id: str = "well-03") -> dict[str, Any]:
     }
 
 
-# ---------------------------------------------------------------------------- 工具 3：WRITE_REVERSIBLE
+# --------------------------------------------------------------------- 工具 3：WRITE_REVERSIBLE
 
 
 @mcp.tool()
@@ -405,7 +408,7 @@ def log_inspection_event(
     }
 
 
-# ---------------------------------------------------------------------------- 工具 4：READ（补偿专用）
+# --------------------------------------------------------------------- 工具 4：READ（补偿专用）
 
 
 @mcp.tool()
@@ -454,7 +457,8 @@ def set_well_valve_state(
     target_state: str = "CLOSED",
     reason: str = "",
 ) -> dict[str, Any]:
-    """调节或关闭井口阀门（IRREVERSIBLE，前置条件：``read_sensor_telemetry`` + ``check_safety_interlock``）。
+    """调节或关闭井口阀门（IRREVERSIBLE，前置条件：``read_sensor_telemetry``
+    + ``check_safety_interlock``）。
 
     **执行前必须由人工通过影响面预演卡片批准**（SPEC §1.9.2、SPEC §1.6.2 步骤 3）。本工具内部
     **不实现**审批门禁——审批由运行时 ``interrupt()`` 完成——但会在返回值中标注
@@ -505,7 +509,7 @@ def set_well_valve_state(
     }
 
 
-# ---------------------------------------------------------------------------- 策略常量（供 Stage 2/3 复用）
+# ---------------------------------------------------------------- 策略常量（供 Stage 2/3 复用）
 
 # 与 SPEC §1.9.2 表格逐条一致；risk_level 字符串与 SPEC §1.6.2 的 RiskLevel 枚举值完全相同。
 TOOL_POLICIES: list[dict[str, Any]] = [

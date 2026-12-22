@@ -1,6 +1,10 @@
 # AegisFlow
 
-![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square) ![PostgreSQL + pgvector](https://img.shields.io/badge/PostgreSQL%20%2B%20pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black) ![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
+[![CI](https://github.com/Ztqing/Aegisflow/actions/workflows/ci.yml/badge.svg)](https://github.com/Ztqing/Aegisflow/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Ztqing/Aegisflow?style=flat-square)](https://github.com/Ztqing/Aegisflow/releases)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Node](https://img.shields.io/badge/Node-20%2B-5FA04E?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
 [快速开始](#快速开始) | [核心特性](#核心特性) | [架构](#架构) | [离线评测](#离线评测) | [文档与许可](#文档与许可)
 
@@ -9,15 +13,15 @@ AegisFlow — 高可靠通用多智能体运行时（FastAPI + LangGraph + pgvec
 普通 Agent 靠提示词约束工具调用，写操作失败也无从撤回。AegisFlow 把前置校验、失败回滚、人工审批、版本化记忆和混合检索下沉到运行时，内置 `it_ops`（IT 运维排障）与 `industrial_scada`（工业现场监控）两套场景，开箱提供 Web 控制台与无 DOM TypeScript SDK（`@aegisflow/agent-sdk`）。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/console-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/console-light.png">
-  <img src="docs/assets/console-light.png" alt="AegisFlow 控制台" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/console-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/console-light.png">
+  <img src=".github/assets/console-light.png" alt="AegisFlow 控制台" width="100%">
 </picture>
 
 <details>
   <summary>查看 30 秒交互演示（GIF）</summary>
 
-![AegisFlow 控制台 30 秒交互演示](docs/assets/demo-30s.gif)
+![AegisFlow 控制台 30 秒交互演示](.github/assets/demo-30s.gif)
 
 </details>
 
@@ -45,9 +49,9 @@ docker compose up --build -d
 ## 架构
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg">
-  <img src="docs/assets/architecture-light.svg" alt="AegisFlow 运行时架构图" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/architecture-light.svg">
+  <img src=".github/assets/architecture-light.svg" alt="AegisFlow 运行时架构图" width="100%">
 </picture>
 
 ## 离线评测
@@ -67,7 +71,7 @@ backend/.venv/bin/python evals/runner.py --domain all
 | 双时态冲突问答准确率 | 83.3% (10/12) |
 | 超长工具输出 Token 节省率 | 99.7% |
 
-> 基线记录于 2026-12-17（60 例，五类各 12 例）。
+> 基线记录于 2026-12-17（60 例，五类各 12 例），LLM 为 `deepseek-v4.1-flash-1214`，Embedding 为 `Qwen3-Embedding-8B`。
 
 ## 开发与测试
 

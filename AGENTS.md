@@ -31,7 +31,7 @@ AegisFlow 是高可靠通用多智能体运行时：Python（FastAPI + LangGraph
 ```bash
 # 后端测试（需要 postgres / redis / 两套 MCP 在跑；容器名与端口以 `docker compose ps` 为准）
 backend/.venv/bin/pytest backend/tests -q
-backend/.venv/bin/pytest backend/tests/test_stage3_api.py -q                 # 只跑 API 契约
+backend/.venv/bin/pytest backend/tests/test_api.py -q                       # 只跑 API 契约
 backend/.venv/bin/pytest backend/tests -q -k "e2e or hitl or max_steps"      # 按关键字筛选
 
 # 前端构建与 Node 原生测试（仓库根）

@@ -57,15 +57,6 @@ _BACKEND_DIR = _REPO_ROOT / "backend" if (_REPO_ROOT / "backend" / "app").is_dir
 if str(_BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(_BACKEND_DIR))
 
-from redis.asyncio import Redis  # noqa: E402
-from sqlalchemy import bindparam, text  # noqa: E402
-from sqlalchemy.ext.asyncio import (  # noqa: E402
-    AsyncEngine,
-    AsyncSession,
-    async_sessionmaker,
-    create_async_engine,
-)
-
 from app.config import Settings  # noqa: E402
 from app.core.context.compactor import (  # noqa: E402
     ContextCompactor,
@@ -88,6 +79,14 @@ from app.core.saga.policy import (  # noqa: E402
     missing_preconditions,
 )
 from app.mcp_client.registry import McpRegistry  # noqa: E402
+from redis.asyncio import Redis  # noqa: E402
+from sqlalchemy import bindparam, text  # noqa: E402
+from sqlalchemy.ext.asyncio import (  # noqa: E402
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 
 # ---------------------------------------------------------------------------- 常量
 

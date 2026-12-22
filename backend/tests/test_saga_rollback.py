@@ -15,6 +15,14 @@ from typing import Any
 
 import pytest
 import pytest_asyncio
+from conftest import (
+    cleanup_thread_rows,
+    ensure_domain,
+    insert_session,
+    read_events,
+)
+from pydantic import ValidationError
+
 from app.core.errors import (
     AegisError,
     CompensateArgMissing,
@@ -44,14 +52,6 @@ from app.core.saga.policy import (
     resolve_target_entity,
     validate_preconditions,
 )
-from conftest import (
-    cleanup_thread_rows,
-    ensure_domain,
-    insert_session,
-    read_events,
-)
-from pydantic import ValidationError
-
 from app.db import postgres as postgres_db
 from app.db import redis_client as redis_ops
 

@@ -228,7 +228,10 @@ def _timeout_block(start_idx: int, service: str) -> list[str]:
         ),
     ]
     stack = [
-        "\tat java.base/java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)",
+        (
+            "\tat java.base/java.util.concurrent.CompletableFuture.timedGet("
+            "CompletableFuture.java:1960)"
+        ),
         (
             "\tat reactor.core.publisher.BlockingSingleSubscriber.blockingGet("
             "BlockingSingleSubscriber.java:85)"
@@ -329,7 +332,8 @@ def get_service_metrics(service: str = "payment-svc", window_minutes: int = 15) 
         window_minutes: 采样窗口（分钟），取值 12–60，每点间隔 1 分钟。
 
     Returns:
-        含 ``data.series``（≥12 个点）与 ``ui_block``（``metric_chart``，供前端渲染 Recharts）的结构化结果。
+        含 ``data.series``（≥12 个点）与 ``ui_block``（``metric_chart``，供前端渲染
+        Recharts）的结构化结果。
     """
     profile = _ensure_service(service)
     points = max(12, min(60, window_minutes))
@@ -429,7 +433,7 @@ def fetch_service_logs(service: str = "payment-svc", limit: int = 300) -> dict[s
     }
 
 
-# ---------------------------------------------------------------------------- 工具 3：WRITE_REVERSIBLE
+# --------------------------------------------------------------------- 工具 3：WRITE_REVERSIBLE
 
 
 @mcp.tool()
@@ -475,7 +479,7 @@ def create_incident_ticket(
     }
 
 
-# ---------------------------------------------------------------------------- 工具 4：READ（补偿专用）
+# --------------------------------------------------------------------- 工具 4：READ（补偿专用）
 
 
 @mcp.tool()
@@ -516,7 +520,7 @@ def cancel_incident_ticket(ticket_id: str) -> dict[str, Any]:
     }
 
 
-# ---------------------------------------------------------------------------- 工具 5：WRITE_REVERSIBLE
+# --------------------------------------------------------------------- 工具 5：WRITE_REVERSIBLE
 
 
 @mcp.tool()
@@ -551,7 +555,7 @@ def scale_deployment(service: str = "payment-svc", replicas: int = 6) -> dict[st
     }
 
 
-# ---------------------------------------------------------------------------- 工具 6：WRITE_REVERSIBLE
+# --------------------------------------------------------------------- 工具 6：WRITE_REVERSIBLE
 
 
 @mcp.tool()
@@ -666,7 +670,7 @@ def rollback_config_patch(patch_id: str) -> dict[str, Any]:
     }
 
 
-# ---------------------------------------------------------------------------- 策略常量（供 Stage 2/3 复用）
+# ---------------------------------------------------------------- 策略常量（供 Stage 2/3 复用）
 
 # 与 SPEC §1.9.1 表格逐条一致。Stage 2 的 policy.py 直接读取本常量构建 ToolPolicy，
 # 不再手写第二份策略，杜绝"服务端说 READ、运行时当 WRITE"这类漂移。
